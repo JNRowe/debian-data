@@ -2168,6 +2168,14 @@ Description-en: WHATWG-compliant and fast URL parser
  platforms (e.g., Windows, Linux, macOS). It fully supports the relevant
  Unicode Technical Standard.
 
+Package: libada-url0-4
+Description-md5: 7d4f443fca7700ffcfaffac1c4b0deb7
+Description-en: WHATWG-compliant and fast URL parser
+ A fast and spec-compliant URL parser written in C++. The Ada library passes
+ the full range of tests from the specification, across a wide range of
+ platforms (e.g., Windows, Linux, macOS). It fully supports the relevant
+ Unicode Technical Standard.
+
 Package: libadacgi-dev
 Description-md5: 3e57052a5c95ecb8e66883f8360c0349
 Description-en: Ada CGI interface: development
@@ -61120,7 +61128,7 @@ Description-en: library for creating RPM repository metadata (Python bindings)
  This package contains a Python module for interfacing with
  the libcreaterepo-c library.
 
-Package: postgresql-18-credcheck
+Package: postgresql-19-credcheck
 Description-md5: 18ad910b0dc537a23b8d6de8b771df2d
 Description-en: PostgreSQL username/password checks
  The credcheck PostgreSQL extension provides few general credential checks,
@@ -62180,6 +62188,21 @@ Description-en: Prepare a bootable VM image with Debian GNU Hurd
  equipment (either grub or extlinux) with a crosshurd filesystem for
  use as bootable virtual machine disk, e.g. for QEMU with legacy bios
  boot.
+
+Package: crosvm
+Description-md5: 6b7681f465761bc8492d582b65759fb9
+Description-en: ChromeOS Virtual Machine Monitor
+ crosvm is a secure, lightweight and performant Virtual Machine Monitor written
+ in Rust. It was originally developed for ChromeOS to run Linux (Crostini) and
+ Android (ARCVM) guests, and is now also used by Cuttlefish and on Windows.
+ .
+ Each virtio device can be run in its own process, sandboxed with Linux
+ namespaces, seccomp-bpf filters and minijail, so a bug in a device backend
+ does not immediately compromise the host.
+ .
+ This package builds the Linux hypervisor with the KVM backend. The graphics
+ and slirp features are not enabled: the former needs Rust crates that are not
+ in Debian, and the latter is a Windows-only backend upstream.
 
 Package: crow-translate
 Description-md5: 58dcbebb11722783b0d140728ae33984
@@ -70948,45 +70971,6 @@ Description-md5: 7c12cab77cf916785f1530e541934694
 Description-en: List of packages the Debian cloud images needs
  This empty package contains dependencies on all packages the cloud images
  need.  It helps the release team to make sure those packages are available.
-
-Package: debian-codemods
-Description-md5: 7b502237285f92aeb570b7041c6a11e9
-Description-en: codemods for automatically fixing problems in Debian packages
- This package contains a set of scripts that can automatically fix common
- problems in Debian packages:
- .
-  * apply-multiarch-hints: applies multiarch hints to debian/control
-  * deb-scrub-obsolete: removes obsolete dependencies and maintscript snippets
-  * deb-vcs-publish: adds VCS metadata to debian/control
-  * fix-watch-file: updates the debian/watch file to use the latest format
-
-Package: librust-debian-workspace-dev
-Description-md5: 6705fe5b67a5e91cfafa708971da3806
-Description-en: Debian package manipulation workspace - Rust source code
- This package contains the source for the Rust debian-workspace crate,
- packaged for use with cargo, debcargo, and pkg-rust-autopkgtest.
-
-Package: librust-lintian-brush-dev
-Description-md5: 0760cc853ddf9206e3cb5a0c6b0dcd16
-Description-en: lintian issue fixer - Rust source code
- This package contains the source for the Rust lintian-brush crate,
- packaged for use with cargo, debcargo, and pkg-rust-autopkgtest.
-
-Package: librust-multiarch-hints-dev
-Description-md5: 2dca2f345b25dd8610b63829c0311f0b
-Description-en: apply multiarch hints to Debian packages - Rust source code
- This package contains the source for the Rust multiarch-hints crate,
- packaged for use with cargo, debcargo, and pkg-rust-autopkgtest.
-
-Package: lintian-brush
-Description-md5: 702d37c69cd2067b837ea7650ab558ea
-Description-en: automatically fix lintian problems
- This package contains a set of scripts that can automatically fix more than 160
- common lintian issues in Debian packages.
- .
- It comes with a wrapper script that invokes the scripts, updates
- the changelog (if desired) and commits each change to
- version control.
 
 Package: debian-codesearch-cli
 Description-md5: 229e6e0b95cdc6a17d608ac62f35b174
@@ -102614,36 +102598,6 @@ Description-en: Yet another presentation tool based on Tcl/Tk
  you can create resumes for presentation with user-friendly GUI,
  then save manuscripts in HTML and mgp (Magic Point file format).
 
-Package: exabgp
-Description-md5: 29fcdd53aa064940ec1e2f06a3cd3dac
-Description-en: BGP swiss army knife of networking
- ExaBGP allows engineers to control their network from commodity
- servers. Think of it as Software Defined Networking using BGP by
- transforming BGP messages into friendly plain text or JSON.
- .
- Current documented use cases include DDOS mitigation, network
- visualisation, service high availability, anycast.
- .
- It features ASN4 (RFC 4893), IPv6 (RFC 4760), MPLS (RFC 4659), VPLS
- (RFC 4762), Flow (RFC 5575), Graceful Restart (RFC 4724), Enhanced
- Route Refresh (RFC 7313), AIGP (RFC 7311) and more.
-
-Package: python3-exabgp
-Description-md5: b13fb8fa75c739d856bc1c3ca2097161
-Description-en: BGP swiss army knife of networking - Python 3 module
- ExaBGP allows engineers to control their network from commodity
- servers. Think of it as Software Defined Networking using BGP by
- transforming BGP messages into friendly plain text or JSON.
- .
- Current documented use cases include DDOS mitigation, network
- visualisation, service high availability, anycast.
- .
- It features ASN4 (RFC 4893), IPv6 (RFC 4760), MPLS (RFC 4659), VPLS
- (RFC 4762), Flow (RFC 5575), Graceful Restart (RFC 4724), Enhanced
- Route Refresh (RFC 7313), AIGP (RFC 7311) and more.
- .
- This package provides the Python 3 module of exabgp.
-
 Package: exactimage
 Description-md5: 9949da3ff157b2d9d5470042b5d548a3
 Description-en: fast image manipulation programs
@@ -103813,7 +103767,7 @@ Description-en: extended standard library for OCaml
  strings, additional and improved functions for hashtables,
  strings, lists and option types.
 
-Package: postgresql-18-extra-window-functions
+Package: postgresql-19-extra-window-functions
 Description-md5: e3d70016c60ab838baeaea0b308b04ae
 Description-en: Extra Window Functions for PostgreSQL
  This extension provides additional window functions to PostgreSQL. Some of
@@ -138390,6 +138344,15 @@ Description-en: abstract vertical shooter with music elements (data)
  Competition 2k7 Round 2.
  .
  This package contains the data files for Garden of Coloured Lights.
+
+Package: gardendevd
+Description-md5: bf5be83c8d51f341e0606aa4946756ac
+Description-en: /dev/ and hotplug management daemon
+ gardendevd is a daemon which dynamically creates and removes device nodes from
+ /dev/, handles hotplug events and loads drivers at boot time.
+ .
+ This is a drop-in replacement for udev. Note that gardendevd is still
+ experimental software.
 
 Package: gargoyle-free
 Description-md5: 436c627cbce3086c212a7b6702137606
@@ -200775,6 +200738,19 @@ Description-en: Sorting algorithms implemented in Go (library)
  rather than peak performance. Useful as a learning resource and as
  a dependency of related ncruces Go packages.
 
+Package: golang-github-ncruces-wasm2go-dev
+Description-md5: 86c70f1238f5ebebcc2317d892b5aabe
+Description-en: Wasm to Go translator (library)
+ Library that translates a WebAssembly module into a single self-contained
+ Go source file with no dependencies beyond the Go standard library.
+
+Package: wasm2go
+Description-md5: ee97835fd75701952044a9843bea523b
+Description-en: Wasm to Go translator (program)
+ Command-line tool that translates a WebAssembly module into a single
+ self-contained Go source file. Also installs wasm2go-libc-gen, which
+ emits a minimal C library (malloc, stdio helpers, etc.) for Wasm builds.
+
 Package: golang-github-ncruces-wbt-dev
 Description-md5: 000f90f59ed38983ea352c2ecb2549fb
 Description-en: Immutable weight-balanced trees in Go (library)
@@ -203469,6 +203445,14 @@ Description-en: Protobuf descriptions for rootless containers purposes
  extended attribute. The main purpose of this attribute is to allow for a
  interoperable and standardised way of emulating persistent syscalls in a
  rootless container (syscalls such as chown(2) which would ordinarily fail).
+
+Package: golang-github-rrethy-ahocorasick-dev
+Description-md5: 7a5307a2f1ec2cc1b456c6a6438c6164
+Description-en: string-searching Aho-Corasick algorithm (Go library)
+ The fastest Golang implementation of the Aho-Corasick algorithm for
+ string-searching.
+ .
+ This package contains the Go library.
 
 Package: golang-github-rs-cors-dev
 Description-md5: 5931bc37afb0b20d48c2eba9925a59d7
@@ -220496,9 +220480,11 @@ Description-en: guile implementation of Semantic Versioning
  ranges as used by the NodeJS Package Manager (and others).
 
 Package: guile-sqlite3
-Description-md5: b118e9aa091aa24c11e319c59eb6aa08
+Description-md5: ccc0d3c0e21a42617afe33d2ea8d5017
 Description-en: guile bindings for sqlite3
  Guile bindings for the SQLite3 database engine.
+ .
+ This package contains the Guile SQLite3 modules.
 
 Package: guile-ssh
 Description-md5: 2c38ab224865f41ca2ee9d02280a1686
@@ -270398,7 +270384,7 @@ Description-en: Hypothesis testing using Phylogenies (pthreads version)
  .
  This package provides an executable using pthreads to do multiprocessing.
 
-Package: postgresql-18-hypopg
+Package: postgresql-19-hypopg
 Description-md5: f821caa213798ec1c630c2c87fe106ea
 Description-en: PostgreSQL extension adding support for hypothetical indexes.
  An hypothetical, or virtual, index is an index that doesn't really exists, and
@@ -376867,6 +376853,20 @@ Description-en: program for creating programs that aggregate web feeds
  and to publish a web page and another web feed
  containing the aggregated content.
 
+Package: libperlbal-xs-httpheaders-perl
+Description-md5: 25f8e8c06865df065fae255d42910626
+Description-en: Perlbal extension for processing HTTP headers faster
+ Perlbal::XS::HTTPHeaders is used to read HTTP headers from a string and to
+ parse them into an internal storage format for easy access and modification.
+ You can also ask the module to reconstitute the headers into one big string,
+ useful if you're writing a proxy and need to read and write headers while
+ maintaining the ability to modify individual parts of the whole.
+ .
+ The goal is to be fast. This is a lot faster than doing all of the text
+ processing in Perl directly, and a lot of the flexibility of Perl is
+ maintained by implementing the library in Perl and descending from
+ Perlbal::HTTPHeaders.
+
 Package: libperldoc-search-perl
 Description-md5: 7b3083185d69608b82ea5c1ea6d5a5b9
 Description-en: Index and Search local Perl Documentation
@@ -396189,6 +396189,23 @@ Description-en: Terminal key sequence database library
  of modifiers with other keys. For example, many terminal emulators provide
  separate character sequences for Control combined with the cursor keys,
  which is not stored in the terminfo database.
+
+Package: libt3widget-dev
+Description-md5: b677a86dcef052afb0b5217844a3d27e
+Description-en: Development files for libt3widget
+ The libt3widget library provides a C++ dialog toolkit. It provides objects for
+ dialogs and widgets like buttons, text fields, check boxes etc., to facilitate
+ easy construction of dialog based programs for Un*x terminals.
+ .
+ This package contains the header files to compile programs against
+ libt3widget.
+
+Package: libt3widget2t64
+Description-md5: 5aed2fdbeda9693eb97557072babeb81
+Description-en: C++ terminal dialog toolkit
+ The libt3widget library provides a C++ dialog toolkit. It provides objects for
+ dialogs and widgets like buttons, text fields, check boxes etc., to facilitate
+ easy construction of dialog based programs for Un*x terminals.
 
 Package: libt3window-dev
 Description-md5: 54667e28f8cc2830f8bdf9fbacbf49cb
@@ -438500,62 +438517,62 @@ Description-en: Computer algebra system -- x interface
  libraries.
 
 Package: maxima-sage
-Description-md5: 411afdf04caf454d6233a9b8540e02f0
+Description-md5: 6b09f36207f20116664a12a3b30c7ead
 Description-en: Computer algebra system -- base system
- Maxima is a fully symbolic computation program.  It is full featured
- doing symbolic manipulation of polynomials, matrices, rational
- functions, integration, Todd-coxeter methods for finite group
- analysis, graphing, multiple precision floating point computation.
- It has a symbolic source level debugger for maxima code.  Maxima is
- based on the original Macsyma developed at MIT in the 1970s.  It is
- quite reliable, and has good garbage collection, and no memory leaks.
- It comes with hundreds of self tests.
+ Maxima is a cross-platform software package for conducting computer algebra
+ calculations in mathematics and the physical sciences. It provides its own
+ programming language to write programs even so it is written in Common Lisp.
  .
- The maxima-sage packages are meant to be used together with SageMath.
- They contain the version of Maxima that works together with the
- SageMath version in Debian and use ECL instead of GCL as Lisp compiler.
- To use Maxima by itself, the more complete and up-to-date maxima package
- is recommended.
+ Maxima can be compiled with various implementations of Common Lisp,
+ each with its weaknesses and strengths regarding speed, memory usage,
+ error handling, support for foreign functions interface (FFI) and
+ command line editing. This package brings Maxima compiled with
+ the Embeddable Common-Lisp (ECL).
+ .
+ The maxima-sage package suite is meant to be used along SageMath.
+ It provides the version of Maxima that works together with the SageMath
+ version supplied by Debian. It also works with the wxMaxima version
+ supplied by Debian for which it is the default of choice.
  .
  This package contains the main executables and base system files.
 
 Package: maxima-sage-doc
-Description-md5: a5d54037720d376b5f6faf4164488d0d
+Description-md5: fe509975b9c0226647cab0da2f34da6c
 Description-en: Computer algebra system -- documentation
- Maxima is a fully symbolic computation program.  It is full featured
- doing symbolic manipulation of polynomials, matrices, rational
- functions, integration, Todd-coxeter methods for finite group
- analysis, graphing, multiple precision floating point computation.
- It has a symbolic source level debugger for maxima code.  Maxima is
- based on the original Macsyma developed at MIT in the 1970s.  It is
- quite reliable, and has good garbage collection, and no memory leaks.
- It comes with hundreds of self tests.
+ Maxima is a cross-platform software package for conducting computer algebra
+ calculations in mathematics and the physical sciences. It provides its own
+ programming language to write programs even so it is written in Common Lisp.
  .
- The maxima-sage packages are meant to be used together with SageMath.
- They contain the version of Maxima that works together with the
- SageMath version in Debian and use ECL instead of GCL as Lisp compiler.
- To use Maxima by itself, the more complete and up-to-date maxima package
- is recommended.
+ Maxima can be compiled with various implementations of Common Lisp,
+ each with its weaknesses and strengths regarding speed, memory usage,
+ error handling, support for foreign functions interface (FFI) and
+ command line editing. This package brings Maxima compiled with
+ the Embeddable Common-Lisp (ECL).
+ .
+ The maxima-sage package suite is meant to be used along SageMath.
+ It provides the version of Maxima that works together with the SageMath
+ version supplied by Debian. It also works with the wxMaxima version
+ supplied by Debian for which it is the default of choice.
  .
  This package contains most of the documentation.
 
 Package: maxima-sage-share
-Description-md5: 6533621696d4de5a6d9dfe94f11b9b56
+Description-md5: 0c9c7c16908cfd31c96359835ac37c6a
 Description-en: Computer algebra system -- extra code
- Maxima is a fully symbolic computation program.  It is full featured
- doing symbolic manipulation of polynomials, matrices, rational
- functions, integration, Todd-coxeter methods for finite group
- analysis, graphing, multiple precision floating point computation.
- It has a symbolic source level debugger for maxima code.  Maxima is
- based on the original Macsyma developed at MIT in the 1970s.  It is
- quite reliable, and has good garbage collection, and no memory leaks.
- It comes with hundreds of self tests.
+ Maxima is a cross-platform software package for conducting computer algebra
+ calculations in mathematics and the physical sciences. It provides its own
+ programming language to write programs even so it is written in Common Lisp.
  .
- The maxima-sage packages are meant to be used together with SageMath.
- They contain the version of Maxima that works together with the
- SageMath version in Debian and use ECL instead of GCL as Lisp compiler.
- To use Maxima by itself, the more complete and up-to-date maxima package
- is recommended.
+ Maxima can be compiled with various implementations of Common Lisp,
+ each with its weaknesses and strengths regarding speed, memory usage,
+ error handling, support for foreign functions interface (FFI) and
+ command line editing. This package brings Maxima compiled with
+ the Embeddable Common-Lisp (ECL).
+ .
+ The maxima-sage package suite is meant to be used along SageMath.
+ It provides the version of Maxima that works together with the SageMath
+ version supplied by Debian. It also works with the wxMaxima version
+ supplied by Debian for which it is the default of choice.
  .
  This package contains a set of contributed routines and add-on
  packages.
@@ -459378,6 +459395,123 @@ Description-en: Navigation tool for ARPES data (Python 3)
  .
  This package installs the navarp utility for Python 3.
 
+Package: maptool
+Description-md5: 6b531df465cbc6764b843616f8e98f86
+Description-en: Converts OpenStreetMap maps to Navit
+ Navit is a car navigation system with routing engine.
+ .
+ Its modular design is capable of using vector maps of various formats for
+ routing and rendering of the displayed map. It's even possible to use multiple
+ maps at a time.
+ .
+ This package contains maptool, a tool to convert OpenStreetMap maps to the
+ Navit format.
+ .
+ Note that maptool is only built on 64bit architectures.
+
+Package: navit
+Description-md5: 783e456ea628a6c205c86789c03eec11
+Description-en: Car navigation system with routing engine
+ Navit is a car navigation system with routing engine.
+ .
+ Its modular design is capable of using vector maps of various formats for
+ routing and rendering of the displayed map. It's even possible to use multiple
+ maps at a time.
+ .
+ The GTK+ or SDL user interfaces are designed to work well with touch screen
+ displays. Points of Interest of various formats are displayed on the map.
+ .
+ The current vehicle position is either read from gpsd or directly from NMEA
+ GPS sensors.
+ .
+ The routing engine not only calculates an optimal route to your destination,
+ but also generates directions and even speaks to you using speech-dispatcher.
+ .
+ The Debian packaging for navit doesn't provide any map. To see, where you can
+ get maps from, see <http://wiki.navit-project.org/index.php/Main_Page#Maps>.
+
+Package: navit-data
+Description-md5: a97d8f857d2e846ef7e02bb355a200c6
+Description-en: Car navigation system with routing engine - data files
+ Navit is a car navigation system with routing engine.
+ .
+ Its modular design is capable of using vector maps of various formats for
+ routing and rendering of the displayed map. It's even possible to use multiple
+ maps at a time.
+ .
+ The GTK+ or SDL user interfaces are designed to work well with touch screen
+ displays. Points of Interest of various formats are displayed on the map.
+ .
+ The current vehicle position is either read from gpsd or directly from NMEA
+ GPS sensors.
+ .
+ The routing engine not only calculates an optimal route to your destination,
+ but also generates directions and even speaks to you using speech-dispatcher.
+ .
+ This package contains the architecture independent files - mainly translation
+ files and images - for navit.
+
+Package: navit-graphics-gtk-drawing-area
+Description-md5: 1837b5e747b802c091352d912b743429
+Description-en: Car navigation system with routing engine - GTK+ graphic plugin
+ Navit is a car navigation system with routing engine.
+ .
+ Its modular design is capable of using vector maps of various formats for
+ routing and rendering of the displayed map. It's even possible to use multiple
+ maps at a time.
+ .
+ The GTK+ or SDL user interfaces are designed to work well with touch screen
+ displays. Points of Interest of various formats are displayed on the map.
+ .
+ The current vehicle position is either read from gpsd or directly from NMEA
+ GPS sensors.
+ .
+ The routing engine not only calculates an optimal route to your destination,
+ but also generates directions and even speaks to you using speech-dispatcher.
+ .
+ This package contains the graphic gtk-drawing-area plugin to use with GTK+
+ aware GUIs plugins.
+
+Package: navit-gui-gtk
+Description-md5: 0a235c9ef0c8378d7c7dfa9b06b6171e
+Description-en: Car navigation system with routing engine - GTK+ GUI
+ Navit is a car navigation system with routing engine.
+ .
+ Its modular design is capable of using vector maps of various formats for
+ routing and rendering of the displayed map. It's even possible to use multiple
+ maps at a time.
+ .
+ The GTK+ or SDL user interfaces are designed to work well with touch screen
+ displays. Points of Interest of various formats are displayed on the map.
+ .
+ The current vehicle position is either read from gpsd or directly from NMEA
+ GPS sensors.
+ .
+ The routing engine not only calculates an optimal route to your destination,
+ but also generates directions and even speaks to you using speech-dispatcher.
+ .
+ This package contains the GTK+ GUI plugin.
+
+Package: navit-gui-internal
+Description-md5: c66cdd6a9343846105342185cdf44171
+Description-en: Car navigation system with routing engine - internal GUI
+ Navit is a car navigation system with routing engine.
+ .
+ Its modular design is capable of using vector maps of various formats for
+ routing and rendering of the displayed map. It's even possible to use multiple
+ maps at a time.
+ .
+ The GTK+ or SDL user interfaces are designed to work well with touch screen
+ displays. Points of Interest of various formats are displayed on the map.
+ .
+ The current vehicle position is either read from gpsd or directly from NMEA
+ GPS sensors.
+ .
+ The routing engine not only calculates an optimal route to your destination,
+ but also generates directions and even speaks to you using speech-dispatcher.
+ .
+ This package contains the internal GUI plugin.
+
 Package: nbc
 Description-md5: 92231c421122adbe6ea64a63785b387f
 Description-en: C compiler for LEGO Mindstorms NXT bricks
@@ -463450,40 +463584,6 @@ Description-en: Dispatcher service for systemd-networkd connection status change
  but is much more limited in the types of events it supports due to the
  limited nature of systemd-networkd.
 
-Package: networking-bagpipe-bgp-agent
-Description-md5: d2b8670796c8df800aad9ed3a79e94e8
-Description-en: OpenStack virtual network service - BGP-based VPN - agent
- Neutron provides an API to dynamically request and configure virtual networks.
- These networks connect "interfaces" from other OpenStack services (such as
- vNICs from Nova VMs). The Neutron API supports extensions to provide advanced
- network capabilities, including QoS, ACLs, and network monitoring.
- .
- This package contains the bgp agent, to be setup on each compute nodes.
-
-Package: networking-bagpipe-doc
-Description-md5: 92ecefbf2dd43e81b4b4beff51886f0d
-Description-en: OpenStack virtual network service - BGP-based VPN - doc
- Neutron provides an API to dynamically request and configure virtual networks.
- These networks connect "interfaces" from other OpenStack services (such as
- vNICs from Nova VMs). The Neutron API supports extensions to provide advanced
- network capabilities, including QoS, ACLs, and network monitoring.
- .
- Driver and agent code to use BaGPipe lightweight implementation of BGP-based
- VPNs as a backend for Neutron.
- .
- This package contains the documentation.
-
-Package: python3-networking-bagpipe
-Description-md5: 4d9c31508a72addafc2d6b1f78fa2ecf
-Description-en: OpenStack virtual network service - BGP-based VPN - Python 3.x
- Neutron provides an API to dynamically request and configure virtual networks.
- These networks connect "interfaces" from other OpenStack services (such as
- vNICs from Nova VMs). The Neutron API supports extensions to provide advanced
- network capabilities, including QoS, ACLs, and network monitoring.
- .
- Driver and agent code to use BaGPipe lightweight implementation of BGP-based
- VPNs as a backend for Neutron.
-
 Package: ironic-neutron-agent
 Description-md5: d2beabd521676b2edd61a3b9a03e7255
 Description-en: OpenStack virtual network service - Ironic agent
@@ -463503,54 +463603,6 @@ Description-en: OpenStack virtual network service - Ironic agent Python 3.x libr
  network capabilities, including QoS, ACLs, and network monitoring.
  .
  This package provides the Python 3.x files for the Ironic agent.
-
-Package: networking-bgpvpn-doc
-Description-md5: 2ae2142a39aedb0b29a6b1f93a5618f2
-Description-en: OpenStack virtual network service - BGP-MPLS VPN Extension - doc
- Neutron provides an API to dynamically request and configure virtual networks.
- These networks connect "interfaces" from other OpenStack services (such as
- vNICs from Nova VMs). The Neutron API supports extensions to provide advanced
- network capabilities, including QoS, ACLs, and network monitoring.
- .
- This package provides an API and Framework to interconnect BGP/MPLS VPNs to
- Openstack Neutron networks, routers and ports.
- .
- The Border Gateway Protocol and Multi-Protocol Label Switching are widely used
- Wide Area Networking technologies. The primary purpose of this project is to
- allow attachment of Neutron networks and/or routers to VPNs built in carrier
- provided WANs using these standard protocols. An additional purpose of this
- project is to enable the use of these technologies within the Neutron
- networking environment.
- .
- A vendor-neutral API and data model are provided such that multiple SDN
- controllers may be used as backends, while offering the same tenant facing
- API. A reference implementation working along with Neutron reference drivers
- is also provided.
- .
- This package contains the documentation.
-
-Package: python3-networking-bgpvpn
-Description-md5: 78f30ef0d15428f973cc12137a92739d
-Description-en: OpenStack virtual network service - BGP-MPLS VPN Extension - Python 3.x
- Neutron provides an API to dynamically request and configure virtual networks.
- These networks connect "interfaces" from other OpenStack services (such as
- vNICs from Nova VMs). The Neutron API supports extensions to provide advanced
- network capabilities, including QoS, ACLs, and network monitoring.
- .
- This package provides an API and Framework to interconnect BGP/MPLS VPNs to
- Openstack Neutron networks, routers and ports.
- .
- The Border Gateway Protocol and Multi-Protocol Label Switching are widely used
- Wide Area Networking technologies. The primary purpose of this project is to
- allow attachment of Neutron networks and/or routers to VPNs built in carrier
- provided WANs using these standard protocols. An additional purpose of this
- project is to enable the use of these technologies within the Neutron
- networking environment.
- .
- A vendor-neutral API and data model are provided such that multiple SDN
- controllers may be used as backends, while offering the same tenant facing
- API. A reference implementation working along with Neutron reference drivers
- is also provided.
 
 Package: python3-networking-generic-switch
 Description-md5: a61ec4b5d082784a63dced79858316e1
@@ -466135,6 +466187,14 @@ Description-en: Python3 bindings to various neuroimaging data formats
  NIfTI1, MINC, as well as PAR/REC. The various image format classes give full
  or selective access to header (meta) information and access to the image data
  is made available via NumPy arrays.  NiBabel is the successor of PyNIfTI.
+
+Package: elpa-nickle-mode
+Description-md5: dd0cef2fa78c4e484556d5d8a2357766
+Description-en: Emacs major mode for the Nickle language
+ nickle-mode edits Nickle source files in Emacs. It indents code as
+ nickle --format lays it out, knows that only /* */ and a '#' starting a
+ line are comments, '//' being integer division, and reformats a buffer
+ through nickle --pretty.
 
 Package: nickle
 Description-md5: e74e3f8e1a10529c636a806fe87cb981
@@ -499327,6 +499387,14 @@ Description-en: VIBes API to easily display results in Octave
  Data types from third-party interval arithmetic libraries for Octave are
  also supported.
 
+Package: octave-video
+Description-md5: 58e86875e202dfe29ab53d508ab75c54
+Description-en: video file reader/writer for Octave
+ This package contains an implementation of the VideoReader and
+ VideoWriter classes, based on OpenCV's CvCapture_FFMPEG
+ and CvVideoWriter_FFMPEG, for Octave, a scientific computation
+ software.
+
 Package: octave-zeromq
 Description-md5: 46535b15c6223bcd9e1c9c86bd731d32
 Description-en: ZeroMQ binding for Octave
@@ -515427,6 +515495,12 @@ Description-en: Paragraph reformatter
  This version includes a patch allowing multi-byte and multi-width character
  encodings.
 
+Package: libpar2-dev
+Description-md5: 4dae91d5ecfdd8c53d636a519b5ca528
+Description-en: PAR 2.0 library development headers
+ This package contains the header files and development libraries of the
+ par2 file verification and repair tool.
+
 Package: par2
 Description-md5: 2d3e451789cca65ec69945efa5d76da1
 Description-en: PAR 2.0 compatible file verification and repair tool
@@ -521959,6 +522033,39 @@ Description-en: Use Perl code in OCaml programs, documentation
  This package provides developers' documentation and examples about the
  use of perl4caml.
 
+Package: libperlbal-perl
+Description-md5: 4666ba8f234e4ce367b1c1a13a3d4e89
+Description-en: Perlbal libraries; embed perlbal into another app
+ These are libraries that allow an application to internally run an instance
+ of perlbal.
+ .
+ Perlbal is a single-threaded event-based server supporting HTTP load
+ balancing, web serving, and a mix of the two. Perlbal can act as either a web
+ server or a reverse proxy.
+ .
+ One of the defining things about Perlbal is that almost everything can be
+ configured or reconfigured on the fly without needing to restart the software.
+ A basic configuration file containing a management port enables you to easily
+ perform operations on a running instance of Perlbal.
+ .
+ Perlbal can also be extended by means of per-service (and global) plugins that
+ can override many parts of request handling and behavior.
+
+Package: perlbal
+Description-md5: ef66b554e47c2ee5d9b46caf5c1ce1ad
+Description-en: Perl-based reverse proxy load balancer and web server
+ Perlbal is a single-threaded event-based server supporting HTTP load
+ balancing, web serving, and a mix of the two. Perlbal can act as either a web
+ server or a reverse proxy.
+ .
+ One of the defining things about Perlbal is that almost everything can be
+ configured or reconfigured on the fly without needing to restart the software.
+ A basic configuration file containing a management port enables you to easily
+ perform operations on a running instance of Perlbal.
+ .
+ Perlbal can also be extended by means of per-service (and global) plugins that
+ can override many parts of request handling and behavior.
+
 Package: perlbrew
 Description-md5: a5a2acff288bfaae2d99daf5815b87fa
 Description-en: script to manage perl installations in your $HOME
@@ -523021,7 +523128,7 @@ Description-en: efficient PostgreSQL table content comparison and synchronizatio
  database servers, so as to detect inserted, updated or deleted tuples between
  these tables.
 
-Package: postgresql-18-pg-crash
+Package: postgresql-19-pg-crash
 Description-md5: fc7dd7829b81d98a9077e52e27e03746
 Description-en: Periodically crash your PostgreSQL database
  If your database is too reliable - pg_crash can kill it for you. pg_crash is
@@ -523053,7 +523160,7 @@ Description-en: Flexible CSV processing for Postgres
   * Includes a CSV aggregate csv_agg() that composes with SQL expressions.
   * Native C extension, x2 times faster than SQL queries that try to output CSV
 
-Package: postgresql-18-dirtyread
+Package: postgresql-19-dirtyread
 Description-md5: 39ad00b580d7bff9552d041959a7cfe6
 Description-en: Read dead but unvacuumed tuples from a PostgreSQL relation
  The pg_dirtyread extension provides the ability to read dead but unvacuumed
@@ -523196,7 +523303,7 @@ Description-en: Advanced password hashing methods for PostgreSQL
   * scrypt ($scrypt$ and $7$)
   * yescrypt ($y$)
 
-Package: postgresql-18-pg-qualstats
+Package: postgresql-19-pg-qualstats
 Description-md5: 5110285de5b20492efb46822cc4dfaa5
 Description-en: PostgreSQL extension to gather statistics about predicates.
  This extensions tracks WHERE clauses predicates and JOIN predicates.
@@ -523259,7 +523366,7 @@ Description-en: RoaringBitmap extension for PostgreSQL
  bitmaps can be hundreds of times faster and they often offer significantly
  better compression. They can even be faster than uncompressed bitmaps.
 
-Package: postgresql-18-show-plans
+Package: postgresql-19-show-plans
 Description-md5: eb0646599a3d50e8eb45fc1e5e6ee19d
 Description-en: Show query plans of currently running PostgreSQL statements
  This PostgreSQL extension shows the query plans of all currently running SQL
@@ -523293,7 +523400,7 @@ Description-en: PostgreSQL extension for automatic bloat cleanup
  optionally sorts tuples according to particular index, as if the CLUSTER
  command was executed concurrently with regular reads/writes.
 
-Package: postgresql-18-pg-stat-kcache
+Package: postgresql-19-pg-stat-kcache
 Description-md5: b382a2f5c1a04f9c33485ae5b8f982bf
 Description-en: PostgreSQL extension to gather per-query kernel statistics.
  Statistics gathered are reads and writes done out of the operating system
@@ -523301,7 +523408,7 @@ Description-en: PostgreSQL extension to gather per-query kernel statistics.
  meaningful metrics returned by getrusage(2).  All those counters are
  aggregated per postgres role, database and normalized query identifier.
 
-Package: postgresql-18-stat-log
+Package: postgresql-19-stat-log
 Description-md5: ec1245001fc18d925404a0cec98bff5e
 Description-en: track PostgreSQL log messages
  This PostgreSQL extension uses the Custom Cumulative Stats API to track log
@@ -523334,7 +523441,7 @@ Description-en: Track per-plan call counts, execution times and EXPLAIN texts in
  changes in plan shape, but does not aim to track execution statistics for
  plans, like auto_explain can do for outliers.
 
-Package: postgresql-18-pg-stat-tcpinfo
+Package: postgresql-19-pg-stat-tcpinfo
 Description-md5: d338dbb3d48d8fd7339d4e000158d172
 Description-en: PostgreSQL TCP connection information
  pg_stat_tcpinfo is a PostgreSQL extension that shows detailed TCP connection
@@ -523353,7 +523460,7 @@ Description-en: PostgreSQL internal statistics analysis and visualization
  .
  This package contains the pg_statviz utility.
 
-Package: postgresql-18-statviz
+Package: postgresql-19-statviz
 Description-md5: 78354e40a288c958b9e853d42e4643a5
 Description-en: PostgreSQL internal statistics analysis and visualization
  pg_statviz is a minimalist extension and utility pair for time series analysis
@@ -523379,7 +523486,7 @@ Description-en: BM25 relevance-ranked full-text search for PostgreSQL
   * Fast top-k queries with Block-Max WAND
   * Parallel index builds for large tables
 
-Package: postgresql-18-pg-track-settings
+Package: postgresql-19-pg-track-settings
 Description-md5: 4837f25c851c996d8ddd0f478a8dba02
 Description-en: PostgreSQL extension tracking of configuration settings
  pg_track_settings is a small PostgreSQL extension that helps you keep track of
@@ -523400,7 +523507,7 @@ Description-en: Extension providing UUIDv7 data type
  particular for PostgreSQL releases before 18 that do not have a
  builtin uuidv7 data type.
 
-Package: postgresql-18-pg-wait-sampling
+Package: postgresql-19-pg-wait-sampling
 Description-md5: 1aa0b18dfa6afa955a9a25f9280c633c
 Description-en: Extension providing statistics about PostgreSQL wait events
  pg_wait-sampling is an extension which provides functions for detailed
@@ -524009,7 +524116,7 @@ Description-en: Routing functionality support for PostgreSQL/PostGIS - SQL scrip
  This metapackage depends on the PgRouting scripts package for
  PostgreSQL 18.
 
-Package: postgresql-18-pgsentinel
+Package: postgresql-19-pgsentinel
 Description-md5: 98ae65ce3c477a32252707a63f42f4d1
 Description-en: PostgreSQL extension pgsentinel
  pgsentinel is a lightweight extension for PostgreSQL that enables
@@ -524031,13 +524138,13 @@ Description-en: Spherical data types for PostgreSQL
  data of geographical objects around the world and astronomical data
  collections like star and other catalogues.
 
-Package: postgresql-18-asn1oid
-Description-md5: 7d5ddc6324e9eac604c3c50fe0b2b71a
+Package: postgresql-19-asn1oid
+Description-md5: 1a56788e9cd8b6bb6f7e01fc21e48ed8
 Description-en: ASN.1 OID data type for PostgreSQL
  This plugin provides the necessary support functions to store ASN.1 OIDs in
  a PostgreSQL database.
  .
- This package has been compiled for PostgreSQL 18.
+ This package has been compiled for PostgreSQL 19.
 
 Package: postgresql-18-http
 Description-md5: a8fc6a95c5bb9dad7c210d1e5d2c91e4
@@ -528981,12 +529088,6 @@ Description-en: Utility class for timing
  PHP_Timer is a utility class for timing used by PHPUnit. PHPUnit is
  a unit testing suite for the PHP language, modelled on the xUnit
  testing framework.
-
-Package: php-tokenizer
-Description-md5: 9b5b761ae146bce4a280355ed8adc623
-Description-en: tokenized PHP source to XML converter
- A small library for converting tokenized PHP source code into XML and
- potentially other formats.
 
 Package: php-twig
 Description-md5: 25743e06d2c046c909154968fd43beea
@@ -539369,7 +539470,7 @@ Description-en: build tools for multiple PostgreSQL versions
  outer joins, multiversion concurrency control, and user-defined types
  and functions.
 
-Package: postgresql-18-debversion
+Package: postgresql-19-debversion
 Description-md5: ef3470a77fc6dee20bcbcc33637f1fb1
 Description-en: Debian version number type for PostgreSQL
  Debian version numbers, used to version Debian binary and source
@@ -539400,7 +539501,7 @@ Description-en: Dump PostgreSQL files in human-readable form
  pg_filedump is a utility to format PostgreSQL heap/index/control files in
  human-readable form.
 
-Package: postgresql-18-hll
+Package: postgresql-19-hll
 Description-md5: d86a4e66d73c3782c5fcad9d6c1575a2
 Description-en: HyperLogLog extension for PostgreSQL
  This PostgreSQL module introduces a new data type `hll` which is a HyperLogLog
@@ -539480,20 +539581,20 @@ Description-en: Lua procedural language for PostgreSQL 18
  .
  This package is based on pllua-ng.
 
-Package: postgresql-18-plproxy
-Description-md5: 238b894f91ed2c6a30214ba06a8f5514
-Description-en: database partitioning system for PostgreSQL 18
+Package: postgresql-19-plproxy
+Description-md5: 946ab0828f8d882208d50d4d4312e0c0
+Description-en: database partitioning system for PostgreSQL 19
  PL/Proxy is a database partitioning system implemented as a PL language. Main
  idea is that proxy functions are created with same signature as the remote
  functions to be called, so only destination info needs to be specified inside
  proxy function bodies.
 
-Package: postgresql-18-plsh
-Description-md5: 696308c55e9fd97ec1e4826fdd169ba0
-Description-en: PL/sh procedural language for PostgreSQL 18
+Package: postgresql-19-plsh
+Description-md5: 05d928af015675cc476b8f2d5b3dc375
+Description-en: PL/sh procedural language for PostgreSQL 19
  PL/sh enables an SQL developer to write procedural language functions
- for PostgreSQL 18 in a shell of his choice.  You need this package
- if you have any PostgreSQL 18 functions that use the language plsh.
+ for PostgreSQL 19 in a shell of his choice.  You need this package
+ if you have any PostgreSQL 19 functions that use the language plsh.
  .
  PostgreSQL is an object-relational SQL database management system.
 
@@ -541254,7 +541355,7 @@ Description-en: prediction and analysis of protein nuclear localization signals
  localization signals (NLS).  In addition to reporting the positions of
  NLSs found, predictnls also gives short statistics.
 
-Package: postgresql-18-prefix
+Package: postgresql-19-prefix
 Description-md5: ef8894298a9eabf59628ac197059a3ac
 Description-en: Prefix Range module for PostgreSQL
  This PostgreSQL module provides the prefix_range datatype, allowing to
@@ -542328,7 +542429,7 @@ Description-en: Microbial (bacterial and archaeal) gene finding program
  it needs to on its own.
 
 Package: profanity
-Description-md5: 1b2cd9a2d6602fe2013cf6927604b932
+Description-md5: b763652dc2eb284bcccb6f3baeadd0fd
 Description-en: console based XMPP client
  Profanity is a console based instant messaging client for XMPP (Jabber)
  protocol based chat. It is inspired by popular IRC client IRSSI.
@@ -542342,11 +542443,11 @@ Description-en: console based XMPP client
   * Flexible resource and priority settings
   * Desktop notifications
   * Plugins in Lua
-  * Support for colorthemes
+  * Support for color themes
   * Spellcheck
 
 Package: profanity-light
-Description-md5: 44a0217da4879c360fc4c27703ac778e
+Description-md5: d3168c705de4ca5a9c37e61f9a0e4022
 Description-en: console based XMPP client, light version
  Profanity is a console based instant messaging client for XMPP (Jabber)
  protocol based chat. It is inspired by popular IRC client IRSSI.
@@ -542358,11 +542459,12 @@ Description-en: console based XMPP client, light version
   * PGP, OMEMO, and OTR encryption
   * Roster management
   * Flexible resource and priority settings
-  * Support for colorthemes
+  * Plugins in Lua
+  * Support for color themes
  .
- This version does not depend on X11 libraries nor Python. If you like
- to have support for xscreensaver, icons, notifications, or Python
- plugins, you should install profanity instead of profanity-light.
+ This version has less dependencies than profanity. If you like
+ to have support for icons, notifications or spellcheck, you should
+ install profanity instead of profanity-light.
 
 Package: profbval
 Description-md5: 7c39db9af750c32242cf98d34c9f3c4c
@@ -558725,8 +558827,8 @@ Description-en: python3 library for parsing dates and time
   - Parse a repeating interval, get a date or datetime generator
 
 Package: python3-annotated-doc
-Description-md5: d8cf0aaafc7aaa0bbbcc93b2d46a6208
-Description-en: document parameters, class attributes, return types, and variables inline, with `Annotated`
+Description-md5: a0a3d87b98756c8687a72804ca1d14d1
+Description-en: document parameters, class attributes and return types inline with Annotated
  Import `Doc` and pass a single literal string with the documentation for the
  specific parameter, class attribute, return type, or variable.
  .
@@ -614269,23 +614371,6 @@ Description-en: multivariate and propensity score matching with balance optimiza
  A variety of univariate and multivariate metrics to
  determine if balance has been obtained are also provided.
 
-Package: r-cran-matchit
-Description-md5: eb38c5b814371a9c56e064b45c858371
-Description-en: GNU R package of nonparametric matching methods
- MatchIt implements the suggestions of Ho, Imai, King, and Stuart
- (2004) for improving parametric statistical models by preprocessing
- data with nonparametric matching methods.
- .
- MatchIt implements a wide range of sophisticated matching methods,
- making it possible to greatly reduce the dependence of causal
- inferences on hard-to-justify, but commonly made, statistical
- modeling assumptions. The software also easily fits into existing
- research practices since, after preprocessing with MatchIt,
- researchers can use whatever parametric model they would have used
- without MatchIt, but produce inferences with substantially more
- robustness and less sensitivity to modeling assumptions. MatchIt is
- an R program, and also works seamlessly within Zelig.
-
 Package: r-cran-mathjaxr
 Description-md5: 424824b4e50d7a39737481449ce15594
 Description-en: GNU R package for 'Mathjax' use in Rd files
@@ -622991,47 +623076,6 @@ Description-en: Software implementation of Recast Navigation (shared library)
  Recast is state of the art navigation mesh construction toolset for games.
  .
  Recastnavigation Libraries
-
-Package: golang-github-ansible-receptor-dev
-Description-md5: 3ccf737c7a26373dca86a72c5c28a20b
-Description-en: Daemon for controlling a mesh of nodes and workers (library)
- Receptor is an overlay network intended to ease the distribution
- of work across a large and dispersed collection of workers.
- Receptor nodes establish peer-to-peer connections with each other via
- existing networks.
- .
- These are the Golang development files.
-
-Package: python3-receptor-python-worker
-Description-md5: 0bca69f6754719a7e1c3058d855efe9e
-Description-en: Command to let receptor supervise a Python worker plugin
- Receptor calls this command to supervise worker operations inside
- a node.
- .
- Receptor is a daemon for controlling a mesh of nodes and workers.
-
-Package: python3-receptorctl
-Description-md5: 6eaca69e4f014039f4d1b50a74207620
-Description-en: Python library and client for interacting with receptor daemon
- This provides the Python library and command-line client to interact
- with receptor over its control socket interface.
- .
- Receptor is a daemon for controlling a mesh of nodes and workers.
-
-Package: receptor
-Description-md5: e3bea6321cce0588e63b511adb660f67
-Description-en: Daemon for controlling a mesh of nodes and workers
- Receptor is an overlay network intended to ease the distribution
- of work across a large and dispersed collection of workers.
- Receptor nodes establish peer-to-peer connections with each other via
- existing networks.
-
-Package: receptor-doc
-Description-md5: 2b964dfcb9e0e8dca6633a948396a32f
-Description-en: Receptor HTML documentation
- Users, developers, and contributors guides.
- .
- Receptor is a daemon for controlling a mesh of nodes and workers.
 
 Package: python3-reclass
 Description-md5: 9db4ccbd8b292a61068d3f55d6df5d63
@@ -633210,16 +633254,6 @@ Description-en: Routing Recognition and Generation Tools for Python 3
   * Easily extensible utilizing custom condition functions and route generation
     functions
   * Extensive unit tests
-
-Package: routine-update
-Description-md5: b278878e0ac53abad116c91b61e09af8
-Description-en: routine updater for a Debian source package
- Will pull new upstream version first and then will perform common cleanups.
- .
- It contains several steps all with the intention to
- .
-  * reduce lintian warnings
-  * keep all packages in a "modern" packaging shape
 
 Package: libroutino-dev
 Description-md5: 966d0e8199fe023d28b9d9ec8eea72ee
@@ -650893,50 +650927,6 @@ Description-md5: 5fcbd48f38ae3ab8b1040883b508432f
 Description-en: Package manager for Rust - Rust source code
  Source code for Debianized Rust crate "cargo"
 
-Package: cargo-audit
-Description-md5: 76bf8aa16026d62f6f0c208bfee52fc9
-Description-en: Audit Cargo.lock for crates with security vulnerabilities
- Audit your dependencies for crates with security vulnerabilities
- reported to the RustSec Advisory Database.
- .
- You can also audit binaries, run cargo audit bin followed by the
- paths to your binaries to audit them.
- .
- If your programs have been compiled with cargo auditable, the
- audit is fully accurate because all the necessary information
- is embedded in the compiled binary.
- .
- For binaries that were not compiled with cargo auditable it will
- recover a part of the dependency list by parsing panic messages.
- This will miss any embedded C code (e.g. OpenSSL) as well as
- roughly half of the Rust dependencies because the Rust compiler
- is very good at removing unnecessary panics, but that's better
- than having no vulnerability information whatsoever.
- This package contains the following binaries built from the Rust crate
- "cargo-audit":
-  - cargo-audit
-
-Package: librust-cargo-audit-dev
-Description-md5: c388cfeccbef79e1295dc709f6593105
-Description-en: Audit Cargo.lock for crates with security vulnerabilities - Rust source code
- Audit your dependencies for crates with security vulnerabilities
- reported to the RustSec Advisory Database.
- .
- You can also audit binaries, run cargo audit bin followed by the
- paths to your binaries to audit them.
- .
- If your programs have been compiled with cargo auditable, the
- audit is fully accurate because all the necessary information
- is embedded in the compiled binary.
- .
- For binaries that were not compiled with cargo auditable it will
- recover a part of the dependency list by parsing panic messages.
- This will miss any embedded C code (e.g. OpenSSL) as well as
- roughly half of the Rust dependencies because the Rust compiler
- is very good at removing unnecessary panics, but that's better
- than having no vulnerability information whatsoever.
- Source code for Debianized Rust crate "cargo-audit"
-
 Package: cargo-auditable
 Description-md5: 86339709a8b4c88e59a176219ae4b85d
 Description-en: Make production Rust binaries auditable
@@ -668324,13 +668314,6 @@ Description-md5: f2f372693b26bfe2f900a9f898317d8a
 Description-en: Simple crate for determining whether two file paths point to the same file - Rust source code
  Source code for Debianized Rust crate "same-file"
 
-Package: samply
-Description-md5: 78be373589558d91bd34185efb22630f
-Description-en: Command line profiler for Linux
- This package contains the following binaries built from the Rust crate
- "samply":
-  - samply
-
 Package: librust-samply-api-dev
 Description-md5: a810dbcec4435f05d67a030b1a6c7551
 Description-en: JSON API for querying symbol information, uses samply-symbols - Rust source code
@@ -672947,13 +672930,9 @@ Description-en: JSON serialization file format - Rust source code
  Source code for Debianized Rust crate "typed-json"
 
 Package: librust-typed-path-dev
-Description-md5: b10ad4736698ffef69bf8828b33c5378
-Description-en: typed variants of Path and PathBuf - Rust source code
- Typed Path provides typed variants of Path and PathBuf
- for Unix and Windows.
- .
- This package contains the source for the Rust typed-path crate,
- for use with cargo.
+Description-md5: 6e39af9836d6e7c4cd4a0d9086c5121a
+Description-en: Provides typed variants of Path and PathBuf for Unix and Windows - Rust source code
+ Source code for Debianized Rust crate "typed-path"
 
 Package: librust-typeid-dev
 Description-md5: 40d156c35b9e47f3def1280e7904e92f
@@ -674403,16 +674382,6 @@ Package: librust-wasmprinter-dev
 Description-md5: d417b46a4f5eccd8b6f7e68524d40dd0
 Description-en: Rust converter from the WebAssembly binary format to the text format - Rust source code
  Source code for Debianized Rust crate "wasmprinter"
-
-Package: librust-cranelift-dev
-Description-md5: c45cf1f645ef46817eeb135c4eb05044
-Description-en: low-level retargetable code generator - Rust source code
- Cranelift is a low-level retargetable code generator.
- It translates a target-independent intermediate representation
- into executable machine code.
- .
- This package contains the source for the Rust cranelift crate,
- for use with cargo.
 
 Package: librust-wasmtimer-dev
 Description-md5: 1fea3423bd4039842e0f4ac55210fb6e
@@ -679234,16 +679203,6 @@ Description-en: Scalable Linear Algebra Package - 64-bit Shared libs for OpenMPI
  .
  This package provides 64 bit integer support and uses the OpenMPI
  implementation of MPI.
-
-Package: python3-scalene
-Description-md5: bed4d4095fd27a289b43f44f6a656400
-Description-en: high-performance CPU and memory profiler for Python (Python 3)
- scalene is a high-performance cpu *and* memory profiler for Python that does
- a few things that other Python profilers do not and cannot do.  It runs
- orders of magnitude faster than other profilers while delivering far more
- detailed information.
- .
- This package installs the library for Python 3.
 
 Package: scalpel
 Description-md5: 51bb2b32038a263d238ea4c37dd5a7d3
@@ -692716,16 +692675,6 @@ Description-en: Snappy for Java, a fast compressor/decompresser (JNI library)
  dataset).
  .
  This package contains the architecture specific Java native interface part.
-
-Package: snappy-tools
-Description-md5: 6023091d0d950b8ad30e531c3978ce4e
-Description-en: Snappy, a fast compressor/decompressor – program
- The Snappy compression algorithm aims for very high speeds
- and reasonable compression, suitable for real-time RPC scenarios,
- but is also used by, i.a., Firefox to compress parts of the profile.
- .
- This package provides snappy(1) and unsnappy(1),
- which handle Snappy compression and decompression with and without framing.
 
 Package: snapraid
 Description-md5: d7c011e22fd4dc3464d4c3de7233e183
@@ -713844,7 +713793,7 @@ Description-en: tableau write-blocking bridge query/command utility
  Tableau, LLC. It can be used to query bridges for various bridge and device
  data, as well as to disable DCO regions.
 
-Package: postgresql-18-tablelog
+Package: postgresql-19-tablelog
 Description-md5: 3065deca97dbf1fab687ee4e7f856da7
 Description-en: log changes on tables and restore tables to point in time
  table_log is a PostgreSQL extension with a set of functions to log changes on
@@ -734111,6 +734060,15 @@ Description-en: GTK+ based drop down terminal for Linux and Unix
  games such as Quake or Half-live. Tilda is highly configureable
  through a graphical wizard.
 
+Package: tilde
+Description-md5: 94cfefcc7e1b36bd15a85d1e95e9255e
+Description-en: Intuitive text editor for the terminal
+ Tilde is a text editor for the console/terminal, which provides an intuitive
+ interface for people accustomed to GUI environments such as GNOME, KDE
+ and Windows. For example, the short-cut to copy the current selection is
+ Control-C, and to paste the previously copied text the short-cut Control-V can
+ be used. As another example, the File menu can be accessed by pressing Meta-F.
+
 Package: libtiled-dev
 Description-md5: e1813858a4863695fd23a2a097b42044
 Description-en: library for general purpose tile map editor (development headers)
@@ -734407,7 +734365,7 @@ Description-en: System restore utility
  at a later date to undo system changes. Creates incremental snapshots
  using rsync or BTRFS snapshots using BTRFS tools.
 
-Package: postgresql-18-timestamp9
+Package: postgresql-19-timestamp9
 Description-md5: 2e85c59d1dfd57d759fcbc754c99b1d9
 Description-en: Nanosecond precision timestamp type for PostgreSQL
  PostgreSQL's built-in timestamp types support microsecond precision.
@@ -762548,7 +762506,7 @@ Description-en: Sends 'magic packets' to wake-on-LAN enabled ethernet adapters
  in contrast to 'etherwake', you do not need root privileges to use the
  program itself as UDP packets are used.
 
-Package: postgresql-18-wal2json
+Package: postgresql-19-wal2json
 Description-md5: ed84e1375e8e3eddb45720de3aff7187
 Description-en: PostgreSQL logical decoding JSON output plugin
  wal2json is an output plugin for PostgreSQL's logical decoding. The plugin has
@@ -770565,6 +770523,14 @@ Description-en: video encoder for the H.264/MPEG-4 AVC standard
   * interlaced streams
 
 Package: libx265-216
+Description-md5: 9a85cf11805d7cd3e922b7e2ad8ea348
+Description-en: H.265/HEVC video stream encoder (shared library)
+ libx265 is an encoding library for creating H.265/High Efficiency Video Coding
+ (HEVC) video streams.
+ .
+ This package contains the shared library.
+
+Package: libx265-217
 Description-md5: 9a85cf11805d7cd3e922b7e2ad8ea348
 Description-en: H.265/HEVC video stream encoder (shared library)
  libx265 is an encoding library for creating H.265/High Efficiency Video Coding
