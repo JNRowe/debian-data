@@ -10659,6 +10659,40 @@ Description-en: OpenID Connect Relying Party implementation for Apache
  information (a.k.a. claims) to applications protected by the Apache web
  server and establishes an authentication session for the identified user.
 
+Package: libapache2-mod-perl2
+Description-md5: e23cfdfee05b531a38b9a93d5d690a15
+Description-en: Integration of perl with the Apache2 web server
+ mod_perl allows the use of Perl for just about anything
+ Apache-related, including <Perl> sections in the config
+ files and the famous Apache::Registry module for caching
+ compiled scripts.
+ .
+ It can produce anywhere from a 400% to 2000% speed increase
+ on sites using perl scripts, and is used on many large script-
+ based web sites - for example, http://slashdot.org.
+
+Package: libapache2-mod-perl2-dev
+Description-md5: c1f3b7f361a55b50e3b5ca768f1817d5
+Description-en: Integration of perl with the Apache2 web server - development files
+ mod_perl allows the use of Perl for just about anything
+ Apache-related, including <Perl> sections in the config
+ files and the famous Apache::Registry module for caching
+ compiled scripts.
+ .
+ This package contains the header files required for building
+ C-based modules integrating with mod_perl.
+
+Package: libapache2-mod-perl2-doc
+Description-md5: 7399b209f03abbb5942d6a356f373572
+Description-en: Integration of perl with the Apache2 web server - documentation
+ mod_perl allows the use of Perl for just about anything
+ Apache-related, including <Perl> sections in the config
+ files and the famous Apache::Registry module for caching
+ compiled scripts.
+ .
+ This package contains additional documentation for mod_perl tailored
+ to be indexed by the doc-base system.
+
 Package: libconfig-inifiles-perl
 Description-md5: dbe4b698f524cea88f6967e4d995bdca
 Description-en: read .ini-style configuration files
@@ -11506,7 +11540,7 @@ Description-en: generic Java Bean wrapper for LibreOffice components
  for embedding LibreOffice in custom Java applications.
 
 Package: libreoffice
-Description-md5: 9614e13c8592ae9a0c81c629137ef53e
+Description-md5: 9c96d26ff91819e8ffbaf00f05d481e4
 Description-en: office productivity suite (metapackage)
  LibreOffice is a full-featured office productivity suite that provides
  a near drop-in replacement for Microsoft(R) Office.
@@ -11529,7 +11563,7 @@ Description-en: office productivity suite (metapackage)
   * libreoffice-help-*: User help
   * mythes-*: Thesauri for the use with LibreOffice
   * hyphen-*: Hyphenation patterns for LibreOffice
-  * libreoffice-gtk(2|3): Gtk UI Plugin, GNOME File Picker support
+  * libreoffice-gtk3: Gtk UI Plugin, GNOME File Picker support
   * libreoffice-gnome: GIO backend
   * unixodbc: ODBC database support
   * cups-bsd: Allows LibreOffice to detect your CUPS printer queues
@@ -11548,6 +11582,7 @@ Description-en: office productivity suite (metapackage)
     media backend
   * libpaper-utils: papersize detection support via paperconf
   * bluez: Bluetooth support for Impress (slideshow remote control)
+  * afdko-bin: Handling of embedded fonts during import/export/...
 
 Package: libreoffice-base
 Description-md5: 5529fff5c628ca6b70284749063daea4
@@ -12094,6 +12129,19 @@ Description-en: office productivity suite -- arch-independent Java support files
  .
  This package contains the architecture-independent files of
  the Java support for LibreOffice (Java classes, scripts, config snippets).
+
+Package: libreoffice-jsuno
+Description-md5: cd0a63e678a9957bcbefb59d0560d39a
+Description-en: LibreOffice module to allow scripting in JavaScript
+ LibreOffice is a full-featured office productivity suite that provides
+ a near drop-in replacement for Microsoft(R) Office.
+ .
+ The Scripting Framework allows LibreOffice users to write and run macros
+ in multiple languages including LibreOffice Basic, Python, Java, BeanShell
+ and JavaScript. These macros can then be assigned to menus, toolbars,
+ keyboard shortcuts, events and embedded objects.
+ .
+ This package contains the QuickJS-based JS UNO support
 
 Package: libreoffice-kf6
 Description-md5: f949c58052050af92a4bb22203028d42
@@ -14104,6 +14152,16 @@ Description-en: LibreOffice component for building database reports -- libraries
  This package contains some architecture-dependent support libraries
  (librpt*.so) for the report builder component.
 
+Package: libreoffice-rust-uno-example
+Description-md5: 776156cb67bfc7419eb92bafc349ad39
+Description-en: Example extension for LibreOffices Rust-UNO binding
+ This package contains a example extension testing the Libreoffice
+ Rust-UNO binding.
+ .
+ You normally don't need it unless you want to look at it since it doesn't
+ contain anything useful except a test; but it  is used for testing in
+ autopkgtest
+
 Package: libreoffice-script-provider-bsh
 Description-md5: 720bef09745ce9eb4902772fb5c437d8
 Description-en: BeanShell script support provider for LibreOffice scripting framework
@@ -14118,7 +14176,7 @@ Description-en: BeanShell script support provider for LibreOffice scripting fram
  This package contains the script provider to support BeanShell.
 
 Package: libreoffice-script-provider-js
-Description-md5: 41b18315e9be2aaa24a28415b907118e
+Description-md5: 2cd7c16ea46e40cf9d73f8c637a0ae90
 Description-en: JavaScript script support provider for LibreOffice scripting framework
  LibreOffice is a full-featured office productivity suite that provides
  a near drop-in replacement for Microsoft(R) Office.
@@ -14128,7 +14186,8 @@ Description-en: JavaScript script support provider for LibreOffice scripting fra
  and JavaScript. These macros can then be assigned to menus, toolbars,
  keyboard shortcuts, events and embedded objects.
  .
- This package contains the script provider to support JavaScript.
+ This package contains the script provider to support JavaScript (rhino and
+ (if available, experimental) QuickJS.
 
 Package: libreoffice-script-provider-python
 Description-md5: 019117f2dc708fc6c1179714b81e2076
@@ -14395,6 +14454,13 @@ Description-en: LibreOfficeKit -- Gtk header and introspection development
  .
  This package contains the header needed for using LibreOfficeKit with Gtk
  and for developing stuff using introspection.
+
+Package: librust-rust-uno-dev
+Description-md5: 7a87d5325abfc3eb2cf0be23b586c810
+Description-en: Rust FFI binding for LibreOffice UNO API - Rust source code
+ Source code for Debianized Rust crate "rust_uno"
+ .
+ (packaged from LibreOffice source package)
 
 Package: libuno-cppu3t64
 Description-md5: 0775b20a656f30e0dc0529445a3b2e06
@@ -21694,6 +21760,60 @@ Description-en: JPEG 2000 image compression/decompression library
  compression than JPEG 1991, and has resilience to errors in the image.
  .
  This package installs the documentation files.
+
+Package: libsaml-dev
+Description-md5: c16e50d86d73bab1a63ca76d97514b3d
+Description-en: Security Assertion Markup Language library (development)
+ OpenSAML is an open source implementation of the OASIS
+ Security Assertion Markup Language Specification. It contains a set of open
+ source C++ classes that support the SAML 1.0, 1.1, and 2.0 specifications.
+ It is supported only as a part of the Shibboleth Project.
+ .
+ This package contains the headers and other necessary files to build
+ applications or libraries that use or extend the OpenSAML library.
+
+Package: libsaml-doc
+Description-md5: b10187981a5e23f2800bee8ff24fb0d5
+Description-en: Security Assertion Markup Language library (API docs)
+ OpenSAML is an open source implementation of the OASIS
+ Security Assertion Markup Language Specification. It contains a set of open
+ source C++ classes that support the SAML 1.0, 1.1, and 2.0 specifications.
+ It is supported only as a part of the Shibboleth Project.
+ .
+ This package contains the OpenSAML library API documentation generated
+ by Doxygen.
+
+Package: libsaml13
+Description-md5: 9dfc6dbe192bdbda468b0320c6b2c075
+Description-en: Security Assertion Markup Language library (runtime)
+ OpenSAML is an open source implementation of the OASIS
+ Security Assertion Markup Language Specification. It contains a set of open
+ source C++ classes that support the SAML 1.0, 1.1, and 2.0 specifications.
+ It is supported only as a part of the Shibboleth Project.
+ .
+ This package contains the files necessary for running applications that
+ use the OpenSAML library.
+
+Package: opensaml-schemas
+Description-md5: 6e406d562a18afdf549bdb5839f1944b
+Description-en: Security Assertion Markup Language library (XML schemas)
+ OpenSAML is an open source implementation of the OASIS
+ Security Assertion Markup Language Specification. It contains a set of open
+ source C++ classes that support the SAML 1.0, 1.1, and 2.0 specifications.
+ It is supported only as a part of the Shibboleth Project.
+ .
+ This package contains the XML schema files used by the OpenSAML library.
+
+Package: opensaml-tools
+Description-md5: 3a58ea24c7477bf4dd601467a2e74184
+Description-en: Security Assertion Markup Language command-line tools
+ OpenSAML is an open source implementation of the OASIS
+ Security Assertion Markup Language Specification. It contains a set of open
+ source C++ classes that support the SAML 1.0, 1.1, and 2.0 specifications.
+ It is supported only as a part of the Shibboleth Project.
+ .
+ This package contains samlsign, a command-line tool for signing and
+ verifying SAML assertions.
 
 Package: openssh-client
 Description-md5: 8cde3280ebad71c16b3e8c661dae6c6d
@@ -30133,6 +30253,54 @@ Description-en: Xenstore command line utilities for Xen
  In the common case these tools are used by the Xen toolstack running in
  domain0 (or a driver domain) however they may also be used in a guest
  domain to support local scripting which wants to communicate via XenStore.
+
+Package: libxmltooling-dev
+Description-md5: 6e6386228448ac6a96907756eb3fea58
+Description-en: C++ XML parsing library with encryption support (development)
+ The XMLTooling library contains generic XML parsing and
+ processing classes based on the Xerces-C DOM.  It adds more powerful facilities
+ for declaring element- and type-specific API and implementation classes, as
+ well as signing and encryption support.
+ It is supported only as a part of the Shibboleth Project.
+ .
+ This package contains the headers and other necessary files to build
+ applications or libraries that use or extend the XMLTooling library.
+
+Package: libxmltooling-doc
+Description-md5: ecc2eb087ee8abccf8fd1858b921cb0a
+Description-en: C++ XML parsing library with encryption support (API docs)
+ The XMLTooling library contains generic XML parsing and
+ processing classes based on the Xerces-C DOM.  It adds more powerful facilities
+ for declaring element- and type-specific API and implementation classes, as
+ well as signing and encryption support.
+ It is supported only as a part of the Shibboleth Project.
+ .
+ This package contains the XMLTooling library API documentation generated
+ by Doxygen.
+
+Package: libxmltooling11
+Description-md5: 2cc4f8321a82b876fd6ac116d282eaa7
+Description-en: C++ XML parsing library with encryption support (runtime)
+ The XMLTooling library contains generic XML parsing and
+ processing classes based on the Xerces-C DOM.  It adds more powerful facilities
+ for declaring element- and type-specific API and implementation classes, as
+ well as signing and encryption support.
+ It is supported only as a part of the Shibboleth Project.
+ .
+ This package contains the files necessary for running applications that
+ use the XMLTooling library.
+
+Package: xmltooling-schemas
+Description-md5: c963ae62f1275a7e8a26eaf703b9d11e
+Description-en: XML schemas for XMLTooling
+ The XMLTooling library contains generic XML parsing and
+ processing classes based on the Xerces-C DOM.  It adds more powerful facilities
+ for declaring element- and type-specific API and implementation classes, as
+ well as signing and encryption support.
+ It is supported only as a part of the Shibboleth Project.
+ .
+ This package contains the XML schema files used by the XMLTooling
+ library.
 
 Package: xnest
 Description-md5: 8fb9e95ed5f9c018992a8cdc83935474

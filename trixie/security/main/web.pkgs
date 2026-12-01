@@ -224,26 +224,43 @@ Filename: pool/updates/main/liba/libapache2-mod-auth-openidc/libapache2-mod-auth
 Size: 254716
 SHA256: 4d8a3d320c51ab8db8a751613d30902ce786c9e02854937822b3129c3d3210cf
 
-Package: libreoffice-script-provider-js
+Package: libreoffice-jsuno
 Source: libreoffice
-Version: 4:25.2.3-2+deb13u12
-Installed-Size: 108
+Version: 4:26.8.3.1-0+deb13u1
+Installed-Size: 76
 Maintainer: Debian LibreOffice Maintainers <debian-openoffice@lists.debian.org>
-Architecture: all
-Depends: liblibreoffice-java, libreoffice-common, libreoffice-core-nogui | libreoffice-core, libreoffice-java-common, default-jre (>= 2:1.8) | java-runtime (>= 8) | java8-runtime | jre, librhino-java
-Description: JavaScript script support provider for LibreOffice scripting framework
+Architecture: amd64
+Depends: libreoffice-core-nogui | libreoffice-core
+Description: LibreOffice module to allow scripting in JavaScript
 Homepage: http://www.libreoffice.org
-Description-md5: 41b18315e9be2aaa24a28415b907118e
+Description-md5: cd0a63e678a9957bcbefb59d0560d39a
+Recommends: libreoffice-script-provider-js (>> 1:26.8.0.0.alpha~)
 web
 Priority: optional
-Filename: pool/updates/main/libr/libreoffice/libreoffice-script-provider-js_25.2.3-2+deb13u12_all.deb
-Size: 53864
-SHA256: ead66360b4892a3323f5a2771a944be4848c21a13f31a95ca99850629d66cd00
+Filename: pool/updates/main/libr/libreoffice/libreoffice-jsuno_26.8.3.1-0+deb13u1_amd64.deb
+Size: 51028
+SHA256: 8dd70c8835a4a93737294701c0441ed9b7c8373f9699c1feb7571120ca08aa57
+
+Package: libreoffice-script-provider-js
+Source: libreoffice
+Version: 4:26.8.3.1-0+deb13u1
+Installed-Size: 121
+Maintainer: Debian LibreOffice Maintainers <debian-openoffice@lists.debian.org>
+Architecture: amd64
+Depends: liblibreoffice-java, libreoffice-common, libreoffice-core-nogui (>= 4:26.8.0.0.alpha0~) | libreoffice-core (>= 4:26.8.0.0.alpha0~), libreoffice-jsuno (= 4:26.8.3.1-0+deb13u1), libreoffice-java-common (>= 4:26.8.3.1~), default-jre (>= 2:1.8) | java-runtime (>= 8) | java8-runtime | jre, librhino-java
+Description: JavaScript script support provider for LibreOffice scripting framework
+Homepage: http://www.libreoffice.org
+Description-md5: 2cd7c16ea46e40cf9d73f8c637a0ae90
+web
+Priority: optional
+Filename: pool/updates/main/libr/libreoffice/libreoffice-script-provider-js_26.8.3.1-0+deb13u1_amd64.deb
+Size: 60624
+SHA256: 812910c3a310b781ee9b42448fb93236a54f4a4988bacd425c69f0845846f704
 
 Package: libreofficekit-data
 Source: libreoffice
-Version: 4:25.2.3-2+deb13u12
-Installed-Size: 75
+Version: 4:26.8.3.1-0+deb13u1
+Installed-Size: 83
 Maintainer: Debian LibreOffice Maintainers <debian-openoffice@lists.debian.org>
 Architecture: all
 Description: common data for LOKDocView
@@ -252,9 +269,9 @@ Description-md5: 9859813cd8462f5d488366ee3cfaed15
 Recommends: gir1.2-lokdocview-0.1
 web
 Priority: optional
-Filename: pool/updates/main/libr/libreoffice/libreofficekit-data_25.2.3-2+deb13u12_all.deb
-Size: 46056
-SHA256: f44d880e4f623592509366b0fb36ce80ce66ace51c0651b368148e3db2d8e525
+Filename: pool/updates/main/libr/libreoffice/libreofficekit-data_26.8.3.1-0+deb13u1_all.deb
+Size: 52092
+SHA256: 64e569403c6f95893e005b64462eac90f3ac017255954d758ea2c400a6abe8c8
 
 Package: mediawiki
 Version: 1:1.43.12+dfsg-1~deb13u1
@@ -436,11 +453,11 @@ SHA256: a94a3aaca0b6323d03edd53f1302ef6805f63e685ce99a6a029372de112dcbb4
 
 Package: shibboleth-sp-utils
 Source: shibboleth-sp
-Version: 3.5.0+dfsg-2+deb13u1
+Version: 3.5.0+dfsg-2+deb13u2
 Installed-Size: 326
 Maintainer: Debian Shib Team <pkg-shibboleth-devel@alioth-lists.debian.net>
 Architecture: amd64
-Depends: adduser, libshibsp-plugins (= 3.5.0+dfsg-2+deb13u1), libc6 (>= 2.38), libfcgi0t64 (>= 2.4.5), libgcc-s1 (>= 3.0), liblog4shib2 (>= 2.0.1), libsaml13 (>= 3.3.1), libshibsp12 (>= 3.5.0+dfsg), libstdc++6 (>= 13.1), libsystemd0, libxerces-c3.2t64, libxmltooling11 (>= 3.3.0)
+Depends: adduser, libshibsp-plugins (= 3.5.0+dfsg-2+deb13u2), libc6 (>= 2.38), libfcgi0t64 (>= 2.4.5), libgcc-s1 (>= 3.0), liblog4shib2 (>= 2.0.1), libsaml13 (>= 3.3.1), libshibsp12 (>= 3.5.0+dfsg), libstdc++6 (>= 13.1), libsystemd0, libxerces-c3.2t64, libxmltooling11 (>= 3.3.0)
 Description: Federated web single sign-on system (daemon and utilities)
 Homepage: https://shibboleth.net/
 Description-md5: fda8565d0a52d696945a782569eb5e97
@@ -449,9 +466,9 @@ Pre-Depends: init-system-helpers (>= 1.54~)
 Recommends: openssl
 web
 Priority: optional
-Filename: pool/updates/main/s/shibboleth-sp/shibboleth-sp-utils_3.5.0+dfsg-2+deb13u1_amd64.deb
-Size: 80324
-SHA256: 8fcf4e62c7539c3678a1d3f330c72c644b63ddea67b6ff0308f54af92a2b90c4
+Filename: pool/updates/main/s/shibboleth-sp/shibboleth-sp-utils_3.5.0+dfsg-2+deb13u2_amd64.deb
+Size: 80468
+SHA256: b73bfc3932deca4dfd92ea077a8b93de56da7d3cf482a84b597e554a2aff26e2
 
 Package: spip
 Version: 4.4.30+dfsg-0+deb13u1
@@ -638,8 +655,8 @@ Size: 540296
 SHA256: ee18f8665e73b329780c1c238f8e70d419d4dc8861a1f4e0c7cb8a409c0e4604
 
 Package: wordpress
-Version: 6.8.12+dfsg1-0+deb13u1
-Installed-Size: 59216
+Version: 6.8.13+dfsg1-0+deb13u1
+Installed-Size: 59236
 Maintainer: Craig Small <csmall@debian.org>
 Architecture: all
 Depends: apache2 | httpd, libapache2-mod-php | php, ca-certificates, default-mysql-client | virtual-mysql-client, php-gd, php-mysql | php-mysqlnd, libjs-cropper (>= 1.2.2), libjs-lodash (>= 4.17.21+dfsg+~cs8.31.198.20210220), libjs-underscore (>= 1.13.4~dfsg+~1.11.4), php-getid3 (>= 1.9.23+dfsg)
@@ -650,13 +667,13 @@ Description-md5: 3558d680fa97c6a3f32c5c5e9f4a182a
 Recommends: wordpress-l10n, wordpress-theme-twentytwentyfive
 web
 Priority: optional
-Filename: pool/updates/main/w/wordpress/wordpress_6.8.12+dfsg1-0+deb13u1_all.deb
-Size: 8943956
-SHA256: d398d413b9f95695a9bf57a6a5830cc6f8c5ac42b4151015ffbd6d6756266a8d
+Filename: pool/updates/main/w/wordpress/wordpress_6.8.13+dfsg1-0+deb13u1_all.deb
+Size: 8951292
+SHA256: 8ce88df9a0e2785fac9bfcca4426166ad4eed67c1ade6a83918459f6f50de6ae
 
 Package: wordpress-theme-twentytwentyfive
 Source: wordpress
-Version: 6.8.12+dfsg1-0+deb13u1
+Version: 6.8.13+dfsg1-0+deb13u1
 Installed-Size: 8387
 Maintainer: Craig Small <csmall@debian.org>
 Architecture: all
@@ -667,13 +684,13 @@ Enhances: wordpress
 Multi-Arch: foreign
 web
 Priority: optional
-Filename: pool/updates/main/w/wordpress/wordpress-theme-twentytwentyfive_6.8.12+dfsg1-0+deb13u1_all.deb
-Size: 7905764
-SHA256: 2e0676de0a4c075c41e7947ac645b3683bed0ef00f48f7d2af98876efa6b2eb8
+Filename: pool/updates/main/w/wordpress/wordpress-theme-twentytwentyfive_6.8.13+dfsg1-0+deb13u1_all.deb
+Size: 7906628
+SHA256: 7aedf466b27fdb77fa2d53cc2c7bc6aad27a6092e88b165064abf8829bf72f3f
 
 Package: wordpress-theme-twentytwentyfour
 Source: wordpress
-Version: 6.8.12+dfsg1-0+deb13u1
+Version: 6.8.13+dfsg1-0+deb13u1
 Installed-Size: 3149
 Maintainer: Craig Small <csmall@debian.org>
 Architecture: all
@@ -684,13 +701,13 @@ Enhances: wordpress
 Multi-Arch: foreign
 web
 Priority: optional
-Filename: pool/updates/main/w/wordpress/wordpress-theme-twentytwentyfour_6.8.12+dfsg1-0+deb13u1_all.deb
-Size: 2918108
-SHA256: 4eab39ddb45e1a0067b6860b32d79bf5bb8bf36bc143f7bf3b876b89dbb27c21
+Filename: pool/updates/main/w/wordpress/wordpress-theme-twentytwentyfour_6.8.13+dfsg1-0+deb13u1_all.deb
+Size: 2918704
+SHA256: bbae1bc29460097270aa21943c208823d6c84e154e1431b63c8abf3240fbd46e
 
 Package: wordpress-theme-twentytwentythree
 Source: wordpress
-Version: 6.8.12+dfsg1-0+deb13u1
+Version: 6.8.13+dfsg1-0+deb13u1
 Installed-Size: 2658
 Maintainer: Craig Small <csmall@debian.org>
 Architecture: all
@@ -701,7 +718,7 @@ Enhances: wordpress
 Multi-Arch: foreign
 web
 Priority: optional
-Filename: pool/updates/main/w/wordpress/wordpress-theme-twentytwentythree_6.8.12+dfsg1-0+deb13u1_all.deb
-Size: 2115000
-SHA256: afe85de20e2e161b3c69779578de49549c643fa8b3bf85d6bf277df14b1983f0
+Filename: pool/updates/main/w/wordpress/wordpress-theme-twentytwentythree_6.8.13+dfsg1-0+deb13u1_all.deb
+Size: 2114584
+SHA256: cafa395bd84cc38339b2a31bbb5efd394bbde6fb4ea76a114ae61cf8afd75784
 

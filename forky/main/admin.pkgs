@@ -1327,20 +1327,22 @@ MD5sum: 0ecd5641f3100bfba5c03ee193d22650
 SHA256: 6cd961c60582008f123a2b0b3b0099ff4cae5a5f8338f1af7f0662ee81559e10
 
 Package: asahi-scripts
-Version: 20250713-3
+Version: 20250713-4
 Installed-Size: 78
 Maintainer: Debian Bananas Team <team+bananas@tracker.debian.org>
 Architecture: all
+Depends: cpio
 Description: Asahi Linux maintenance scripts
 Multi-Arch: foreign
 Homepage: https://github.com/AsahiLinux/asahi-scripts
+Commands: asahi-diagnose, asahi-fwupdate, update-m1n1
 Description-md5: bb139aa97635ef3f7eec53c8e916c3cf
 admin
 Priority: optional
-Filename: pool/main/a/asahi-scripts/asahi-scripts_20250713-3_all.deb
-Size: 13656
-MD5sum: b52af00ae6cddae563dc36d803ec777f
-SHA256: d43c7a39ba6035d104ba6ff67d8078c391962d98d9fdd7313c0ce7da0bdac1b7
+Filename: pool/main/a/asahi-scripts/asahi-scripts_20250713-4_all.deb
+Size: 13788
+MD5sum: 941df67d2cfd59f885986e32e1bcbc60
+SHA256: b7b9cd9fa858db414c21e4a38febef4d60ad8590c6e2385c69e3308f76a3bab2
 
 Package: aspcud
 Version: 1:1.9.6-3
@@ -1418,42 +1420,43 @@ MD5sum: 5127b52c6cd88cf9369cd5bb365c098d
 SHA256: 78c395e5eae3787659959af6d73f8512deb4044cefc3527c03dcc9b495b53938
 
 Package: audispd-plugins
-Source: audit (1:4.1.2-1)
-Version: 1:4.1.2-1+b2
-Installed-Size: 144
+Source: audit
+Version: 1:4.2.1-1.3
+Installed-Size: 166
 Maintainer: Laurent Bigonville <bigon@debian.org>
 Architecture: amd64
-Depends: auditd (= 1:4.1.2-1+b2), libauparse0t64 (= 1:4.1.2-1+b2), libauplugin1 (>= 1:4.1.1), libc6 (>= 2.38), libcap-ng0 (>= 0.7.9), libgssapi-krb5-2 (>= 1.17), libkrb5-3 (>= 1.6.dfsg.2), libldap2 (>= 2.6.2)
+Depends: auditd (= 1:4.2.1-1.3), libauparse0t64 (= 1:4.2.1-1.3), libaudit1 (>= 1:2.2.1), libauplugin1 (>= 1:4.1.1), libc6 (>= 2.38), libcap-ng0 (>= 0.7.9), libgssapi-krb5-2 (>= 1.17), libkrb5-3 (>= 1.6.dfsg.2), libldap2 (>= 2.6.2), libssl3t64 (>= 3.0.0)
+Conflicts: laurel (<< 0.7.3-2~)
 Description: Plugins for the audit event dispatcher
 Homepage: https://people.redhat.com/sgrubb/audit/
 Description-md5: c26f63ffa7afd772d352e8391f3ed311
 Tag: role::plugin
 admin
 Priority: optional
-Filename: pool/main/a/audit/audispd-plugins_4.1.2-1+b2_amd64.deb
-Size: 51024
-MD5sum: 17f10875133c2cab6ed4aede39cfe6e1
-SHA256: 2ef5cf125a80684d65db4714eb6ed842a66a1cbc26a067d224b854c04ec0d289
+Filename: pool/main/a/audit/audispd-plugins_4.2.1-1.3_amd64.deb
+Size: 60840
+MD5sum: f27fa992ae9c266f9fbdadbef126943c
+SHA256: 9fe4ba66fbc54e8bba584ff6e14494872ee8b5b578c4068799d31910088bf95c
 
 Package: auditd
-Source: audit (1:4.1.2-1)
-Version: 1:4.1.2-1+b2
-Installed-Size: 807
+Source: audit
+Version: 1:4.2.1-1.3
+Installed-Size: 865
 Maintainer: Laurent Bigonville <bigon@debian.org>
 Architecture: amd64
-Depends: libaudit1 (= 1:4.1.2-1+b2), libauparse0t64 (= 1:4.1.2-1+b2), mawk | gawk, systemd | systemd-standalone-tmpfiles | systemd-tmpfiles, libauplugin1 (>= 1:4.1.1), libc6 (>= 2.38), libcap-ng0 (>= 0.7.9), libgssapi-krb5-2 (>= 1.17), libkrb5-3 (>= 1.6.dfsg.2), libwrap0 (>= 7.6-4~)
+Depends: libaudit1 (= 1:4.2.1-1.3), libauparse0t64 (= 1:4.2.1-1.3), mawk | gawk, libauplugin1 (>= 1:4.1.1), libc6 (>= 2.38), libcap-ng0 (>= 0.7.9), libgssapi-krb5-2 (>= 1.17), libkrb5-3 (>= 1.6.dfsg.2), libssl3t64 (>= 3.0.0), libwrap0 (>= 7.6-4~)
 Suggests: audispd-plugins
-Breaks: audispd-plugins (<< 1:3.0~)
+Conflicts: laurel (<< 0.7.3-2~)
 Description: User space tools for security auditing
 Homepage: https://people.redhat.com/sgrubb/audit/
 Description-md5: 84728baf353ed864966421d9fef144de
 Tag: role::program, use::monitor
 admin
 Priority: optional
-Filename: pool/main/a/audit/auditd_4.1.2-1+b2_amd64.deb
-Size: 238608
-MD5sum: 1382837be9a9d361972267f6f6705be3
-SHA256: 0991789df7cc8ddedcd532300be67ddd882e992c6b934374d8e639914fc12164
+Filename: pool/main/a/audit/auditd_4.2.1-1.3_amd64.deb
+Size: 258876
+MD5sum: 380bb89986e60da64567abb9d2866686
+SHA256: d1e6778f40284ce48df623fc43b46b1ab71043b016a65e3203071ba93df67fac
 
 Package: augeas-tools
 Source: augeas
@@ -4130,8 +4133,8 @@ MD5sum: 6291455ea35c5eee56a97325897d41f6
 SHA256: f6d340110fd4bdfc0b0135f29fef5c739a091de4e25635c5ac4c0e9c3003f0b6
 
 Package: clonezilla
-Version: 5.20.6-1
-Installed-Size: 3920
+Version: 5.20.20-1
+Installed-Size: 3979
 Maintainer: Georges Khaznadar <georgesk@debian.org>
 Architecture: all
 Depends: drbl, file, pigz, pixz, gdisk, bc, dialog, fdisk | util-linux (>= 2.40), e2fsprogs, parted, python3, procps
@@ -4145,10 +4148,10 @@ Tag: admin::backup, admin::filesystem, admin::recovery, hardware::storage,
  scope::utility, use::storing, works-with::archive
 admin
 Priority: optional
-Filename: pool/main/c/clonezilla/clonezilla_5.20.6-1_all.deb
-Size: 1078888
-MD5sum: 4299738aac9c10d57aa38732f3658e10
-SHA256: 45ddfce835cdff18cf7a79876d3c55fcd60f1bf3f792a194e0ce13337c47b01c
+Filename: pool/main/c/clonezilla/clonezilla_5.20.20-1_all.deb
+Size: 1088864
+MD5sum: 79dec6775a316a02b18d7b7e5c1a1cc0
+SHA256: de2cc73e7aa7290b3e286ffa2b32ccebc4a4ac9dca58cf4e604d39f9f893b2c1
 
 Package: cloud-init
 Version: 26.2-2
@@ -4390,28 +4393,28 @@ MD5sum: c416c3fd5ac02ffd5b2c2976fd59274a
 SHA256: cf8ddcfc39a02fd82c0d2efc7d4cbaa265a2e968ddb867b2c145d64d5f35b4f9
 
 Package: cockpit
-Version: 372-1
+Version: 373-1
 Installed-Size: 52
 Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@lists.alioth.debian.org>
 Architecture: all
-Depends: cockpit-bridge (>= 372-1), cockpit-ws (>= 372-1), cockpit-system (>= 372-1)
-Recommends: cockpit-storaged (>= 372-1), cockpit-networkmanager (>= 372-1), cockpit-packagekit (>= 372-1)
-Suggests: cockpit-doc (>= 372-1), cockpit-sosreport (>= 372-1), xdg-utils
+Depends: cockpit-bridge (>= 373-1), cockpit-ws (>= 373-1), cockpit-system (>= 373-1)
+Recommends: cockpit-storaged (>= 373-1), cockpit-networkmanager (>= 373-1), cockpit-packagekit (>= 373-1)
+Suggests: cockpit-doc (>= 373-1), cockpit-sosreport (>= 373-1), xdg-utils
 Description: Web Console for Linux servers
 Multi-Arch: foreign
 Homepage: https://cockpit-project.org/
 Description-md5: 24b0aa0c07779dcba10e15ca9244d9e9
 admin
 Priority: optional
-Filename: pool/main/c/cockpit/cockpit_372-1_all.deb
-Size: 20728
-MD5sum: 9d1b7c666df6278d2c8a99e709da6197
-SHA256: 1b78bb1887c0f81123149cdb8294db43048250ab59f8fe8db112618c2f9f1859
+Filename: pool/main/c/cockpit/cockpit_373-1_all.deb
+Size: 20804
+MD5sum: d14988473ee71514b721470e02aadef9
+SHA256: 32e65bd9013c9f5b79f5983cf09a0443c71be796d90f3fb08b9e4cf731e9e111
 
 Package: cockpit-bridge
 Source: cockpit
-Version: 372-1
-Installed-Size: 902
+Version: 373-1
+Installed-Size: 921
 Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@lists.alioth.debian.org>
 Architecture: all
 Replaces: cockpit-pcp (<< 236)
@@ -4425,72 +4428,72 @@ Homepage: https://cockpit-project.org/
 Description-md5: 34419f40043aa83e9a0fb5968fe56ce7
 admin
 Priority: optional
-Filename: pool/main/c/cockpit/cockpit-bridge_372-1_all.deb
-Size: 434808
-MD5sum: 7b6c1425010ff619a8aa35b29e021e7b
-SHA256: 91e633c5a8cdedd3c24261cb3b9fba18dd36dd6c393697eddbe5c229566b03ef
+Filename: pool/main/c/cockpit/cockpit-bridge_373-1_all.deb
+Size: 452160
+MD5sum: 9f95ed238d76b697e4f88718d0e78648
+SHA256: ef7fd3bd17083bbd2e0cbd89ec8021efb5587a6a4d2f432a0e62882c215b00b6
 
 Package: cockpit-networkmanager
 Source: cockpit
-Version: 372-1
-Installed-Size: 972
+Version: 373-1
+Installed-Size: 1001
 Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@lists.alioth.debian.org>
 Architecture: all
-Depends: cockpit-bridge (>= 372-1), network-manager (>= 1.6)
+Depends: cockpit-bridge (>= 373-1), network-manager (>= 1.6)
 Description: Cockpit user interface for networking
 Multi-Arch: foreign
 Homepage: https://cockpit-project.org/
 Description-md5: d453350593dcc4aba8e5cd9e282c9e7c
 admin
 Priority: optional
-Filename: pool/main/c/cockpit/cockpit-networkmanager_372-1_all.deb
-Size: 939268
-MD5sum: ce17b62b685f807350cba1df45f3e9ef
-SHA256: 19b048ec16d68833b7683ab963ddaca1bf700c5e7a51f7d2993b999c148302a1
+Filename: pool/main/c/cockpit/cockpit-networkmanager_373-1_all.deb
+Size: 968072
+MD5sum: 96c2511c04200229277e644fdbfb045a
+SHA256: a60ce2e3c3b9f7286a425feeb91239c0f66a153629e7201752910d3e67e0deee
 
 Package: cockpit-packagekit
 Source: cockpit
-Version: 372-1
-Installed-Size: 1064
+Version: 373-1
+Installed-Size: 1113
 Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@lists.alioth.debian.org>
 Architecture: all
-Depends: cockpit-bridge (>= 372-1), packagekit, python3
+Depends: cockpit-bridge (>= 373-1), packagekit, python3
 Description: Cockpit user interface for apps and package updates
 Multi-Arch: foreign
 Homepage: https://cockpit-project.org/
 Description-md5: 78e1cc24dd1b7a3c1e724e0fb54d4968
 admin
 Priority: optional
-Filename: pool/main/c/cockpit/cockpit-packagekit_372-1_all.deb
-Size: 1008160
-MD5sum: 69595767991b0949adf1b47f0d4a8cf5
-SHA256: a14e1938877887cb884aed20cf91aa7e2ca708511b5f4b0c3bd6fe12a48ff845
+Filename: pool/main/c/cockpit/cockpit-packagekit_373-1_all.deb
+Size: 1054060
+MD5sum: 6a1676f1f4577c1c024561521774352a
+SHA256: 5593cf9b8dc44f971058fa4631e1d9425e99200600c0053de7ff2371eeac2517
 
 Package: cockpit-sosreport
 Source: cockpit
-Version: 372-1
-Installed-Size: 524
+Version: 373-1
+Installed-Size: 543
 Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@lists.alioth.debian.org>
 Architecture: all
-Depends: cockpit-bridge (>= 372-1), sos | sosreport
+Depends: cockpit-bridge (>= 373-1), sos | sosreport
 Description: Cockpit user interface for diagnostic reports
 Multi-Arch: foreign
 Homepage: https://cockpit-project.org/
 Description-md5: 4758fe190de68c7b853346fee5745606
 admin
 Priority: optional
-Filename: pool/main/c/cockpit/cockpit-sosreport_372-1_all.deb
-Size: 474616
-MD5sum: d98608de842eeee1523fc98cb6fd8d56
-SHA256: 2690bea136f4747cd56cd034e2c100bbed6898b6b858c925c8585b61dd52b95c
+Filename: pool/main/c/cockpit/cockpit-sosreport_373-1_all.deb
+Size: 492696
+MD5sum: a921009626e22e3edf962162a9b26de2
+SHA256: 0b0a6239a5721aa892b934bc28e5e722936fe4e7d00273f9de8e1291ea6aff6e
 
 Package: cockpit-storaged
 Source: cockpit
-Version: 372-1
-Installed-Size: 952
+Version: 373-1
+Installed-Size: 995
 Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@lists.alioth.debian.org>
 Architecture: all
-Depends: udisks2 (>= 2.9), udisks2 (>= 2.10) | libblockdev-mdraid2, cockpit-bridge (>= 372-1), python3, python3-dbus
+Depends: udisks2 (>= 2.9), udisks2 (>= 2.10) | libblockdev-mdraid2, cockpit-bridge (>= 373-1), python3, python3-dbus
 Suggests: udisks2-btrfs, udisks2-lvm2, mdadm
 Description: Cockpit user interface for storage
 Multi-Arch: foreign
@@ -4498,19 +4501,19 @@ Homepage: https://cockpit-project.org/
 Description-md5: 3fc77fbcc6a21be7bbf8ead3678a681e
 admin
 Priority: optional
-Filename: pool/main/c/cockpit/cockpit-storaged_372-1_all.deb
-Size: 930112
-MD5sum: eeb7a07803ed6c92a2a7479e4acc349c
-SHA256: 661c4bfc0ca9bc5addfe75c1c62ccc855207f1c3b23abdee8214f8779e9a3671
+Filename: pool/main/c/cockpit/cockpit-storaged_373-1_all.deb
+Size: 973176
+MD5sum: 837b93b992b7ec84eac78f5b90699fce
+SHA256: 65719f87b47bbd0fb827ff0c7249d1a65bc0209646ccede92dd2c6cac80085ba
 
 Package: cockpit-system
 Source: cockpit
-Version: 372-1
-Installed-Size: 3475
+Version: 373-1
+Installed-Size: 3579
 Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@lists.alioth.debian.org>
 Architecture: all
 Provides: cockpit-shell, cockpit-systemd, cockpit-tuned, cockpit-users
-Depends: cockpit-bridge (>= 372-1), libpwquality-tools, openssl
+Depends: cockpit-bridge (>= 373-1), libpwquality-tools, openssl
 Recommends: sudo | pkexec | policykit-1
 Suggests: lastlog2
 Description: Cockpit admin interface for a system
@@ -4519,15 +4522,15 @@ Homepage: https://cockpit-project.org/
 Description-md5: 305239ce7fcb5c6043156a1e54c69f73
 admin
 Priority: optional
-Filename: pool/main/c/cockpit/cockpit-system_372-1_all.deb
-Size: 3360972
-MD5sum: d785611eaa05754810cc0f1c6027617b
-SHA256: 9a4e892fb4ccd75f49a9b287334e6ad3267e5204095620c73c85465d9226f39e
+Filename: pool/main/c/cockpit/cockpit-system_373-1_all.deb
+Size: 3430864
+MD5sum: 9e11843c0989ace7fa60491aaccf2b2e
+SHA256: ecf7a95d8538f17355bd6394a0e6e626a4692c8bb7babcb4190615826e1b572e
 
 Package: cockpit-ws
 Source: cockpit
-Version: 372-1
-Installed-Size: 2129
+Version: 373-1
+Installed-Size: 2190
 Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@lists.alioth.debian.org>
 Architecture: amd64
 Replaces: cockpit-tests (<< 331)
@@ -4539,10 +4542,10 @@ Homepage: https://cockpit-project.org/
 Description-md5: 01211c5252a674e6e584970d6d858b16
 admin
 Priority: optional
-Filename: pool/main/c/cockpit/cockpit-ws_372-1_amd64.deb
-Size: 1069608
-MD5sum: b80c9b6b71e3bfbfece54333c7afcdab
-SHA256: 08e49786e5a4d1ee4b91abe47e99e9c8cd55dfce3bdf4ac733ae3875e06686d7
+Filename: pool/main/c/cockpit/cockpit-ws_373-1_amd64.deb
+Size: 1080300
+MD5sum: 431eba82ecc71ffd2ab8136bf2fadbd2
+SHA256: 2fd74ce9e58a7aac6fb15e5cd145091edf02c7023261115ba11930f628a888d7
 
 Package: cockpit-files
 Version: 47-1
@@ -6665,9 +6668,9 @@ MD5sum: 5e04d00cf07a86f600dd1aefd53aa858
 SHA256: 93eb1f415b56d4b30d7b69bee81650f28308eab3db9bff9a049f61256b28c08a
 
 Package: dlm-controld
-Source: dlm (4.3.0-3)
-Version: 4.3.0-3+b2
-Installed-Size: 246
+Source: dlm
+Version: 4.3.0-4
+Installed-Size: 245
 Maintainer: Debian HA Maintainers <debian-ha-maintainers@lists.alioth.debian.org>
 Architecture: amd64
 Replaces: cman
@@ -6678,10 +6681,10 @@ Homepage: https://pagure.io/dlm
 Description-md5: dd409c7bccaa2f38aca2408fd22c80b3
 admin
 Priority: optional
-Filename: pool/main/d/dlm/dlm-controld_4.3.0-3+b2_amd64.deb
-Size: 85360
-MD5sum: 83481271a7b446a3c5023fe0f11e14bb
-SHA256: 318306b3c8fdbdd315d1de8b5b97cd41d2a5509062254f8c8293dca8025efa61
+Filename: pool/main/d/dlm/dlm-controld_4.3.0-4_amd64.deb
+Size: 87856
+MD5sum: 8ba2a0f07938a934776d5d610a812fef
+SHA256: c94cb6d226380ccde7b2f2b624c71f0a29f5af56055da1050d788ef8af079b6f
 
 Package: dm-zoned-tools
 Source: dm-zoned-tools (2.2.2-1)
@@ -6766,6 +6769,41 @@ Filename: pool/main/d/dnf-plugins-core/dnf-plugins-core_4.10.1-5_all.deb
 Size: 243400
 MD5sum: e10b481fc7517d426c29ffc66ed75486
 SHA256: 39016612f6f833dfef9784c41b404ffca4954d6c561e017aaac4597de63b52ec
+
+Package: dnf5
+Version: 5.4.8.0-1
+Installed-Size: 6623
+Maintainer: RPM packaging team <team+pkg-rpm@tracker.debian.org>
+Architecture: amd64
+Depends: dnf-data, rpm, libc6 (>= 2.38), libdnf5-2 (>= 5.4.8.0), libdnf5-cli3 (>= 5.4.8.0), libfmt12 (>= 12.2.1+ds1), libgcc-s1 (>= 3.0), libjson-c5 (>= 0.15), librpm10 (>= 6.1.0-1), librpmbuild10 (>= 6.1.0-1), librpmio10 (>= 4.14.0+dfsg1), libsdbus-c++2 (>= 2.3.1), libstdc++6 (>= 14), libsystemd0, zlib1g (>= 1:1.2.11.dfsg)
+Description: Dandified Yum package manager - version 5
+Homepage: https://github.com/rpm-software-management/dnf5
+Commands: dnf5
+Description-md5: 06219113cafe630626a2d2a4c67db22d
+admin
+Priority: optional
+Filename: pool/main/d/dnf5/dnf5_5.4.8.0-1_amd64.deb
+Size: 1538092
+MD5sum: 43e89eb2810925d5d86d38c220280757
+SHA256: e83dffa488cfee40fb61199134b2b9333625ad804daecc4311e890a95eaf774b
+
+Package: dnf5-server
+Source: dnf5
+Version: 5.4.8.0-1
+Installed-Size: 2055
+Maintainer: RPM packaging team <team+pkg-rpm@tracker.debian.org>
+Architecture: amd64
+Depends: dnf5 (= 5.4.8.0-1), libc6 (>= 2.34), libdnf5-2 (>= 5.4.8.0), libdnf5-cli3 (>= 5.4.8.0), libfmt12 (>= 12.2.1+ds1), libgcc-s1 (>= 3.0), libjson-c5 (>= 0.15), libsdbus-c++2 (>= 2.3.1), libstdc++6 (>= 14)
+Description: Dandified Yum package manager - version 5 server/client
+Homepage: https://github.com/rpm-software-management/dnf5
+Commands: dnf-automatic, dnf5daemon-client, dnf5daemon-server
+Description-md5: a783f4060d0050ef22941ce09f3d3256
+admin
+Priority: optional
+Filename: pool/main/d/dnf5/dnf5-server_5.4.8.0-1_amd64.deb
+Size: 536736
+MD5sum: 23fe66aee8462c30e24a932f56955a2b
+SHA256: 5b30fb79495b63f7bc2dff819c49be3c002c9421e6a0fc3f6bfaea826516c1a3
 
 Package: dnsvi
 Version: 1.5
@@ -10935,22 +10973,22 @@ SHA256: 1f1b71e3b231418907ac5ef4baa0d592f2a694b665552d721a707fffbae3fce2
 
 Package: goiardi
 Source: goiardi (0.11.10-2)
-Version: 0.11.10-2+b13
-Installed-Size: 16457
+Version: 0.11.10-2+b14
+Installed-Size: 18453
 Maintainer: Debian Go Packaging Team <pkg-go-maintainers@lists.alioth.debian.org>
 Architecture: amd64
 Depends: libc6 (>= 2.34), adduser
 Suggests: postgresql | default-mysql-server
 Description: Chef server written in Go
 Homepage: https://github.com/ctdk/goiardi
-Built-Using: golang-1.26 (= 1.26.2-1), golang-filippo-edwards25519 (= 1.2.0-1), golang-github-armon-go-metrics (= 0.4.1-2), golang-github-aws-aws-sdk-go (= 1.49.0-2), golang-github-ctdk-chefcrypto (= 1.0.0-1), golang-github-ctdk-go-trie (= 0.0~git20161027.0.6443fbc-2), golang-github-datadog-datadog-go (= 2.1.0-3), golang-github-go-sql-driver-mysql (= 1.9.3-1), golang-github-google-btree (= 1.0.1-1), golang-github-google-uuid (= 1.6.0-1), golang-github-hashicorp-errwrap (= 1.1.0-1), golang-github-hashicorp-go-immutable-radix (= 1.3.1-3), golang-github-hashicorp-go-msgpack (= 0.5.5-1), golang-github-hashicorp-go-multierror (= 1.1.1-2), golang-github-hashicorp-go-sockaddr (= 1.0.2-3), golang-github-hashicorp-go-version (= 1.8.0-1), golang-github-hashicorp-golang-lru (= 0.5.4-2), golang-github-hashicorp-logutils (= 1.0.0-2), golang-github-hashicorp-memberlist (= 0.5.0-1), golang-github-hashicorp-serf (= 0.10.1-1), golang-github-jmespath-go-jmespath (= 0.4.0-2), golang-github-lib-pq (= 1.10.9-2), golang-github-miekg-dns (= 1.1.72-1), golang-github-pborman-uuid (= 1.2.0-2), golang-github-philhofer-fwd (= 1.2.0-1), golang-github-raintank-met (= 0.0~git20190828.80f9c6e-1), golang-github-tideland-golib (= 4.24.2-2), golang-github-tinylib-msgp (= 1.6.3-1), golang-go-cache (= 0.0~git20191004-1), golang-go-flags (= 1.4.0-6), golang-golang-x-net (= 1:0.53.0-1), golang-golang-x-sys (= 0.42.0-1), golang-gopkg-alexcesaro-statsd.v1 (= 0.0~git20160306.0.c289775-3), golang-toml (= 1.5.0-1)
+Built-Using: golang-1.27 (= 1.27.4-1), golang-filippo-edwards25519 (= 1.2.0-2), golang-github-armon-go-metrics (= 0.4.1-2), golang-github-aws-aws-sdk-go (= 1.49.0-3), golang-github-ctdk-chefcrypto (= 1.0.0-1), golang-github-ctdk-go-trie (= 0.0~git20161027.0.6443fbc-2), golang-github-datadog-datadog-go (= 2.1.0-3), golang-github-go-sql-driver-mysql (= 1.10.1-1), golang-github-google-btree (= 1.1.3-1), golang-github-google-uuid (= 1.6.0-1), golang-github-hashicorp-errwrap (= 1.1.0-1), golang-github-hashicorp-go-immutable-radix (= 1.3.1-3), golang-github-hashicorp-go-msgpack (= 0.5.5-1), golang-github-hashicorp-go-multierror (= 1.1.1-2), golang-github-hashicorp-go-sockaddr (= 1.0.2-3), golang-github-hashicorp-go-version (= 1.8.0-1), golang-github-hashicorp-golang-lru (= 0.5.4-2), golang-github-hashicorp-logutils (= 1.0.0-2), golang-github-hashicorp-memberlist (= 0.5.0-1), golang-github-hashicorp-serf (= 0.10.1-1), golang-github-jessevdk-go-flags (= 1.6.1-1), golang-github-jmespath-go-jmespath (= 0.4.0+ds-1), golang-github-lib-pq (= 1.10.9-3), golang-github-miekg-dns (= 1.1.73-1), golang-github-pborman-uuid (= 1.2.0-2), golang-github-philhofer-fwd (= 1.2.0-1), golang-github-raintank-met (= 0.0~git20190828.80f9c6e-1), golang-github-tideland-golib (= 4.24.2-2), golang-github-tinylib-msgp (= 1.6.5-1), golang-go-cache (= 0.0~git20191004-1), golang-golang-x-net (= 1:0.63.0-1), golang-golang-x-sys (= 0.50.0+dfsg-1), golang-gopkg-alexcesaro-statsd.v1 (= 0.0~git20160306.0.c289775-3), golang-toml (= 1.6.0-1)
 Description-md5: 46edf8cadb7a8811f26a2e431dc76abf
 admin
 Priority: optional
-Filename: pool/main/g/goiardi/goiardi_0.11.10-2+b13_amd64.deb
-Size: 4288388
-MD5sum: 2e5e433170d39b254b300fb085757d25
-SHA256: f816f508f1cb3ee17f11902c5c054f655499a808b6a79e475f5f03c73f3a0e73
+Filename: pool/main/g/goiardi/goiardi_0.11.10-2+b14_amd64.deb
+Size: 4530880
+MD5sum: b890c7314cd0c7bae97dc8394f2d80c6
+SHA256: b346cb5bc4089769f97ead979f10a43331977b4ea24eafa38109b85f79a7710a
 
 Package: sunlight
 Source: golang-filippo-sunlight
@@ -11170,20 +11208,20 @@ SHA256: ed7b7428bec849ffd8bfb9d6e98a562ce1f0f64841bad80abca7a36209e1f462
 
 Package: machineid
 Source: golang-github-denisbrodbeck-machineid (1.0.1-2)
-Version: 1.0.1-2+b6
-Installed-Size: 1927
+Version: 1.0.1-2+b7
+Installed-Size: 1919
 Maintainer: Debian Go Packaging Team <team+pkg-go@tracker.debian.org>
 Architecture: amd64
 Description: Get the unique machine id of any host (program)
 Homepage: https://github.com/denisbrodbeck/machineid
-Built-Using: golang-1.26 (= 1.26.2-1)
+Built-Using: golang-1.27 (= 1.27.4-1)
 Description-md5: 44ae31150e8faaf782bb1afd798b36f0
 admin
 Priority: optional
-Filename: pool/main/g/golang-github-denisbrodbeck-machineid/machineid_1.0.1-2+b6_amd64.deb
-Size: 704528
-MD5sum: fcf9c70f9a36b9bd0e2a01c446b5b5f7
-SHA256: 073017f195933560bfe3f2b013fb9a0426c2c24a182c6d78c89dce3d3ea7109a
+Filename: pool/main/g/golang-github-denisbrodbeck-machineid/machineid_1.0.1-2+b7_amd64.deb
+Size: 704800
+MD5sum: 42a9a9ac2801184f621fb5c8425e9b4c
+SHA256: 8ec6879b7c2446f0830c147c512549674b305e9f35abc7023706bd206860ff86
 
 Package: golang-github-etcd-io-gofail
 Version: 0.1.0-1
@@ -11305,21 +11343,21 @@ SHA256: 923c6b69140c07dd1f58c37e8f4bb3c143add1592037eb02354d64402a28ed2a
 
 Package: bypass4netns
 Source: golang-github-rootless-containers-bypass4netns (0.4.2-1)
-Version: 0.4.2-1+b2
-Installed-Size: 28179
+Version: 0.4.2-1+b3
+Installed-Size: 29784
 Maintainer: Debian Go Packaging Team <team+pkg-go@tracker.debian.org>
 Architecture: amd64
-Depends: libc6 (>= 2.34), libseccomp2 (>= 2.5.0)
+Depends: libc6 (>= 2.34), libseccomp2 (>= 2.6.0)
 Description: Accelerates slirp4netns using SECCOMP_IOCTL_NOTIF_ADDFD (program)
 Homepage: https://github.com/rootless-containers/bypass4netns
-Built-Using: etcd (= 3.5.16-10), golang-1.26 (= 1.26.2-1), golang-github-coreos-go-systemd (= 22.6.0-1), golang-github-coreos-semver (= 0.3.1-1), golang-github-golang-protobuf-1-5 (= 1.5.4-2), golang-github-gorilla-mux (= 1.8.1-1), golang-github-opencontainers-specs (= 1.2.1-1), golang-github-seccomp-libseccomp-golang (= 0.10.0-4), golang-github-spf13-pflag (= 1.0.10-1), golang-github-vtolstov-go-ioctl (= 0.0~git20151206.6be9cce-2), golang-go.uber-atomic (= 1.11.0-1), golang-go.uber-multierr (= 1.6.0-1), golang-go.uber-zap (= 1.27.0-1), golang-gogoprotobuf (= 1.3.2-3), golang-golang-x-net (= 1:0.53.0-1), golang-golang-x-sys (= 0.42.0-1), golang-golang-x-text (= 0.36.0-1), golang-google-genproto (= 0.0~git20241118.e639e21-1), golang-google-grpc (= 1.79.3-1), golang-google-protobuf (= 1.36.7-1), golang-logrus (= 1.9.3-1)
+Built-Using: etcd (= 3.5.30-2), golang-1.27 (= 1.27.4-1), golang-github-coreos-go-systemd (= 22.6.0-1), golang-github-coreos-semver (= 0.3.1-1), golang-github-golang-protobuf-1-5 (= 1.5.4-2), golang-github-gorilla-mux (= 1.8.1-1), golang-github-opencontainers-specs (= 1.2.1-2), golang-github-seccomp-libseccomp-golang (= 0.11.1-1), golang-github-spf13-pflag (= 1.0.10-1), golang-github-vtolstov-go-ioctl (= 0.0~git20151206.6be9cce-2), golang-go.uber-multierr (= 1.11.0-2), golang-go.uber-zap (= 1.27.0-2), golang-gogoprotobuf (= 1.3.2-3), golang-golang-x-net (= 1:0.63.0-1), golang-golang-x-sys (= 0.50.0+dfsg-1), golang-golang-x-text (= 0.44.0-1), golang-google-genproto (= 0.0~git20260414.afd174a-2), golang-google-grpc (= 1.81.1-1), golang-google-protobuf (= 1.36.10-2), golang-logrus (= 1.9.3-2)
 Description-md5: 5df1f62f00910d13ff13f6ad00a59a25
 admin
 Priority: optional
-Filename: pool/main/g/golang-github-rootless-containers-bypass4netns/bypass4netns_0.4.2-1+b2_amd64.deb
-Size: 7865484
-MD5sum: 4325c949f21ec905c8fcc6b6267349db
-SHA256: cf7e3b3230fed8eb27de1cb4ce4057953d829c30c1d429cabe07fad366f4cb88
+Filename: pool/main/g/golang-github-rootless-containers-bypass4netns/bypass4netns_0.4.2-1+b3_amd64.deb
+Size: 8680204
+MD5sum: 634d3554263f8740409bfc4573aeb9e7
+SHA256: a5b376116af9d1618d20b115de987d4e0efafb6a758649025e5c49aaaa739bd4
 
 Package: golang-github-x-cray-logrus-prefixed-formatter-dev
 Source: golang-github-x-cray-logrus-prefixed-formatter
@@ -11410,20 +11448,20 @@ SHA256: 85401ca4a496e40ee39b17cd51f2626ce68b87d9bcc28bb8de9f2439a09d60d6
 
 Package: gosu
 Source: gosu (1.19-1)
-Version: 1.19-1+b2
-Installed-Size: 1902
+Version: 1.19-1+b3
+Installed-Size: 1904
 Maintainer: pkg-go <pkg-go-maintainers@lists.alioth.debian.org>
 Architecture: amd64
 Description: Simple Go-based setuid+setgid+setgroups+exec
 Homepage: https://github.com/tianon/gosu
-Built-Using: golang-1.26 (= 1.26.2-1), golang-github-moby-sys (= 0.0~git20250819.9dc3a90-1), golang-golang-x-sys (= 0.42.0-1)
+Built-Using: golang-1.27 (= 1.27.4-1), golang-github-moby-sys (= 0.0~git20260904.79376e0-2), golang-golang-x-sys (= 0.50.0+dfsg-1)
 Description-md5: 72c0b42347139534207936c653f27fc4
 admin
 Priority: optional
-Filename: pool/main/g/gosu/gosu_1.19-1+b2_amd64.deb
-Size: 676696
-MD5sum: 410f6d30b3446ef71f70c570eb78d805
-SHA256: 0bbe085cb3179812d08685cdaea25c24859714af7ef8729c9fe619df80bf09d5
+Filename: pool/main/g/gosu/gosu_1.19-1+b3_amd64.deb
+Size: 680452
+MD5sum: b75783e29f38f8309aac6d9f03adcc05
+SHA256: 684cb4db3f71eeb767c27b323f6d3356ac9e667bbe8873f7975876b5e3ab79d3
 
 Package: gpart
 Version: 1:0.3-10
@@ -11462,7 +11500,7 @@ MD5sum: 40d0a804d0abe4824f97df0616d9c383
 SHA256: 40e370feefbd5ea9ad494f2bb83549c75ac7642092556791c18e86285339cec0
 
 Package: grml-hwinfo
-Version: 1.8.13
+Version: 1.9.0
 Installed-Size: 43
 Maintainer: Grml Team <team@grml.org>
 Architecture: all
@@ -11473,10 +11511,10 @@ Homepage: https://github.com/grml/grml-hwinfo
 Description-md5: d8848e80b1a01692f7d637277be89220
 admin
 Priority: optional
-Filename: pool/main/g/grml-hwinfo/grml-hwinfo_1.8.13_all.deb
-Size: 12644
-MD5sum: 30f39395656121a1497195f968ab6526
-SHA256: de9bde3bbf5f5569ca536db68d808b7453b1b8b29f8b4ed40c10a337a0514649
+Filename: pool/main/g/grml-hwinfo/grml-hwinfo_1.9.0_all.deb
+Size: 12956
+MD5sum: 57570b8b82fab96036c21471494ab91b
+SHA256: f1b9c4ee8f8561e3f8e9afa163b1868b66c846af104cec1fef3e0bca58ae71a0
 
 Package: grml-rescueboot
 Version: 0.7.0
@@ -13530,25 +13568,6 @@ Filename: pool/main/i/ioping/ioping_1.3-1_amd64.deb
 Size: 21832
 MD5sum: 62467c9efea73162629c9f70b32c7957
 SHA256: 22ead2b91d92b070ba9f37eecc3ba7972b3f56ecf7b5bf2d82ee4e18712acbe6
-
-Package: iotop
-Source: iotop (0.6-42-ga14256a-0.3)
-Version: 0.6-42-ga14256a-0.3+b4
-Installed-Size: 122
-Maintainer: Paul Wise <pabs@debian.org>
-Architecture: amd64
-Depends: python3 (<< 3.16), python3 (>= 3.14~), python3:any
-Description: simple top-like I/O monitor
-Homepage: http://guichaz.free.fr/iotop/
-Description-md5: c4f12688909987c39522befde2f1ee20
-Tag: admin::monitoring, implemented-in::python, interface::text-mode,
- role::program, scope::utility, use::monitor
-admin
-Priority: optional
-Filename: pool/main/i/iotop/iotop_0.6-42-ga14256a-0.3+b4_amd64.deb
-Size: 24144
-MD5sum: 585e95f2c849be3bfac8bd084240cc97
-SHA256: 382a52394545b134285fe9acde14c6e122679c77caa12e1931ed2d7cb9c33960
 
 Package: iotop-c
 Version: 1.33-1
@@ -15727,8 +15746,8 @@ SHA256: 4c69ebc5216ea91400cbc1109596ccc4760ec067a3d25ef852f7ac257d767b19
 
 Package: hyperv-daemons
 Source: linux
-Version: 7.3.5-1
-Installed-Size: 479
+Version: 7.3.6-1
+Installed-Size: 534
 Maintainer: Debian Kernel Team <debian-kernel@lists.debian.org>
 Architecture: amd64
 Depends: libc6 (>= 2.38)
@@ -15737,15 +15756,15 @@ Homepage: https://www.kernel.org/
 Description-md5: 58917e0b17ef6adea3e3091118057457
 admin
 Priority: optional
-Filename: pool/main/l/linux/hyperv-daemons_7.3.5-1_amd64.deb
-Size: 380124
-MD5sum: 517acaf081eb4f9eae6d4f9bd5122566
-SHA256: 0542386b91b4750c2a96abcf18d91dd361d043e4428f25f52511583a9f260f91
+Filename: pool/main/l/linux/hyperv-daemons_7.3.6-1_amd64.deb
+Size: 436492
+MD5sum: cf766ef1f3a7b71c9c951bc1f3924e85
+SHA256: bdcae691c4563d860ce6b45a939195775a285816ce85032a982fadc899e174a3
 
 Package: intel-sdsi
 Source: linux
-Version: 7.3.5-1
-Installed-Size: 386
+Version: 7.3.6-1
+Installed-Size: 441
 Maintainer: Debian Kernel Team <debian-kernel@lists.debian.org>
 Architecture: amd64
 Depends: libc6 (>= 2.38)
@@ -15754,15 +15773,15 @@ Homepage: https://www.kernel.org/
 Description-md5: a3073b24bc2ab88b6668c0b7642a18f5
 admin
 Priority: optional
-Filename: pool/main/l/linux/intel-sdsi_7.3.5-1_amd64.deb
-Size: 363848
-MD5sum: 78db1d4360dc49d1785b85c706f1a3eb
-SHA256: b6b2acebc9e56aa2cbc8b85cce2257f8054f4a0e4dd99def6a7806f388644be5
+Filename: pool/main/l/linux/intel-sdsi_7.3.6-1_amd64.deb
+Size: 420176
+MD5sum: e8ed8412aea6d0b2835dcd966ec328e1
+SHA256: 022be02b2e2293ab88b777390b7cda096feaa63041df4f80bed359ec92ef12c9
 
 Package: linux-cpupower
 Source: linux
-Version: 7.3.5-1
-Installed-Size: 965
+Version: 7.3.6-1
+Installed-Size: 1020
 Maintainer: Debian Kernel Team <debian-kernel@lists.debian.org>
 Architecture: amd64
 Depends: libc6 (>= 2.38), libcap2 (>= 1:2.10), libcpupower1 (>= 6.14~), libnl-3-200 (>= 3.11.0), libnl-genl-3-200 (>= 3.11.0), libpci3 (>= 1:3.8.0)
@@ -15771,15 +15790,15 @@ Homepage: https://www.kernel.org/
 Description-md5: e32c8b4931e9356e0f0adbe447a967fc
 admin
 Priority: optional
-Filename: pool/main/l/linux/linux-cpupower_7.3.5-1_amd64.deb
-Size: 556344
-MD5sum: 95d97f5013d832aaf0073bb7d4522950
-SHA256: da8a2967c770757e4f7f769e72fccb9d96e0b205f432ada5b0e7447b7ead259f
+Filename: pool/main/l/linux/linux-cpupower_7.3.6-1_amd64.deb
+Size: 612560
+MD5sum: 81f7f2c73882b03242fc9b1dbce0ac7e
+SHA256: d3565163de7e96599672821dcc9892b337bbcb0193cb387532b3afa7ed78e66b
 
 Package: linux-misc-tools
 Source: linux
-Version: 7.3.5-1
-Installed-Size: 479
+Version: 7.3.6-1
+Installed-Size: 534
 Maintainer: Debian Kernel Team <debian-kernel@lists.debian.org>
 Architecture: amd64
 Depends: libc6 (>= 2.38), libconfig15 (>= 1.8.2+ds), libncursesw6 (>= 6), libtinfo6 (>= 6)
@@ -15788,15 +15807,15 @@ Homepage: https://www.kernel.org/
 Description-md5: 005eab2e323119ce8359c8a3ec1c8e16
 admin
 Priority: optional
-Filename: pool/main/l/linux/linux-misc-tools_7.3.5-1_amd64.deb
-Size: 393636
-MD5sum: 76e8c8d989840d015e9b7bdce97ec6f2
-SHA256: 86c017128c52e7df80da1be924217758f7e1b11c168869564a34fbd2cdc9b2ad
+Filename: pool/main/l/linux/linux-misc-tools_7.3.6-1_amd64.deb
+Size: 449932
+MD5sum: 4638a931b94372656742a388b03a2c92
+SHA256: eea0ee21f7a80da10f5e1ed3f628fbfdeed8712f2481b4fb32ebcd93efc52d40
 
 Package: usbip
-Source: linux (7.3.5-1)
-Version: 2.0+7.3.5-1
-Installed-Size: 519
+Source: linux (7.3.6-1)
+Version: 2.0+7.3.6-1
+Installed-Size: 574
 Maintainer: Debian Kernel Team <debian-kernel@lists.debian.org>
 Architecture: amd64
 Depends: usb.ids, libc6 (>= 2.34), libudev1 (>= 183), libwrap0 (>= 7.6-4~)
@@ -15806,10 +15825,10 @@ Description-md5: 84110e083527a27b37417dcab69e5ab7
 Tag: implemented-in::c, role::program
 admin
 Priority: optional
-Filename: pool/main/l/linux/usbip_2.0+7.3.5-1_amd64.deb
-Size: 401524
-MD5sum: bf3d33b77d79a84abaf356364947b4c6
-SHA256: 45cb23a94ba40f9b33ff38025d6beeb107797b6285eb5feac600112ac9f6a979
+Filename: pool/main/l/linux/usbip_2.0+7.3.6-1_amd64.deb
+Size: 457792
+MD5sum: ab1ff8cef9c6ff7bf7d8f82523f3ae5d
+SHA256: 8326955d34cc1c48ea014f82d9311d1753aaeb2e449431ff80390856b6d331ec
 
 Package: linux-vulnerability-mitigation
 Version: 20260629.1-2
@@ -20621,20 +20640,20 @@ MD5sum: 680b82d04b426efa37325a7f5df5eb61
 SHA256: aca0e240b8512a907237db1fe2ab216cb35457ee7d1148fd7dd268506b9cbebd
 
 Package: puppet-module-aodh
-Version: 28.0.0-2
-Installed-Size: 242
+Version: 29.0.0-1
+Installed-Size: 239
 Maintainer: Debian OpenStack <team+openstack@tracker.debian.org>
 Architecture: all
-Depends: openvox-agent | puppet-agent, puppet-module-keystone (>= 28.0.0), puppet-module-openstacklib (>= 28.0.0), puppet-module-oslo (>= 28.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib
+Depends: openvox-agent | puppet-agent, puppet-module-keystone (>= 29.0.0), puppet-module-openstacklib (>= 29.0.0), puppet-module-oslo (>= 29.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib
 Description: Puppet module for OpenStack Aodh
 Homepage: https://github.com/openstack/puppet-aodh
 Description-md5: 2943c81e0d0b42481c94f33e88620f00
 admin
 Priority: optional
-Filename: pool/main/p/puppet-module-aodh/puppet-module-aodh_28.0.0-2_all.deb
-Size: 31144
-MD5sum: 9436b4cdd666634e11e16c11e21ca35a
-SHA256: c13bd3c720ad60e06513a17b675aa94ab63640450b0c82256f5ac1dea01c389f
+Filename: pool/main/p/puppet-module-aodh/puppet-module-aodh_29.0.0-1_all.deb
+Size: 30916
+MD5sum: 792e5261893d84e6d4f312f9c5e4602f
+SHA256: 3fd5385643027d12cec9ec3638ecab4bdaa3c21bdbdb3cf2942026e62e501778
 
 Package: puppet-module-arioch-redis
 Version: 11.0.0-2
@@ -20653,20 +20672,20 @@ MD5sum: 831066ca0984d91beb60bbab4fec75a3
 SHA256: 131c7d065931c427c2ad90ea8ab47a76260699a70658be5f149e3645141aa87c
 
 Package: puppet-module-barbican
-Version: 28.0.0-2
-Installed-Size: 293
+Version: 29.0.0-1
+Installed-Size: 291
 Maintainer: Debian OpenStack <team+openstack@tracker.debian.org>
 Architecture: all
-Depends: openvox-agent | puppet-agent, puppet-module-keystone (>= 28.0.0), puppet-module-openstacklib (>= 28.0.0), puppet-module-oslo (>= 28.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib (>= 9.0.0)
+Depends: openvox-agent | puppet-agent, puppet-module-keystone (>= 29.0.0), puppet-module-openstacklib (>= 29.0.0), puppet-module-oslo (>= 29.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib (>= 9.0.0)
 Description: Puppet module for OpenStack Barbican
 Homepage: https://github.com/openstack/puppet-barbican
 Description-md5: 2aceff52446ab0b79a3eb19262de4aab
 admin
 Priority: optional
-Filename: pool/main/p/puppet-module-barbican/puppet-module-barbican_28.0.0-2_all.deb
-Size: 35824
-MD5sum: 854c06c9cd8b929858febeb0319ed8d1
-SHA256: 6d53a0f0c30b3d6032a4b7d623b3256cfa1a4f2d57c39d71e8c9978edf9048d1
+Filename: pool/main/p/puppet-module-barbican/puppet-module-barbican_29.0.0-1_all.deb
+Size: 35748
+MD5sum: bb4763c39e24ab78959381b5d0646f74
+SHA256: c2ba6229fc95037ba982bd2ce1f2ed0475d8fa249cdd865b9055dbf4703ca8ac
 
 Package: puppet-module-camptocamp-augeas
 Version: 1.9.0-3
@@ -20749,20 +20768,20 @@ MD5sum: 784d49a77ab614655986c46126576ff8
 SHA256: 9265e6747198b4cc7bb5c4360646aac58414b443fceaac62b88a2a4e6bce0240
 
 Package: puppet-module-ceilometer
-Version: 28.0.0-2
+Version: 29.0.0-1
 Installed-Size: 216
 Maintainer: Debian OpenStack <team+openstack@tracker.debian.org>
 Architecture: all
-Depends: openvox-agent | puppet-agent, puppet-module-keystone (>= 28.0.0), puppet-module-openstacklib (>= 28.0.0), puppet-module-oslo (>= 28.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib
+Depends: openvox-agent | puppet-agent, puppet-module-keystone (>= 29.0.0), puppet-module-openstacklib (>= 29.0.0), puppet-module-oslo (>= 29.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib
 Description: Puppet module for OpenStack Ceilometer
 Homepage: https://github.com/openstack/puppet-ceilometer
 Description-md5: 253bf13574e6265a76d20ce5c81e242a
 admin
 Priority: optional
-Filename: pool/main/p/puppet-module-ceilometer/puppet-module-ceilometer_28.0.0-2_all.deb
-Size: 29348
-MD5sum: 24fe1d3a802f6e72c7ee816e5a8c6774
-SHA256: db97660b83914b684288307bff8777de1b379e788c85812d4af694b9fb1bcdc3
+Filename: pool/main/p/puppet-module-ceilometer/puppet-module-ceilometer_29.0.0-1_all.deb
+Size: 29372
+MD5sum: cba7033362c65ec512e1f35ca371ea44
+SHA256: 6c66b2e351251c5e1a8d020809097e96d5e23cc7149d4eacff8fc6f38ec79c0e
 
 Package: puppet-module-ceph
 Version: 3.1.1-4
@@ -20781,20 +20800,20 @@ MD5sum: 5a6a83a189a4f95c66e4559e654d09d1
 SHA256: 4c0c4b62c3981efe8aa276fe392a1e8960108432499cd4822043cf342b7fc37e
 
 Package: puppet-module-cinder
-Version: 28.0.0-2
-Installed-Size: 741
+Version: 29.0.0-1
+Installed-Size: 727
 Maintainer: Debian OpenStack <team+openstack@tracker.debian.org>
 Architecture: all
-Depends: openvox-agent | puppet-agent, puppet-module-keystone (>= 28.0.0), puppet-module-openstacklib (>= 28.0.0), puppet-module-oslo (>= 28.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib (>= 9.0.0)
+Depends: openvox-agent | puppet-agent, puppet-module-keystone (>= 29.0.0), puppet-module-openstacklib (>= 29.0.0), puppet-module-oslo (>= 29.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib (>= 9.0.0)
 Description: Puppet module for OpenStack Cinder
 Homepage: https://github.com/openstack/puppet-cinder
 Description-md5: d6a88eed3817ba29f511d7a256f1d0ef
 admin
 Priority: optional
-Filename: pool/main/p/puppet-module-cinder/puppet-module-cinder_28.0.0-2_all.deb
-Size: 79256
-MD5sum: d3eb54a9b5304d9eaa289a06a52c87f5
-SHA256: fa99ac742696c630cf7311da442c6a9656a07d61fc63df2f937b3d8c07734593
+Filename: pool/main/p/puppet-module-cinder/puppet-module-cinder_29.0.0-1_all.deb
+Size: 78144
+MD5sum: b34172488884eeb52b6160e77cf0db56
+SHA256: 059888d0f3f47b64c9741da58e165dba2e93ceb2f8c97bd0f04155ac09aa06f9
 
 Package: puppet-module-cirrax-gitolite
 Version: 1.4.3-1
@@ -20813,20 +20832,20 @@ MD5sum: 4ac01218fc625189378e89c42918f3af
 SHA256: f71fbcfce7614fcfcdc47406baf05306b726ad92878c13566f3ef46018853826
 
 Package: puppet-module-cloudkitty
-Version: 17.0.0-2
-Installed-Size: 242
+Version: 18.0.0-1
+Installed-Size: 239
 Maintainer: Debian OpenStack <team+openstack@tracker.debian.org>
 Architecture: all
-Depends: openvox-agent | puppet-agent, puppet-module-keystone (>= 28.0.0), puppet-module-openstacklib (>= 28.0.0), puppet-module-oslo (>= 28.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib
+Depends: openvox-agent | puppet-agent, puppet-module-keystone (>= 29.0.0), puppet-module-openstacklib (>= 29.0.0), puppet-module-oslo (>= 29.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib
 Description: Puppet module for OpenStack CloudKitty
 Homepage: https://github.com/openstack/puppet-cloudkitty
 Description-md5: 4c347c51fbc7e158a75a54fa9841bb44
 admin
 Priority: optional
-Filename: pool/main/p/puppet-module-cloudkitty/puppet-module-cloudkitty_17.0.0-2_all.deb
-Size: 30808
-MD5sum: f4922c549acdcc6567545c613e9d8098
-SHA256: 7c0c63d0010129ee99e845189730cf3833348f065fa870736690315e67841cf7
+Filename: pool/main/p/puppet-module-cloudkitty/puppet-module-cloudkitty_18.0.0-1_all.deb
+Size: 30608
+MD5sum: 0b995e6ffd58e86d8b113571869ea69b
+SHA256: cca77136f35bef46e4d13ee16fcea575026d55d7a547f50874e54a52ff3a5e75
 
 Package: puppet-module-cristifalcas-etcd
 Version: 1.12.3-4
@@ -20877,20 +20896,20 @@ MD5sum: 22ca1220129e73f9ef6b9178f884af5c
 SHA256: 787c642987e81f089eb30246bcc465e3accd9bed891efdc131c373ca04a1999b
 
 Package: puppet-module-designate
-Version: 28.0.0-2
-Installed-Size: 351
+Version: 29.0.0-1
+Installed-Size: 356
 Maintainer: Debian OpenStack <team+openstack@tracker.debian.org>
 Architecture: all
-Depends: openvox-agent | puppet-agent, puppet-module-puppetlabs-concat, puppet-module-keystone (>= 28.0.0), puppet-module-openstacklib (>= 28.0.0), puppet-module-oslo (>= 28.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib, puppet-module-theforeman-dns
+Depends: openvox-agent | puppet-agent, puppet-module-puppetlabs-concat, puppet-module-keystone (>= 29.0.0), puppet-module-openstacklib (>= 29.0.0), puppet-module-oslo (>= 29.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib, puppet-module-theforeman-dns
 Description: Puppet module for OpenStack Designate
 Homepage: https://github.com/openstack/puppet-designate
 Description-md5: f3e49edbea169540ad7bb0c6d19cad92
 admin
 Priority: optional
-Filename: pool/main/p/puppet-module-designate/puppet-module-designate_28.0.0-2_all.deb
-Size: 40404
-MD5sum: 71fa1d66d1d8589ad223ac4b9af49df2
-SHA256: 238a15a01113cdfb510213508f348732d469b9aae26a27d893e3bb4d8c75ee79
+Filename: pool/main/p/puppet-module-designate/puppet-module-designate_29.0.0-1_all.deb
+Size: 40584
+MD5sum: a50bc47c2779b066cfd205a049b57296
+SHA256: 5c975a50c98c477bab891ee8c4adea6c70cfdc840d84b821cf8cf0cd322dc9b6
 
 Package: puppet-module-duritong-sysctl
 Version: 0.0.11-4
@@ -20941,52 +20960,52 @@ MD5sum: 6bb4c466b90d4c1cd9e741b16df209aa
 SHA256: 5ae3b477de36f7349f65348c9f22a32b97006f67a54fc8cab3593c4b092de6b4
 
 Package: puppet-module-glance
-Version: 28.0.0-3
-Installed-Size: 605
+Version: 29.0.0-1
+Installed-Size: 602
 Maintainer: Debian OpenStack <team+openstack@tracker.debian.org>
 Architecture: all
-Depends: openvox-agent | puppet-agent, puppet-module-keystone (>= 28.0.0), puppet-module-openstacklib (>= 28.0.0), puppet-module-oslo (>= 28.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib, puppet-module-swift (>= 28.0.0)
+Depends: openvox-agent | puppet-agent, puppet-module-keystone (>= 29.0.0), puppet-module-openstacklib (>= 29.0.0), puppet-module-oslo (>= 29.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib, puppet-module-swift (>= 29.0.0)
 Description: Puppet module for OpenStack Glance
 Homepage: https://github.com/openstack/puppet-glance
 Description-md5: 53e6aa0ac147436c0e36070b7639d192
 admin
 Priority: optional
-Filename: pool/main/p/puppet-module-glance/puppet-module-glance_28.0.0-3_all.deb
-Size: 60008
-MD5sum: fb0a5dd6424b8b3201384b703c1906c5
-SHA256: 5076c0ed834d5ecdc305b4acea6c9846b62ead3293b283493e4fc76bb73832b9
+Filename: pool/main/p/puppet-module-glance/puppet-module-glance_29.0.0-1_all.deb
+Size: 59728
+MD5sum: 3f4ede0f956a1e10e8563cd771fe8a23
+SHA256: dac2560f22e2e82ab528d9c49c22559eb68ace8f4a5979b999f620962d4106a1
 
 Package: puppet-module-gnocchi
-Version: 28.0.0-2
-Installed-Size: 239
+Version: 29.0.0-1
+Installed-Size: 235
 Maintainer: Debian OpenStack <team+openstack@tracker.debian.org>
 Architecture: all
-Depends: openvox-agent | puppet-agent, puppet-module-keystone (>= 28.0.0), puppet-module-openstacklib (>= 28.0.0), puppet-module-oslo (>= 28.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib
+Depends: openvox-agent | puppet-agent, puppet-module-keystone (>= 29.0.0), puppet-module-openstacklib (>= 29.0.0), puppet-module-oslo (>= 29.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib
 Description: Puppet module for OpenStack Gnocchi
 Homepage: https://github.com/openstack/puppet-gnocchi
 Description-md5: e9de2d2275cb19c4d25c6acde46cd33f
 admin
 Priority: optional
-Filename: pool/main/p/puppet-module-gnocchi/puppet-module-gnocchi_28.0.0-2_all.deb
-Size: 29100
-MD5sum: 80040424bcb655d383ec3ae02b8270c8
-SHA256: 43f18c3361fecf9a76bd0e1ad07e05bc911347246aa455c09078dd01f0dd4d34
+Filename: pool/main/p/puppet-module-gnocchi/puppet-module-gnocchi_29.0.0-1_all.deb
+Size: 28792
+MD5sum: d1d2a0a09a3062fb4e8cb725137edf9d
+SHA256: 256c67baeadbe0295deaa401bbf152c03f3e2c283a88fb928fca7164dbd6149a
 
 Package: puppet-module-heat
-Version: 28.0.0-2
-Installed-Size: 427
+Version: 29.0.0-1
+Installed-Size: 417
 Maintainer: Debian OpenStack <team+openstack@tracker.debian.org>
 Architecture: all
-Depends: openvox-agent | puppet-agent, puppet-module-keystone (>= 28.0.0), puppet-module-openstacklib (>= 28.0.0), puppet-module-oslo (>= 28.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib
+Depends: openvox-agent | puppet-agent, puppet-module-keystone (>= 29.0.0), puppet-module-openstacklib (>= 29.0.0), puppet-module-oslo (>= 29.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib
 Description: Puppet module for OpenStack Heat
 Homepage: https://github.com/openstack/puppet-heat
 Description-md5: d2bf527f41f98b73398a67486d9bcdf9
 admin
 Priority: optional
-Filename: pool/main/p/puppet-module-heat/puppet-module-heat_28.0.0-2_all.deb
-Size: 45992
-MD5sum: 40442a15bc6190ad06603f9dfcd6f23f
-SHA256: 2b9484679f61ddb01e4b349f3bb3dff7bcfad20a14541f85576bad770d7dd279
+Filename: pool/main/p/puppet-module-heat/puppet-module-heat_29.0.0-1_all.deb
+Size: 45016
+MD5sum: 04ee2671121bea5e1a8b928e7a7faee2
+SHA256: 8c706e9b31fee2de1674300c2c1e914622b12df3bba0d1f43b5779b747ca2ddb
 
 Package: puppet-module-heini-wait-for
 Version: 2.0.1-4
@@ -21005,20 +21024,20 @@ MD5sum: d6160392a1f42a716b01f2ce39733942
 SHA256: 59d7149406029f88df6f7cd84ba2f19afd0b3804494888935793784ebac89266
 
 Package: puppet-module-horizon
-Version: 28.0.0-2
-Installed-Size: 259
+Version: 29.0.0-1
+Installed-Size: 260
 Maintainer: Debian OpenStack <team+openstack@tracker.debian.org>
 Architecture: all
-Depends: openvox-agent | puppet-agent, puppet-module-puppetlabs-concat, puppet-module-openstacklib (>= 28.0.0), puppet-module-puppetlabs-apache (>= 5.0.0), puppet-module-puppetlabs-stdlib, puppet-module-saz-memcached
+Depends: openvox-agent | puppet-agent, puppet-module-puppetlabs-concat, puppet-module-openstacklib (>= 29.0.0), puppet-module-puppetlabs-apache (>= 5.0.0), puppet-module-puppetlabs-stdlib, puppet-module-saz-memcached
 Description: Puppet module for OpenStack Horizon
 Homepage: https://github.com/openstack/puppet-horizon
 Description-md5: 825fdb2a9e79c01f52cf706f25bdb17d
 admin
 Priority: optional
-Filename: pool/main/p/puppet-module-horizon/puppet-module-horizon_28.0.0-2_all.deb
-Size: 38820
-MD5sum: 3a331d98bbe66a2c742cc64da23b690c
-SHA256: 33ab6d9200c25c7a5fd5f728d56285aef6391f0564b5ccb4383297585b8d5254
+Filename: pool/main/p/puppet-module-horizon/puppet-module-horizon_29.0.0-1_all.deb
+Size: 38996
+MD5sum: a020eee58d8e2589ad728c28fc9f297c
+SHA256: 73cf4b5485f5181266fc078a5c3bbbcf7e46325af3dfd60b0ffb10eca266134a
 
 Package: puppet-module-icann-quagga
 Version: 0.5.2-7
@@ -21053,20 +21072,20 @@ MD5sum: 6342330f0bdb16e9e870ea7bc4a9ab7c
 SHA256: 730bad2474113048c48f8506beda409479ea27eebb0efa39a2950b64b0de6226
 
 Package: puppet-module-ironic
-Version: 28.0.0-2
-Installed-Size: 498
+Version: 29.0.0-1
+Installed-Size: 483
 Maintainer: Debian OpenStack <team+openstack@tracker.debian.org>
 Architecture: all
-Depends: openvox-agent | puppet-agent, puppet-module-keystone (>= 28.0.0), puppet-module-openstacklib (>= 28.0.0), puppet-module-oslo (>= 28.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib, puppet-module-puppetlabs-vcsrepo, puppet-module-puppetlabs-xinetd
+Depends: openvox-agent | puppet-agent, puppet-module-keystone (>= 29.0.0), puppet-module-openstacklib (>= 29.0.0), puppet-module-oslo (>= 29.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib, puppet-module-puppetlabs-vcsrepo, puppet-module-puppetlabs-xinetd
 Description: Puppet module for OpenStack Ironic
 Homepage: https://github.com/openstack/puppet-ironic
 Description-md5: 1829a0b82392564ed270e99ab0f0bf7c
 admin
 Priority: optional
-Filename: pool/main/p/puppet-module-ironic/puppet-module-ironic_28.0.0-2_all.deb
-Size: 55356
-MD5sum: 44dbcf0447fcb3d03d82da460ff9a500
-SHA256: 776e309fabbdce25aa58b84a4648cd4b04a5d65915b2309169c3e15489c0b6b3
+Filename: pool/main/p/puppet-module-ironic/puppet-module-ironic_29.0.0-1_all.deb
+Size: 54236
+MD5sum: 084e5da0e70f9dd4be6e450666f35179
+SHA256: c208903aaedac999b413c02869f9cfbecedaa743d20015c1a909da55b402ddb3
 
 Package: puppet-module-jhbigler-vector
 Version: 1.2.0-2
@@ -21101,52 +21120,52 @@ MD5sum: d831662d088b8fa7f3dde70bd0d45ad3
 SHA256: 4ff74b9b79d025f3f3c3f086e6417aa196e7641108ab6fae21d7158390470543
 
 Package: puppet-module-keystone
-Version: 28.0.0-2
-Installed-Size: 746
+Version: 29.0.0-1
+Installed-Size: 740
 Maintainer: Debian OpenStack <team+openstack@tracker.debian.org>
 Architecture: all
-Depends: openvox-agent | puppet-agent, puppet-module-openstacklib (>= 28.0.0), puppet-module-oslo (>= 28.0.0), puppet-module-puppetlabs-apache, puppet-module-puppetlabs-concat, puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-mysql (>= 6.0.0), puppet-module-puppetlabs-rabbitmq (>= 8.4.0), puppet-module-puppetlabs-stdlib
+Depends: openvox-agent | puppet-agent, puppet-module-openstacklib (>= 29.0.0), puppet-module-oslo (>= 29.0.0), puppet-module-puppetlabs-apache, puppet-module-puppetlabs-concat, puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-mysql (>= 6.0.0), puppet-module-puppetlabs-rabbitmq (>= 8.4.0), puppet-module-puppetlabs-stdlib
 Description: Puppet module for OpenStack Keystone
 Homepage: https://github.com/openstack/puppet-keystone
 Description-md5: e78efe455bd513060e6e853e4ca90351
 admin
 Priority: optional
-Filename: pool/main/p/puppet-module-keystone/puppet-module-keystone_28.0.0-2_all.deb
-Size: 91028
-MD5sum: 5dd307809d7469dbe20661b0887522af
-SHA256: 6bb825a88f189fd2c4e0862fffb37d7396e455f3e021eb04a3b1687bba990aac
+Filename: pool/main/p/puppet-module-keystone/puppet-module-keystone_29.0.0-1_all.deb
+Size: 90652
+MD5sum: 1c7e1d60df449b4c6e4e0d87d4c6de79
+SHA256: 8d5ef721190fba0ffad3ad5c3050305ec7b112acf6f0f88b54fdfa19375fd75e
 
 Package: puppet-module-magnum
-Version: 28.0.0-2
-Installed-Size: 306
+Version: 29.0.0-1
+Installed-Size: 300
 Maintainer: Debian OpenStack <team+openstack@tracker.debian.org>
 Architecture: all
-Depends: openvox-agent | puppet-agent, puppet-module-keystone (>= 28.0.0), puppet-module-openstacklib (>= 28.0.0), puppet-module-oslo (>= 28.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib (>= 9.0.0)
+Depends: openvox-agent | puppet-agent, puppet-module-keystone (>= 29.0.0), puppet-module-openstacklib (>= 29.0.0), puppet-module-oslo (>= 29.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib (>= 9.0.0)
 Description: Puppet module for OpenStack Magnum
 Homepage: https://github.com/openstack/puppet-magnum
 Description-md5: 76c6faba58274f8e1c9e9f57ff5de322
 admin
 Priority: optional
-Filename: pool/main/p/puppet-module-magnum/puppet-module-magnum_28.0.0-2_all.deb
-Size: 36228
-MD5sum: 9019b9d4f612ecd2ee9d69670c320f7d
-SHA256: cdc56109a22ec672a6926bbd59c9a33c182abd36c859c9a8ebbeb8665d49e65a
+Filename: pool/main/p/puppet-module-magnum/puppet-module-magnum_29.0.0-1_all.deb
+Size: 35736
+MD5sum: b910c3cfcee736d8df2d0e75076386aa
+SHA256: d760cfdd7e576393780fb65cd24023149a33655b724b952f6d1cb323839ab72f
 
 Package: puppet-module-manila
-Version: 28.0.0-2
-Installed-Size: 537
+Version: 29.0.0-1
+Installed-Size: 532
 Maintainer: Debian OpenStack <team+openstack@tracker.debian.org>
 Architecture: all
-Depends: openvox-agent | puppet-agent, puppet-module-glance (>= 28.0.0), puppet-module-keystone (>= 28.0.0), puppet-module-openstacklib (>= 28.0.0), puppet-module-oslo (>= 28.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib (>= 9.0.0)
+Depends: openvox-agent | puppet-agent, puppet-module-glance (>= 29.0.0), puppet-module-keystone (>= 29.0.0), puppet-module-openstacklib (>= 29.0.0), puppet-module-oslo (>= 29.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib (>= 9.0.0)
 Description: Puppet module for OpenStack Manila
 Homepage: https://github.com/openstack/puppet-manila
 Description-md5: f091fd3a16085cc66ed642061b7b80dc
 admin
 Priority: optional
-Filename: pool/main/p/puppet-module-manila/puppet-module-manila_28.0.0-2_all.deb
-Size: 57816
-MD5sum: 1c13ed80a723c5e28b250b3d641f3a17
-SHA256: b6d8155b2d27e6c890553baf514f7b0a849aa651872bbc7d5b59144622bc8f51
+Filename: pool/main/p/puppet-module-manila/puppet-module-manila_29.0.0-1_all.deb
+Size: 57368
+MD5sum: a1ede9e862b5fa97e0a9bb57892c50f1
+SHA256: a907c7a86254018c3afd541663e3177dedf7f9d53b7d80fff3d62ca2eb037591
 
 Package: puppet-module-michaeltchapman-galera
 Version: 0.7.1-7
@@ -21165,20 +21184,20 @@ MD5sum: bbd84590f668631f7a5cb02542f81fe6
 SHA256: 890b7a19425ae238a51b95e828df4ce03cc039e2d3d5752ccfe042d87b9a032c
 
 Package: puppet-module-mistral
-Version: 28.0.0-2
-Installed-Size: 246
+Version: 29.0.0-1
+Installed-Size: 245
 Maintainer: Debian OpenStack <team+openstack@tracker.debian.org>
 Architecture: all
-Depends: openvox-agent | puppet-agent, puppet-module-keystone (>= 28.0.0), puppet-module-openstacklib (>= 28.0.0), puppet-module-oslo (>= 28.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib (>= 9.0.0)
+Depends: openvox-agent | puppet-agent, puppet-module-keystone (>= 29.0.0), puppet-module-openstacklib (>= 29.0.0), puppet-module-oslo (>= 29.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib (>= 9.0.0)
 Description: Puppet module for OpenStack Mistral
 Homepage: https://opendev.org/openstack/puppet-mistral
 Description-md5: 5c3d756f769977e74bf224cc018d9892
 admin
 Priority: optional
-Filename: pool/main/p/puppet-module-mistral/puppet-module-mistral_28.0.0-2_all.deb
-Size: 32436
-MD5sum: 22f501f362095c7533a043ca3e34c596
-SHA256: 0e378c899f0515c4471e1cd140d5671fa749a57d3f510bd8dc5c84237a0db1da
+Filename: pool/main/p/puppet-module-mistral/puppet-module-mistral_29.0.0-1_all.deb
+Size: 32340
+MD5sum: a9e5f467ce2ef1968dda66a02103d5d3
+SHA256: 98da81e1f551730eb59f9d32f03950aaa7377058b852c304e292cf5abb4a3165
 
 Package: puppet-module-murano
 Version: 23.0.0-2
@@ -21213,24 +21232,24 @@ MD5sum: fca31215b2bb46b8d31008e06c5bb633
 SHA256: 3b45d55d4a74f96ee9c430ef81c9561a0c068b631c2f671e827b199bbdeea5ed
 
 Package: puppet-module-neutron
-Version: 28.0.0-2
-Installed-Size: 1119
+Version: 29.0.0-1
+Installed-Size: 1114
 Maintainer: Debian OpenStack <team+openstack@tracker.debian.org>
 Architecture: all
-Depends: openvox-agent | puppet-agent, puppet-module-duritong-sysctl, puppet-module-keystone (>= 28.0.0), puppet-module-openstacklib (>= 28.0.0), puppet-module-oslo (>= 28.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib (>= 9.0.0), puppet-module-vswitch (>= 24.0.0)
+Depends: openvox-agent | puppet-agent, puppet-module-duritong-sysctl, puppet-module-keystone (>= 29.0.0), puppet-module-openstacklib (>= 29.0.0), puppet-module-oslo (>= 29.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib (>= 9.0.0), puppet-module-vswitch (>= 24.0.0)
 Description: Puppet module for OpenStack Neutron
 Homepage: https://github.com/openstack/puppet-neutron
 Description-md5: d819ec6e5c1f1c939159a1a1ee693176
 admin
 Priority: optional
-Filename: pool/main/p/puppet-module-neutron/puppet-module-neutron_28.0.0-2_all.deb
-Size: 104744
-MD5sum: 73b82540a8a52f371411684b774c6b7e
-SHA256: 66157a67ac588caae10683c5c3d77e45bbdff634cc1f0c2c781ae8e0a1ad6da4
+Filename: pool/main/p/puppet-module-neutron/puppet-module-neutron_29.0.0-1_all.deb
+Size: 104392
+MD5sum: c795a0030ec38b38bf0043398b578d09
+SHA256: 7e6907650dfd8cac8d65d0f31f296021b294f7be71798249c002e874cc84a73a
 
 Package: puppet-module-nova
-Version: 28.0.0-2
-Installed-Size: 1029
+Version: 29.0.0-1
+Installed-Size: 1024
 Maintainer: Debian OpenStack <team+openstack@tracker.debian.org>
 Architecture: all
 Depends: openvox-agent | puppet-agent, puppet-module-duritong-sysctl, puppet-module-ironic (>= 28.0.0), puppet-module-joshuabaird-ipaclient, puppet-module-keystone (>= 28.0.0), puppet-module-openstacklib (>= 28.0.0), puppet-module-oslo (>= 28.0.0), puppet-module-puppetlabs-apache, puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib (>= 9.0.0)
@@ -21239,46 +21258,46 @@ Homepage: https://github.com/openstack/puppet-nova
 Description-md5: 3790a6e3f03428bf7d9637398b8b28e9
 admin
 Priority: optional
-Filename: pool/main/p/puppet-module-nova/puppet-module-nova_28.0.0-2_all.deb
-Size: 111032
-MD5sum: 1778fafb173cdfca48ed4ba150201d5c
-SHA256: 0bb6745441d52feae34f4b00b5bfcbef311a9ba40172b6949c73788a9ea0b923
+Filename: pool/main/p/puppet-module-nova/puppet-module-nova_29.0.0-1_all.deb
+Size: 110540
+MD5sum: 6177a11c422808214563e3e2e9f24a6c
+SHA256: 18d918398175b9576b79670e8814272354b6354f2bd6aa097424229b2aecbb1e
 
 Package: puppet-module-octavia
-Version: 28.0.0-2
-Installed-Size: 433
+Version: 29.0.0-1
+Installed-Size: 429
 Maintainer: Debian OpenStack <team+openstack@tracker.debian.org>
 Architecture: all
-Depends: openvox-agent | puppet-agent, puppet-module-keystone (>= 28.0.0), puppet-module-nova (>= 28.0.0), puppet-module-openstacklib (>= 28.0.0), puppet-module-oslo (>= 28.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib (>= 9.0.0), puppet-module-voxpupuli-ssh-keygen
+Depends: openvox-agent | puppet-agent, puppet-module-keystone (>= 29.0.0), puppet-module-nova (>= 29.0.0), puppet-module-openstacklib (>= 29.0.0), puppet-module-oslo (>= 29.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib (>= 9.0.0), puppet-module-voxpupuli-ssh-keygen
 Description: Puppet module for OpenStack Octavia
 Homepage: https://github.com/openstack/puppet-octavia
 Description-md5: fbd0c80ac2e71d9411cb322898349cef
 admin
 Priority: optional
-Filename: pool/main/p/puppet-module-octavia/puppet-module-octavia_28.0.0-2_all.deb
-Size: 48056
-MD5sum: 0e429dcaa9e54033f5c09ee9a09d6889
-SHA256: 0adabf78bf43890348f3acb9d67d2ab660b3a7dd964c4050b97b866671ce55bd
+Filename: pool/main/p/puppet-module-octavia/puppet-module-octavia_29.0.0-1_all.deb
+Size: 47716
+MD5sum: 18099ef7ab5e4109d50921b221117c66
+SHA256: 3b535d4c3e7cc63b17ebe3c29b16f5d776af5297736ef0280cf8595d17e8e4d6
 
 Package: puppet-module-openstack-extras
-Version: 27.0.0-1
-Installed-Size: 92
+Version: 29.0.0-2
+Installed-Size: 95
 Maintainer: Debian OpenStack <team+openstack@tracker.debian.org>
 Architecture: all
-Depends: puppet, puppet-module-puppetlabs-apt, puppet-module-puppetlabs-stdlib
+Depends: openvox-agent | puppet-agent, puppet-module-puppetlabs-apt, puppet-module-puppetlabs-stdlib
 Description: add useful utilities for composing and deploying OpenStack
 Homepage: https://github.com/openstack/puppet-openstack_extras
 Description-md5: 9f41da9dda9c7010ef132122ca605526
 admin
 Priority: optional
-Filename: pool/main/p/puppet-module-openstack-extras/puppet-module-openstack-extras_27.0.0-1_all.deb
-Size: 14228
-MD5sum: f4dd6edad853a125f177e3f3ad07cf91
-SHA256: c2568bc6a67af03980762f52cabe63c47f0d5d325f7befee2531001ae4c9cf97
+Filename: pool/main/p/puppet-module-openstack-extras/puppet-module-openstack-extras_29.0.0-2_all.deb
+Size: 14012
+MD5sum: b06d855bc40a0628ba514bd4e74f27a1
+SHA256: 92bc15292989fa5990211cd6acfdaf9ebbc4f2de98ba7047c7d9cd90d8c87417
 
 Package: puppet-module-openstacklib
-Version: 28.0.0-2
-Installed-Size: 307
+Version: 29.0.0-1
+Installed-Size: 303
 Maintainer: Debian OpenStack <team+openstack@tracker.debian.org>
 Architecture: all
 Depends: openvox-agent | puppet-agent, puppet-module-puppetlabs-apache (>= 5.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-mysql (>= 6.0.0), puppet-module-puppetlabs-postgresql (>= 6.4.0), puppet-module-puppetlabs-rabbitmq (>= 6.4.0), puppet-module-puppetlabs-stdlib (>= 9.0.0)
@@ -21287,42 +21306,42 @@ Homepage: https://github.com/openstack/puppet-openstacklib
 Description-md5: c5a57340e7d8868d6198ed66921de8a5
 admin
 Priority: optional
-Filename: pool/main/p/puppet-module-openstacklib/puppet-module-openstacklib_28.0.0-2_all.deb
-Size: 40788
-MD5sum: 9090cb0bc0f1aa3bf61cac2318ee5930
-SHA256: 4f91d5179e98b827e5d8da4affe0f726620554453cece943ce65e73a9a1899b9
+Filename: pool/main/p/puppet-module-openstacklib/puppet-module-openstacklib_29.0.0-1_all.deb
+Size: 40300
+MD5sum: 5cccdbe44f4498c0f6aedbc49dda8ea2
+SHA256: 12ec04a13b1bdddd018bd87c23d3d15feec7975e6e36f0afe60a5de0bcb6f7a8
 
 Package: puppet-module-oslo
-Version: 28.0.0-2
-Installed-Size: 273
+Version: 29.0.0-1
+Installed-Size: 271
 Maintainer: Debian OpenStack <team+openstack@tracker.debian.org>
 Architecture: all
-Depends: openvox-agent | puppet-agent, puppet-module-openstacklib (>= 28.0.0), puppet-module-puppetlabs-stdlib (>= 9.0.0)
+Depends: openvox-agent | puppet-agent, puppet-module-openstacklib (>= 29.0.0), puppet-module-puppetlabs-stdlib (>= 9.0.0)
 Description: Puppet module for OpenStack oslo lib using components
 Homepage: https://github.com/openstack/puppet-oslo
 Description-md5: 8bb458e37b2bfa1c6244105a6e2d51d0
 admin
 Priority: optional
-Filename: pool/main/p/puppet-module-oslo/puppet-module-oslo_28.0.0-2_all.deb
-Size: 30788
-MD5sum: 8defbe606a6fef89e0a3f40ed5fd816b
-SHA256: e7cc311c0a9efe3119295a1fa63edb789e85606207ea07894c6c05af4208c99f
+Filename: pool/main/p/puppet-module-oslo/puppet-module-oslo_29.0.0-1_all.deb
+Size: 30616
+MD5sum: ae11fa457f2982893fb45f1595d980af
+SHA256: 42fdc525511b41ddb048928e976400040b75715d86914dfacd5145e0427f1769
 
 Package: puppet-module-ovn
-Version: 28.0.0-5
+Version: 29.0.0-1
 Installed-Size: 91
 Maintainer: Debian OpenStack <team+openstack@tracker.debian.org>
 Architecture: all
-Depends: openvox-agent | puppet-agent, puppet-module-puppetlabs-stdlib (>= 9.0.0), puppet-module-vswitch (>= 24.0.0)
+Depends: openvox-agent | puppet-agent, puppet-module-puppetlabs-stdlib (>= 9.0.0), puppet-module-vswitch (>= 25.0.0)
 Description: Puppet module for OpenStack OVN
 Homepage: https://github.com/openstack/puppet-ovn
 Description-md5: 8f678dbb7012b93546a90f4aef7f1718
 admin
 Priority: optional
-Filename: pool/main/p/puppet-module-ovn/puppet-module-ovn_28.0.0-5_all.deb
-Size: 12668
-MD5sum: 3c5315173e6b0a16af68928aecd85f8c
-SHA256: 03710f92c63bb3ebb1da3fe761ca717b2d0f49b4771f429c8e5cc9c0ab9e9046
+Filename: pool/main/p/puppet-module-ovn/puppet-module-ovn_29.0.0-1_all.deb
+Size: 12708
+MD5sum: 395dcc54d4735e38551f4596085a4251
+SHA256: 0b3e8394a6c59add9cf9f93cd826922d4b1a41d81e45a48bec9c87593b260873
 
 Package: puppet-module-panko
 Version: 18.4.0-4
@@ -21357,20 +21376,20 @@ MD5sum: d9a180a23c1f19e5a6a21f7791c975cc
 SHA256: 6b8b140e979a327027acec55b2a05f4bf098fa7ab91cbf5173d0a4e5b56b964b
 
 Package: puppet-module-placement
-Version: 15.0.0-2
-Installed-Size: 177
+Version: 16.0.0-1
+Installed-Size: 173
 Maintainer: Debian OpenStack <team+openstack@tracker.debian.org>
 Architecture: all
-Depends: openvox-agent | puppet-agent, puppet-module-keystone (>= 28.0.0), puppet-module-openstacklib (>= 28.0.0), puppet-module-oslo (>= 28.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib (>= 9.0.0)
+Depends: openvox-agent | puppet-agent, puppet-module-keystone (>= 29.0.0), puppet-module-openstacklib (>= 29.0.0), puppet-module-oslo (>= 29.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib (>= 9.0.0)
 Description: Puppet module for OpenStack Placement
 Homepage: https://github.com/openstack/puppet-placement
 Description-md5: 219997f1e040b0f2af8ad95fac6c2b5b
 admin
 Priority: optional
-Filename: pool/main/p/puppet-module-placement/puppet-module-placement_15.0.0-2_all.deb
-Size: 23708
-MD5sum: 5c144fa1d804c6b1a68f6e03526c5f98
-SHA256: 25be66e785c110062f8293f5320d72a8f933b07a361f4ad9df27e65ff5591a9b
+Filename: pool/main/p/puppet-module-placement/puppet-module-placement_16.0.0-1_all.deb
+Size: 23420
+MD5sum: da4443de13a110714573fc4103095e2f
+SHA256: 6a7cd29f856e896267aaa6f27bf0497efc3d0f3ef79d3b3a5cf8c523a1b8f26b
 
 Package: puppet-module-puppet
 Version: 18.0.0-3
@@ -21930,36 +21949,36 @@ MD5sum: 52a9935348f436e30172518ebd4ff7de
 SHA256: a5bae932d8d2f6b6260026a6d2755612b8b4d3cfa27ed471c5a8a1f3d97d1b21
 
 Package: puppet-module-swift
-Version: 28.0.0-2
+Version: 29.0.0-1
 Installed-Size: 914
 Maintainer: Debian OpenStack <team+openstack@tracker.debian.org>
 Architecture: all
-Depends: openvox-agent | puppet-agent, puppet-module-keystone (>= 28.0.0), puppet-module-openstacklib (>= 28.0.0), puppet-module-oslo (>= 28.0.0), puppet-module-puppetlabs-concat, puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-rsync, puppet-module-puppetlabs-stdlib, puppet-module-puppetlabs-xinetd, puppet-module-saz-memcached
+Depends: openvox-agent | puppet-agent, puppet-module-keystone (>= 29.0.0), puppet-module-openstacklib (>= 29.0.0), puppet-module-oslo (>= 29.0.0), puppet-module-puppetlabs-concat, puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-rsync, puppet-module-puppetlabs-stdlib, puppet-module-puppetlabs-xinetd, puppet-module-saz-memcached
 Description: Puppet module for OpenStack Swift
 Homepage: https://github.com/openstack/puppet-swift
 Description-md5: c65ff7b9bb1ef0d234ee35ca7395bc5e
 admin
 Priority: optional
-Filename: pool/main/p/puppet-module-swift/puppet-module-swift_28.0.0-2_all.deb
-Size: 91944
-MD5sum: 4a2b8869b2998c3e41e5fc0e7ab8323e
-SHA256: 732168a9537502f0a331da79457dc6e5ec97c9c4154cc27bd2fe03cdf0a79295
+Filename: pool/main/p/puppet-module-swift/puppet-module-swift_29.0.0-1_all.deb
+Size: 91952
+MD5sum: d55dbc619a39e84214106f67eef2239c
+SHA256: abff2105a3b38a63e74bba11bac5778254ef490913fbb33a6d4835f071d830e3
 
 Package: puppet-module-tempest
-Version: 28.0.0-2
+Version: 29.0.0-1
 Installed-Size: 165
 Maintainer: Debian OpenStack <team+openstack@tracker.debian.org>
 Architecture: all
-Depends: openvox-agent | puppet-agent, puppet-module-openstacklib (>= 28.0.0), puppet-module-oslo (>= 28.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib (>= 9.0.0)
+Depends: puppet, puppet-module-openstacklib (>= 29.0.0), puppet-module-oslo (>= 29.0.0), puppet-module-puppetlabs-inifile, puppet-module-puppetlabs-stdlib (>= 9.0.0)
 Description: Puppet module for OpenStack Tempest
 Homepage: https://github.com/openstack/puppet-tempest
 Description-md5: 5cc392ea58b809260354dbfa61d82ae6
 admin
 Priority: optional
-Filename: pool/main/p/puppet-module-tempest/puppet-module-tempest_28.0.0-2_all.deb
-Size: 20968
-MD5sum: 926cc1536bdaf6c7f3390ca24d8585b2
-SHA256: c5650688067bf6b782ff18fabe5e67232a33d81c3a84a97a7e66004af858f58e
+Filename: pool/main/p/puppet-module-tempest/puppet-module-tempest_29.0.0-1_all.deb
+Size: 20932
+MD5sum: 32ba7e3d7a013368ac020ffec1e26270
+SHA256: d43dad3463905ce489306da17c99af2de2a33d036863c879a1cbdb160b8020dd
 
 Package: puppet-module-theforeman-dns
 Version: 5.4.0-8
@@ -22170,20 +22189,20 @@ MD5sum: 54b0da5fbe646fd629a6fbcecd3a65ee
 SHA256: 04e5b4fb31921b1ba98d39200bc02689a7edb86f5a22206b39dd28cba8edaec1
 
 Package: puppet-module-vswitch
-Version: 24.0.0-2
+Version: 25.0.0-1
 Installed-Size: 151
 Maintainer: Debian OpenStack <team+openstack@tracker.debian.org>
 Architecture: all
-Depends: openvox-agent | puppet-agent, puppet-module-camptocamp-kmod, puppet-module-openstacklib (>= 28.0.0), puppet-module-puppetlabs-stdlib (>= 9.0.0)
+Depends: openvox-agent | puppet-agent, puppet-module-camptocamp-kmod, puppet-module-openstacklib (>= 29.0.0), puppet-module-puppetlabs-stdlib (>= 9.0.0)
 Description: provides puppet things for vSwitches
 Homepage: https://github.com/openstack/puppet-vswitch
 Description-md5: 214666f724644a52d074fda2255851a1
 admin
 Priority: optional
-Filename: pool/main/p/puppet-module-vswitch/puppet-module-vswitch_24.0.0-2_all.deb
-Size: 21948
-MD5sum: 5b46d9795488f31db537228bf6c78cb0
-SHA256: 4616ac9f82022697e5fc27fe99ada7871068e259d51d82d09daacd259b016b63
+Filename: pool/main/p/puppet-module-vswitch/puppet-module-vswitch_25.0.0-1_all.deb
+Size: 21980
+MD5sum: 0e996497ca9e3eebf9cc4dfaa721b476
+SHA256: 6dd85ef766cdbb973daf38ed7997ed7066e41fbee3d94948909f01cb3c212584
 
 Package: put-dns
 Version: 0.0.2-7
@@ -23448,23 +23467,23 @@ MD5sum: 8729206b3a4523d58b706dde5548df9c
 SHA256: 58707d71391e40c6f98e6e393d36a470a4a5bb32dce2a375d62e7346b822eb9c
 
 Package: repro-threshold
-Source: rust-repro-threshold (0.1.2-1)
-Version: 0.1.2-1+b2
-Installed-Size: 7652
+Source: rust-repro-threshold
+Version: 0.1.2-2
+Installed-Size: 7638
 Maintainer: Debian Rust Maintainers <pkg-rust-maintainers@alioth-lists.debian.net>
 Architecture: amd64
 Depends: systemd | systemd-standalone-sysusers | systemd-sysusers, libc6 (>= 2.39), libgcc-s1 (>= 4.2), liblzma5 (>= 5.1.1alpha+20120614), ca-certificates
 Description: Threshold-based Reproducible Builds pluggable transport for apt
 Homepage: https://github.com/kpcyrd/repro-threshold
-Built-Using: rust-hyper-rustls (= 0.27.9+ds-1), rust-rustls (= 0.23.45+ds-1), rust-rustls-native-certs (= 0.8.4+ds-2), rust-rustls-pki-types (= 1.15.1+ds-1), rust-rustls-platform-verifier (= 0.6.2-1), rust-rustls-webpki (= 0.103.15+ds-1), rustc (= 1.96.1+dfsg1-2)
+Built-Using: rust-hyper-rustls (= 0.27.9+ds-1), rust-rustls (= 0.23.46+ds-1.1), rust-rustls-native-certs (= 0.8.5+ds-1), rust-rustls-pki-types (= 1.15.1+ds-1), rust-rustls-platform-verifier (= 0.6.2-1), rust-rustls-webpki (= 0.103.16+ds-1), rustc (= 1.98.1+dfsg1-1)
 Description-md5: b07b41e9cb4a112f09f8795a2428c111
-Static-Built-Using: rust-aho-corasick (= 1.1.4-2), rust-allocator-api2 (= 0.2.21-1), rust-anstream (= 0.6.21-1), rust-anstyle (= 1.0.14-2), rust-anstyle-parse (= 0.2.7-1), rust-anstyle-query (= 1.1.5-1), rust-anyhow (= 1.0.103-1), rust-astral-tokio-tar (= 0.6.4-1), rust-async-compression (= 0.4.27-1), rust-atomic-waker (= 1.1.2-1), rust-base64 (= 0.22.1-3), rust-bitflags (= 2.13.2-1), rust-block-buffer (= 0.12.0-1), rust-bytes (= 1.12.1-1), rust-castaway (= 0.2.4-1), rust-cfg-if (= 1.0.4-1), rust-chrono (= 0.4.45-1), rust-clap (= 4.6.7-1), rust-clap-builder (= 4.6.7-1), rust-clap-complete (= 4.6.11-1), rust-clap-lex (= 1.1.1-1), rust-colorchoice (= 1.0.5-1), rust-compact-str (= 0.10.0-2), rust-const-oid (= 0.10.2-1), rust-cpufeatures-0.2 (= 0.2.17-1), rust-critical-section (= 1.2.0-1), rust-crossterm (= 0.29.0-3), rust-crypto-common (= 0.2.2-1), rust-data-encoding (= 2.11.1-1), rust-deb822-fast (= 0.2.3-1), rust-deranged (= 0.5.8-1), rust-derive-more (= 2.1.1-1), rust-derp (= 0.0.14-1), rust-digest (= 0.11.3-4), rust-either (= 1.17.0-1), rust-env-filter (= 1.0.1-1), rust-env-logger (= 0.11.10-1), rust-equivalent (= 1.0.2-1), rust-errno (= 0.3.14-1), rust-foldhash (= 0.2.0-2), rust-form-urlencoded (= 1.2.2-1), rust-futures (= 0.3.34-1), rust-futures-channel (= 0.3.34-1), rust-futures-core (= 0.3.34-1), rust-futures-executor (= 0.3.34-1), rust-futures-io (= 0.3.34-1), rust-futures-sink (= 0.3.34-1), rust-futures-task (= 0.3.34-1), rust-futures-util (= 0.3.34-1), rust-getrandom (= 0.4.2-3), rust-glob (= 0.3.3-1), rust-hashbrown (= 0.16.1-2), rust-http (= 1.5.0-1), rust-http-body (= 1.0.1-1), rust-http-body-util (= 0.1.4-1), rust-httparse (= 1.10.1-1), rust-hybrid-array (= 0.4.13-1), rust-hyper (= 1.11.1-1), rust-hyper-rustls (= 0.27.9+ds-1), rust-hyper-util (= 0.1.19-1), rust-iana-time-zone (= 0.1.65-1), rust-idna (= 1.1.0-1), rust-idna-adapter (= 1.1.0-1), rust-idna-mapping (= 1.0.0-1), rust-in-toto (= 0.4.0-3), rust-ipnet (= 2.12.1-1), rust-iri-string (= 0.7.14-1), rust-is-terminal-polyfill (= 1.70.2-1), rust-itertools (= 0.14.0-2), rust-itoa (= 1.0.18-1), rust-jiff (= 0.2.37-1), rust-jiff-core (= 0.1.1-1), rust-kasuari (= 0.4.12-1), rust-libc (= 0.2.186-1), rust-liblzma (= 0.4.8-1), rust-liblzma-sys (= 0.4.9+ds-1), rust-line-clipping (= 0.3.8-1), rust-linux-raw-sys (= 0.12.1-1), rust-lock-api (= 0.4.14-1), rust-log (= 0.4.34-1), rust-lru (= 0.16.4-2), rust-memchr (= 2.8.3-1), rust-mio (= 1.2.0-1), rust-num-conv (= 0.2.2-1), rust-num-threads (= 0.1.7-1), rust-num-traits (= 0.2.19-2), rust-once-cell (= 1.21.4-1), rust-openssl-probe (= 0.2.1-3), rust-parking-lot (= 0.12.5-1), rust-parking-lot-core (= 0.9.12-1), rust-path-clean (= 1.0.1-1), rust-pem (= 3.0.4-1), rust-percent-encoding (= 2.3.2-2), rust-pin-project-lite (= 0.2.17-1), rust-portable-atomic (= 1.15.0-2), rust-powerfmt (= 0.2.0-1), rust-ratatui (= 0.30.2-1), rust-ratatui-core (= 0.1.2-2), rust-ratatui-crossterm (= 0.1.2-1), rust-ratatui-macros (= 0.7.2-1), rust-ratatui-widgets (= 0.3.2-1), rust-regex (= 1.13.1-1), rust-regex-automata (= 0.4.18-1), rust-regex-syntax (= 0.8.11+dfsg-1), rust-reqwest (= 0.13.4-1), rust-ring (= 0.17.14-5), rust-rustc-hash (= 2.1.2-2), rust-rustix (= 1.1.4+dfsg-1), rust-rustls (= 0.23.45+ds-1), rust-rustls-native-certs (= 0.8.4+ds-2), rust-rustls-pki-types (= 1.15.1+ds-1), rust-rustls-platform-verifier (= 0.6.2-1), rust-rustls-webpki (= 0.103.15+ds-1), rust-same-file (= 1.0.6-2), rust-scopeguard (= 1.2.0-1), rust-serde (= 1.0.229-1), rust-serde-core (= 1.0.229-1), rust-serde-json (= 1.0.151-1), rust-serde-spanned (= 1.1.1-1), rust-sha2 (= 0.11.0-1), rust-signal-hook (= 0.4.4-1), rust-signal-hook-mio (= 0.3.0-1), rust-signal-hook-registry (= 1.4.8-1), rust-slab (= 0.4.12-1), rust-smallvec (= 1.15.2-1), rust-socket2 (= 0.6.5-1), rust-socket2-0.5 (= 0.5.10-1), rust-static-assertions (= 1.1.0-1), rust-strsim (= 0.11.1-1), rust-strum (= 0.28.0-2), rust-subtle (= 2.6.1-1), rust-sync-wrapper (= 1.0.2-1), rust-thiserror (= 2.0.21-1), rust-time (= 0.3.55-1), rust-time-core (= 0.1.9-1), rust-tinyvec (= 1.12.0-2), rust-tinyvec-macros (= 0.1.1-1), rust-tokio (= 1.53.1-1), rust-tokio-ar (= 0.9.0-1), rust-tokio-rustls (= 0.26.4-1), rust-tokio-stream (= 0.1.19-1), rust-toml (= 1.1.6-1), rust-toml-datetime (= 1.1.1-2), rust-toml-parser (= 1.1.3-1), rust-toml-writer (= 1.1.2-1), rust-tower (= 0.5.3-1), rust-tower-http (= 0.6.8-2), rust-tower-layer (= 0.3.3-1), rust-tower-service (= 0.3.3-1), rust-tracing (= 0.1.44-1), rust-tracing-core (= 0.1.36-1), rust-try-lock (= 0.2.5-1), rust-typenum (= 1.20.1-1), rust-unicode-bidi (= 0.3.18-1), rust-unicode-joining-type (= 1.0.0-1), rust-unicode-normalization (= 0.1.25-1), rust-unicode-segmentation (= 1.13.3-1), rust-unicode-truncate (= 2.0.1-1), rust-unicode-width (= 0.2.2-1), rust-untrusted (= 0.9.0-2), rust-url (= 2.5.8-1), rust-utf8-iter (= 1.0.4-1), rust-utf8parse (= 0.2.2-1), rust-walkdir (= 2.5.0-2), rust-want (= 0.3.1+ds-1), rust-winnow (= 0.7.13-1), rust-xattr (= 1.6.1-1), rust-zeroize (= 1.9.0-2), rust-zmij (= 1.0.21-1), rustc (= 1.96.1+dfsg1-2)
+Static-Built-Using: rust-aho-corasick (= 1.1.5-1), rust-allocator-api2 (= 0.2.21-1), rust-anstream (= 0.6.21-1), rust-anstyle (= 1.0.14-2), rust-anstyle-parse (= 0.2.7-1), rust-anstyle-query (= 1.1.5-1), rust-anyhow (= 1.0.104-1), rust-astral-tokio-tar (= 0.7.1-1), rust-async-compression (= 0.4.27-1), rust-atomic-waker (= 1.1.2-1), rust-base64 (= 0.22.1-3), rust-bitflags (= 2.13.2-1), rust-block-buffer (= 0.12.1-1), rust-bytes (= 1.12.1-1), rust-castaway (= 0.2.4-1), rust-cfg-if (= 1.0.5-1), rust-chrono (= 0.4.45-1), rust-clap (= 4.6.7-1), rust-clap-builder (= 4.6.7-1), rust-clap-complete (= 4.6.11-1), rust-clap-lex (= 1.1.1-1), rust-colorchoice (= 1.0.5-1), rust-compact-str (= 0.10.0-2), rust-const-oid (= 0.10.2-1), rust-cpufeatures-0.2 (= 0.2.17-1), rust-critical-section (= 1.2.0-1), rust-crossterm (= 0.29.0-4), rust-crypto-common (= 0.2.2-1), rust-data-encoding (= 2.11.1-1), rust-deb822-fast (= 0.2.3-1), rust-deranged (= 0.5.9-1), rust-derive-more (= 2.1.1-1), rust-derp (= 0.0.14-1), rust-digest (= 0.11.3-4), rust-either (= 1.19.0-1), rust-env-filter (= 2.0.0-1), rust-env-logger (= 0.11.11-1), rust-equivalent (= 1.0.3-1), rust-errno (= 0.3.14-1), rust-foldhash (= 0.2.0-2), rust-form-urlencoded (= 1.2.2-1), rust-futures (= 0.3.34-1), rust-futures-channel (= 0.3.34-1), rust-futures-core (= 0.3.34-1), rust-futures-executor (= 0.3.34-1), rust-futures-io (= 0.3.34-1), rust-futures-sink (= 0.3.34-1), rust-futures-task (= 0.3.34-1), rust-futures-util (= 0.3.34-1), rust-getrandom (= 0.4.2-3), rust-glob (= 0.3.4-1), rust-hashbrown (= 0.16.1-2), rust-http (= 1.5.0-1), rust-http-body (= 1.0.1-1), rust-http-body-util (= 0.1.5-1), rust-httparse (= 1.10.1-1), rust-hybrid-array (= 0.4.15-1), rust-hyper (= 1.12.0-1), rust-hyper-rustls (= 0.27.9+ds-1), rust-hyper-util (= 0.1.19-1), rust-iana-time-zone (= 0.1.65-1), rust-idna (= 1.1.0-1), rust-idna-adapter (= 1.1.0-1), rust-idna-mapping (= 1.0.0-1), rust-in-toto (= 0.4.0-3), rust-ipnet (= 2.12.2-1), rust-iri-string (= 0.7.14-1), rust-is-terminal-polyfill (= 1.70.2-1), rust-itertools (= 0.14.0-2), rust-itoa (= 1.0.18-1), rust-jiff (= 0.2.43-1), rust-jiff-core (= 0.1.5-1), rust-kasuari (= 0.4.13-1), rust-libc (= 0.2.186-1), rust-liblzma (= 0.4.9-1), rust-liblzma-sys (= 0.4.9+ds-1), rust-line-clipping (= 0.3.8-1), rust-linux-raw-sys (= 0.12.1-1), rust-lock-api (= 0.4.14-1), rust-log (= 0.4.35-1), rust-lru (= 0.16.4-2), rust-memchr (= 2.8.3-1), rust-mio (= 1.2.0-1), rust-num-conv (= 0.2.2-1), rust-num-threads (= 0.1.7-1), rust-num-traits (= 0.2.19-2), rust-once-cell (= 1.21.4-1), rust-openssl-probe (= 0.2.2-1), rust-parking-lot (= 0.12.5-1), rust-parking-lot-core (= 0.9.12-1), rust-path-clean (= 1.0.1-1), rust-pem (= 3.0.4-1), rust-percent-encoding (= 2.3.2-2), rust-pin-project-lite (= 0.2.17-1), rust-portable-atomic (= 1.15.0-2), rust-powerfmt (= 0.2.0-1), rust-ratatui (= 0.30.2-1), rust-ratatui-core (= 0.1.2-2), rust-ratatui-crossterm (= 0.1.2-1), rust-ratatui-macros (= 0.7.2-1), rust-ratatui-widgets (= 0.3.2-1), rust-regex (= 1.13.1-1), rust-regex-automata (= 0.4.18-1), rust-regex-syntax (= 0.8.11+dfsg-1), rust-reqwest (= 0.13.5-1), rust-ring (= 0.17.14-5), rust-rustc-hash (= 2.1.3-1), rust-rustix (= 1.1.6+ds-1), rust-rustls (= 0.23.46+ds-1.1), rust-rustls-native-certs (= 0.8.5+ds-1), rust-rustls-pki-types (= 1.15.1+ds-1), rust-rustls-platform-verifier (= 0.6.2-1), rust-rustls-webpki (= 0.103.16+ds-1), rust-same-file (= 1.0.6-2), rust-scopeguard (= 1.2.0-1), rust-serde (= 1.0.229-1), rust-serde-core (= 1.0.229-1), rust-serde-json (= 1.0.154-1), rust-serde-spanned (= 1.1.3-1), rust-sha2 (= 0.11.1-1), rust-signal-hook (= 0.4.6-1), rust-signal-hook-mio (= 0.3.0-1), rust-signal-hook-registry (= 1.4.8-2), rust-slab (= 0.4.12-1), rust-smallvec (= 1.16.2-1), rust-socket2 (= 0.6.5-1), rust-socket2-0.5 (= 0.5.10-1), rust-static-assertions (= 1.1.0-1), rust-strsim (= 0.11.1-1), rust-strum (= 0.28.0-2), rust-subtle (= 2.6.1-1), rust-sync-wrapper (= 1.0.2-1), rust-thiserror (= 2.0.21-1), rust-time (= 0.3.55-1), rust-time-core (= 0.1.9-1), rust-tinyvec (= 1.13.3-1), rust-tokio (= 1.54.1-1), rust-tokio-ar (= 0.9.0-1), rust-tokio-rustls (= 0.26.6-1), rust-tokio-stream (= 0.1.19-1), rust-toml (= 1.2.1-1), rust-toml-datetime (= 1.1.1-2), rust-toml-parser (= 1.1.5-1), rust-toml-writer (= 1.1.2-1), rust-tower (= 0.5.3-1), rust-tower-http (= 0.6.8-2), rust-tower-layer (= 0.3.3-1), rust-tower-service (= 0.3.3-1), rust-tracing (= 0.1.44-1), rust-tracing-core (= 0.1.36-2), rust-try-lock (= 0.2.5-1), rust-typenum (= 1.20.1-1), rust-unicode-bidi (= 0.3.18-1), rust-unicode-joining-type (= 1.0.0-1), rust-unicode-normalization (= 0.1.26-1), rust-unicode-segmentation (= 1.13.3-1), rust-unicode-truncate (= 2.0.1-1), rust-unicode-width (= 0.2.2-1), rust-untrusted (= 0.9.0-2), rust-url (= 2.5.8-1), rust-utf8-iter (= 1.0.4-1), rust-utf8parse (= 0.2.2-1), rust-walkdir (= 2.5.0-2), rust-want (= 0.3.2+ds-1), rust-winnow (= 1.0.5-1), rust-xattr (= 1.7.0-1), rust-zerocopy (= 0.8.26-4), rust-zeroize (= 1.9.1-1), rust-zmij (= 1.0.23-1), rustc (= 1.98.1+dfsg1-1)
 admin
 Priority: optional
-Filename: pool/main/r/rust-repro-threshold/repro-threshold_0.1.2-1+b2_amd64.deb
-Size: 2440280
-MD5sum: da900866dac7f63d37984ec0aa46d65a
-SHA256: 58bc8a1c79f144bc84aaf8da714d283bfef58fa110530b0486927d324cc782ce
+Filename: pool/main/r/rust-repro-threshold/repro-threshold_0.1.2-2_amd64.deb
+Size: 2439892
+MD5sum: 1f4e27589d614b4f2317acfea5cb1edc
+SHA256: e6d76127ac48843b2ddd8cdb332cd582ef726a7ea5bdd4e308f454e7e4811adf
 
 Package: snphost
 Source: rust-snphost
@@ -23646,6 +23665,151 @@ Filename: pool/main/s/sasa/sasa_0.4-2_amd64.deb
 Size: 10756
 MD5sum: d6ae56235bcfe21b2d8220f8643e816d
 SHA256: 5056d589a70e0ba5f5db00310ab9da9135114da8aedf2e0f3b4f2320265b3c49
+
+Package: saunafs-adm
+Source: saunafs (5.8.0-1.1)
+Version: 5.8.0-1.1+b1
+Installed-Size: 1014
+Maintainer: Debian HPC Team <debian-hpc@lists.debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.0), libspdlog1.17-fmt12, libssl3t64 (>= 3.0.0), libstdc++6 (>= 13.1), libyaml-cpp0.9 (>= 0.9.0)
+Description: SaunaFS - administration tools
+Homepage: https://saunafs.com/
+Built-Using: googletest (= 1.18.0-1)
+Description-md5: 7336fb28328687a8f1c99b60b82af225
+admin
+Priority: optional
+Filename: pool/main/s/saunafs/saunafs-adm_5.8.0-1.1+b1_amd64.deb
+Size: 338136
+MD5sum: 1370c309e6e7e0276b9ff6339e396018
+SHA256: 6909f3d30fb0a4e59ce8842d31a43fa2ed55e0bb180f085830d60a247eff3b97
+
+Package: saunafs-cgiserv
+Source: saunafs (5.8.0-1.1)
+Version: 5.8.0-1.1+b1
+Installed-Size: 361
+Maintainer: Debian HPC Team <debian-hpc@lists.debian.org>
+Architecture: amd64
+Depends: saunafs-common (>= 5.8.0-1.1), python3-legacy-cgi, python3
+Description: simple CGI-capable HTTP server to run SaunaFS CGI monitor
+Homepage: https://saunafs.com/
+Built-Using: googletest (= 1.18.0-1)
+Description-md5: 93c638f0d15e6d8800dc4383825fc127
+admin
+Priority: optional
+Filename: pool/main/s/saunafs/saunafs-cgiserv_5.8.0-1.1+b1_amd64.deb
+Size: 133240
+MD5sum: 332540a8cff21a3e32afb77b10f516c4
+SHA256: 095602f47b4a0655274b7097f22fc74c1811f836fd7d9e9fdf6676fd2eefd9c6
+
+Package: saunafs-chunkserver
+Source: saunafs (5.8.0-1.1)
+Version: 5.8.0-1.1+b1
+Installed-Size: 2608
+Maintainer: Debian HPC Team <debian-hpc@lists.debian.org>
+Architecture: amd64
+Depends: libboost-filesystem1.92.0 (>= 1.92.0), libc6 (>= 2.38), libcrcutil0t64, libgcc-s1 (>= 3.4), libisal2 (>= 2.15.0), libpam0g (>= 0.99.7.1), libspdlog1.17-fmt12, libssl3t64 (>= 3.0.0), libstdc++6 (>= 16), libsystemd0, libyaml-cpp0.9 (>= 0.9.0), zlib1g (>= 1:1.1.4), saunafs-common (>= 5.8.0-1.1)
+Description: SaunaFS - data server
+Homepage: https://saunafs.com/
+Built-Using: googletest (= 1.18.0-1)
+Description-md5: 9930300c43b167ada98547c839bfdd2c
+admin
+Priority: optional
+Filename: pool/main/s/saunafs/saunafs-chunkserver_5.8.0-1.1+b1_amd64.deb
+Size: 669832
+MD5sum: 4d60cad13495387fac87f7bf66f05d40
+SHA256: 45f576fac4dfa9d03664ad933a4bed652368f4f5739d209a5babee3e33376ab8
+
+Package: saunafs-client
+Source: saunafs (5.8.0-1.1)
+Version: 5.8.0-1.1+b1
+Installed-Size: 3306
+Maintainer: Debian HPC Team <debian-hpc@lists.debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.38), libcrcutil0t64, libfuse3-4 (>= 3.17.2), libgcc-s1 (>= 3.4), libisal2 (>= 2.15.0), libspdlog1.17-fmt12, libssl3t64 (>= 3.0.0), libstdc++6 (>= 16), libyaml-cpp0.9 (>= 0.9.0)
+Recommends: fuse
+Description: SaunaFS - client tools and mount utility
+Homepage: https://saunafs.com/
+Built-Using: googletest (= 1.18.0-1)
+Description-md5: e63137fe705f483458774f098b9fdede
+admin
+Priority: optional
+Filename: pool/main/s/saunafs/saunafs-client_5.8.0-1.1+b1_amd64.deb
+Size: 948424
+MD5sum: 70d52cda9624f5d110c566e1166d4a7d
+SHA256: a5692bebd53c54b73d09bebb2f4a348a8a78c71af4d5ef0767ea1c45f9a7fcb7
+
+Package: saunafs-common
+Source: saunafs
+Version: 5.8.0-1.1
+Installed-Size: 57
+Maintainer: Debian HPC Team <debian-hpc@lists.debian.org>
+Architecture: all
+Depends: adduser
+Description: SaunaFS - common files
+Multi-Arch: foreign
+Homepage: https://saunafs.com/
+Description-md5: ea07573704e5111d0f5a67ba9319b57d
+admin
+Priority: optional
+Filename: pool/main/s/saunafs/saunafs-common_5.8.0-1.1_all.deb
+Size: 29192
+MD5sum: 89dc533b765ffbb02b144f4ab9c91973
+SHA256: 821bb0677c77f3bdd5ea1bffac01341dd1181418009f3bfe49fe75e22e4c0a8f
+
+Package: saunafs-master
+Source: saunafs (5.8.0-1.1)
+Version: 5.8.0-1.1+b1
+Installed-Size: 5694
+Maintainer: Debian HPC Team <debian-hpc@lists.debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.38), libcrcutil0t64, libdb5.3t64, libgcc-s1 (>= 3.0), libjudydebian1 (>= 1.0.5), libpam0g (>= 0.99.7.1), libprometheus-cpp-core1.0 (>= 1.0.2), libprometheus-cpp-pull1.0 (>= 1.0.2), libspdlog1.17-fmt12, libssl3t64 (>= 3.0.0), libstdc++6 (>= 16), libsystemd0, libyaml-cpp0.9 (>= 0.9.0), zlib1g (>= 1:1.1.4), saunafs-common (>= 5.8.0-1.1)
+Description: SaunaFS - master server
+Homepage: https://saunafs.com/
+Built-Using: googletest (= 1.18.0-1)
+Description-md5: 007043d50587e4efcf7ed1838e4965e5
+admin
+Priority: optional
+Filename: pool/main/s/saunafs/saunafs-master_5.8.0-1.1+b1_amd64.deb
+Size: 1300412
+MD5sum: 3fff3bf69531f2036da2c41975bd5370
+SHA256: f10ea4d33bccb4c6c274c3d10c1a6856e064737babdab6d4d257d0574d6403fe
+
+Package: saunafs-metalogger
+Source: saunafs (5.8.0-1.1)
+Version: 5.8.0-1.1+b1
+Installed-Size: 700
+Maintainer: Debian HPC Team <debian-hpc@lists.debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.38), libcrcutil0t64, libgcc-s1 (>= 3.0), libpam0g (>= 0.99.7.1), libspdlog1.17-fmt12, libssl3t64 (>= 3.0.0), libstdc++6 (>= 13.1), libsystemd0, libyaml-cpp0.9 (>= 0.9.0), saunafs-common (>= 5.8.0-1.1)
+Description: SaunaFS - metalogger server
+Homepage: https://saunafs.com/
+Built-Using: googletest (= 1.18.0-1)
+Description-md5: 20f5d9b475682cb39a14c19fd90d11bb
+admin
+Priority: optional
+Filename: pool/main/s/saunafs/saunafs-metalogger_5.8.0-1.1+b1_amd64.deb
+Size: 221096
+MD5sum: 6c12c499afd7d8a584c29b69fb9ec947
+SHA256: ddda4543b1edd28d1e33e5a5cd36202e3e0627c6c3958e95b585879e14a8cb6e
+
+Package: saunafs-uraft
+Source: saunafs (5.8.0-1.1)
+Version: 5.8.0-1.1+b1
+Installed-Size: 653
+Maintainer: Debian HPC Team <debian-hpc@lists.debian.org>
+Architecture: amd64
+Depends: libboost-program-options1.92.0 (>= 1.92.0), libc6 (>= 2.38), libgcc-s1 (>= 3.0), libstdc++6 (>= 16), saunafs-common (>= 5.8.0-1.1), saunafs-adm (>= 5.8.0-1.1), saunafs-master (>= 5.8.0-1.1)
+Description: Raft-like algorithm tool for SaunaFS
+Homepage: https://saunafs.com/
+Built-Using: googletest (= 1.18.0-1)
+Description-md5: 6ae993772eb8b130ff11d33819d9ee52
+admin
+Priority: optional
+Filename: pool/main/s/saunafs/saunafs-uraft_5.8.0-1.1+b1_amd64.deb
+Size: 207728
+MD5sum: 5475c82d557521a8322ffdfeace142f3
+SHA256: c5e928793281353a16e1ff0b6d487d144aa6fa6227da0b74e8ad121b5c545adb
 
 Package: sbd
 Version: 1.5.2-6
