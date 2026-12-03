@@ -46429,6 +46429,15 @@ Description-en: text-based template engine and Python code generator (Python 3)
  .
  This package contains the Python 3 module.
 
+Package: chemcanvas
+Description-md5: 2b8453a40152ce5d3d26f9efcbed5527
+Description-en: 2D chemical structure drawing tool
+ ChemCanvas draws molecules, reactions, and mechanisms. It includes
+ templates, modern bond and arrow types, color, and aromaticity
+ detection. It reads and writes SMILES, MDL Molfile, Marvin MRV, and
+ ChemDraw CDXML, exports PNG, SVG, and PDF, and can fetch structures
+ from PubChem.
+
 Package: chemeq
 Description-md5: 6bfb1cf1fa225245d561cb2a73745b32
 Description-en: Parser for chemical formula and equilibria
@@ -83660,44 +83669,6 @@ Description-en: x86 emulator with DOS - debugger
  the host.
  .
  This package contains the DOSBox debugger.
-
-Package: dosbox-x
-Description-md5: 7acebf815c1856c2d3150b4041caf4fe
-Description-en: DOS emulator with complete, accurate hardware emulation
- DOSBox-X is a comprehensive DOS emulator, supporting DOS applications
- including Windows 3.x and Windows 9x, and striving to provide accurate
- hardware emulation. It is based on the original DOSBox and includes
- features from a number of forks including SVN Daum, ECE, DOSBox
- Staging, DOSVAX, and vDosPlus.
- .
- Its features include:
-  - a built-in drop-down menu
-  - a graphical configuration tool
-  - support for save-states
-  - NEC PC-98, AX, and J-3100 emulations
-  - DOS/V support for Chinese, Japanese, and Korean language support
-  - support for CONFIG.SYS commands
-  - printing support
-  - long filename support
-  - DOS SHARE emulation
-  - wheel mouse support (including the CuteMouse wheel mouse API)
-  - 3Dfx Voodoo chip emulation
-  - NE2000 emulation
-  - MT-32 emulation
- .
- DOSBox-X isn't a direct upgrade from DOSBox, but DOSBox users should
- be able to use DOSBox-X without difficulty.
-
-Package: dosbox-x-data
-Description-md5: c234e23b235ea6939902a456194405fd
-Description-en: DOS emulator with accurate hardware emulation - data
- DOSBox-X is a comprehensive DOS emulator, supporting DOS applications
- including Windows 3.x and Windows 9x, and striving to provide accurate
- hardware emulation. It is based on the original DOSBox and includes
- features from a number of forks including SVN Daum, ECE, DOSBox
- Staging, DOSVAX, and vDosPlus.
- .
- This package contains the DOSBox-X shared data.
 
 Package: doschk
 Description-md5: a0bc6c87988c2b63e4637f36be8038e7
@@ -189185,6 +189156,35 @@ Description-en: Go module for interacting with gh and the GitHub API from the co
  configured, you can provide custom authentication details to the go-gh
  API helpers.
 
+Package: golang-github-cli-oauth-dev
+Description-md5: 0050910e61935f22aebdbf0973972960
+Description-en: perform OAuth Device flow and Web application flow (Go library)
+ github.com/cli/oauth is a library for Go client applications that need to
+ perform OAuth authorization against a server, typically GitHub.com.
+ .
+ Traditionally, OAuth for web applications involves redirecting to
+ a URI after the user authorizes an app.  While web apps (and some native
+ client apps) can receive a browser redirect, client apps such as CLI
+ applications do not have such an option.
+ .
+ To accommodate client apps, this library implements the OAuth Device
+ Authorization Grant (https://oauth.net/2/device-flow/) which GitHub.com
+ now supports.  With Device flow, the user is presented with a one-time code
+ that they will have to enter in a web browser while authorizing the app on
+ the server.  Device flow is suitable for cases where the web browser may be
+ running on a separate device than the client app itself; for example
+ a CLI application could run within a headless, containerized instance,
+ but the user may complete authorization using a browser on their phone.
+ .
+ To transparently enable OAuth authorization on any GitHub host
+ (e.g. GHES instances without OAuth "Device flow" support), this library
+ also bundles an implementation of OAuth web application flow in which
+ the client app starts a local server at http://127.0.0.1:<port>/
+ that acts as a receiver for the browser redirect.  First, Device flow
+ is attempted, and the localhost server is used as fallback.  With
+ the localhost server, the user's web browser must be running on the
+ same machine as the client application itself.
+
 Package: golang-github-cli-safeexec-dev
 Description-md5: c843f909ece89cbb9348e9b307e6faa1
 Description-en: safer version of exec.LookPath on Windows
@@ -286365,12 +286365,30 @@ Description-en: Documentation for JavaWriter
  .
  This package contains the API documentation of libjavawriter-java.
 
-Package: libjawn-java
-Description-md5: d1740a770b35c0060cdb75b73a8974c8
-Description-en: Scala json parser
- Jawn was designed to parse JSON into an AST as quickly as possible.
- Jawn consists of three parts: a fast, generic JSON parser, a small, somewhat
- anemic AST, support packages which parse to third-party ASTs
+Package: libjawn-ast-scala3-java
+Description-md5: 670410a7652ee52909b36079c598ae72
+Description-en: small JSON AST of the Jawn parser for Scala 3
+ Jawn is a fast, generic JSON parser for Scala.
+ .
+ This package provides org.typelevel:jawn-ast_3, a simple JSON AST with a
+ parser and renderer built on jawn-parser.
+
+Package: libjawn-parser-scala3-java
+Description-md5: 6084790bbfa61113ffba1977a57d4e59
+Description-en: fast JSON parser for Scala 3
+ Jawn is a fast, generic JSON parser for Scala. It parses JSON from strings,
+ byte arrays, byte buffers, channels and files into any AST, through a small
+ Facade interface, and also supports asynchronous parsing.
+ .
+ This package provides org.typelevel:jawn-parser_3.
+
+Package: libjawn-util-scala3-java
+Description-md5: 9f98de44a410c764d8d180e3b2c649af
+Description-en: utilities of the Jawn JSON parser for Scala 3
+ Jawn is a fast, generic JSON parser for Scala.
+ .
+ This package provides org.typelevel:jawn-util_3, helpers for parsing
+ numbers and handling character slices.
 
 Package: libjax-maven-plugin
 Description-md5: dde53b7d3cefe7a6e686fc3465777e23
@@ -296592,6 +296610,14 @@ Description-en: Tools to generate documentation in various formats from DocBook
  formats from DocBook files.
  .
  This package is part of KDE Frameworks 5.
+
+Package: kdominate
+Description-md5: d2d1c7765ae90417d9641569d4383530
+Description-en: Tactical game for one or two players
+ Players move and convert tiles with the goal of controlling the majority of
+ the board.
+ .
+ It is played with mouse or touchscreen.
 
 Package: kanadic
 Description-md5: dc70264db527cc8a4fed7ef807cf1ce2
@@ -368900,6 +368926,27 @@ Description-en: Library to access the MusicBrainz.org database
  .
  This package contains the shared library.
 
+Package: libmustache-dev
+Description-md5: bbac263621f68e2dd32f23f8566e4a15
+Description-en: Mustache template engine for C++ (development files)
+ libmustache is a C++ implementation of the Mustache logic-less template
+ language. It tokenizes and compiles templates, renders them against data
+ that can be read from JSON or YAML, and supports partials and lambdas.
+ .
+ This package provides the headers, the static library and the pkg-config
+ and CMake files needed to build against libmustache.
+
+Package: libmustache6
+Description-md5: e420266c347437e80180253cf0695875
+Description-en: Mustache template engine for C++
+ libmustache is a C++ implementation of the Mustache logic-less template
+ language. It tokenizes and compiles templates, renders them against data
+ that can be read from JSON or YAML, and supports partials and lambdas.
+ .
+ It is the library behind the mustache extension for PHP.
+ .
+ This package provides the shared library.
+
 Package: libmwaw-0.3-3
 Description-md5: 1e64db7eb95a692651556640a5314376
 Description-en: import library for some old Mac text documents
@@ -370683,8 +370730,8 @@ Description-en: library for servers of OpenID identities
  http://openid.net/
 
 Package: libnet-opensrs-perl
-Description-md5: b217c951fc893be30b05a5f0c3152370
-Description-en: Perl interface for domain registration via the Tucows OpenSRS HTTPS XML API.
+Description-md5: 13b8ed7da42f128168ad7d7f45565139
+Description-en: Perl interface for domain registration via the Tucows OpenSRS HTTPS XML API
  The client library distributed by OpenSRS can be difficult to integrate into
  a custom environment, and their web interface becomes quickly tedious with
  heavy usage. This is a clean and relatively quick library to perform the
@@ -469117,6 +469164,16 @@ Description-en: Modular Lodash builds without the hassle
  .
  Node.js is an event-based server-side JavaScript engine.
 
+Package: node-babel-plugin-template-html-minifier
+Description-md5: 1d7f6a4588cb4f4f0c6902782cf6f644
+Description-en: Babel plugin to minify HTML in tagged template literals
+ This plugin identifies template tags through configured JavaScript imports
+ and require calls. It minifies the static parts of matching templates while
+ preserving their interpolated expressions.
+ .
+ Options control whitespace and comment removal and allow CSS in HTML or
+ in separate tagged templates to be minified.
+
 Package: node-babel-plugin-transform-vue-jsx
 Description-md5: c6cf08258a1584f6eeebf2b5b2b361bf
 Description-en: Babel plugin for Vue 2.0 JSX
@@ -490656,7 +490713,7 @@ Description-en: Development files for the Network Security Service libraries
  Network Security Service Libraries.
 
 Package: libnss3-tools
-Description-md5: 33cc2c7795e9ef6579f85eabb1dbee18
+Description-md5: cad98286887bc56e8fa0c59d759f5c08
 Description-en: Network Security Service tools
  This is a set of tools on top of the Network Security Service libraries.
  This package includes:
@@ -490665,8 +490722,6 @@ Description-en: Network Security Service tools
   * pk12util: imports/exports keys and certificates between the cert/key
     databases and files in PKCS12 format.
   * shlibsign: creates .chk files for use in FIPS mode.
-  * signtool: creates digitally-signed jar archives containing files and/or
-    code.
   * ssltap: proxy requests for an SSL server and display the contents of
     the messages exchanged between the client and server.
 
@@ -592430,6 +592485,17 @@ Description-en: style-preserving TOML library for Python
  You can also create new TOML documents from scratch using the provided
  helpers.
 
+Package: python3-tonewinner-rs232
+Description-md5: 617d436c3a92b3e0d2b72c942701cd00
+Description-en: asynchronous control library for Tonewinner AV processors
+ This library communicates with the Tonewinner AT-500 over RS-232. It can
+ turn the processor on or off, adjust volume and mute, and select the input
+ and sound mode. It can read the processor's current settings and notify
+ subscribers when they change.
+ .
+ The library can read the processor's identity, temporarily waking it from
+ standby if needed. The tonewinner-rs232 command displays the current state.
+
 Package: python3-toonapi
 Description-md5: 03e796eb0e9e65e581b5f43a88adaa42
 Description-en: Asynchronous Python client for the Quby ToonAPI
@@ -596326,17 +596392,17 @@ Description-en: IDE for Python using Tkinter (default version)
  Python 3 version's IDLE (currently v3.14).
 
 Package: libpython3-all-dbg
-Description-md5: 8bc2742a678384d5ccdd2934017b770a
+Description-md5: 40904fa80d2aa02b28782b5e3a44f181
 Description-en: package depending on all supported Python 3 debugging packages
- The package currently depends on libpython3.14-dbg.
+ The package currently depends on libpython3.14-dbg and libpython3.15-dbg.
  .
  This package is a dependency package used as a build dependency for other
  packages to avoid hardcoded dependencies on specific Python 3 debug packages.
 
 Package: libpython3-all-dev
-Description-md5: d5009b34a2a5ac362a1c20b00eaca893
+Description-md5: 600603c29dfdcced79b26d895144f791
 Description-en: package depending on all supported Python 3 development packages
- The package currently depends on libpython3.14-dev.
+ The package currently depends on libpython3.14-dev and libpython3.15-dev.
  .
  This package is a dependency package used as a build dependency for other
  packages to avoid hardcoded dependencies on specific Python 3 development
@@ -596378,34 +596444,34 @@ Description-en: interactive high-level object-oriented language (default python3
  Python 3 version (currently v3.14).
 
 Package: python3-all
-Description-md5: fa6dac54c5361f8d48d9a10193976dc8
+Description-md5: 502ae476de948390fd0d9678ca60e7d7
 Description-en: package depending on all supported Python 3 runtime versions
- The package currently depends on python3.14.
+ The package currently depends on python3.14 and python3.15.
  .
  This package is a dependency package used as a build dependency for other
  packages to avoid hardcoded dependencies on specific Python 3 runtimes.
 
 Package: python3-all-dbg
-Description-md5: 4a2ba42663f05362300696884293db96
+Description-md5: 0c7a53656a433846bd0cea09fcce1684
 Description-en: package depending on all supported Python 3 debugging packages
- The package currently depends on python3.14-dbg.
+ The package currently depends on python3.14-dbg and python3.15-dbg.
  .
  This package is a dependency package used as a build dependency for other
  packages to avoid hardcoded dependencies on specific Python 3 debug packages.
 
 Package: python3-all-dev
-Description-md5: 65e657feb4c269f5175ec204a34d2d3d
+Description-md5: 77a65728258c03a2ce51c258fb557942
 Description-en: package depending on all supported Python 3 development packages
- The package currently depends on python3.14-dev.
+ The package currently depends on python3.14-dev and python 3.15-dev.
  .
  This package is a dependency package used as a build dependency for other
  packages to avoid hardcoded dependencies on specific Python 3 development
  packages.
 
 Package: python3-all-venv
-Description-md5: 3f8a6821502dd28ee0c42853733d250d
+Description-md5: 69d034f3e68ab5687fbd943e5d022626
 Description-en: package depending on all supported Python 3 venv modules
- The package currently depends on python3.14-venv.
+ The package currently depends on python3.14-venv and python3.15-venv.
  .
  This package is a dependency package used as a build dependency for other
  packages to avoid hardcoded dependencies on specific Python 3 venv packages.
@@ -596474,13 +596540,13 @@ Description-en: Default Python Interpreter with complete class library
  build dependencies, dependencies and recommendations.
 
 Package: python3-gdbm
-Description-md5: caa8046753f73d694df5003d9d830860
+Description-md5: 9cdc4a5ed8ab861aa7e157f8bedc58e0
 Description-en: package depending on all supported Python 3 gdbm modules
  GNU dbm database module for Python 3.x. Install this if you want to
  create or read GNU dbm database files with Python. Debian breaks out the gdbm
  module from the Python standard library to reduce the dependency footprint.
  .
- The package currently depends on python3.14-gdbm.
+ The package currently depends on python3.14-gdbm and python3.15-gdbm.
  .
  Note that this package will not force the installation of all supported Python
  interpreters, it only makes sure that the modules are available.
@@ -596501,13 +596567,13 @@ Description-en: Python interpreter linked without PIE (default python3 version)
  the interpreter built with PIE available as python3-pie.
 
 Package: python3-tk
-Description-md5: 73808c2bb29b8aac52f78d305ac51428
+Description-md5: ee87198b61d14754bfda231e9ccace58
 Description-en: Tkinter - Writing Tk applications with Python 3.x
  A module for writing portable GUI applications with Python 3.x using Tk.
  Also known as Tkinter. Debian breaks out the Tkinter module from the Python
  standard library to reduce the dependency footprint.
  .
- The package currently depends on python3.14-tk.
+ The package currently depends on python3.14-tk and python3.15-tk.
  .
  Note that this package will not force the installation of all supported Python
  interpreters, it only makes sure that the modules are available.
@@ -614806,6 +614872,15 @@ Description-en: Utilities for Scheduling Functions to Execute Later with Event L
  after the R execution stack has emptied. The functions are scheduled in
  an event loop.
 
+Package: r-cran-latte
+Description-md5: 64cf8f13f0b865d300aefd83d29fb3f5
+Description-en: R interface to 'LattE' and '4ti2'
+ Back-end connections to 'LattE' (<https://www.math.ucdavis.edu/~latte>)
+ for counting lattice points and integration inside convex polytopes and
+ '4ti2' (<http://www.4ti2.de/>) for algebraic, geometric, and combinatorial
+ problems on linear spaces and front-end tools facilitating their use in the
+ 'R' ecosystem.
+
 Package: r-cran-lava
 Description-md5: 2949744f0c271961a039cbd8e87aaf23
 Description-en: Latent Variable Models
@@ -615126,6 +615201,17 @@ Description-en: Bindings to Selected 'liblwgeom' Functions for Simple Features
  Access to selected functions found in 'liblwgeom'
  <https://github.com/postgis/postgis/tree/master/liblwgeom>, the light-weight
  geometry library used by 'PostGIS' <http://postgis.net/>.
+
+Package: r-cran-m2r
+Description-md5: e40c1071b1b5fb32cc1567183fe240b8
+Description-en: Macaulay2 interface for R
+ m2r was created at the American Mathematical Society's 2016 Mathematics
+ Research Community gathering on algebraic statistics. It connects R to a
+ persistent local or remote Macaulay2 session and leverages mpoly's existing
+ infrastructure to provide wrappers for commonly used algebraic algorithms in
+ a way that naturally fits into the R ecosystem, alleviating the need to
+ learn Macaulay2.  m2r provides a flexible framework for computations in the
+ algebraic statistics community and beyond.
 
 Package: r-cran-magic
 Description-md5: da424f392f89ca5c5b1eb49dc87e1304
@@ -620175,6 +620261,14 @@ Description-en: GNU R unit root tests for seasonal time series
  parallel implementation of the bootstrap method requires a CUDA capable
  GPU with compute capability >= 3.0, otherwise a debugging version fully
  coded in R is used.
+
+Package: r-cran-usethis
+Description-md5: 83ed1e1283017c5858d9629365030ea7
+Description-en: Automate Package and Project Setup
+ Automate package and project setup tasks that are otherwise
+ performed manually. This includes setting up unit testing, test
+ coverage, continuous integration, Git, 'GitHub', licenses, 'Rcpp', 'RStudio'
+ projects, and more.
 
 Package: r-cran-utf8
 Description-md5: a31be33b202e397b768e72b0b1b77165
@@ -645811,6 +645905,13 @@ Description-en: Generate pure ruby code easily from ParseTree's Sexps
  ParseTree's Sexps. This makes making dynamic language processors much
  easier in Ruby than ever before.
 
+Package: ruby-rubydex
+Description-md5: e39e4be70bc1ea9480d7d333b30121d8
+Description-en: static analysis library for Ruby
+ Rubydex indexes Ruby code and answers queries about declarations,
+ references, and types. Editors and linters use it as a library, and the
+ rdx command queries a workspace from the shell.
+
 Package: ruby-rubymail
 Description-md5: e1c2ffd79778ee610d0396b39fd4a5da
 Description-en: MIME mail parsing and generation library
@@ -649003,6 +649104,11 @@ Package: librust-aes-gcm-0.10-dev
 Description-md5: 9be242184a526d5b6cc6563ac874f93e
 Description-en: Pure Rust implementation of the AES-GCM Cipher - Rust source code
  Source code for Debianized Rust crate "aes-gcm"
+
+Package: librust-aes-keywrap-dev
+Description-md5: d642dfc0f975986a37dfcd2403bf4a2e
+Description-en: Rust implementation of the AES-256 key wrap algorithm - Rust source code
+ Source code for Debianized Rust crate "aes-keywrap"
 
 Package: librust-aes-kw-dev
 Description-md5: 05c222028f53a88f38fc7d9666772999
@@ -654371,6 +654477,11 @@ Package: librust-decorum-dev
 Description-md5: 14080ea7e4569e4df0ac88ce9c671eb1
 Description-en: Total ordering, equivalence, hashing, and constraints for floating-point types - Rust source code
  Source code for Debianized Rust crate "decorum"
+
+Package: librust-default-env-dev
+Description-md5: 1cc8aa8eb1280e8bf8cd2f14d2cc8784
+Description-en: `env!` macro but with a default value - Rust source code
+ Source code for Debianized Rust crate "default-env"
 
 Package: librust-defer-dev
 Description-md5: cd09e9fed15e6fa44a22daa24abcddca
@@ -663180,6 +663291,11 @@ Description-md5: 83ed4d04009c26febf76473b97490cf5
 Description-en: Module-Lattice-Based Key-Encapsulation Mechanism Standard - Rust source code
  Source code for Debianized Rust crate "ml-kem"
 
+Package: librust-mlua-derive-dev
+Description-md5: 898316e3b63b2e98efbebc754f766d5a
+Description-en: Procedural macros for the mlua crate - Rust source code
+ Source code for Debianized Rust crate "mlua_derive"
+
 Package: librust-mmap-io-dev
 Description-md5: 65147f85c77dbb73c243a637d8ef4e4d
 Description-en: Zero-copy memory-mapped file I/O for Rust - Rust source code
@@ -668696,6 +668812,16 @@ Description-md5: 641229597f75618ce4d30485dc7889a2
 Description-en: Asynchronous resampling library intended for audio data - Rust source code
  Source code for Debianized Rust crate "rubato"
 
+Package: librust-ruby-prism-dev
+Description-md5: 8bb944bfc7b6b596f8c9b5fa7cc8b38f
+Description-en: Rustified version of Ruby's prism parsing library - Rust source code
+ Source code for Debianized Rust crate "ruby-prism"
+
+Package: librust-ruby-prism-sys-dev
+Description-md5: f44a6494744bc470f4ff5f1ac0fd53f9
+Description-en: Rust bindings to Ruby's prism parsing library - Rust source code
+ Source code for Debianized Rust crate "ruby-prism-sys"
+
 Package: librust-ruby-rbs-dev
 Description-md5: 82f084cebf0542873bd1e7b91f3f2334
 Description-en: Rust bindings for the RBS language - Rust source code
@@ -671036,6 +671162,11 @@ Description-en: terminal interface for StackOverflow
  so is a terminal-based interface to the StackExchange network that allows
  searching and browsing StackOverflow questions and answers directly from
  the command line.
+
+Package: librust-socket-pktinfo-dev
+Description-md5: 79a651bfa80935b4355d56a56b9457f6
+Description-en: IP_PKTINFO and IPV6_PKTINFO handling for UDP sockets - Rust source code
+ Source code for Debianized Rust crate "socket-pktinfo"
 
 Package: librust-socket2-dev
 Description-md5: b3bc8dac58000099379f519cf81696a5
@@ -673792,6 +673923,11 @@ Description-md5: 08fcc58aca376c2bf7b973936c1dfbc7
 Description-en: Rust bindings for the TDB database library - Rust source code
  Source code for Debianized Rust crate "trivialdb"
 
+Package: librust-trustfall-derive-dev
+Description-md5: 378aae144bb0ed7c3309ca066434fd42
+Description-en: Derive macros for the trustfall query engine - Rust source code
+ Source code for Debianized Rust crate "trustfall_derive"
+
 Package: librust-try-lock-dev
 Description-md5: 1ebeff2c94597d9ba0c08932f218038b
 Description-en: Lightweight atomic lock - Rust source code
@@ -674064,6 +674200,11 @@ Package: librust-ucs2-dev
 Description-md5: 76709aa80bef3583e5f8d836dd89896a
 Description-en: UCS-2 decoding and encoding functions - Rust source code
  Source code for Debianized Rust crate "ucs2"
+
+Package: librust-udd-dev
+Description-md5: eb560e57c295769e4fafa72cab9b2160
+Description-en: Access to the Ultimate Debian Database (UDD) - Rust source code
+ Source code for Debianized Rust crate "udd"
 
 Package: librust-udev-dev
 Description-md5: 3d6fb667be372044cabf574cca3397fc
@@ -675272,6 +675413,11 @@ Description-md5: 1d0c9b6662a63a4b50e79ac0bb4f0da0
 Description-en: Handling numbers - Rust source code
  Source code for Debianized Rust crate "vulcano-number"
 
+Package: librust-vulkano-dev
+Description-md5: 5d4e10ac88a85447d7a21d9cd140b9d3
+Description-en: Safe wrapper for the Vulkan graphics API - Rust source code
+ Source code for Debianized Rust crate "vulkano"
+
 Package: librust-vulkano-macros-dev
 Description-md5: e4b653c21bedd6055d00abda0b807b37
 Description-en: Macros used by vulkano - Rust source code
@@ -675590,6 +675736,11 @@ Package: librust-webauthn-attestation-ca-dev
 Description-md5: 269adb7d8b93db452861f4ee8f4dcc63
 Description-en: Webauthn Attestation CA Descriptions - Rust source code
  Source code for Debianized Rust crate "webauthn-attestation-ca"
+
+Package: librust-webauthn-rs-dev
+Description-md5: 603aa83e88ac58e58c713c0d0e45ce85
+Description-en: Webauthn Framework for Rust Web Servers - Rust source code
+ Source code for Debianized Rust crate "webauthn-rs"
 
 Package: librust-webauthn-rs-core-dev
 Description-md5: e66b108746bc18e60028e1e758d27377
@@ -679691,6 +679842,27 @@ Description-en: Tools to manipulate signatures on UEFI binaries and drivers
  This package installs tools which can cryptographically sign EFI binaries and
  drivers.
 
+Package: libsbt-scala3-java
+Description-md5: 27e4542234c8cb91adb959ebbe17915f
+Description-en: build tool for Scala and Java projects - libraries
+ sbt is a build tool for Scala and Java. Builds are described in Scala, it
+ compiles incrementally with zinc and runs tests and applications from an
+ interactive shell.
+ .
+ This package contains the libraries of sbt 2 for Scala 3, among them the
+ zinc incremental compiler, in /usr/share/java and /usr/share/maven-repo.
+
+Package: sbt
+Description-md5: a748e7434b8b3874f6ecab2d45fd2360
+Description-en: build tool for Scala and Java projects
+ sbt is a build tool for Scala and Java. Builds are described in Scala, it
+ compiles incrementally with zinc and runs tests and applications from an
+ interactive shell.
+ .
+ This package provides the sbt command. It resolves dependencies offline
+ against the local Maven repository (/usr/share/maven-repo) and the user's
+ local Ivy repository only; see README.Debian.
+
 Package: libsbt-compiler-interface-java
 Description-md5: 1e7611fc1cee3e55a27c7ab47f8d702c
 Description-en: sbt/zinc compiler interface (xsbti.compile)
@@ -679730,13 +679902,6 @@ Description-en: sbt launcher interface (xsbti)
  .
  This package does not contain the launcher. It is plain Java and has no
  dependency on Scala.
-
-Package: libsbt-serialization-java
-Description-md5: bbbf60ff0182c27c228762ced546a213
-Description-en: Serialization facility for sbt
- Sbt serialization is an opinionated wrapper around Scala pickling focused on
- sbt's usage. In particular it provides: JSON format and static-only core
- picklers.
 
 Package: libsbt-template-resolver-java
 Description-md5: 22742005ef5116830fcc4d75c64c99b4
@@ -688818,6 +688983,76 @@ Description-en: Fast Unicode validation and transcoding
  .
  This package ships the shared object.
 
+Package: libsimdutf39
+Description-md5: b1263939bec6d4a3442587bcad37a187
+Description-en: Fast Unicode validation and transcoding
+ Most modern software relies on the Unicode standard. In memory, Unicode
+ strings are represented using either UTF-8 or UTF-16. The UTF-8 format is the
+ de facto standard on the web (JSON, HTML, etc.) and it has been adopted as the
+ default in many popular programming languages (Go, Zig, Rust, Swift, etc.).
+ The UTF-16 format is standard in Java, C# and in many Windows technologies.
+ .
+ Not all sequences of bytes are valid Unicode strings. It is unsafe to use
+ Unicode strings in UTF-8 and UTF-16LE without first validating them.
+ Furthermore, we often need to convert strings from one encoding to another, by
+ a process called transcoding. For security purposes, such transcoding should
+ be validating: it should refuse to transcode incorrect strings.
+ .
+ This library provide fast Unicode functions such as
+ .
+  * ASCII, UTF-8, UTF-16LE/BE and UTF-32 validation, with and without error
+    identification,
+  * Latin1 to UTF-8 transcoding,
+  * Latin1 to UTF-16LE/BE transcoding
+  * Latin1 to UTF-32 transcoding
+  * UTF-8 to Latin1 transcoding, with or without validation, with and without
+    error identification,
+  * UTF-8 to UTF-16LE/BE transcoding, with or without validation, with and
+    without error identification,
+  * UTF-8 to UTF-32 transcoding, with or without validation, with and without
+    error identification,
+  * UTF-16LE/BE to Latin1 transcoding, with or without validation, with and
+    without error identification,
+  * UTF-16LE/BE to UTF-8 transcoding, with or without validation, with and
+    without error identification,
+  * UTF-32 to Latin1 transcoding, with or without validation, with and without
+    error identification,
+  * UTF-32 to UTF-8 transcoding, with or without validation, with and without
+    error identification,
+  * UTF-32 to UTF-16LE/BE transcoding, with or without validation, with and
+    without error identification,
+  * UTF-16LE/BE to UTF-32 transcoding, with or without validation, with and
+    without error identification,
+  * From an UTF-8 string, compute the size of the Latin1 equivalent string,
+  * From an UTF-8 string, compute the size of the UTF-16 equivalent string,
+  * From an UTF-8 string, compute the size of the UTF-32 equivalent string
+    (equivalent to UTF-8 character counting),
+  * From an UTF-16LE/BE string, compute the size of the Latin1 equivalent
+    string,
+  * From an UTF-16LE/BE string, compute the size of the UTF-8 equivalent
+    string,
+  * From an UTF-32 string, compute the size of the UTF-8 or UTF-16LE equivalent
+    string,
+  * From an UTF-16LE/BE string, compute the size of the UTF-32 equivalent
+    string (equivalent to UTF-16 character counting),
+  * UTF-8 and UTF-16LE/BE character counting,
+  * UTF-16 endianness change (UTF16-LE/BE to UTF-16-BE/LE),
+  * WHATWG forgiving-base64 (with or without URL encoding) to binary,
+  * Binary to base64 (with or without URL encoding).
+ .
+ The functions are accelerated using SIMD instructions (e.g., ARM NEON, SSE,
+ AVX, AVX-512, RISC-V Vector Extension, LoongSon, POWER, etc.). When your
+ strings contain hundreds of characters, we can often transcode them at speeds
+ exceeding a billion characters per second. You should expect high speeds not
+ only with English strings (ASCII) but also Chinese, Japanese, Arabic, and so
+ forth. We handle the full character range (including, for example, emojis).
+ .
+ The library compiles down to a small library of a few hundred kilobytes. Our
+ functions are exception-free and non allocating. We have extensive tests and
+ extensive benchmarks.
+ .
+ This package ships the shared object.
+
 Package: libsimgear-dev
 Description-md5: 9b164b410bdf60b8b719956079b10549
 Description-en: Simulator Construction Gear -- development files
@@ -690184,6 +690419,35 @@ Description-md5: b61d7b5eb0b7719e2474dcd838a92f96
 Description-en: Some Juicy Fonts handwriting fonts
  This package contains two handwriting fonts created by Steve Jordi,
  Delphine and SteveHand, in TrueType format.
+
+Package: libsjson-new-core-scala3-java
+Description-md5: d19f26efeec9e5d9d36b770fc99fb423
+Description-en: typeclass based JSON codec library for Scala 3
+ sjson-new is a JSON (de)serialization library for Scala, based on the
+ typeclasses of spray-json. Its codecs do not depend on a JSON AST: one
+ JsonFormat writes and reads any backend that has a Builder and Unbuilder.
+ sbt uses it for its caches and its server protocol.
+ .
+ This package provides com.eed3si9n:sjson-new-core_3.
+
+Package: libsjson-new-murmurhash-scala3-java
+Description-md5: c413bd6cf33a1114dadba0b981622026
+Description-en: MurmurHash backend of the sjson-new JSON library for Scala 3
+ sjson-new is a JSON (de)serialization library for Scala, based on the
+ typeclasses of spray-json.
+ .
+ This package provides com.eed3si9n:sjson-new-murmurhash_3, which hashes
+ a value through its JsonFormat with MurmurHash3, without building JSON.
+
+Package: libsjson-new-scalajson-scala3-java
+Description-md5: b8b017d66bb1ddeadfc0864c0f91d649
+Description-en: ScalaJSON backend of the sjson-new JSON library for Scala 3
+ sjson-new is a JSON (de)serialization library for Scala, based on the
+ typeclasses of spray-json.
+ .
+ This package provides com.eed3si9n:sjson-new-scalajson_3: a converter,
+ a parser (built on jawn) and compact and pretty printers for the
+ relocated ScalaJSON AST.
 
 Package: ska
 Description-md5: a70402a5a02fca20fd7666875565a3fb
@@ -735065,59 +735329,6 @@ Description-en: ncurses-based text-mode interface for Git
  .
  tig may also be used as a pager. It reads input from stdin and colorizes it.
 
-Package: tiger
-Description-md5: 61e93cbb8b6e92c7613b08d02af94721
-Description-en: security auditing and intrusion detection tools for Linux
- TIGER, or the 'tiger' scripts, is a set of tools (Bourne shell scripts and C
- programs) which are used to perform a security audit of different operating
- systems components. The tools can be both run all at once to generate an
- audit report of the system and to detect elements that could be fixed
- when hardening it.
- .
- TIGER has one primary goal: report ways the system's security can be
- compromised.
- .
- Most of the tools are independent, but some of them rely on specialised
- external security tools such as John the Ripper, Chkroot and integrity check
- tools (like Tripwire, Integrit or Aide) to execute some tasks.
- .
- The same checks are also configured by default to run periodically and
- detect deviations or unauthorised changes. This makes it possible to
- used them also as a host intrusion detection mechanism.
- This review mechanism relies on the use of the cron task scheduler and an
- email delivery system to report errors and deviations.
- .
- This package provides all the security scripts and data files for Linux.
- A separate package is available providing the scripts for other operating
- systems so they can be run from a centralised repository.
- .
- The Linux scripts incorporate specific checks targetting the Debian OS
- including: md5sums checks of installed files, location of files not belonging
- to packages, and analysis of local listening processes.
- .
- Alternatives to TIGER available in Debian include lynis and ossec. If you are
- aiming for a small set of checks, try checksecurity, lsat or yasat.
-
-Package: tiger-otheros
-Description-md5: de77446dcb47b056c3e680901e1af6c9
-Description-en: security auditing and intrusion detection scripts for Unix based systems
- TIGER, or the 'tiger' scripts, is a set of tools (Bourne shell scripts and C
- programs) which are used to perform a security audit of different operating
- systems components. The tools can be both run all at once to generate an
- audit report of the system and to detect elements that could be fixed
- when hardening it. They can also be run periodically to compare the operating
- system status against a baseline and report deviations. In this way, they can
- be used also as a host intrusion detection mechanism.
- .
- This package provides all the scripts for Unix-based operating systems (other
- than Linux) which are provided in the Tiger application upstream. They are
- separately packaged in Debian as most users do not need them to run Tiger.
- .
- On the other hand, they might be useful for administrators that wish to run
- Tiger in hosts running different Unix variants in a distributed environment.
- Hosts can run the Tiger scripts through the network (e.g. NFS) and generate
- locally reports for analysis and intrusion detection.
-
 Package: tigervnc-common
 Description-md5: defaa8567156ca6e8d22014d7f56270d
 Description-en: Virtual network computing; Common software needed by servers
@@ -764227,17 +764438,6 @@ Description-en: OpenStack Cloud Optimization as a Service - doc
  .
  This package contains the documentation.
 
-Package: python3-watcher-dashboard
-Description-md5: 719e2fcf21ff5a6da38b61ce6fc9bd59
-Description-en: OpenStack Optimization as a service - dashboard plugin
- OpenStack Watcher provides a flexible and scalable resource optimization
- service for multi-tenant OpenStack-based clouds. Watcher provides a robust
- framework to realize a wide range of cloud optimization goals, including the
- reduction of data center operating costs, increased system performance via
- intelligent virtual machine migration, increased energy efficiency and more!
- .
- This package contains the OpenStack dashboard plugin.
-
 Package: watcher-tempest-plugin
 Description-md5: 44114f5c6b3da65f021f03db95aa0864
 Description-en: OpenStack Integration Test Suite - Watcher plugin
@@ -778336,16 +778536,6 @@ Description-en: XML-RPC request serialisation/deserialisation library
  A library that implements a transportless implementation of the XML-RPC
  protocol.
 
-Package: libxmlsec1-10310
-Description-md5: 62646b37b26c7e3af663dfd0df5fdba3
-Description-en: XML security library
- The XML Security Library implements standards related to secure handling
- of XML data.
- .
- This package provides dynamic libraries for use by applications.
- Specifically, it provides all XML security library functionality
- except for the cryptography engine.
-
 Package: libxmlsec1-10312
 Description-md5: 62646b37b26c7e3af663dfd0df5fdba3
 Description-en: XML security library
@@ -778393,16 +778583,6 @@ Description-en: Nss engine for the XML security library
  .
  This package provides dynamic libraries for use by applications.
  Specifically, it provides the nss implementation of the XML security
- library cryptography functions.
-
-Package: libxmlsec1-openssl10310
-Description-md5: 30c12fdc67557c1a789481f24b208a77
-Description-en: Openssl engine for the XML security library
- The XML Security Library implements standards related to secure handling
- of XML data.
- .
- This package provides dynamic libraries for use by applications.
- Specifically, it provides the openssl implementation of the XML security
  library cryptography functions.
 
 Package: libxmlsec1-openssl10312

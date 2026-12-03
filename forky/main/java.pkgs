@@ -13236,22 +13236,56 @@ Size: 16692
 MD5sum: a975f0b22d5fb51e409080aa6dad9349
 SHA256: 55ee3bd272ed4b0d18031a9cb36446a7078559ac0ca6238ad21708d36ae04328
 
-Package: libjawn-java
+Package: libjawn-ast-scala3-java
 Source: jawn
-Version: 0.11.1+really0.6.0-1
-Installed-Size: 120
+Version: 1.7.0+ds-1
+Installed-Size: 129
 Maintainer: Debian Java Maintainers <pkg-java-maintainers@lists.alioth.debian.org>
 Architecture: all
-Depends: libjson4s-java
-Description: Scala json parser
-Homepage: https://github.com/non/jawn
-Description-md5: d1740a770b35c0060cdb75b73a8974c8
+Depends: libjawn-parser-scala3-java (= 1.7.0+ds-1), libjawn-util-scala3-java (= 1.7.0+ds-1), scala3-library
+Description: small JSON AST of the Jawn parser for Scala 3
+Homepage: https://github.com/typelevel/jawn
+Description-md5: 670410a7652ee52909b36079c598ae72
 java
 Priority: optional
-Filename: pool/main/j/jawn/libjawn-java_0.11.1+really0.6.0-1_all.deb
-Size: 84244
-MD5sum: 2e5f9aee528007d34cf5f17df1b9bc9d
-SHA256: 56b406e7416ea5836d61d357ae551da31227afb8476d439b6a19ffb358857f5b
+Filename: pool/main/j/jawn/libjawn-ast-scala3-java_1.7.0+ds-1_all.deb
+Size: 104352
+MD5sum: 4d296abc4deaaac2e4c67048885f8ecb
+SHA256: 76aa68dbc3379462698b8ec1bce7fb5fa48ef5f3eb0ecb7de4be29c6eb3ac131
+
+Package: libjawn-parser-scala3-java
+Source: jawn
+Version: 1.7.0+ds-1
+Installed-Size: 156
+Maintainer: Debian Java Maintainers <pkg-java-maintainers@lists.alioth.debian.org>
+Architecture: all
+Depends: scala3-library
+Description: fast JSON parser for Scala 3
+Homepage: https://github.com/typelevel/jawn
+Description-md5: 6084790bbfa61113ffba1977a57d4e59
+java
+Priority: optional
+Filename: pool/main/j/jawn/libjawn-parser-scala3-java_1.7.0+ds-1_all.deb
+Size: 131692
+MD5sum: f8bfb3f6f6909501e28c65674e4bdfc6
+SHA256: c31fcfe461544f827773b4c25ea8ceeec99b625561933e21f933d306c709187c
+
+Package: libjawn-util-scala3-java
+Source: jawn
+Version: 1.7.0+ds-1
+Installed-Size: 38
+Maintainer: Debian Java Maintainers <pkg-java-maintainers@lists.alioth.debian.org>
+Architecture: all
+Depends: libjawn-parser-scala3-java (= 1.7.0+ds-1), scala3-library
+Description: utilities of the Jawn JSON parser for Scala 3
+Homepage: https://github.com/typelevel/jawn
+Description-md5: 9f98de44a410c764d8d180e3b2c649af
+java
+Priority: optional
+Filename: pool/main/j/jawn/libjawn-util-scala3-java_1.7.0+ds-1_all.deb
+Size: 17000
+MD5sum: ba41f54b67c6c4fd782127e73faf4e38
+SHA256: 42ecfe619bc0b62108a5be4650aa4b8aa7f51d16a76f8cf6bdc20a1cef0edc0f
 
 Package: libjax-maven-plugin
 Source: jax-maven-plugin
@@ -15102,25 +15136,26 @@ SHA256: 47273febe92ea2a72a0b57a953062e0d6c2048ff562e19837a13a792377eca83
 
 Package: libjline3-java
 Source: jline3
-Version: 3.29.0+ds-3
+Version: 3.29.0+ds-4
 Installed-Size: 2853
 Maintainer: Debian Java Maintainers <pkg-java-maintainers@lists.alioth.debian.org>
 Architecture: all
-Depends: libjansi-java, libjna-java, libjuniversalchardet-java, libmina-sshd-java
-Recommends: libjline3-jni (>= 3.29.0+ds-3)
+Depends: libjansi-java (>= 2.4.3), libjna-java
+Recommends: libjline3-jni (>= 3.29.0+ds-4)
+Suggests: libjsr305-java, libjuniversalchardet-java, libmina-sshd-java (>= 2.20.1)
 Description: Console input handling library
 Homepage: https://github.com/jline/jline3
 Description-md5: 462f05e82a148f1a2d84ac528afc1904
 java
 Priority: optional
-Filename: pool/main/j/jline3/libjline3-java_3.29.0+ds-3_all.deb
-Size: 1354292
-MD5sum: 3edd748be7a360c9b3b620b5f84eedea
-SHA256: bea413ae471fb1fd20a5ffb98051cad01a9884b92dba0944dc38a5e365276896
+Filename: pool/main/j/jline3/libjline3-java_3.29.0+ds-4_all.deb
+Size: 1355100
+MD5sum: 88cff00f2dba9107b9ee5c17cef57e94
+SHA256: 5150f2a4151e8d6e18c18045baa40e67096b9a4a7bb8fb27fc6557f29f6af040
 
 Package: libjline3-jni
 Source: jline3
-Version: 3.29.0+ds-3
+Version: 3.29.0+ds-4
 Installed-Size: 129
 Maintainer: Debian Java Maintainers <pkg-java-maintainers@lists.alioth.debian.org>
 Architecture: amd64
@@ -15131,10 +15166,10 @@ Homepage: https://github.com/jline/jline3
 Description-md5: 4cc4286cad03e0651cbf174e509ad293
 java
 Priority: optional
-Filename: pool/main/j/jline3/libjline3-jni_3.29.0+ds-3_amd64.deb
-Size: 92292
-MD5sum: 06d4802d86fe1c4812951fdb0dff188f
-SHA256: 163de06faadadc0965f4a7ff8b3f86278611a5235f0c4412c8ab348557448548
+Filename: pool/main/j/jline3/libjline3-jni_3.29.0+ds-4_amd64.deb
+Size: 92428
+MD5sum: f79d6c358d0d817a5d585a25eaf93e00
+SHA256: 410e8bd8921956333865c28a67fe2ecc2411f1d22cdd1e9de8fd6df739874018
 
 Package: libjline4-java
 Source: jline4
@@ -27636,7 +27671,7 @@ SHA256: 60bfe0c047998960e27d9f17ddabcef0567a532ec1113a751fcaa397cf92aa0e
 
 Package: libring-core-clojure
 Source: ring-clojure
-Version: 1.15.5-4
+Version: 1.15.5-5
 Installed-Size: 101
 Maintainer: Debian Clojure Maintainers <team+clojure@tracker.debian.org>
 Architecture: all
@@ -27646,61 +27681,61 @@ Homepage: https://github.com/ring-clojure/ring
 Description-md5: 9f190e9cf60cc8d7ad3afcda7e01abc4
 java
 Priority: optional
-Filename: pool/main/r/ring-clojure/libring-core-clojure_1.15.5-4_all.deb
-Size: 48940
-MD5sum: 01513902ecf96b93706840416a1d9f82
-SHA256: 9a150cb1f5a7cf96a0671e166066239486c33b1c9ff5f6d970fce0dddd79cd1f
+Filename: pool/main/r/ring-clojure/libring-core-clojure_1.15.5-5_all.deb
+Size: 49044
+MD5sum: 6e8a276368067127d94b7006626e70d0
+SHA256: bae94d62e75a55a8965ef83a11ba6357b625acdaf32ac2c6c72d837e0539f1d8
 
 Package: libring-jakarta-servlet-clojure
 Source: ring-clojure
-Version: 1.15.5-4
+Version: 1.15.5-5
 Installed-Size: 38
 Maintainer: Debian Clojure Maintainers <team+clojure@tracker.debian.org>
 Architecture: all
-Depends: libring-core-clojure (= 1.15.5-4), libclojure-java, libjakarta-servlet-api-java (>= 6.1.0)
+Depends: libring-core-clojure (= 1.15.5-5), libclojure-java, libjakarta-servlet-api-java (>= 6.1.0)
 Description: Clojure web applications library - jakarta servlet
 Homepage: https://github.com/ring-clojure/ring
 Description-md5: db0ee4da69265c14dbc494589807d086
 java
 Priority: optional
-Filename: pool/main/r/ring-clojure/libring-jakarta-servlet-clojure_1.15.5-4_all.deb
-Size: 15580
-MD5sum: ba0606ae7d9023e604be9ddfc10c21a3
-SHA256: b69e26593038563707bef1a7252aaf96234419a596473ceb8983d95ab4b9e788
+Filename: pool/main/r/ring-clojure/libring-jakarta-servlet-clojure_1.15.5-5_all.deb
+Size: 15692
+MD5sum: caac692b06118d998653f4cea79466cf
+SHA256: d4ea5960d3e33e00c3ca492f6d7f05df1835badc80bd23ae4f0a94d442d15f33
 
 Package: libring-jetty-adapter-clojure
 Source: ring-clojure
-Version: 1.15.5-4
+Version: 1.15.5-5
 Installed-Size: 44
 Maintainer: Debian Clojure Maintainers <team+clojure@tracker.debian.org>
 Architecture: all
-Depends: libring-core-clojure (= 1.15.5-4), libring-jakarta-servlet-clojure (= 1.15.5-4), libclojure-java, libjetty12-extra-java, libjetty12-java
+Depends: libring-core-clojure (= 1.15.5-5), libring-jakarta-servlet-clojure (= 1.15.5-5), libclojure-java, libjetty12-extra-java, libjetty12-java
 Description: Clojure web applications library - Jetty adapter
 Homepage: https://github.com/ring-clojure/ring
 Description-md5: 90716107ac83fb01d0db43321b21d497
 java
 Priority: optional
-Filename: pool/main/r/ring-clojure/libring-jetty-adapter-clojure_1.15.5-4_all.deb
-Size: 18520
-MD5sum: b2e982a070c9628245c6afa5384343a1
-SHA256: a9a53a9177ac3f694fc10124e3f2e6ebfa224ff97adccaea80c95da53a5b6594
+Filename: pool/main/r/ring-clojure/libring-jetty-adapter-clojure_1.15.5-5_all.deb
+Size: 18628
+MD5sum: acfeb59968f3441388e40fd39d806a13
+SHA256: dcbb0182629e1c3edcecad2be43fe16f8233c4901a6efb401683da806f764ff7
 
 Package: libring-servlet-clojure
 Source: ring-clojure
-Version: 1.15.5-4
+Version: 1.15.5-5
 Installed-Size: 37
 Maintainer: Debian Clojure Maintainers <team+clojure@tracker.debian.org>
 Architecture: all
-Depends: libring-core-clojure (= 1.15.5-4), libservlet-api-java, libclojure-java
+Depends: libring-core-clojure (= 1.15.5-5), libservlet-api-java, libclojure-java
 Description: Clojure web applications library - servlet utilities
 Homepage: https://github.com/ring-clojure/ring
 Description-md5: 61b05978db73a44d271e648adaf37022
 java
 Priority: optional
-Filename: pool/main/r/ring-clojure/libring-servlet-clojure_1.15.5-4_all.deb
-Size: 15504
-MD5sum: 3f6fb224d85dacf715ee939512eef95d
-SHA256: 5b34524f3b6c77d864886f28e7ce748ea6b48027690a0fa36d81688558f2511c
+Filename: pool/main/r/ring-clojure/libring-servlet-clojure_1.15.5-5_all.deb
+Size: 15600
+MD5sum: fe6334c5a11a5e3d0484a4060cc4c8de
+SHA256: 3abf303d5a904e31a27cd57920d587ee7e73b9315ce863491a5cfde4147c3f9d
 
 Package: libring-codec-clojure
 Source: ring-codec-clojure
@@ -28048,6 +28083,41 @@ Size: 60228
 MD5sum: 95d550b986d7c605cc82505c0942be38
 SHA256: 26f13f0405ee7e0e39d9b6ff608239fff9758d258b815cf77d6d6ce1a34a52d2
 
+Package: libsbt-scala3-java
+Source: sbt
+Version: 2.0.12+ds-1
+Installed-Size: 16425
+Maintainer: Debian Java Maintainers <pkg-java-maintainers@lists.alioth.debian.org>
+Architecture: all
+Depends: libipcsocket-java (>= 1.8.1), libsbt-compiler-interface-java (>= 2.0.5), libsbt-util-interface-java (>= 2.0.12), libcaffeine-java, libdisruptor-java, liberror-prone-java, libgigahorse-apache-http-scala3-java, libgoogle-gson-java, libjline2-java, libjline3-java, libjna-java, libjna-platform-java, libjsch-java, libsbinary-scala3-java, libsbt-io-scala3-java, libsbt-launcher-interface-java, libsbt-template-resolver-java, libsbt-test-interface-java, libscala-collection-compat-scala3-java, libscala-parallel-collections-scala3-java, libscala-parser-combinators-scala3-java, libscala-xml-scala3-java, libsjson-new-core-scala3-java, libsjson-new-murmurhash-scala3-java, libsjson-new-scalajson-scala3-java, sbt-ivy, scala3, scala3-library
+Description: build tool for Scala and Java projects - libraries
+Homepage: https://www.scala-sbt.org
+Description-md5: 27e4542234c8cb91adb959ebbe17915f
+java
+Priority: optional
+Filename: pool/main/s/sbt/libsbt-scala3-java_2.0.12+ds-1_all.deb
+Size: 15092412
+MD5sum: a09161e830ef3c658641660afc51392b
+SHA256: 7fcc1bd4e1b37348b1958bc58f15b07bbf07975237b87ae5db61a052a87763f5
+
+Package: sbt
+Version: 2.0.12+ds-1
+Installed-Size: 135
+Maintainer: Debian Java Maintainers <pkg-java-maintainers@lists.alioth.debian.org>
+Architecture: all
+Depends: default-jre-headless | java17-runtime-headless, junit5, libjansi-java, libjline3-java (>= 3.29), libsbt-launcher-interface-java (>= 1.6.2), libsbt-scala3-java (= 2.0.12+ds-1), scala3 (>= 3.9.0+ds2-1~), scala3-scaladoc
+Recommends: libjline3-jni, libjs-jquery, libjs-jquery-jstree
+Description: build tool for Scala and Java projects
+Homepage: https://www.scala-sbt.org
+Commands: sbt
+Description-md5: a748e7434b8b3874f6ecab2d45fd2360
+java
+Priority: optional
+Filename: pool/main/s/sbt/sbt_2.0.12+ds-1_all.deb
+Size: 22000
+MD5sum: b3b4a771185a815f8fa22a6a55af67c5
+SHA256: 68910ea1d67add9107c8ebc1e4e71b6d63d766018a951294870257fbdcaa7233
+
 Package: libsbt-compiler-interface-java
 Source: sbt-compiler-interface
 Version: 2.0.5+ds-1
@@ -28114,23 +28184,6 @@ Filename: pool/main/s/sbt-launcher-interface/libsbt-launcher-interface-java_1.6.
 Size: 12412
 MD5sum: 2b5a6e1f88af40a545365abc2d31d78e
 SHA256: 434bc3b495e610ac013c6ab4905b5582b956376b3720ba09226c90aecc6f47c0
-
-Package: libsbt-serialization-java
-Source: sbt-serialization
-Version: 0.1.2+repack-1
-Installed-Size: 351
-Maintainer: Debian Java Maintainers <pkg-java-maintainers@lists.alioth.debian.org>
-Architecture: all
-Depends: libjawn-java, libjson4s-java, libscala-pickling-java
-Description: Serialization facility for sbt
-Homepage: https://github.com/sbt/serialization
-Description-md5: bbbf60ff0182c27c228762ced546a213
-java
-Priority: optional
-Filename: pool/main/s/sbt-serialization/libsbt-serialization-java_0.1.2+repack-1_all.deb
-Size: 291100
-MD5sum: eba90a21aff2df173510276cf4d86879
-SHA256: 62fe0ae13fa23af12c5ac3aebb933add86a706f017dba69adde75c8580602ac1
 
 Package: libsbt-template-resolver-java
 Source: sbt-template-resolver
@@ -28834,6 +28887,57 @@ Filename: pool/main/s/sjacket-clojure/libsjacket-clojure_0.1.1.1-2_all.deb
 Size: 13148
 MD5sum: ea5579bc5097d2f0aafc89920c00bd1b
 SHA256: 24cc5b88950832ca1dcad3d46e4beb130e4dc2484d262d6b49ad8b44a0087818
+
+Package: libsjson-new-core-scala3-java
+Source: sjson-new
+Version: 0.15.1+ds-1
+Installed-Size: 999
+Maintainer: Debian Java Maintainers <pkg-java-maintainers@lists.alioth.debian.org>
+Architecture: all
+Depends: scala3-library
+Description: typeclass based JSON codec library for Scala 3
+Homepage: https://github.com/eed3si9n/sjson-new
+Description-md5: d19f26efeec9e5d9d36b770fc99fb423
+java
+Priority: optional
+Filename: pool/main/s/sjson-new/libsjson-new-core-scala3-java_0.15.1+ds-1_all.deb
+Size: 930492
+MD5sum: 56473d4427af13e50e177ff0fb867461
+SHA256: 99426d5e0b759cef3ca4895cf37f9122561e230c4c3acf0800cc229de0f10aed
+
+Package: libsjson-new-murmurhash-scala3-java
+Source: sjson-new
+Version: 0.15.1+ds-1
+Installed-Size: 31
+Maintainer: Debian Java Maintainers <pkg-java-maintainers@lists.alioth.debian.org>
+Architecture: all
+Depends: libsjson-new-core-scala3-java (= 0.15.1+ds-1), scala3-library
+Description: MurmurHash backend of the sjson-new JSON library for Scala 3
+Homepage: https://github.com/eed3si9n/sjson-new
+Description-md5: c413bd6cf33a1114dadba0b981622026
+java
+Priority: optional
+Filename: pool/main/s/sjson-new/libsjson-new-murmurhash-scala3-java_0.15.1+ds-1_all.deb
+Size: 8884
+MD5sum: 69827172cc1d8a72d593946c7bbca41b
+SHA256: 4075acce245c25427f590866a09606b2c07627134d5f72d185bc682b9dc76e7a
+
+Package: libsjson-new-scalajson-scala3-java
+Source: sjson-new
+Version: 0.15.1+ds-1
+Installed-Size: 77
+Maintainer: Debian Java Maintainers <pkg-java-maintainers@lists.alioth.debian.org>
+Architecture: all
+Depends: libjawn-parser-scala3-java, libshaded-scalajson-scala3-java, libsjson-new-core-scala3-java (= 0.15.1+ds-1), scala3-library
+Description: ScalaJSON backend of the sjson-new JSON library for Scala 3
+Homepage: https://github.com/eed3si9n/sjson-new
+Description-md5: b8b017d66bb1ddeadfc0864c0f91d649
+java
+Priority: optional
+Filename: pool/main/s/sjson-new/libsjson-new-scalajson-scala3-java_0.15.1+ds-1_all.deb
+Size: 50720
+MD5sum: d1f25b37c3a0fd1d3410eace2d2af489
+SHA256: 17e366db5d9b11b41a8087c7084a63f33a5673d2ac415334d04d393418a50fa1
 
 Package: skyview
 Version: 3.5.7+repack-3
