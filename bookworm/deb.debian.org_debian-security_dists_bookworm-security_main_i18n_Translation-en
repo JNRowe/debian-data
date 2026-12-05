@@ -2737,6 +2737,25 @@ Description-en: OpenPrinting CUPS Filters - Font Embed Shared library
  This library contains functions for font embedding in PDF files, commonly
  used by CUPS filters.
 
+Package: printer-driver-cups-pdf
+Description-md5: 39064280b74033ad9f2f530494c81785
+Description-en: printer driver for PDF writing via CUPS
+ CUPS-PDF provides a PDF Writer backend to CUPS. This can be used as a
+ virtual printer in a paperless network or to perform testing on CUPS.
+ .
+ Documents are written to a configurable directory (by default to ~/PDF)
+ or can be further manipulated by a post-processing command.
+ .
+ Note that AppArmor prevents outputting PDF documents to non-default
+ directories so </etc/apparmor.d/usr.sbin.cupsd> must also be edited,
+ whenever the above default get changed in </etc/cups/cups-pdf.conf>.
+ .
+ In cases where the system mounts home directories from paths other
+ than </home/>, edit </etc/apparmor.d/tunables/home> instead.
+ .
+ Desktop users might find it simpler to use the Print To File feature
+ provided by GTK+ and QT or the LibreOffice's Export to PDF feature.
+
 Package: curl
 Description-md5: f83293d10df083ae6f7bb7d01642913c
 Description-en: command line tool for transferring data with URL syntax
@@ -17083,6 +17102,36 @@ Description-en: asynchronous event notification library - development files
  Install this package if you wish to develop your own programs using the
  libuv engine.
 
+Package: libvisio-0.1-1
+Description-md5: 3700ded3e846875ca946cbdbd9dceb3c
+Description-en: library for parsing the visio file structure
+ Libvisio is library providing ability to interpret and import visio
+ diagrams into various applications.
+
+Package: libvisio-dev
+Description-md5: 45cda1383405664b300506a39d9c1894
+Description-en: library for parsing the visio file structure -- development
+ Libvisio is library providing ability to interpret and import visio
+ diagrams into various applications.
+ .
+ This package contains the development files (headers, ...)
+
+Package: libvisio-doc
+Description-md5: 4da0b0dcd8d0a48b32ae67ff56d45a72
+Description-en: library for parsing the visio file structure -- documentatio
+ Libvisio is library providing ability to interpret and import visio
+ diagrams into various applications.
+ .
+ This package contains the documentation
+
+Package: libvisio-tools
+Description-md5: 18f2c5474dda321d40ff939663be6f7c
+Description-en: library for parsing the visio file structure -- tools
+ Libvisio is library providing ability to interpret and import visio
+ diagrams into various applications.
+ .
+ This package contains vsd2xhtml and vsd2raw.
+
 Package: libvpx-dev
 Description-md5: 20f177b050644bf2586164ae43baab1e
 Description-en: VP8 and VP9 video codec (development files)
@@ -27065,6 +27114,48 @@ Description-en: Security Assertion Markup Language command-line tools
  .
  This package contains samlsign, a command-line tool for signing and
  verifying SAML assertions.
+
+Package: opensc
+Description-md5: dd2ad5a60d89b751725f27f8b92414df
+Description-en: Smart card utilities with support for PKCS#15 compatible cards
+ OpenSC provides a set of libraries and utilities to access smart
+ cards.  It mainly focuses on cards that support cryptographic
+ operations. It facilitates their use in security applications such as
+ mail encryption, authentication, and digital signature. OpenSC
+ implements the PKCS#11 API. Applications supporting this API, such as
+ Iceweasel and Icedove, can use it. OpenSC implements the PKCS#15
+ standard and aims to be compatible with all software that does so as
+ well.
+ .
+ Before purchasing any cards, please read carefully documentation in
+ https://github.com/OpenSC/OpenSC/wiki - only some cards are
+ supported. Not only does card type matters, but also card version,
+ card OS version and preloaded applet. Only a subset of possible
+ operations may be supported for your card. Card initialization may
+ require third party proprietary software.
+ .
+ This package contains tools for interacting with smart cards.
+
+Package: opensc-pkcs11
+Description-md5: 4bfd632319e7965d997cb39daf7d24ac
+Description-en: Smart card utilities with support for PKCS#15 compatible cards
+ OpenSC provides a set of libraries and utilities to access smart
+ cards.  It mainly focuses on cards that support cryptographic
+ operations. It facilitates their use in security applications such as
+ mail encryption, authentication, and digital signature. OpenSC
+ implements the PKCS#11 API. Applications supporting this API, such as
+ Iceweasel and Icedove, can use it. OpenSC implements the PKCS#15
+ standard and aims to be compatible with all software that does so as
+ well.
+ .
+ Before purchasing any cards, please read carefully documentation in
+ https://github.com/OpenSC/OpenSC/wiki - only some cards are
+ supported. Not only does card type matters, but also card version,
+ card OS version and preloaded applet. Only a subset of possible
+ operations may be supported for your card. Card initialization may
+ require third party proprietary software.
+ .
+ This package contains the pkcs11 module.
 
 Package: openssh-client
 Description-md5: 8cde3280ebad71c16b3e8c661dae6c6d

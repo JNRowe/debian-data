@@ -3688,6 +3688,116 @@ Filename: pool/updates/main/r/rsync/rsync_3.5.0+ds1-0+deb13u1_amd64.deb
 Size: 501964
 SHA256: 4e7c9ceffc110e23e91177811fb02c7033b161d327f696f1b8f2f57d2edb92c5
 
+Package: rtpengine
+Version: 12.5.1.31-1+deb13u1
+Installed-Size: 34
+Maintainer: Debian VoIP Team <pkg-voip-maintainers@lists.alioth.debian.org>
+Architecture: all
+Depends: rtpengine-daemon (>= 12.5.1.31-1+deb13u1), rtpengine-kernel-dkms (>= 12.5.1.31-1+deb13u1), rtpengine-perftest (>= 12.5.1.31-1+deb13u1), rtpengine-recording-daemon (>= 12.5.1.31-1+deb13u1), rtpengine-utils (>= 12.5.1.31-1+deb13u1)
+Conflicts: ngcp-rtpengine
+Description: NGCP RTP/media proxy - metapackage
+Homepage: https://github.com/sipwise/rtpengine/
+Description-md5: ff2ff6afc221559454e6cb2d402d73da
+Multi-Arch: foreign
+net
+Priority: optional
+Filename: pool/updates/main/r/rtpengine/rtpengine_12.5.1.31-1+deb13u1_all.deb
+Size: 14520
+SHA256: 979c8cd385c853b0468be49a1082bace1c654382f4d782d3d678127c11225a39
+
+Package: rtpengine-daemon
+Source: rtpengine
+Version: 12.5.1.31-1+deb13u1
+Installed-Size: 1719
+Maintainer: Debian VoIP Team <pkg-voip-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Replaces: rtpengine-iptables
+Provides: rtpengine-iptables
+Depends: libavcodec61 (>= 7:7.1.5), libavformat61 (>= 7:7.1.5), libavutil59 (>= 7:7.1.5), libbcg729-0 (>= 1.0.0), libc6 (>= 2.38), libcurl4t64 (>= 7.16.2), libevent-2.1-7t64 (>= 2.1.8-stable), libevent-pthreads-2.1-7t64 (>= 2.1.8-stable), libglib2.0-0t64 (>= 2.76.0), libhiredis1.1.0 (>= 1.2.0), libip4tc2 (>= 1.8.3), libip6tc2 (>= 1.8.3), libjson-glib-1.0-0 (>= 1.5.2), libmariadb3 (>= 3.0.0), libmnl0 (>= 1.0.3-4~), libmosquitto1 (>= 1.6), libnftnl11 (>= 1.1.2), libopus0 (>= 1.1), libpcap0.8t64 (>= 0.9.8), libpcre2-8-0 (>= 10.22), libspandsp2t64 (>= 0.0.6), libssl3t64 (>= 3.0.0), libswresample5 (>= 7:7.1.5), libsystemd0, liburing2 (>= 2.3), libwebsockets19t64 (>= 2.4.1), zlib1g (>= 1:1.1.4)
+Conflicts: ngcp-rtpengine-daemon, rtpengine-iptables
+Description: proxy for RTP and media streams used in NGCP, userspace part
+Homepage: https://github.com/sipwise/rtpengine/
+Description-md5: 385824689e327542f7397f02667ac52d
+Multi-Arch: foreign
+Pre-Depends: adduser, init-system-helpers (>= 1.54~)
+Recommends: rtpengine-perftest, rtpengine-recording-daemon, rtpengine-utils
+net
+Priority: optional
+Filename: pool/updates/main/r/rtpengine/rtpengine-daemon_12.5.1.31-1+deb13u1_amd64.deb
+Size: 577440
+SHA256: f599ac62ab7a9b2b1fa8113f5b4ad58b878e2056ddb13a34edc2c52acc64dced
+
+Package: rtpengine-perftest
+Source: rtpengine
+Version: 12.5.1.31-1+deb13u1
+Installed-Size: 231
+Maintainer: Debian VoIP Team <pkg-voip-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Depends: rtpengine-perftest-data (= 12.5.1.31-1+deb13u1), libavcodec61 (>= 7:7.1.5), libavformat61 (>= 7:7.1.5), libavutil59 (>= 7:7.1.5), libbcg729-0 (>= 1.0.0), libc6 (>= 2.38), libglib2.0-0t64 (>= 2.68.0), libncursesw6 (>= 6), libopus0 (>= 1.1), libssl3t64 (>= 3.0.0), libswresample5 (>= 7:7.1.5), libsystemd0, libtinfo6 (>= 6)
+Description: helper tool to test rtpengine transcoding performance
+Homepage: https://github.com/sipwise/rtpengine/
+Description-md5: 2a27d60aa4b2c3dad3628fe9143de3f2
+Multi-Arch: foreign
+net
+Priority: optional
+Filename: pool/updates/main/r/rtpengine/rtpengine-perftest_12.5.1.31-1+deb13u1_amd64.deb
+Size: 79112
+SHA256: 6a92cb2c5b9ac0a791fbffcd41f098258dc1438790340d77377257c39836b8b3
+
+Package: rtpengine-perftest-data
+Source: rtpengine
+Version: 12.5.1.31-1+deb13u1
+Installed-Size: 5286
+Maintainer: Debian VoIP Team <pkg-voip-maintainers@lists.alioth.debian.org>
+Architecture: all
+Description: helper tool to test rtpengine transcoding performance - data files
+Homepage: https://github.com/sipwise/rtpengine/
+Description-md5: 6bf9bb14465c279228be78b00cae9a76
+Multi-Arch: foreign
+net
+Priority: optional
+Filename: pool/updates/main/r/rtpengine/rtpengine-perftest-data_12.5.1.31-1+deb13u1_all.deb
+Size: 4953048
+SHA256: 10b99f1dfed5bfe66c6b99ce71e31ac2f6d8930add4ee9292a22d61d26e01265
+
+Package: rtpengine-recording-daemon
+Source: rtpengine
+Version: 12.5.1.31-1+deb13u1
+Installed-Size: 337
+Maintainer: Debian VoIP Team <pkg-voip-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Depends: nfs-common, rtpengine-daemon, libavcodec61 (>= 7:7.1.5), libavfilter10 (>= 7:7.1.5), libavformat61 (>= 7:7.1.5), libavutil59 (>= 7:7.1.5), libbcg729-0 (>= 1.0.0), libc6 (>= 2.38), libcurl4t64 (>= 7.56.1), libglib2.0-0t64 (>= 2.68.0), libmariadb3 (>= 3.0.0), libopus0 (>= 1.1), libssl3t64 (>= 3.0.0), libswresample5 (>= 7:7.1.5), libsystemd0
+Conflicts: ngcp-rtpengine-recording-daemon
+Description: recording daemon for RTP and media streams
+Homepage: https://github.com/sipwise/rtpengine/
+Description-md5: 0eb56e8f03cb21f79e12372990b4be8e
+Multi-Arch: foreign
+Pre-Depends: init-system-helpers (>= 1.54~)
+Recommends: rtpengine-utils
+net
+Priority: optional
+Filename: pool/updates/main/r/rtpengine/rtpengine-recording-daemon_12.5.1.31-1+deb13u1_amd64.deb
+Size: 112360
+SHA256: eb6a1b8a190f77d3aa33bc410e308810504dad552b0b0c469a12096e42e3eebc
+
+Package: rtpengine-utils
+Source: rtpengine
+Version: 12.5.1.31-1+deb13u1
+Installed-Size: 145
+Maintainer: Debian VoIP Team <pkg-voip-maintainers@lists.alioth.debian.org>
+Architecture: all
+Depends: libbencode-perl, libconfig-tiny-perl, libcrypt-rijndael-perl, libdigest-hmac-perl, libio-socket-inet6-perl, libio-socket-ip-perl, libjson-perl, libsocket6-perl, netcat-openbsd | netcat, perl:any
+Conflicts: ngcp-rtpengine-utils
+Description: scripts and Perl modules for NGCP rtpengine
+Homepage: https://github.com/sipwise/rtpengine/
+Description-md5: b1c7c4d801ccd26dc6ee9025d31f5a9a
+Multi-Arch: foreign
+net
+Priority: optional
+Filename: pool/updates/main/r/rtpengine/rtpengine-utils_12.5.1.31-1+deb13u1_all.deb
+Size: 34896
+SHA256: a8f1b255a49fd73746320ec42084da0703aa47df455339ca5aa3b08929cc0ce0
+
 Package: ctdb
 Source: samba
 Version: 2:4.22.10+dfsg-0+deb13u2
