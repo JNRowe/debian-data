@@ -15806,18 +15806,18 @@ Description-en: network OSINT CLI ASN, RPKI, BGP, Geo, Recon, Trace
   - Web traceroute server: Traces the path of data packets over the Internet
 
 Package: asn1c
-Description-md5: 1d69d7783735c14c25f5d3e593082be3
+Description-md5: 2ab66394a74eff8e1751eed197aec29a
 Description-en: ASN.1 compiler for C
  This ASN.1 compiler turns the formal ASN.1 specifications into the C
  code. The compiler is shipped together with conformant BER/DER/XER
- codecs. The X.509 and GSM TAP3 decoding examples are shipped as well.
+ codecs.
 
 Package: asn1c-doc
-Description-md5: 720e748b1b7fa335d5b924fdd8d2b07f
+Description-md5: 75b261729092f70ad9555de5a2a34d46
 Description-en: Documentation for asn1c
  This ASN.1 compiler turns the formal ASN.1 specifications into the C
  code. The compiler is shipped together with conformant BER/DER/XER
- codecs. The X.509 and GSM TAP3 decoding examples are shipped as well.
+ codecs.
  .
  This package contains documentation for asn1c.
 
@@ -21009,6 +21009,15 @@ Description-en: Mail user agent for ax.25 users, accessed via a node frontend
  axMail provides a simple low-overhead user interface, similar to /bin/mail,
  xNOS and other packet BBS systems. It's useful for providing good SMTP mail
  services for AX.25 users over slow radio channels.
+
+Package: libaxml-java
+Description-md5: f490fc5d19305c0eec29baa0fbf05463
+Description-en: reader and writer for Android binary XML and resources
+ axml reads and writes the binary XML of Android packages, such as
+ AndroidManifest.xml in an APK, and the resources.arsc table. Soot uses it
+ to analyse Android apps.
+ .
+ This package provides org.soot-oss:axml.
 
 Package: libaxmlrpc-java
 Description-md5: 211e9d69567036bc71fbcbe388607d02
@@ -45258,6 +45267,24 @@ Description-en: command line tool for changing FourCC in Microsoft RIFF AVI file
  fourcc-changer in Windows). Useful for people working
  with Microsoft AVI file. A Linux clone of AviC fourcc changer tool.
 
+Package: cfr
+Description-md5: b0b1eaa1c1d86c10e15354be203b9fd6
+Description-en: Java decompiler
+ CFR turns Java class files back into Java source. It handles modern Java
+ features such as lambdas, switch on strings and records, and can also
+ decompile code from other JVM languages.
+ .
+ This package provides the cfr command.
+
+Package: libcfr-java
+Description-md5: 8eaceac1aa464fcb0fa1bdb1ce7b9084
+Description-en: Java decompiler (library)
+ CFR turns Java class files back into Java source. It handles modern Java
+ features such as lambdas, switch on strings and records, and can also
+ decompile code from other JVM languages.
+ .
+ This package provides the library, org.benf:cfr.
+
 Package: python3-cftime
 Description-md5: 77a45150c9b250ca1f098050979d7f4c
 Description-en: Time-handling functionality from netcdf4-python (Python 3)
@@ -62376,7 +62403,7 @@ Description-en: Prepare a bootable VM image with Debian GNU Hurd
  boot.
 
 Package: crosvm
-Description-md5: 6b7681f465761bc8492d582b65759fb9
+Description-md5: 26119cf7eaf51296c50fb8de0a60a2b7
 Description-en: ChromeOS Virtual Machine Monitor
  crosvm is a secure, lightweight and performant Virtual Machine Monitor written
  in Rust. It was originally developed for ChromeOS to run Linux (Crostini) and
@@ -62386,9 +62413,10 @@ Description-en: ChromeOS Virtual Machine Monitor
  namespaces, seccomp-bpf filters and minijail, so a bug in a device backend
  does not immediately compromise the host.
  .
- This package builds the Linux hypervisor with the KVM backend. The graphics
- and slirp features are not enabled: the former needs Rust crates that are not
- in Debian, and the latter is a Windows-only backend upstream.
+ This package builds the Linux hypervisor with the KVM backend and virtio-gpu
+ graphics support (Wayland/X11 host display, virglrenderer 3D acceleration,
+ and vulkano gralloc). The slirp feature is not enabled as it is a Windows-only
+ backend upstream.
 
 Package: crow-translate
 Description-md5: 58dcbebb11722783b0d140728ae33984
@@ -165869,7 +165897,7 @@ Description-en: Grassroots DICOM tools and utilities
  gdcmdump, gdcmpap3, gdcmgendir, gdcmimg, gdcminfo, gdcmpdf, gdcmraw,
  gdcmscanner, gdcmscu, gdcmtar, gdcmxml programs.
 
-Package: libgdcm3.0t64
+Package: libgdcm3.2
 Description-md5: 2d1a15e9eb401db30fa3da0f8d742afa
 Description-en: Grassroots DICOM runtime libraries
  Grassroots DiCoM is a C++ library for DICOM medical files. It is
@@ -165879,7 +165907,7 @@ Description-en: Grassroots DICOM runtime libraries
  .
  This package contains the libraries needed to run GDCM applications.
 
-Package: libvtkgdcm-9.1t64
+Package: libvtkgdcm-9.6-1
 Description-md5: cab5f57666c7427ad71ef8912a148fb2
 Description-en: Grassroots DICOM VTK runtime libraries
  Grassroots DiCoM is a C++ library for DICOM medical files. It is
@@ -180022,6 +180050,13 @@ Description-en: disables the popup displayed during workspace switching (GNOME)
  This GNOME Shell extension disables the popup displayed during workspace
  switching.
 
+Package: gnome-shell-extension-easyscreencast
+Description-md5: d6f6b01c6c9ec5d41145ca9e14aafb71
+Description-en: GNOME Shell extension to simplify video recording
+ This extension simplifies the use of the video recording function integrated
+ in GNOME Shell, allows quickly to change the various settings of the desktop
+ recording.
+
 Package: gnome-shell-extension-freon
 Description-md5: 0afb87426bedc915603f94a381551ed2
 Description-en: GNOME Shell Extension for Sensors
@@ -184741,6 +184776,18 @@ Description-en: Utilities to interact with systemd sockets in Go
  It can be used by daemons to listen on privileged ports without needing to run
  as root.
 
+Package: golang-buf-gen-go-bufbuild-protovalidate-protocolbuffers-go-dev
+Description-md5: 7772c025afa17343d60a25e6aa496267
+Description-en: Protovalidate's validate.proto compiled to Go (library)
+ Protovalidate (https://protovalidate.com/) is the semantic validation
+ library for Protobuf. It provides standard annotations to validate
+ common rules on messages and fields, as well as the ability to use CEL
+ (https://cel.dev) to write custom rules.
+ .
+ This package provides the Go code generated from buf/validate/validate.proto,
+ the same code buf.build serves as the Go module
+ buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go.
+
 Package: golang-github-bugsnag-panicwrap-dev
 Description-md5: 683ed5fb51cdf4563df3187842dfc2bb
 Description-en: Go library for catching and handling panics in Go applications
@@ -187577,7 +187624,7 @@ Description-en: Go utils package with a less burdened name by @bep
  prompting him to consider some reuse and create this Go package.
 
 Package: golang-github-bep-imagemeta-dev
-Description-md5: 6d89f27283c1ffab667eb8206d3ab243
+Description-md5: bdabe83c7bf4ef2b84f1ffa283d86e91
 Description-en: Go library for reading EXIF, IPTC and XMP image metadata
  github.com/bep/imagedata is a Go library for reading EXIF, IPTC and XMP
  image metadata from JPEG, TIFF, PNG, and WebP files.
@@ -187588,8 +187635,8 @@ Description-en: Go library for reading EXIF, IPTC and XMP image metadata
  The output of this library is tested against exiftool -n -json.
  This means, for example, that:
  .
-  * We use f-numbers and not APEX for aperture values.
-  * We use seconds and not APEX for shutter speed values.
+  * Uses f-numbers and not APEX for aperture values.
+  * Uses seconds and not APEX for shutter speed values.
   * EXIF field definitions are fetched from this table:
     https://exiftool.org/TagNames/EXIF.html
   * IPTC field definitions are fetched from this table:
@@ -187601,7 +187648,7 @@ Description-en: Go library for reading EXIF, IPTC and XMP image metadata
  .
   * Exiftool prints rationale number arrays as space formatted strings
     with a format/precision that seems unnecessary hard to replicate,
-    so we use strconv.FormatFloat(f, 'f', -1, 64) for these.
+    so uses strconv.FormatFloat(f, 'f', -1, 64) for these.
 
 Package: golang-github-bep-lazycache-dev
 Description-md5: d282d80d041f7c9aa7642a74ec8e1c1b
@@ -188435,18 +188482,6 @@ Description-md5: eff98073733a0621da1085b70a12e046
 Description-en: generating online histograms and plotting them with golang
  Thist is a go library for calculating online histograms
  with plotting to the terminal and images.
-
-Package: golang-github-bsm-pool-dev
-Description-md5: 3110c2440ec8df39b6abbb449c975e0a
-Description-en: simple connection pool library for Golang
- BSM Pool implements a simple connection pool for Go.
- .
- Features:
-   - thread-safe
-   - lock-free
-   - stack-based rather than queue-based
-     + connections that have been used recently are more likely to be re-used
-   - supports pool shrinking (reap idle connections)
 
 Package: golang-github-bsphere-le-go-dev
 Description-md5: 2b0a4ed8e505ca475d09cc246f620540
@@ -189328,12 +189363,23 @@ Description-en: Go library designed to enhance testing capabilities
   * Easy integration with existing Go projects.
   * Improved test case management.
 
+Package: bpf2go
+Description-md5: 5862b7bf914cea85c78acb982f3a885f
+Description-en: compiling and embedding eBPF programs in Go (program)
+ ebpf-go is a pure Go library that provides utilities for loading,
+ compiling, and debugging eBPF programs. It has minimal external
+ dependencies and is intended to be used in long running processes.
+ .
+ This package contains the 'bpf2go' command-line binary.
+
 Package: golang-github-cilium-ebpf-dev
-Description-md5: c3fc4c621a2f93d3c74a5d10cd7fa14e
+Description-md5: 8e8edd3dacc4ef5606a2bee505332fde
 Description-en: eBPF Library for Go
  eBPF is a pure Go library that provides utilities for loading, compiling,
  and debugging eBPF programs. It has minimal external dependencies and
  is intended to be used in long running processes.
+ .
+ This package contains the Go library.
 
 Package: golang-github-circonus-labs-circonus-gometrics-dev
 Description-md5: ff0e04b40a38afc314e0358966bbadbc
@@ -190211,12 +190257,12 @@ Description-en: Common files for github.com/containers repositories (library)
  to manage those files in github.com/containers repos.
 
 Package: golang-github-containers-gvisor-tap-vsocks-dev
-Description-md5: 7f54d927314e1f5b97b4681f9bcffe5a
-Description-en: Secure networking stack for container runtimes (program)
+Description-md5: c173ae3778556c115f7d22135bb1cca7
+Description-en: Secure networking stack for container runtimes (library)
  This package provides a networking stack similar to libslirp or VPNKit, but
  written in golang. It is based on gVisor.
  .
- This package provides the proxy and wrapper utility for use with qemu
+ This package provides the Go library development files.
 
 Package: gvproxy
 Description-md5: 7f54d927314e1f5b97b4681f9bcffe5a
@@ -192575,15 +192621,6 @@ Description-en: Go library to find a free TCP port for binding
  .
  Note: This library uses "tcp,127.0.0.1:0".
 
-Package: golang-github-facebookgo-httpdown-dev
-Description-md5: d433e6636538e84cb4596c134638665c
-Description-en: Gracefully shut down daemon without terminating connections
- This Go library provides a mechanism that makes it easy to build socket
- based servers that can be shut down without terminating active connections.
- .
- This library has been extended by the golang-github-facebookgo-grace-dev
- library package to also include graceful restarts.
-
 Package: golang-github-facebookgo-stack-dev
 Description-md5: 306290d648a5247d1b07c89635884188
 Description-en: Stack provides utilities to capture and handle stack traces
@@ -192828,6 +192865,12 @@ Description-en: Go structured logger for Fluentd
  "fluentd" data collector/logging tool.
  .
  This package contains the source.
+
+Package: golang-github-fluxcd-cli-utils-dev
+Description-md5: 4909eaa60c46a62376b9f41d04fea465
+Description-en: Flux kstatus, a hard fork of kubernetes-sigs/cli-utils (library)
+ This repository is a hard fork of kubernetes-sigs/cli-utils reducing it
+ to the kstatus package and adding extensions for Flux's use cases.
 
 Package: golang-github-flynn-noise-dev
 Description-md5: 8471c7a335f81a8d6851df2afea5a1a8
@@ -197338,30 +197381,6 @@ Description-md5: 3eaf69ac40a265a6f3c4a63c87aa991e
 Description-en: SCTP library for the Go programming language
  Stream Control Transmission Protocol (SCTP)
 
-Package: golang-github-issue9-assert-dev
-Description-md5: bbc2b12eb75237bc2744904f63bd41cf
-Description-en: Simple extension to test a series of assert functions
- The issue9-assert library provides a simple extension to testing that
- provides a series of assert functions that are convenient for use in
- test functions
- .
- Example:
-    func TestA(t testing.T) {
-        v := true
-        assert.True(v)
-        a := assert.New(t)
-        a.True(v)
-    }
-    // Can also be used for testing.B
-    func Benchmark1(b *testing.B) {
-        a := assert.New(b)
-        v := false
-        a.True(v)
-        for(i:=0; i<b.N; i++) {
-            // do something
-        }
-    }
-
 Package: golang-github-itchyny-timefmt-go-dev
 Description-md5: e69f13232b2f39d1a3bd5963c982b122
 Description-en: Efficient time formatting library (strftime, strptime) for Go
@@ -201436,15 +201455,6 @@ Description-en: Go package for framed snappy streams
  This package wraps snappy-go (https://github.com/golang/snappy)
  and supplies a Reader and Writer for the snappy framed stream format
  (https://github.com/google/snappy/blob/master/framing_format.txt).
-
-Package: golang-github-mrjones-oauth-dev
-Description-md5: 9c92598203e14f0cb5071e5997c5121c
-Description-en: OAuth 1.0 Library for Go
- This package is a Go library providing OAuth consumer and provider.
- .
- OAuth is an open standard that allows users to share their private
- resources (e.g. photos, videos, contact lists) stored on one site with
- another site without having to hand out their username and password.
 
 Package: golang-github-mrunalp-fileutils-dev
 Description-md5: 11e778fc73eef5aafd8848d693a83cbd
@@ -206857,6 +206867,13 @@ Description-en: Event based IRC Client library in Go
      - Reconnections on errors.
      - Detect stoned servers.
 
+Package: golang-github-throttled-throttled-dev
+Description-md5: ee44bb7dd8d9b1a1072b7c464519497f
+Description-en: rate limiting access to resources such as HTTP endpoints
+ Throttled implements rate limiting using the generic cell rate algorithm
+ (https://en.wikipedia.org/wiki/Generic_cell_rate_algorithm) to limit
+ access to resources such as HTTP endpoints.
+
 Package: golang-github-tideland-golib-dev
 Description-md5: 80b9147c828920aa1a2907984ac9d3f0
 Description-en: collection of misc Go packages
@@ -210833,6 +210850,19 @@ Description-en: Schema for Kubernetes server external API types (library)
  Kubernetes is a system for managing containerized applications across
  multiple hosts.
 
+Package: golang-k8s-apiextensions-apiserver-dev
+Description-md5: c1d49c4d462dbd58c4458d3b76891a84
+Description-en: API server for API extensions like CustomResourceDefinitions (library)
+ apiextensions-apiserver provides an API for registering
+ CustomResourceDefinitions (CRDs), the mechanism used to extend the
+ Kubernetes API with custom resource types. It implements the
+ thirdpartyresources design proposal from the Kubernetes api-machinery
+ group.
+ .
+ It provides the implementation for CustomResourceDefinitions that is
+ included as a delegate server inside of kube-apiserver, handling the
+ registration, validation, and serving of custom resources.
+
 Package: golang-k8s-apimachinery-dev
 Description-md5: 56d8a889aee4da183bddca876caf5d3c
 Description-en: Shared typings for Kubernetes servers and clients (library)
@@ -211047,6 +211077,12 @@ Description-en: Proxy server for Kubernetes apiserver network traffic (library)
  It is commonly used in scenarios like cluster API, edge computing, and
  multi-tenant environments to securely relay traffic using an agent-server
  architecture.
+
+Package: golang-k8s-sigs-controller-runtime-dev
+Description-md5: 647083f174cd8a321ecca6a1a52f0603
+Description-en: Go libraries for building Kubernetes controllers
+ The Kubernetes controller-runtime Project is a set of go libraries for
+ building Controllers. It is leveraged by Kubebuilder and Operator SDK.
 
 Package: golang-k8s-sigs-json-dev
 Description-md5: 3cb788a594b8a0e5d09f844d678bae07
@@ -211691,15 +211727,6 @@ Description-en: GraphQL client and code generator for Go (library)
  .
  This package contains the Go library.
 
-Package: gqlclient
-Description-md5: 872990a26ad273d2946e182f9fc323ab
-Description-en: GraphQL client and code generator for Go (program)
- gqlclient can be used as a thin GraphQL client, and can be augmented
- with code generation.
- .
- This package contains the CLI tools gqlclient, gqlclientgen and
- gqlclientintrospect.
-
 Package: golang-sourcehut-mariusor-go-xsd-duration-dev
 Description-md5: 52d7014faec698bc44ec696b8f24a6c3
 Description-en: xsd:duration to time.Duration conversion (Go library)
@@ -211930,6 +211957,23 @@ Description-en: Golang library for a JCS (RFC 8785) compliant JSON canonicalizer
  webpki.org/jsoncanonicalizer which is still used by some Debian packages
  as a build dependency.  Please try to use golang-github-gowebpki-jcs-dev
  whenever possible instead of this package.
+
+Package: golang-xenrox-gqlclient-dev
+Description-md5: f7d20ae9909e02a7b11b98a5b5207cf6
+Description-en: GraphQL client and code generator for Go (library)
+ gqlclient can be used as a thin GraphQL client, and can be augmented
+ with code generation.
+ .
+ This package contains the Go library.
+
+Package: gqlclient
+Description-md5: 872990a26ad273d2946e182f9fc323ab
+Description-en: GraphQL client and code generator for Go (program)
+ gqlclient can be used as a thin GraphQL client, and can be augmented
+ with code generation.
+ .
+ This package contains the CLI tools gqlclient, gqlclientgen and
+ gqlclientintrospect.
 
 Package: golang-gopkg-yaml.v2-dev
 Description-md5: 6e824756f0591b8ea6b6af832141a3c8
@@ -223184,6 +223228,20 @@ Description-en: gzip-compressed file indexer
    - watch and index a gzip-compressed file as it is created;
    - partially extract a gzip-compressed file;
    - tail a gzip-compressed file (including follow mode).
+
+Package: libh2-mvstore1.4-java
+Description-md5: 13991ddba44cf5e0a7623c29ab227d45
+Description-en: H2 MVStore 1.4, a persistent log structured key-value store
+ MVStore is the storage engine of the H2 database 1.4: maps of keys and
+ values in a single file, with transactions, versions and concurrent
+ access. This package has only MVStore 1.4.200, not the SQL engine.
+ .
+ It reads the MVStore file format of H2 1.4, which H2 2.x (libh2-java)
+ cannot open. overflowdb uses it to load code property graphs stored in
+ that format.
+ .
+ This package provides com.h2database:h2-mvstore:1.4.200 (Maven version
+ alias 1.4.x).
 
 Package: libh2-java
 Description-md5: eb5c4f1785cf58561d6ab65d36a5af47
@@ -265920,6 +265978,16 @@ Description-en: HTML to DocBook XML conversion
  transformation are somewhat limited. herold is part of the dbdoclet suite of
  tools. For more information visit http://www.dbdoclet.org.
 
+Package: libheros-java
+Description-md5: 21155ddea4d49748173a49acbedd7980
+Description-en: generic IFDS and IDE solver for interprocedural analysis
+ Heros solves interprocedural, finite, distributive subset (IFDS) and
+ interprocedural distributive environment (IDE) problems, the framework
+ behind many precise static analyses. It works on any program
+ representation through its InterproceduralCFG interface. Soot uses it.
+ .
+ This package provides org.soot-oss:heros.
+
 Package: hershey-font-gnuplot
 Description-md5: 08f3e746333434ee3a6ef3afc4d9cad9
 Description-en: Hershey vector fonts renderer for gnuplot
@@ -276441,6 +276509,19 @@ Description-en: resilient invisible digital watermarking tool for images
  .
  The watermark embedding and detection algorithms are resilient against local
  geometric distortions and lossy compression formats.
+
+Package: imaginary
+Description-md5: 7d5dc0bbcaca06a231c5de0c17338bdb
+Description-en: Fast HTTP microservice for high-level image processing
+ Imaginary is a high-performance HTTP microservice written in Go for
+ image processing. It uses the libvips library internally, which is
+ significantly faster and more memory-efficient than typical image
+ processing toolkits.
+ .
+ It exposes several image operations via a simple HTTP API, including
+ resizing, cropping, watermarking, and format conversion. It supports
+ security features such as URL signatures and API tokens, and can
+ handle multiple input sources including local files and remote URLs.
 
 Package: imagination
 Description-md5: d0d7b948b39d26a4d7ab92301194f08f
@@ -297079,6 +297160,17 @@ Description-en: bookmarks editor utility for KDE
  Several applications in the KDE suite let you create bookmarks (e.g.
  Konqueror, Konsole, Konversation) and will launch this bookmark editor from
  their Bookmarks -> Edit Bookmarks menu item.
+
+Package: keep-sorted
+Description-md5: 997c49b87c3b9ce709d5b7507872499b
+Description-en: language-agnostic formatter that sorts lines between markers
+ keep-sorted is a language-agnostic formatter and linter that sorts lines
+ between `keep-sorted start` and `keep-sorted end` comments in larger files.
+ .
+ It supports line continuations, balanced code blocks, custom prefix
+ ordering, regular expression matching, numeric sorting, case-insensitive
+ sorting, deduplication, and can be used as a standalone tool or pre-commit
+ hook.
 
 Package: keepalived
 Description-md5: 74717abb13e7dbfe48bbecb41cae323b
@@ -372141,8 +372233,8 @@ Description-en: Perl extension for manipulating IPv4 addresses
  network.
 
 Package: libnetx-java
-Description-md5: 65d842b6c094ca98620389032b82eef6
-Description-en: An open-source JNLP client
+Description-md5: 58645654b341eab01a962e1802e4513b
+Description-en: open-source JNLP client
  Netx is a high-quality implementation of the Java Network Launching
  Protocol (JNLP). It downloads code over the network for applications
  and applets, caches it, and runs it in a secure environment.
@@ -394003,13 +394095,13 @@ Description-en: Development files for libsoldout a parser for the markdown langu
  with libsoldout
 
 Package: libsoldout-utils
-Description-md5: 5688d936ca774d6b83cfea0cec2179ba
+Description-md5: c8592757eee7215f036e91c9bdd5d254
 Description-en: Utils and examples based on libsoldout
  libsoldout is a library implementing a parser for John Gruber's markdown
  language (http://daringfireball.net/projects/markdown/).
  .
- This package contains the code to build examples of programs exploiting
- libsoldout. Even though they are meant to show how to program with
+ This package contains the code to build examples of libsoldout based
+ programs. Even though they are meant to show how to program with
  libsoldout they are fully functional. The examples are
  .
    * markdown2html: a markdown to HTML converter
@@ -416736,15 +416828,6 @@ Description-en: LilyPond HTML Documentation in Catalan
  This package contains the HTML documentation in Catalan for the
  LilyPond music typesetting software.
 
-Package: lilypond-doc-html-cs
-Description-md5: 2ee692707fa6419b4ab149a3f3435a05
-Description-en: LilyPond HTML Documentation in Czech
- LilyPond is a music typesetter, an automated engraving system.  It
- produces beautiful sheet music using a high level description file as input.
- .
- This package contains the HTML documentation in Czech for the
- LilyPond music typesetting software.
-
 Package: lilypond-doc-html-de
 Description-md5: eefab7eba3e3147677f7db0340a6fb36
 Description-en: LilyPond HTML Documentation in German
@@ -416772,15 +416855,6 @@ Description-en: LilyPond HTML Documentation in French
  This package contains the HTML documentation in French for the
  LilyPond music typesetting software.
 
-Package: lilypond-doc-html-hu
-Description-md5: 035215d337f59965c7d0343cdc2563c1
-Description-en: LilyPond HTML Documentation in Hungarian
- LilyPond is a music typesetter, an automated engraving system.  It
- produces beautiful sheet music using a high level description file as input.
- .
- This package contains the HTML documentation in Hungarian for the
- LilyPond music typesetting software.
-
 Package: lilypond-doc-html-it
 Description-md5: 975a9c9c34436ced5945fda5dee7c154
 Description-en: LilyPond HTML Documentation in Italian
@@ -416797,24 +416871,6 @@ Description-en: LilyPond HTML Documentation in Japanese
  produces beautiful sheet music using a high level description file as input.
  .
  This package contains the HTML documentation in Japanese for the
- LilyPond music typesetting software.
-
-Package: lilypond-doc-html-nl
-Description-md5: a9c770cfc0c65cc6809d504a6f091b3b
-Description-en: LilyPond HTML Documentation in Dutch
- LilyPond is a music typesetter, an automated engraving system.  It
- produces beautiful sheet music using a high level description file as input.
- .
- This package contains the HTML documentation in Dutch for the
- LilyPond music typesetting software.
-
-Package: lilypond-doc-html-pt
-Description-md5: f8257c264c55ebebbb90afc4c70bb21b
-Description-en: LilyPond HTML Documentation in Portuguese
- LilyPond is a music typesetter, an automated engraving system.  It
- produces beautiful sheet music using a high level description file as input.
- .
- This package contains the HTML documentation in Portuguese for the
  LilyPond music typesetting software.
 
 Package: lilypond-doc-html-zh
@@ -416871,15 +416927,6 @@ Description-en: LilyPond PDF Documentation in French
  This package contains the PDF documentation in French for the
  LilyPond music typesetting software.
 
-Package: lilypond-doc-pdf-hu
-Description-md5: c2952134c91516ea25a4a3b97514782b
-Description-en: LilyPond PDF Documentation in Hungarian
- LilyPond is a music typesetter, an automated engraving system.  It
- produces beautiful sheet music using a high level description file as input.
- .
- This package contains the PDF documentation in Hungarian for the
- LilyPond music typesetting software.
-
 Package: lilypond-doc-pdf-it
 Description-md5: 5b76cedb4522b85c212660a8f0cf3aa9
 Description-en: LilyPond PDF Documentation in Italian
@@ -416887,24 +416934,6 @@ Description-en: LilyPond PDF Documentation in Italian
  produces beautiful sheet music using a high level description file as input.
  .
  This package contains the PDF documentation in Italian for the
- LilyPond music typesetting software.
-
-Package: lilypond-doc-pdf-nl
-Description-md5: a5c506933d9cf7e4c254655f6b9adcce
-Description-en: LilyPond PDF Documentation in Dutch
- LilyPond is a music typesetter, an automated engraving system.  It
- produces beautiful sheet music using a high level description file as input.
- .
- This package contains the PDF documentation in Dutch for the
- LilyPond music typesetting software.
-
-Package: lilypond-doc-pdf-pt
-Description-md5: 0283232165aae87e86b0c379a625ef89
-Description-en: LilyPond PDF Documentation in Portuguese
- LilyPond is a music typesetter, an automated engraving system.  It
- produces beautiful sheet music using a high level description file as input.
- .
- This package contains the PDF documentation in Portuguese for the
  LilyPond music typesetting software.
 
 Package: lilypond-fonts
@@ -433745,6 +433774,14 @@ Description-en: takes screenshots of your desktop
  .
  maim is command line tool that is supposed to be an improved scrot.
 
+Package: libmainargs-scala3-java
+Description-md5: c95eec478b9da0d9c015b6015f7ecd72
+Description-en: command-line argument parser for Scala main methods
+ mainargs turns the parameters of annotated Scala methods or case classes
+ into command-line options, with help text, defaults, flags and varargs.
+ .
+ This package provides com.lihaoyi:mainargs_3, built for Scala 3.
+
 Package: mairix
 Description-md5: 29e3a29f8b58f49286bc01f0c530bcd6
 Description-en: indexes and searches locally-stored email
@@ -435818,7 +435855,7 @@ Description-en: photo viewer and organizer with emphasis on IPTC fields
  tools.
 
 Package: libmapnik-dev
-Description-md5: fd0e8839490c2fcbdcb9c274208e9950
+Description-md5: ec1c3d823508ef0dab26ac3dea743801
 Description-en: C++ toolkit for developing GIS applications (devel)
  Mapnik is an OpenSource C++ toolkit for developing GIS
  (Geographic Information Systems) applications. At the core is a C++
@@ -435829,10 +435866,23 @@ Description-en: C++ toolkit for developing GIS applications (devel)
  feature, geometry), the library doesn't rely on "windowing systems" and
  is intended to work in multi-threaded environments
  .
- This package contains the development headers, API documentation, and
- build utilities.
+ This package contains the development headers and build utilities.
 
 Package: libmapnik4.3
+Description-md5: 36506166fb82747c4d1db71abd2dcf0c
+Description-en: C++ toolkit for developing GIS applications (libraries)
+ Mapnik is an OpenSource C++ toolkit for developing GIS
+ (Geographic Information Systems) applications. At the core is a C++
+ shared library providing algorithms/patterns for spatial data access and
+ visualization.
+ .
+ Essentially a collection of geographic objects (map, layer, datasource,
+ feature, geometry), the library doesn't rely on "windowing systems" and
+ is intended to work in multi-threaded environments
+ .
+ This package contains the shared library and input plugins.
+
+Package: libmapnik4.4
 Description-md5: 36506166fb82747c4d1db71abd2dcf0c
 Description-en: C++ toolkit for developing GIS applications (libraries)
  Mapnik is an OpenSource C++ toolkit for developing GIS
@@ -442421,6 +442471,79 @@ Description-en: Qt 6 QML plugin for the Media Scanner
  This package provides components that allow access to the media
  scanner index from Qt 6 Qt Quick 2 / QML applications.
 
+Package: libmediastreamer-data
+Description-md5: e6decf8ce97434d7181ee0fb5be2cec0
+Description-en: Voice and video streaming engine for telephony (data files)
+ Mediastreamer2 is a powerful and lightweight streaming engine
+ specially designed for voice/video telephony applications.
+ .
+ This open source library is responsible for all receiving and
+ sending of multimedia streams in Linphone, including voice/video
+ capture, encoding, decoding, and rendering.
+ .
+ This package contains architecture-independent data files.
+
+Package: libmediastreamer-dev
+Description-md5: 70a6dd6f4bb604660ad7eb871f205f9f
+Description-en: Development files for the mediastreamer2 library
+ Mediastreamer2 is a powerful and lightweight streaming engine
+ specially designed for voice/video telephony applications.
+ .
+ This open source library is responsible for all receiving and
+ sending of multimedia streams in Linphone, including voice/video
+ capture, encoding, decoding, and rendering.
+ .
+ This package contains the development files for the development library.
+
+Package: libmediastreamer-doc
+Description-md5: f09489e7ba5c572e8c07c668520c004b
+Description-en: Voice and video streaming engine for telephony (documentation)
+ Mediastreamer2 is a powerful and lightweight streaming engine
+ specially designed for voice/video telephony applications.
+ .
+ This open source library is responsible for all receiving and
+ sending of multimedia streams in Linphone, including voice/video
+ capture, encoding, decoding, and rendering.
+ .
+ This package contains the developer documentation.
+
+Package: libmediastreamer-tools
+Description-md5: 6db78e6b9ba70708c3f3ad198d157aef
+Description-en: Voice and video streaming engine for telephony (programs)
+ Mediastreamer2 is a powerful and lightweight streaming engine
+ specially designed for voice/video telephony applications.
+ .
+ This open source library is responsible for all receiving and
+ sending of multimedia streams in Linphone, including voice/video
+ capture, encoding, decoding, and rendering.
+ .
+ This package contains some programs using the library.
+
+Package: libmediastreamer2-14
+Description-md5: 6950a75e17c619fb9e02b5860d73831d
+Description-en: Voice and video streaming engine for telephony (base)
+ Mediastreamer2 is a powerful and lightweight streaming engine
+ specially designed for voice/video telephony applications.
+ .
+ This open source library is responsible for all receiving and
+ sending of multimedia streams in Linphone, including voice/video
+ capture, encoding, decoding, and rendering.
+ .
+ This package contains the base library.
+
+Package: mediastreamer2-plugin-msqogl
+Description-md5: d6aab2b660c4fceeb15d1b25c7d42b78
+Description-en: Voice and video streaming engine for telephony (OpenGL)
+ Mediastreamer2 is a powerful and lightweight streaming engine
+ specially designed for voice/video telephony applications.
+ .
+ This open source library is responsible for all receiving and
+ sending of multimedia streams in Linphone, including voice/video
+ capture, encoding, decoding, and rendering.
+ .
+ This package contains a plugin needed for OpenGL-accelerated video
+ telephony support.
+
 Package: mediathekview
 Description-md5: 9a8934c0155e368af01a5c78e9d60aed
 Description-en: view streams from German public television stations
@@ -446086,6 +446209,12 @@ Description-en: Greylist milter for sendmail
  solved). Odds are good that the spammer will send a mail to an honey pot
  address and get blacklisted in several real-time distributed black list
  before the second attempt.
+
+Package: milterfrom
+Description-md5: b145c09837e9c7c0401e27aa59734f68
+Description-en: milter enforcing equal From header address and envelope sender
+ This milter compares the envelope sender with the sender specified in the
+ message header, preventing logged-in users from spoofing the From address.
 
 Package: libmimalloc-dev
 Description-md5: 40d14bc1bf6167cbbf5637bba27be327
@@ -455517,6 +455646,12 @@ Description-en: computer algebra algorithms for solving polynomial systems
  .
  This package contains the command line interface and documentation.
 
+Package: mediastreamer2-plugin-openh264
+Description-md5: 8e4aa1a63a8442001df35c060d8326d0
+Description-en: OpenH264 plugin for Mediastreamer2 (plugin)
+ This package contains a plugin for the Mediastreamer2 streaming
+ framework enabling the use of the OpenH264 codec.
+
 Package: msort
 Description-md5: deea6b3e063390720008f14d7bebe8d0
 Description-en: utility for sorting records in complex ways
@@ -464178,34 +464313,6 @@ Description-en: System status server
  Rwhod is the server which maintains the database used by the rwho(1)
  and ruptime(1) programs.  Its operation is predicated on the ability to
  broadcast messages on a network.
-
-Package: telnet-ssl
-Description-md5: c86b4e7d66c3252a99ac0e2cff11a903
-Description-en: telnet client with SSL encryption support
- The telnet command is used for interactive communication with another host
- using the TELNET protocol.
- .
- SSL telnet replaces normal telnet using SSL authentication and
- encryption. It interoperates with normal telnetd in both directions.
- It checks if the other side is also talking SSL, if not it falls back
- to normal telnet protocol.
- .
- Advantages over normal telnet: Your passwords and the data you send
- will not go in cleartext over the line.
-
-Package: telnetd-ssl
-Description-md5: 1a10d998ad920e25b516a5fe5797e63c
-Description-en: telnet server with SSL encryption support
- The in.telnetd program is a server which supports the DARPA telnet interactive
- communication protocol.
- .
- SSL telnetd replaces normal telnetd using SSL authentication and
- encryption. It interoperates with normal telnetd in both directions.
- It checks if the other side is also talking SSL, if not it falls back
- to normal telnet protocol.
- .
- Advantages over normal telnetd: Your passwords and the data you send
- will not go in cleartext over the line.
 
 Package: netlabel-tools
 Description-md5: c34a9c6dc669e03e4de3a6aeac234e2b
@@ -478097,6 +478204,18 @@ Description-en: javascript implementation of JMESPath
  language for JSON. It will take a JSON document and transform it into
  another JSON document through a JMESPath expression.
 
+Package: node-joernio-abapgen
+Description-md5: 4c1c1903da3a9b523f9a146084be8ee5
+Description-en: write the statements of ABAP source files as JSON
+ abapgen parses each .abap file of a directory with abaplint and writes
+ one JSON file per source: the abaplint object type (such as CLAS, INTF
+ or PROG) and the list of statements, each with its abaplint statement
+ type, its tokens and its start and end positions. joern's ABAP frontend
+ reads these files to build its code property graph.
+ .
+ The package embeds @abaplint/core and fast-xml-parser with its small
+ dependencies, which are not otherwise in Debian.
+
 Package: libjs-jquery
 Description-md5: c8b22b976a623a2bd39ace0d8c51066f
 Description-en: JavaScript library for dynamic web applications
@@ -479258,6 +479377,23 @@ Description-en: Node.js module to provide XML grammar for the lezer parser syste
  editors.
  .
  This package provides a XML grammar for the Lezer parser system.
+
+Package: node-lezer-macaulay2
+Description-md5: 75a22af74beff00a873f5af56d789c40
+Description-en: Lezer parser for the Macaulay2 language
+ This package provides a Lezer grammar for Macaulay2, a software system
+ for research in algebraic geometry and commutative algebra. Lezer is
+ the incremental parser system behind CodeMirror 6, and the parser
+ produces a full syntax tree of Macaulay2 source code, with highlighting
+ tags for keywords, operators, strings, comments, and the names of
+ Macaulay2's builtin types, functions, and constants. It can also parse
+ the SimpleDoc documentation format and the Macaulay2 code embedded in
+ it.
+ .
+ The lists of builtin names and the operator precedence table are
+ generated from Macaulay2 itself at build time.
+ .
+ Node.js is an event-based server-side JavaScript engine.
 
 Package: node-lezer-yaml
 Description-md5: aa8c30b4affea3e8ea0734880195b3a5
@@ -512780,16 +512916,6 @@ Description-en: Some tools to manipulate OpenStreetMap files
   osmfilter - The experimental OSM filters data
   osmupdate - Update OSM files.
 
-Package: osmid
-Description-md5: ef5dc608f0a705e8643feda405a5358f
-Description-en: tool to convert MIDI to OSC and OSC to MIDI
- osmid aims to provide a lightweight, portable, easy to use tool to convert
- MIDI to OSC and OSC to MIDI. It is the software handling the communication
- with MIDI devices in Sonic Pi. osmid is divided in 2 tools:
- .
-  * m2o: MIDI to OSC conversion
-  * o2m: OSC to MIDI conversion
-
 Package: osmium-tool
 Description-md5: 8ddd7ee7c6373e8286b081b6a5ce95c7
 Description-en: Command line tool for working with OpenStreetMap data
@@ -524758,7 +524884,7 @@ Description-en: Advanced PostgreSQL & Pgbouncer Metrics Exporter for Prometheus
   * Local-first URL behavior: Built for on-host deployment, with implicit local
     target fallback and automatic `sslmode=disable` when omitted
 
-Package: postgresql-18-pg-failover-slots
+Package: postgresql-19-pg-failover-slots
 Description-md5: 5620539a852f241aa2e9727fa41ab1e2
 Description-en: High-availability support for PostgreSQL logical replication
  This extension is for anyone with Logical Replication Slots on
@@ -525348,7 +525474,7 @@ Description-en: Portable Game Notation (PGN) extractor
  sequence of moves, information in the tag fields, and material balance in
  the ending.
 
-Package: postgresql-18-pgnodemx
+Package: postgresql-19-pgnodemx
 Description-md5: 7954f623ea3ca9d4a6ea67777f391089
 Description-en: capture node OS metrics from PostgreSQL
  pgnodemx is a PostgreSQL extension that provides SQL functions to allow
@@ -525662,7 +525788,7 @@ Description-en: PostgreSQL extension pgsentinel
  providing real-time insights into blocking, waiting, and session
  activities.
 
-Package: postgresql-18-pgsphere
+Package: postgresql-19-pgsphere
 Description-md5: b5b790b44b5c5fd7b856da395cfb12f9
 Description-en: Spherical data types for PostgreSQL
  PgSphere, an extension for PostgreSQL, aims at providing uniform
@@ -528736,6 +528862,17 @@ Description-en: Email message manipulation for PHP
  .
  It can deal with rfc822 and rfc2045 (MIME) compliant messages.
 
+Package: php-malkusch-lock
+Description-md5: 104b5c6fe768eab9635dabb0abb4c1ea
+Description-en: mutex library for exclusive code execution
+ Lock library to provide serialized execution of PHP code. It helps
+ executing critical code in concurrent situations.
+ .
+ Choose from one of the provided implementations, or create/extend your
+ own. The provided implementations include: CASMutex, FlockMutex,
+ MemcachedMutex, PHPRedisMutex, PredisMutex, SemaphoreMutex,
+ TransactionalMutex, MySQLMutex, and PgAdvisoryLockMutex.
+
 Package: php-markdown-classic
 Description-md5: 42e4c8673f4497204617778885a246e6
 Description-en: PHP library for rendering Markdown data
@@ -529741,12 +529878,6 @@ Description-en: PHP extension for interfacing with Redis
  This extension allows php applications to communicate with the Redis
  persistent key-value store.  The php-redis module provides an easy
  object oriented interface.
-
-Package: php-revolt-event-loop
-Description-md5: 80d045e4482b0535d645205473bf4455
-Description-en: Rock-solid event loop for concurrent PHP applications
- Concurrency is enabled by cooperative multitasking, using the waiting
- time to do different things.
 
 Package: php-roundcube-rtf-html-php
 Description-md5: 53eb0ed4cef9c0cd3201aeed945f50fd
@@ -536462,7 +536593,7 @@ Description-en: fully automated protein-ligand interaction profiler
   * Rendering of preview image for each ligand and its interactions
     with the protein
 
-Package: postgresql-18-pljs
+Package: postgresql-19-pljs
 Description-md5: 06ece77e7cdb3851fcfa19f7c40deb6a
 Description-en: Javascript Language Plugin for PostgreSQL
  PLJS is a trusted JavaScript Language Extension for PostgreSQL.
@@ -540042,6 +540173,13 @@ Description-en: PDF rendering library
  .
  This package contains the shared core library.
 
+Package: libpoppler166
+Description-md5: 74b6b371a9886bca4fc2c2761b5a2fec
+Description-en: PDF rendering library
+ Poppler is a PDF rendering library based on Xpdf PDF viewer.
+ .
+ This package contains the shared core library.
+
 Package: poppler-utils
 Description-md5: c82ab1c01fb88c7aab560b4a6154c69f
 Description-en: PDF utilities (based on Poppler)
@@ -541189,9 +541327,9 @@ Description-en: PL/sh procedural language for PostgreSQL 19
  .
  PostgreSQL is an object-relational SQL database management system.
 
-Package: postgresql-18-q3c
-Description-md5: 9a8827327eec683ab892c967d34bc95b
-Description-en: PostgreSQL 18 extension used for indexing the sky
+Package: postgresql-19-q3c
+Description-md5: a787abcb2f56abf013d0d970a526f9e2
+Description-en: PostgreSQL 19 extension used for indexing the sky
  Q3C, an extension for PostgreSQL, is designed for the work with large
  astronomical catalogues or any catalogs of objects on the sphere.
  .
@@ -546459,7 +546597,7 @@ Description-en: Development files for the PRRTE library
  Process Management Interface (Exascale) library, a component of OpenMPI.
  This package contains the development files, headers and static library.
 
-Package: libprrte4
+Package: libprrte5
 Description-md5: 60cabea2ebbee8f61821ec2562f15c62
 Description-en: PMix Reference Run Time Environment - Library
  This is the OpenMPI implementation of the Process Management Interface (PMI)
@@ -572255,6 +572393,15 @@ Description-en: OpenStack backup restore and disaster recovery service - client 
  .
  This package contains the Python 3.x module.
 
+Package: python3-frictionless
+Description-md5: c5799f9f9ed1c6f6d9ed567b92700f4c
+Description-en: data management framework for Python
+ Data management framework for Python that provides functionality to
+ describe, extract, validate, and transform tabular data (DEVT
+ Framework). It supports a great deal of data sources and formats, as
+ well as provides popular platforms integrations. The framework is
+ powered by the lightweight yet comprehensive Frictionless Standards.
+
 Package: python3-friendly-styles
 Description-md5: c5d37b262c287c22652431bf6725f044
 Description-en: Pygments styles designed for friendly/friendly-traceback
@@ -589888,6 +590035,17 @@ Description-en: library for Semantic Versioning standard versions – Python 3
  .
  This package contains the Python 3 module.
 
+Package: python3-sensirion-ble
+Description-md5: 6ceb4cf03f7aed2581bcf3ce5a85b036
+Description-en: parser for Sensirion Bluetooth Low Energy advertisements
+ This library decodes manufacturer-specific data broadcast by Sensirion
+ sensors. It extracts the device identifier from the advertisement and
+ converts raw readings to degrees Celsius and percent relative humidity.
+ .
+ For the MyCO2 (SCD4x CO2 Gadget), the library reports temperature,
+ relative humidity and carbon dioxide concentration in parts per million.
+ The SHT3x and SHT4x data formats provide temperature and relative humidity.
+
 Package: python3-sentinels
 Description-md5: e7ed729ee56df8dce402199fae7c3e60
 Description-en: Python module for sentinel objects (Python 3 version)
@@ -596405,7 +596563,7 @@ Description-en: Magic-Search XStatic support - Python 3.x
  This package contains the Python 3.x module.
 
 Package: python3-xstatic-mdi
-Description-md5: 1764a00b9db27ab76d65cfc5d1883370
+Description-md5: 2be531bcecd3d44cf963ba8b7f90e777
 Description-en: Material Design Icons Webfont XStatic support - Python 3.x
  XStatic is a Python web development tool for handling required static data
  files from external projects, such as CSS, images, and JavaScript. It provides
@@ -596414,7 +596572,7 @@ Description-en: Material Design Icons Webfont XStatic support - Python 3.x
  copies.
  .
  This package contains the Python 3.x module support for the Material Design
- Icons Webfont. See the description of the fonts-materialdesignicons-webfont
+ Icons Webfont. See the description of the fonts-materialdesignicons-legacy
  package.
 
 Package: python3-xstatic-moment
@@ -621852,7 +622010,7 @@ Description-en: simple calendar and addressbook server - python3 module
  This package contains the Radicale Python 3.x module.
 
 Package: radicale
-Description-md5: 738d9953a487eba0f6b2c2bf14cac5b0
+Description-md5: 0d091f72bb8bcac384af2ede794486f8
 Description-en: simple calendar and addressbook server - daemon
  Radicale is a CalDAV (calendar) and CardDAV (contact) server.
  .
@@ -621872,10 +622030,22 @@ Description-en: simple calendar and addressbook server - daemon
  Authentication against LDAP
  requires the package python3-ldap3.
  .
+ Authentication against Oauth2
+ requires the package python3-requests.
+ .
+ RabbitMQ hook
+ requires the package python3-pika.
+ .
  Recommended setup,
  which separates file access, authenticating (e.g. against PAM)
  and public web access,
  requires the package radicale-uwsgi.
+ .
+ A discouraged but possible setup
+ requires the package python3-cheroot;
+ it is recommended instead separate to concerns,
+ e.g. via a tested and documented Apache2 setup mentioned above,
+ or another frontend web service such as Nginx.
 
 Package: radicale-uwsgi
 Description-md5: 0164bd8727cc738f385fe858af3576b7
@@ -651304,6 +651474,13 @@ Description-md5: 0d9566e1a4fda77b4d84272823998fe4
 Description-en: Awaitable type with input and output that can be stored in container - Rust source code
  Source code for Debianized Rust crate "awaitable-error"
 
+Package: librust-aws-lc-sys-dev
+Description-md5: ec3f230b42fc81b5783cf409bd71ceb2
+Description-en: General-purpose cryptographic library maintained by the AWS Cryptography team - Rust source code
+ It іs based on code from the Google BoringSSL project and the OpenSSL project.
+ .
+ Source code for Debianized Rust crate "aws-lc-sys"
+
 Package: librust-axum-core-dev
 Description-md5: b392ea96cdb46906274e394fb39eb946
 Description-en: core types and traits for the web framework axum - Rust source code
@@ -651564,6 +651741,18 @@ Package: librust-base64-dev
 Description-md5: 32fd475be71ad568067a575a587f286c
 Description-en: Encodes and decodes base64 as bytes or utf8 - Rust source code
  Source code for Debianized Rust crate "base64"
+
+Package: base64-light
+Description-md5: 7ea99c56f2ea58c03da658dbf7b08dfd
+Description-en: Base64 Encoder & Decoder
+ This package contains the following binaries built from the Rust crate
+ "base64_light":
+  - base64_light
+
+Package: librust-base64-light-dev
+Description-md5: 2714c5ce047558556518c4a1b1521b97
+Description-en: Base64 Encoder & Decoder - Rust source code
+ Source code for Debianized Rust crate "base64_light"
 
 Package: librust-base64-simd-dev
 Description-md5: 6dd496f15640f0a4b27f9fb55d3f72e7
@@ -657936,6 +658125,16 @@ Description-md5: 6d58cf6664b8d7b635ecb612cdc45b06
 Description-en: Lossless fractions and decimals; drop-in float replacement - Rust source code
  Source code for Debianized Rust crate "fraction"
 
+Package: librust-frag-gene-scan-rs-dev
+Description-md5: 06fd732794daa5f29228be19e05ecf59
+Description-en: Gene prediction model for short and error-prone reads
+ FragGeneScan is currently the most accurate and popular tool for gene
+ prediction in short and error-prone reads, but its execution speed is
+ insufficient for use on larger data sets. The parallelization which
+ should have addressed this is inefficient. Its alternative
+ implementation FragGeneScan+ is faster, but introduced a number of bugs
+ related to memory management, race conditions and even output accuracy.
+
 Package: librust-fragile-dev
 Description-md5: 406934aa316e9d4001f22f773516f44a
 Description-en: Wrapper types that permit sending non Send types - Rust source code
@@ -658388,6 +658587,11 @@ Description-md5: 987246a103283d356942df5224c277b7
 Description-en: Procedural macro for generators (genawaiter) - Rust source code
  This package contains the source for the Rust genawaiter-proc-macro crate,
  packaged by debcargo for use with cargo and dh-cargo.
+
+Package: librust-genco-dev
+Description-md5: eececf94e2444936018cac032af16975
+Description-en: Whitespace-aware quasiquoter for beautiful code generation - Rust source code
+ Source code for Debianized Rust crate "genco"
 
 Package: librust-genco-macros-dev
 Description-md5: 394a70fdb0434022d618dea7fe59ad72
@@ -664159,6 +664363,11 @@ Description-md5: 37692e6b3b64590dc396bd365db18357
 Description-en: DEFLATE compression and decompression library rewritten in Rust based on miniz - Rust source code
  Source code for Debianized Rust crate "miniz_oxide"
 
+Package: librust-minreq-dev
+Description-md5: fd05946416b62da6a595dae1237e6870
+Description-en: Simple, minimal-dependency HTTP client - Rust source code
+ Source code for Debianized Rust crate "minreq"
+
 Package: librust-minspan-dev
 Description-md5: 8da3a7cfa6bfd6982f06c115915cbd54
 Description-en: Package for determining the minimum span of one vector within another - Rust source code
@@ -665475,6 +665684,33 @@ Description-md5: e0d831a8e8667ec3e058a503cf6f2dad
 Description-en: Single assignment cells and lazy values - Rust source code
  Source code for Debianized Rust crate "once_cell"
 
+Package: librust-onefetch-dev
+Description-md5: ae05b170d8187f329edf32dc29b83029
+Description-en: Command-line Git information tool - Rust source code
+ Source code for Debianized Rust crate "onefetch"
+
+Package: onefetch
+Description-md5: 2c10a111abcb2f03f67cc03d61bf0288
+Description-en: Command-line Git information tool
+ Onefetch is a command-line Git information tool written in Rust that displays
+ project information and code statistics for a local Git repository directly to
+ your terminal.
+
+Package: librust-onefetch-ascii-dev
+Description-md5: 11fecca0a98d609e8360b8b02706a2bd
+Description-en: Display colorized ascii art to the terminal - Rust source code
+ Source code for Debianized Rust crate "onefetch-ascii"
+
+Package: librust-onefetch-image-dev
+Description-md5: 86cf9b56c868eeac3a1969186c4b5c9a
+Description-en: Display images in the terminal - Rust source code
+ Source code for Debianized Rust crate "onefetch-image"
+
+Package: librust-onefetch-manifest-dev
+Description-md5: 58950e637b42df198513a97ab8d86141
+Description-en: Detect and parse manifest files - Rust source code
+ Source code for Debianized Rust crate "onefetch-manifest"
+
 Package: librust-oneshot-dev
 Description-md5: 629932b5278391a842acf758545ab9af
 Description-en: Oneshot spsc channel with (potentially) lock-free non-blocking send, and a receiver supporting both thread blocking receive operations as well as Future based async polling - Rust source code
@@ -665544,6 +665780,16 @@ Package: librust-opendal-layer-logging-dev
 Description-md5: 0669458af0cd6dd6b77d413a49700f09
 Description-en: Apache OpenDAL logging layer - Rust source code
  Source code for Debianized Rust crate "opendal-layer-logging"
+
+Package: librust-opendal-layer-retry-dev
+Description-md5: b191e070baa6e254b0968ea4a4a860d2
+Description-en: Apache OpenDAL retry layer - Rust source code
+ Source code for Debianized Rust crate "opendal-layer-retry"
+
+Package: librust-opendal-layer-timeout-dev
+Description-md5: 01df735d6c2b2afab65a751a60e3d857
+Description-en: Apache OpenDAL timeout layer - Rust source code
+ Source code for Debianized Rust crate "opendal-layer-timeout"
 
 Package: librust-opener-dev
 Description-md5: 1e8c8646360ed3b3be2861f4525ff2b3
@@ -666372,6 +666618,20 @@ Package: librust-pdb2-dev
 Description-md5: 41a62301966d77481d53a455639e8bb1
 Description-en: Parser for Microsoft PDB (Program Database) debugging information - Rust source code
  Source code for Debianized Rust crate "pdb2"
+
+Package: librust-pdl-compiler-dev
+Description-md5: 25cc4fee068f9bcaf465483bc9df044a
+Description-en: Parser and serializer generator for protocol binary packets - Rust source code
+ Source code for Debianized Rust crate "pdl-compiler"
+
+Package: pdl-compiler
+Description-md5: 31ce49d710bb71f8d1d231f02d92ab9e
+Description-en: Packet Description Language (PDL) compiler
+ PDL is a domain specific language for writing the definition of binary protocol
+ packets. It generates memory safe and tailored parser and serializer backends
+ for Rust, C++, Python, and Java.
+ .
+ This package contains the pdlc compiler binary.
 
 Package: librust-pdudaemon-client-dev
 Description-md5: e2946fed8151572ea6cc79a35bde593f
@@ -668155,10 +668415,9 @@ Description-en: Automatic property based testing with shrinking - Rust source co
  Source code for Debianized Rust crate "quickcheck"
 
 Package: librust-quickcheck-macros-dev
-Description-md5: 866c062f25c1a1128b636689c678c1c9
+Description-md5: 57fbabcdf528d85a2fae8261166d4a8e
 Description-en: Macro attribute for quickcheck - Rust source code
- This package contains the source for the Rust quickcheck_macros crate, packaged
- by debcargo for use with cargo and dh-cargo.
+ Source code for Debianized Rust crate "quickcheck_macros"
 
 Package: librust-quinn-dev
 Description-md5: 41f99da67465a3243c0144cacb5e5325
@@ -668216,15 +668475,41 @@ Description-md5: cf591c272a01e0cbace9a53cbd38aa50
 Description-en: SQLite and SQLCipher support for the r2d2 connection pool - Rust source code
  Source code for Debianized Rust crate "r2d2_sqlite"
 
+Package: librust-ra-ap-intern-dev
+Description-md5: 253e95e0b71034f101f51872d4534ef8
+Description-en: Arc-based object interning for rust-analyzer - Rust source code
+ Source code for Debianized Rust crate "ra_ap_intern"
+
 Package: librust-ra-ap-macros-dev
 Description-md5: 24c62dfe275a90f8b6bc1bcc4cf619a1
 Description-en: Proc macros for rust-analyzer - Rust source code
  Source code for Debianized Rust crate "ra_ap_macros"
 
+Package: librust-ra-ap-paths-dev
+Description-md5: 5023ec913cb6f9351f4486a2a5b4658f
+Description-en: Path wrappers for absolute and relative paths rust-analyzer - Rust source code
+ Source code for Debianized Rust crate "ra_ap_paths"
+
 Package: librust-ra-ap-profile-dev
 Description-md5: 04833e7fcb390d0f6b5ae2a28d475c98
 Description-en: Collection of tools for profiling rust-analyzer - Rust source code
  Source code for Debianized Rust crate "ra_ap_profile"
+
+Package: librust-ra-ap-rustc-abi-dev
+Description-md5: e9de3ef5ce80bdee9c127eea197f4f8b
+Description-en: Rust compiler ABI and layout types for rust-analyzer - Rust source code
+ Automatically published copy of the rustc compiler crate rustc_abi from
+ the rust-lang/rust repository, used by the rust-analyzer library crates
+ (ra_ap_*).
+ Source code for Debianized Rust crate "ra-ap-rustc_abi"
+
+Package: librust-ra-ap-rustc-ast-ir-dev
+Description-md5: b8a81500d5a9da6385453656fd759d01
+Description-en: Rust compiler AST IR helper types for rust-analyzer - Rust source code
+ Automatically published copy of the rustc compiler crate rustc_ast_ir
+ from the rust-lang/rust repository, used by the rust-analyzer library
+ crates (ra_ap_*).
+ Source code for Debianized Rust crate "ra-ap-rustc_ast_ir"
 
 Package: librust-ra-ap-rustc-hashes-dev
 Description-md5: 92bc599ccd6c73df4d601de58f2df243
@@ -668233,6 +668518,14 @@ Description-en: Rust compiler stable hash types for rust-analyzer - Rust source 
  from the rust-lang/rust repository, used by the rust-analyzer library
  crates (ra_ap_*).
  Source code for Debianized Rust crate "ra-ap-rustc_hashes"
+
+Package: librust-ra-ap-rustc-index-dev
+Description-md5: 8e7a8ccd8ceb2567ab24b1e0fdced093
+Description-en: Rust compiler typed index vectors for rust-analyzer - Rust source code
+ Automatically published copy of the rustc compiler crate rustc_index
+ from the rust-lang/rust repository, used by the rust-analyzer library
+ crates (ra_ap_*).
+ Source code for Debianized Rust crate "ra-ap-rustc_index"
 
 Package: librust-ra-ap-rustc-index-macros-dev
 Description-md5: e5b0ffb73dd1d893e41528e4c5cf9b7b
@@ -668250,6 +668543,14 @@ Description-en: Rust compiler lexer for rust-analyzer - Rust source code
  crates (ra_ap_*).
  Source code for Debianized Rust crate "ra-ap-rustc_lexer"
 
+Package: librust-ra-ap-rustc-next-trait-solver-dev
+Description-md5: 123516540ce849cc3088199df33e8401
+Description-en: Rust compiler next-generation trait solver for rust-analyzer - Rust source code
+ Automatically published copy of the rustc compiler crate
+ rustc_next_trait_solver from the rust-lang/rust repository, used by the
+ rust-analyzer library crates (ra_ap_*).
+ Source code for Debianized Rust crate "ra-ap-rustc_next_trait_solver"
+
 Package: librust-ra-ap-rustc-parse-format-dev
 Description-md5: 1fc5f40ed12784cce43a2ed95cb8c412
 Description-en: Rust compiler format string parser for rust-analyzer - Rust source code
@@ -668257,6 +668558,22 @@ Description-en: Rust compiler format string parser for rust-analyzer - Rust sour
  rustc_parse_format from the rust-lang/rust repository, used by the rust-
  analyzer library crates (ra_ap_*).
  Source code for Debianized Rust crate "ra-ap-rustc_parse_format"
+
+Package: librust-ra-ap-rustc-pattern-analysis-dev
+Description-md5: ac73c2128d5afa6ec945abce9ad2440b
+Description-en: Rust compiler match exhaustiveness checker for rust-analyzer - Rust source code
+ Automatically published copy of the rustc compiler crate
+ rustc_pattern_analysis from the rust-lang/rust repository, used by the
+ rust-analyzer library crates (ra_ap_*).
+ Source code for Debianized Rust crate "ra-ap-rustc_pattern_analysis"
+
+Package: librust-ra-ap-rustc-type-ir-dev
+Description-md5: a9d6c9ce13a65cf62f456222ab54834b
+Description-en: Rust compiler type IR for rust-analyzer - Rust source code
+ Automatically published copy of the rustc compiler crate rustc_type_ir
+ from the rust-lang/rust repository, used by the rust-analyzer library
+ crates (ra_ap_*).
+ Source code for Debianized Rust crate "ra-ap-rustc_type_ir"
 
 Package: librust-ra-ap-rustc-type-ir-macros-dev
 Description-md5: b07547d13d91038f6266d927e3f62bac
@@ -669984,6 +670301,11 @@ Description-md5: 0b5f00cadcb7ef2a0454c97cfe6767ff
 Description-en: UnixFs tree support - Rust source code
  Source code for Debianized Rust crate "rust-unixfs"
 
+Package: librust-rustc-apfloat-dev
+Description-md5: 10276bf43623201feba51ca2c8dadbe4
+Description-en: Rust port of C++ llvm::APFloat library - Rust source code
+ Source code for Debianized Rust crate "rustc_apfloat"
+
 Package: librust-rustc-cfg-dev
 Description-md5: 3c9468512d9fea1a9415044c6eb08356
 Description-en: Runs `rustc --print cfg` and parses the output - Rust source code
@@ -670942,6 +671264,27 @@ Package: librust-separator-dev
 Description-md5: 4e0716294209d36901f9e77413eb195c
 Description-en: Formats numbers with thousands separators - Rust source code
  Source code for Debianized Rust crate "separator"
+
+Package: librust-seq-io-dev
+Description-md5: 4d6c0186ba522943278a211783159290
+Description-en: FASTA and FASTQ parsing and writing in Rust
+ This library provides an(other) attempt at parsing of the sequence
+ formats FASTA and FASTQ, as well as writing.
+ .
+ Features:
+ .
+  * Fast readers that minimize the use of allocations and copying of memory
+  * Flexible methods for writing FASTA and FASTQ
+  * Informative errors
+  * Support for seeking
+  * Serde support (for owned data structures)
+  * Functions for parallel processing
+  * Tested using fuzzing techniques
+ .
+ The FASTA parser can read and write multi-line files and allows
+ iterating over the sequence lines without doing any allocation or
+ copying. The FASTQ parser does not support multiple sequence / quality
+ lines.
 
 Package: librust-seq-macro-dev
 Description-md5: 6d0974a133dc7323667277c1cbcfa37d
@@ -672571,6 +672914,11 @@ Description-en: Data format used to communicate with openssh mux server - Rust s
  Source code for Debianized Rust crate "ssh_format_error"
 
 Package: librust-ssh-key-dev
+Description-md5: 4179028bed2dee70c0382e017a31ad87
+Description-en: SSH key file format decoders/encoders - Rust source code
+ Source code for Debianized Rust crate "ssh-key"
+
+Package: librust-ssh-key-0.6-dev
 Description-md5: 4179028bed2dee70c0382e017a31ad87
 Description-en: SSH key file format decoders/encoders - Rust source code
  Source code for Debianized Rust crate "ssh-key"
@@ -674954,6 +675302,11 @@ Package: librust-trustfall-derive-dev
 Description-md5: 378aae144bb0ed7c3309ca066434fd42
 Description-en: Derive macros for the trustfall query engine - Rust source code
  Source code for Debianized Rust crate "trustfall_derive"
+
+Package: librust-trustfall-rustdoc-adapter-dev
+Description-md5: b68be12a431e9bdff34a45b3311b51af
+Description-en: Trustfall query adapter for rustdoc JSON data - Rust source code
+ Source code for Debianized Rust crate "trustfall-rustdoc-adapter"
 
 Package: librust-try-lock-dev
 Description-md5: 1ebeff2c94597d9ba0c08932f218038b
@@ -681227,6 +681580,26 @@ Description-en: Scala 2.13 APIs for cross-built Scala code (Scala 3)
  This package provides org.scala-lang.modules:scala-collection-compat_3,
  built for Scala 3.
 
+Package: libscala-csv-scala2.13-java
+Description-md5: 74ea211907c9d7f1b29ded4d209fd88e
+Description-en: CSV reader and writer for Scala 2.13
+ scala-csv reads and writes CSV files from Scala: rows as lists or as maps
+ keyed by the header, with configurable delimiter, quote and escape
+ characters, as an iterator or all at once.
+ .
+ This package provides com.github.tototoshi:scala-csv_2.13, built for
+ Scala 2.13.
+
+Package: libscala-csv-scala3-java
+Description-md5: 4af0fc8eb55fec04d331a8278f25d2ce
+Description-en: CSV reader and writer for Scala 3
+ scala-csv reads and writes CSV files from Scala: rows as lists or as maps
+ keyed by the header, with configurable delimiter, quote and escape
+ characters, as an iterator or all at once.
+ .
+ This package provides com.github.tototoshi:scala-csv_3, built for
+ Scala 3.
+
 Package: dh-make-scala
 Description-md5: 99de86f2570f2f0b086af0ebb5ea4d2d
 Description-en: start Debian packages of Scala libraries from Maven Central
@@ -685550,6 +685923,16 @@ Description-en: parsing, comparison, and manipulation of semantic version string
  manipulation of semantic version strings. The intent is to implement the
  actual spec, including proper comparisons on pre-release and build fields.
 
+Package: libsemver-parser-scala3-java
+Description-md5: c190ae4a0ac73c89caf17c0f5af8084a
+Description-en: semantic version and npm-style range parser for Scala
+ semver-parser-scala parses semantic versions (1.2.3-beta+build) and
+ version ranges in the syntax of npm (^1.2, ~1.2.3, >=1.0 <2.0, 1.x),
+ and tells whether a version falls in a range.
+ .
+ This package provides com.github.sh4869:semver-parser-scala_3, built for
+ Scala 3.
+
 Package: sen
 Description-md5: e14dd58bf0cae263ef0dfff9ed42032b
 Description-en: Terminal user interface for docker engine
@@ -687186,6 +687569,13 @@ Description-en: Simon Tatham's Portable Puzzle Collection - 1-player puzzle game
   * Unequal, Latin square puzzle
   * Unruly, black and white grid puzzle
   * Untangle, planar graph layout puzzle
+
+Package: shaarli
+Description-md5: 0f385026924dcd41d8917bad1c567842
+Description-en: Personal, minimalist, super-fast and no-database bookmarking service
+ Saving simple links should not be a complicated heavy thing. Shaarli
+ is simple, but it does the job and does it well. And your data is not
+ hosted on a foreign server, but on your server.
 
 Package: libshaded-scalajson-scala3-java
 Description-md5: b90ff638f480046b6887edbf61f504a7
@@ -701402,6 +701792,24 @@ Description-en: single-pass sequencing read accuracy improver
  not maximizing the accuracy of error-corrected reads. Instead, Sprai aims
  at maximizing the continuity (i.e., N50 contig length) of assembled contigs
  after error correction.
+
+Package: libspray-json-scala2.13-java
+Description-md5: 42a0aaaf038c35cd4ab867ca2742017a
+Description-en: JSON implementation for Scala 2.13
+ spray-json parses and prints JSON and converts between JSON and Scala
+ values through type classes (JsonFormat), with ready formats for the
+ standard types, collections and case classes.
+ .
+ This package provides io.spray:spray-json_2.13, built for Scala 2.13.
+
+Package: libspray-json-scala3-java
+Description-md5: fd1329bc2878b17f71634cc2fde5d9a0
+Description-en: JSON implementation for Scala 3
+ spray-json parses and prints JSON and converts between JSON and Scala
+ values through type classes (JsonFormat), with ready formats for the
+ standard types, collections and case classes.
+ .
+ This package provides io.spray:spray-json_3, built for Scala 3.
 
 Package: spread-phy
 Description-md5: 3adb36b53159c17b4ca86e0ba4d0f573
@@ -719124,21 +719532,6 @@ Description-en: Simple, no-fuss userspace IPv6-IPv4 translator - core
  between IPv4-only and/or IPv6-only hosts.
  .
  This package contains TAYGA's files and binaries - no system service.
-
-Package: webext-tb-goodies
-Description-md5: e5134295f46dc64542efb92b8a6aa3f7
-Description-en: Useful Add-Ons for Thunderbird
- It includes Add-Ons which helps to organize everyday work
- in the office.
- .
- This package will install the following Add-Ons:
-   * View selective HTML-Mail (webext-allow-html-temp)
-   * Reminder for emails (webext-mailmindr)
-   * Create and use templates for autotext (webext-quicktext)
-   * Persistent sticky notes for Thunderbird (webext-xnotepp)
- .
- Thunderbird/Lightning Add-On to support MS Exchange Calendar etc.
- (webext-tbsync) is only suggested.
 
 Package: libtbox-dev
 Description-md5: 40e3fadf9d4f9efabe8fae27db52e199
@@ -781145,13 +781538,6 @@ Description-en: High-efficiency floating-point neural network inference operator
  .
  This package contains the shared library.
 
-Package: webext-xnotepp
-Description-md5: c7a3d9b09203278c023f9c42bb23ec23
-Description-en: Persistent sticky notes for Thunderbird
- You can define the note position in the settings. If you have a
- large screen, you can even display the notes outside of TB's main window,
- so it won't hide anything.
-
 Package: xob
 Description-md5: 4ae3ec3405d7c69887bc9624f357ea22
 Description-en: Lightweight overlay bar for the X Window System
@@ -786118,7 +786504,7 @@ Description-en: Framework for analyzing and visualizing simulation data (Python 
  This package contains the Python 3 version of the package.
 
 Package: yt-dlp
-Description-md5: 01915a814c10eeaa3dd8efe0d68e6c01
+Description-md5: ff49d951a7c5211215fcb1b7d4f9547d
 Description-en: downloader of videos from YouTube and other sites
  yt-dlp is a youtube-dl fork based on the now inactive youtube-dlc.
  The main focus of this project is adding new features and patches
@@ -786309,12 +786695,12 @@ Description-en: downloader of videos from YouTube and other sites
  SproutVideo, SRGSSR, SRGSSRPlay, StacommuLive, StacommuVOD,
  StagePlusVODConcert, startrek, startv, Steam, SteamCommunity,
  SteamCommunityBroadcast, StoryFire, StoryFireSeries, StoryFireUser,
- Streaks, Streamable, StreamCZ, StreetVoice, Stripchat, stvr, Subsplash,
- Substack, SunPorno, Syfy, SztvHu, t-online.de, Tagesschau, TapTapApp,
- TapTapAppIntl, TapTapMoment, TapTapPostIntl, Tass, TBS, TBSJPEpisode,
- TBSJPPlaylist, TBSJPProgram, Teachable, TeachableCourse, teachertube,
- TeachingChannel, Teamcoco, TeamTreeHouse, techtv.mit.edu, TedEmbed,
- TedPlaylist, TedSeries, TedTalk, Tele13, Tele5, TeleBruxelles,
+ Streaks, Streamable, StreamCZ, StreetVoice, Stripchat, Studyflix, stvr,
+ Subsplash, Substack, SunPorno, Syfy, SztvHu, t-online.de, Tagesschau,
+ TapTapApp, TapTapAppIntl, TapTapMoment, TapTapPostIntl, Tass, TBS,
+ TBSJPEpisode, TBSJPPlaylist, TBSJPProgram, Teachable, TeachableCourse,
+ teachertube, TeachingChannel, Teamcoco, TeamTreeHouse, techtv.mit.edu,
+ TedEmbed, TedPlaylist, TedSeries, TedTalk, Tele13, Tele5, TeleBruxelles,
  TelecaribePlay, Telecinco, Telegraaf, TeleMB, Telemundo, TeleQuebec,
  TeleQuebecEmission, TeleQuebecLive, TeleQuebecSquat, TeleQuebecVideo,
  TeleTask, Telewebion, TennisTV, TF1, TFO, TheChosen, TheChosenGroup,
@@ -790358,20 +790744,6 @@ Description-en: Web based digital image presentation and management system
  Multiple users can be created, with individual access to albums.
  .
  Images can be imported via a web interface.
-
-Package: zotero-pdfjs-data
-Description-md5: 3e15f516dd6911d1e7f7bd523193b9f7
-Description-en: CMap and standard font data files for the Zotero pdf.js fork
- This package ships the two data directories that the Zotero reader and
- document-worker components both need from their copy of pdf.js:
- .
-  * bcmaps: precompiled CMap files for CJK encodings
-  * standard_fonts: the 14 standard PDF fonts (Foxit pfb and Liberation ttf)
- .
- The files are provided as a separate arch:all package because both
- components require the very same set of files, and because pdf.js bakes
- the glyph order of the standard fonts into its width tables, so the fonts
- cannot be substituted by fonts-liberation from the archive.
 
 Package: zpaq
 Description-md5: ccade89128e16be0f5fc0921301c091c
