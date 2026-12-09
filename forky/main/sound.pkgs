@@ -2189,44 +2189,6 @@ Size: 305400
 MD5sum: f99a926ba4f449a5a514405055d2a478
 SHA256: 634035d763fa8ad2a02c143dee3c09fdc821056eeb83460d11f862cf6cbee0e1
 
-Package: csoundqt
-Version: 1.1.3+dfsg-1
-Installed-Size: 6327
-Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
-Architecture: amd64
-Replaces: qutecsound (<< 0.8.0-1)
-Depends: libc6 (>= 2.34), libcsnd6-6.0v5 (>= 1:6.18.1+dfsg), libcsound64-6.0 (>= 1:6.09.0~dfsg), libgcc-s1 (>= 3.0), libqt5core5t64 (>= 5.15.1), libqt5gui5t64 (>= 5.14.1) | libqt5gui5-gles (>= 5.14.1), libqt5network5t64 (>= 5.0.2), libqt5printsupport5t64 (>= 5.0.2), libqt5quickwidgets5 (>= 5.3.0), libqt5widgets5t64 (>= 5.15.1), libqt5xml5t64 (>= 5.0.2), librtmidi7 (>= 6.0.0), libstdc++6 (>= 14)
-Recommends: csound, csound-doc, graphviz, csoundqt-examples
-Breaks: qutecsound (<< 0.8.0-1)
-Description: frontend for the csound sound processor
-Homepage: https://github.com/CsoundQt/CsoundQt
-Description-md5: a0db1636ba5b18c4c290c777adf4f012
-Tag: uitoolkit::qt
-sound
-Priority: optional
-Filename: pool/main/c/csoundqt/csoundqt_1.1.3+dfsg-1_amd64.deb
-Size: 2864880
-MD5sum: 1d3245e6d28d7a6529afcb9903f74e5d
-SHA256: dd92eabe8f71800f84438f300fd08baefc8854ed8173fe25f575a7b960ec9919
-
-Package: csoundqt-examples
-Source: csoundqt
-Version: 1.1.3+dfsg-1
-Installed-Size: 76082
-Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
-Architecture: all
-Recommends: csoundqt
-Description: example scores for csoundqt
-Multi-Arch: foreign
-Homepage: https://github.com/CsoundQt/CsoundQt
-Description-md5: e5cfb3543bc799dd92e93fff4ab20704
-sound
-Priority: optional
-Filename: pool/main/c/csoundqt/csoundqt-examples_1.1.3+dfsg-1_all.deb
-Size: 47037228
-MD5sum: fed88a0cb7836b9742a091f7a8408189
-SHA256: 6e6339f4ae768da41a61a133596586d03022b8c25d8392c7eb53816ec7646167
-
 Package: daisy-player
 Source: daisy-player (13.0-5)
 Version: 13.0-5+b2
@@ -6549,6 +6511,44 @@ Filename: pool/main/l/lilv/lilv-utils_0.28.0-2_amd64.deb
 Size: 27028
 MD5sum: 24464fb02a6bb51c9a8e5cbcfc0772a0
 SHA256: a8ac8508221bacc1baba8ea060a97a430fb7381354a98802dba7fe52eb91e6dd
+
+Package: linphone-cli
+Source: linphone
+Version: 5.4.130+ds-1
+Installed-Size: 707
+Maintainer: Debian VoIP Team <pkg-voip-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Replaces: linphone-nogtk (<< 4.4.0-2~)
+Depends: host, liblinphone12 (= 5.4.130+ds-1), libbctoolbox2 (>= 5.4.130), libbctoolbox2 (<< 5.5.0), libc6 (>= 2.38), libgcc-s1 (>= 3.0), libmediastreamer2-14 (>= 1:5.4.0), libmediastreamer2-14 (<< 1:5.5.0), libortp16 (>= 1:5.4.0), libortp16 (<< 1:5.5.0), libstdc++6 (>= 13.1)
+Suggests: espeak | espeak-ng-espeak
+Breaks: linphone-nogtk (<< 4.4.0-2~)
+Description: SIP softphone - console-only client
+Homepage: https://www.linphone.org/
+Description-md5: 182591eee3e2e23b6f780536fba3050b
+sound
+Priority: optional
+Filename: pool/main/l/linphone/linphone-cli_5.4.130+ds-1_amd64.deb
+Size: 191472
+MD5sum: 1f827fae6dd91fc9fb22085bbc5cbcf6
+SHA256: 86b2bc70241f3c6b525a689aa45972c65cb205d5ebdc089cc3944ac8f8ce9349
+
+Package: linphone-common
+Source: linphone
+Version: 5.4.130+ds-1
+Installed-Size: 9416
+Maintainer: Debian VoIP Team <pkg-voip-maintainers@lists.alioth.debian.org>
+Architecture: all
+Description: Shared components of the linphone SIP softphone
+Multi-Arch: foreign
+Homepage: https://www.linphone.org/
+Description-md5: e8f0bd525e910718b4254080d72b90b0
+Tag: made-of::TODO, role::app-data
+sound
+Priority: optional
+Filename: pool/main/l/linphone/linphone-common_5.4.130+ds-1_all.deb
+Size: 9140856
+MD5sum: c3b1054c0c211b70bb56b3cd2d6fb848
+SHA256: be2b85aa1221f35c6aea7d626ace5530ed97ce4d44d4e5f3d046b69c67fc3c67
 
 Package: minidisc-utils
 Source: linux-minidisc
@@ -11122,11 +11122,12 @@ MD5sum: 532deb2050fd15312141a51aac4d480a
 SHA256: 48ab487a8478debc8b29d04b6d7305a93df42b3b47325e90be20828aba295c99
 
 Package: pulseaudio
-Version: 17.0+dfsg1-3
-Installed-Size: 6616
+Source: pulseaudio (17.0+dfsg1-3)
+Version: 17.0+dfsg1-3+b1
+Installed-Size: 6617
 Maintainer: Pulseaudio maintenance team <pkg-pulseaudio-devel@lists.alioth.debian.org>
 Architecture: amd64
-Depends: libabsl20260526 (>= 20260526.0-0~), libasound2t64 (>= 1.2.1.1), libc6 (>= 2.38), libcap2 (>= 1:2.10), libdbus-1-3 (>= 1.10), libfftw3-single3 (>= 3.3.11), libgcc-s1 (>= 3.0), libglib2.0-0t64 (>= 2.32.0), libgstreamer-plugins-base1.0-0 (>= 1.10.0), libgstreamer1.0-0 (>= 1.14.0), libice6 (>= 1:1.0.0), libltdl7 (>= 2.5.4), liborc-0.4-0t64 (>= 1:0.4.34), libpulse0 (= 17.0+dfsg1-3), libsm6 (>= 2:1.2.6), libsndfile1 (>= 1.0.20), libsoxr0 (>= 0.1.0), libspeexdsp1 (>= 1.2.1), libstdc++6 (>= 4.1.1), libsystemd0, libtdb1 (>= 1.2.7+git20101215), libudev1 (>= 183), libwebrtc-audio-processing-1-3 (>= 1.3), libwrap0 (>= 7.6-4~), libx11-6 (>= 2:1.7.0), libx11-xcb1, libxcb1, libxtst6 (>= 2:1.2.5), adduser, libasound2-plugins, pulseaudio-utils
+Depends: libabsl20260817 (>= 20260817.0-0~), libasound2t64 (>= 1.2.1.1), libc6 (>= 2.38), libcap2 (>= 1:2.10), libdbus-1-3 (>= 1.10), libfftw3-single3 (>= 3.3.11), libgcc-s1 (>= 3.0), libglib2.0-0t64 (>= 2.32.0), libgstreamer-plugins-base1.0-0 (>= 1.10.0), libgstreamer1.0-0 (>= 1.14.0), libice6 (>= 1:1.0.0), libltdl7 (>= 2.6.2), liborc-0.4-0t64 (>= 1:0.4.34), libpulse0 (= 17.0+dfsg1-3+b1), libsm6 (>= 2:1.2.6), libsndfile1 (>= 1.0.20), libsoxr0 (>= 0.1.0), libspeexdsp1 (>= 1.2.1), libstdc++6 (>= 4.1.1), libsystemd0, libtdb1 (>= 1.2.7+git20101215), libudev1 (>= 183), libwebrtc-audio-processing-1-3 (>= 1.3), libwrap0 (>= 7.6-4~), libx11-6 (>= 2:1.7.0), libx11-xcb1, libxcb1, libxtst6 (>= 2:1.2.6), adduser, libasound2-plugins, pulseaudio-utils
 Recommends: rtkit, default-logind | logind, dbus-user-session
 Suggests: udev, pavumeter, pavucontrol, paprefs
 Description: PulseAudio sound server
@@ -11137,35 +11138,35 @@ Tag: implemented-in::c, interface::daemon, network::client, network::server,
  protocol::tcp, role::program, works-with::audio
 sound
 Priority: optional
-Filename: pool/main/p/pulseaudio/pulseaudio_17.0+dfsg1-3_amd64.deb
-Size: 1194952
-MD5sum: 0b089d90025458845f4e3b7de5c94c7e
-SHA256: 3bc6580b257e4f610bf0c652e87ceff380dad5331d7cdf73f4a82919a850a03d
+Filename: pool/main/p/pulseaudio/pulseaudio_17.0+dfsg1-3+b1_amd64.deb
+Size: 1194984
+MD5sum: ef65f5c950cf289940c7f3ba1446045a
+SHA256: b6067ff4ffee484c78b5fc201cbbab204faf6772d8f8ba8f1154e66d41595999
 
 Package: pulseaudio-equalizer
-Source: pulseaudio
-Version: 17.0+dfsg1-3
-Installed-Size: 153
+Source: pulseaudio (17.0+dfsg1-3)
+Version: 17.0+dfsg1-3+b1
+Installed-Size: 154
 Maintainer: Pulseaudio maintenance team <pkg-pulseaudio-devel@lists.alioth.debian.org>
 Architecture: amd64
-Depends: libc6 (>= 2.29), libdbus-1-3 (>= 1.10), libfftw3-single3 (>= 3.3.11), libpulse0 (= 17.0+dfsg1-3), pulseaudio (= 17.0+dfsg1-3), python3, python3-pyqt6, python3-dbus.mainloop.pyqt6, python3-dbus
+Depends: libc6 (>= 2.29), libdbus-1-3 (>= 1.10), libfftw3-single3 (>= 3.3.11), libpulse0 (= 17.0+dfsg1-3+b1), pulseaudio (= 17.0+dfsg1-3+b1), python3, python3-pyqt6, python3-dbus.mainloop.pyqt6, python3-dbus
 Description: Equalizer sink module for PulseAudio sound server
 Homepage: https://www.pulseaudio.org
 Description-md5: 5402a1f4cf8652b508501dd29d402735
 sound
 Priority: optional
-Filename: pool/main/p/pulseaudio/pulseaudio-equalizer_17.0+dfsg1-3_amd64.deb
-Size: 48116
-MD5sum: 9afa9c1995db33e490545109e0bb5b0e
-SHA256: 3124dffeea05643caf103861d3d1ec5b3e3da768f491db522eff3b7e650e97f7
+Filename: pool/main/p/pulseaudio/pulseaudio-equalizer_17.0+dfsg1-3+b1_amd64.deb
+Size: 48436
+MD5sum: 66a0dc5897f09492464246f4ebe33df4
+SHA256: 4ef0388d6df95b8ae9c6d0e2ccd2cdac776257f3b5401347b5aeaa3e9ba7646d
 
 Package: pulseaudio-module-bluetooth
-Source: pulseaudio
-Version: 17.0+dfsg1-3
-Installed-Size: 370
+Source: pulseaudio (17.0+dfsg1-3)
+Version: 17.0+dfsg1-3+b1
+Installed-Size: 371
 Maintainer: Pulseaudio maintenance team <pkg-pulseaudio-devel@lists.alioth.debian.org>
 Architecture: amd64
-Depends: libbluetooth3 (>= 4.91), libc6 (>= 2.38), libdbus-1-3 (>= 1.10), libglib2.0-0t64 (>= 2.12.0), libgstreamer-plugins-base1.0-0 (>= 1.10.0), libgstreamer1.0-0 (>= 1.4.0), libpulse0 (= 17.0+dfsg1-3), libsbc1 (>= 2.1), pulseaudio (= 17.0+dfsg1-3), bluez
+Depends: libbluetooth3 (>= 4.91), libc6 (>= 2.38), libdbus-1-3 (>= 1.10), libglib2.0-0t64 (>= 2.12.0), libgstreamer-plugins-base1.0-0 (>= 1.10.0), libgstreamer1.0-0 (>= 1.4.0), libpulse0 (= 17.0+dfsg1-3+b1), libsbc1 (>= 2.1), pulseaudio (= 17.0+dfsg1-3+b1), bluez
 Recommends: gstreamer1.0-plugins-bad (>= 1.19)
 Description: Bluetooth module for PulseAudio sound server
 Homepage: https://www.pulseaudio.org
@@ -11175,108 +11176,108 @@ Tag: admin::hardware, admin::kernel, devel::lang:c, devel::library,
  use::driver, works-with::audio
 sound
 Priority: optional
-Filename: pool/main/p/pulseaudio/pulseaudio-module-bluetooth_17.0+dfsg1-3_amd64.deb
-Size: 112948
-MD5sum: 09c9dd8722c39830bf67d578dca8fed7
-SHA256: 2deb919f3364f8d0dac4c71ba161dd4412b8d354a72d9e3e6730ab6acbd45eb1
+Filename: pool/main/p/pulseaudio/pulseaudio-module-bluetooth_17.0+dfsg1-3+b1_amd64.deb
+Size: 113204
+MD5sum: 7969b9a496a419cefa915888d5d75f33
+SHA256: 164f0fce8d4f3e75bcd1f4fb598aa3340633a52a1d64dfe05f99e6710dd27563
 
 Package: pulseaudio-module-gsettings
-Source: pulseaudio
-Version: 17.0+dfsg1-3
-Installed-Size: 94
+Source: pulseaudio (17.0+dfsg1-3)
+Version: 17.0+dfsg1-3+b1
+Installed-Size: 95
 Maintainer: Pulseaudio maintenance team <pkg-pulseaudio-devel@lists.alioth.debian.org>
 Architecture: amd64
-Depends: libc6 (>= 2.34), libglib2.0-0t64 (>= 2.68.0), libpulse0 (= 17.0+dfsg1-3), pulseaudio (= 17.0+dfsg1-3), dconf-gsettings-backend | gsettings-backend
+Depends: libc6 (>= 2.34), libglib2.0-0t64 (>= 2.68.0), libpulse0 (= 17.0+dfsg1-3+b1), pulseaudio (= 17.0+dfsg1-3+b1), dconf-gsettings-backend | gsettings-backend
 Description: GSettings module for PulseAudio sound server
 Homepage: https://www.pulseaudio.org
 Description-md5: 14044f42c060d3a3ae926251cf78c26b
 sound
 Priority: optional
-Filename: pool/main/p/pulseaudio/pulseaudio-module-gsettings_17.0+dfsg1-3_amd64.deb
-Size: 26264
-MD5sum: 5fe612e791f891536b3a48da940e7f22
-SHA256: 39dd58b2d302ea743c56b2275e1fd83a919ea563482766f965c1ad01733f5801
+Filename: pool/main/p/pulseaudio/pulseaudio-module-gsettings_17.0+dfsg1-3+b1_amd64.deb
+Size: 26564
+MD5sum: 4ddd41ec36f81cc40c201999ae7525d3
+SHA256: 07b1c8fcabd03949dd6b11558f9d12a5c51c99a2a46039e1d79063e9e94f4bb8
 
 Package: pulseaudio-module-jack
-Source: pulseaudio
-Version: 17.0+dfsg1-3
-Installed-Size: 128
+Source: pulseaudio (17.0+dfsg1-3)
+Version: 17.0+dfsg1-3+b1
+Installed-Size: 129
 Maintainer: Pulseaudio maintenance team <pkg-pulseaudio-devel@lists.alioth.debian.org>
 Architecture: amd64
-Depends: libc6 (>= 2.4), libdbus-1-3 (>= 1.10), libjack-jackd2-0 (>= 1.9.10+20150825) | libjack-0.125, libpulse0 (= 17.0+dfsg1-3), pulseaudio (= 17.0+dfsg1-3)
+Depends: libc6 (>= 2.4), libdbus-1-3 (>= 1.10), libjack-jackd2-0 (>= 1.9.10+20150825) | libjack-0.125, libpulse0 (= 17.0+dfsg1-3+b1), pulseaudio (= 17.0+dfsg1-3+b1)
 Description: jackd modules for PulseAudio sound server
 Homepage: https://www.pulseaudio.org
 Description-md5: a45f4943771fb4ccf89a76a36f7f6f13
 Tag: role::plugin
 sound
 Priority: optional
-Filename: pool/main/p/pulseaudio/pulseaudio-module-jack_17.0+dfsg1-3_amd64.deb
-Size: 33836
-MD5sum: 671be02903ab8fc81513f841e8490bb0
-SHA256: 49686e8a14bcb19147e4bf9e17573bb029dcbefeea0b9a0b30bdade296e31c06
+Filename: pool/main/p/pulseaudio/pulseaudio-module-jack_17.0+dfsg1-3+b1_amd64.deb
+Size: 34104
+MD5sum: 08b3ceb2cdbeb3b91cad6da81d790a2b
+SHA256: d034f15ebfee5f8b3c5c43e2acdb41f1dce4ba70bd96c6fa7e2d8a7fbfa82f71
 
 Package: pulseaudio-module-lirc
-Source: pulseaudio
-Version: 17.0+dfsg1-3
-Installed-Size: 61
+Source: pulseaudio (17.0+dfsg1-3)
+Version: 17.0+dfsg1-3+b1
+Installed-Size: 62
 Maintainer: Pulseaudio maintenance team <pkg-pulseaudio-devel@lists.alioth.debian.org>
 Architecture: amd64
-Depends: libc6 (>= 2.4), liblirc-client0t64 (>= 0.10.2), libpulse0 (= 17.0+dfsg1-3), pulseaudio (= 17.0+dfsg1-3)
+Depends: libc6 (>= 2.4), liblirc-client0t64 (>= 0.10.2), libpulse0 (= 17.0+dfsg1-3+b1), pulseaudio (= 17.0+dfsg1-3+b1)
 Description: lirc module for PulseAudio sound server
 Homepage: https://www.pulseaudio.org
 Description-md5: 476ebc36bd51c387e0a12a54352ae162
 Tag: role::plugin
 sound
 Priority: optional
-Filename: pool/main/p/pulseaudio/pulseaudio-module-lirc_17.0+dfsg1-3_amd64.deb
-Size: 22188
-MD5sum: df000f20c6ff870710a659de1d5df4ea
-SHA256: 105dcd169526a28a5f419a370cfcb3a4b9e2081829548f6ed7b811edd5d2e1b3
+Filename: pool/main/p/pulseaudio/pulseaudio-module-lirc_17.0+dfsg1-3+b1_amd64.deb
+Size: 22480
+MD5sum: 85bdd74ae1f4670c12f5afda3fe813bd
+SHA256: 1b5fb0019d1f17dcf3b1ae2d100e9388829f5ae32cde92798f03a43a161b9f62
 
 Package: pulseaudio-module-raop
-Source: pulseaudio
-Version: 17.0+dfsg1-3
-Installed-Size: 160
+Source: pulseaudio (17.0+dfsg1-3)
+Version: 17.0+dfsg1-3+b1
+Installed-Size: 161
 Maintainer: Pulseaudio maintenance team <pkg-pulseaudio-devel@lists.alioth.debian.org>
 Architecture: amd64
-Depends: libavahi-client3 (>= 0.6.16), libavahi-common3 (>= 0.6.16), libc6 (>= 2.4), libpulse0 (= 17.0+dfsg1-3), libssl3t64 (>= 3.0.0), pulseaudio (= 17.0+dfsg1-3), pulseaudio-module-zeroconf
+Depends: libavahi-client3 (>= 0.6.16), libavahi-common3 (>= 0.6.16), libc6 (>= 2.4), libpulse0 (= 17.0+dfsg1-3+b1), libssl3t64 (>= 3.0.0), pulseaudio (= 17.0+dfsg1-3+b1), pulseaudio-module-zeroconf
 Description: RAOP module for PulseAudio sound server
 Homepage: https://www.pulseaudio.org
 Description-md5: f443b32abfa3073d1874fa9b76cf88b1
 Tag: role::plugin, role::shared-lib, works-with::audio
 sound
 Priority: optional
-Filename: pool/main/p/pulseaudio/pulseaudio-module-raop_17.0+dfsg1-3_amd64.deb
-Size: 49596
-MD5sum: 3156847650f2281b30757c6297086fd7
-SHA256: 9af29acad68e2e1de92dc5303b28befc2e3b1b1a270115b74d9c54f505b20393
+Filename: pool/main/p/pulseaudio/pulseaudio-module-raop_17.0+dfsg1-3+b1_amd64.deb
+Size: 49900
+MD5sum: 0308d2916847fdc287c11545f7257312
+SHA256: 4d685ebfeab8bc366d9eed728b32795060c33f76ae9f4de879f9deee4302ede4
 
 Package: pulseaudio-module-zeroconf
-Source: pulseaudio
-Version: 17.0+dfsg1-3
-Installed-Size: 120
+Source: pulseaudio (17.0+dfsg1-3)
+Version: 17.0+dfsg1-3+b1
+Installed-Size: 121
 Maintainer: Pulseaudio maintenance team <pkg-pulseaudio-devel@lists.alioth.debian.org>
 Architecture: amd64
-Depends: libavahi-client3 (>= 0.6.16), libavahi-common3 (>= 0.6.16), libc6 (>= 2.38), libdbus-1-3 (>= 1.10), libpulse0 (= 17.0+dfsg1-3), pulseaudio (= 17.0+dfsg1-3), avahi-daemon
+Depends: libavahi-client3 (>= 0.6.16), libavahi-common3 (>= 0.6.16), libc6 (>= 2.38), libdbus-1-3 (>= 1.10), libpulse0 (= 17.0+dfsg1-3+b1), pulseaudio (= 17.0+dfsg1-3+b1), avahi-daemon
 Description: Zeroconf module for PulseAudio sound server
 Homepage: https://www.pulseaudio.org
 Description-md5: bccd0c2eacb18c71f7d829db12f93aae
 Tag: protocol::zeroconf, role::shared-lib
 sound
 Priority: optional
-Filename: pool/main/p/pulseaudio/pulseaudio-module-zeroconf_17.0+dfsg1-3_amd64.deb
-Size: 34804
-MD5sum: a793215121eb42ebc964bf97e150e8f2
-SHA256: 44aa338a16603d29deeb31c88776bbd1fc18ba0e445ea503c6d504346530442e
+Filename: pool/main/p/pulseaudio/pulseaudio-module-zeroconf_17.0+dfsg1-3+b1_amd64.deb
+Size: 35048
+MD5sum: 03feb82d1585a2d8705fc490b423207c
+SHA256: 6a029d47afe4f7d5913eea63a49904535b52526130f83db6d2198651381d52fc
 
 Package: pulseaudio-utils
-Source: pulseaudio
-Version: 17.0+dfsg1-3
-Installed-Size: 330
+Source: pulseaudio (17.0+dfsg1-3)
+Version: 17.0+dfsg1-3+b1
+Installed-Size: 331
 Maintainer: Pulseaudio maintenance team <pkg-pulseaudio-devel@lists.alioth.debian.org>
 Architecture: amd64
 Replaces: pulseaudio (<< 14.2-3~)
-Depends: libc6 (>= 2.38), libpulse0 (= 17.0+dfsg1-3), libsndfile1 (>= 1.0.20), libx11-6, libx11-xcb1, libxcb1, libpulsedsp
+Depends: libc6 (>= 2.38), libpulse0 (= 17.0+dfsg1-3+b1), libsndfile1 (>= 1.0.20), libx11-6, libx11-xcb1, libxcb1, libpulsedsp
 Suggests: avahi-daemon, pulseaudio
 Breaks: pulseaudio (<< 14.2-3~)
 Description: Command line tools for the PulseAudio sound server
@@ -11286,10 +11287,10 @@ Tag: implemented-in::c, network::client, role::program, sound::player,
  use::playing, works-with::audio
 sound
 Priority: optional
-Filename: pool/main/p/pulseaudio/pulseaudio-utils_17.0+dfsg1-3_amd64.deb
-Size: 86908
-MD5sum: 81cca73187a2f3f2ab339f6adcb4ae3e
-SHA256: 0dbd9111ecb72a38243c785dfd0caa9009a05ce889239036e35330dc044dd2b0
+Filename: pool/main/p/pulseaudio/pulseaudio-utils_17.0+dfsg1-3+b1_amd64.deb
+Size: 87200
+MD5sum: efb10e790a7c98cb0c9790444180eb8d
+SHA256: 8359c1abb4ddcc6c8b01900f73f6112e474652261d7d930582bfb606fc9581ec
 
 Package: pulsemixer
 Version: 1.5.1-1.1

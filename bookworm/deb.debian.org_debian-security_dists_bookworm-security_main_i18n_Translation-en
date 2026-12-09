@@ -3272,6 +3272,182 @@ Description-en: fast and small AV1 video stream decoder (shared library)
  .
  This package provides the shared library.
 
+Package: dbus
+Description-md5: 7c48e5e44b120f1b0ed0784fa95d28b4
+Description-en: simple interprocess messaging system (system message bus)
+ D-Bus is a message bus, used for sending messages between applications.
+ Conceptually, it fits somewhere in between raw sockets and CORBA in
+ terms of complexity.
+ .
+ D-Bus supports broadcast messages, asynchronous messages (thus
+ decreasing latency), authentication, and more. It is designed to be
+ low-overhead; messages are sent using a binary protocol, not using
+ XML. D-Bus also supports a method call mapping for its messages, but
+ it is not required; this makes using the system quite simple.
+ .
+ It comes with several bindings, including GLib, Python, Qt and Java.
+ .
+ This package provides a fully-functional D-Bus system bus with activation
+ support, used for communication between system services, and depends on
+ most of the other components of the reference implementation of D-Bus.
+ .
+ To provide a complete D-Bus session bus, install one of the packages
+ that implement the dbus-session-bus virtual package, such as
+ dbus-user-session. The recommended implementation is indicated by
+ the default-dbus-session-bus virtual package.
+
+Package: dbus-1-doc
+Description-md5: 4ff746780e6dca0a27147236301ca4fd
+Description-en: simple interprocess messaging system (documentation)
+ D-Bus is a message bus, used for sending messages between applications.
+ Conceptually, it fits somewhere in between raw sockets and CORBA in
+ terms of complexity.
+ .
+ This package contains the API documentation for D-Bus, as well as
+ the protocol specification.
+ .
+ See the dbus description for more information about D-Bus in general.
+
+Package: dbus-bin
+Description-md5: 60c953ae48eea76127af3e4d45509b3a
+Description-en: simple interprocess messaging system (command line utilities)
+ D-Bus is a message bus, used for sending messages between applications.
+ Conceptually, it fits somewhere in between raw sockets and CORBA in
+ terms of complexity.
+ .
+ This package contains the D-Bus command-line utilities such as dbus-send
+ and dbus-monitor.
+
+Package: dbus-daemon
+Description-md5: e4a95da24915a6ba2421c56a99e0f414
+Description-en: simple interprocess messaging system (reference message bus)
+ D-Bus is a message bus, used for sending messages between applications.
+ Conceptually, it fits somewhere in between raw sockets and CORBA in
+ terms of complexity.
+ .
+ This package contains dbus-daemon, the reference implementation of a
+ D-Bus message bus, and dbus-run-session, a utility to start a temporary
+ session dbus-daemon in a constrained environment or for automated tests.
+ .
+ To provide a complete D-Bus session bus, install one of the packages
+ that implement the dbus-session-bus virtual package, such as
+ dbus-user-session. The recommended implementation is indicated by
+ the default-dbus-session-bus virtual package.
+
+Package: dbus-session-bus-common
+Description-md5: 28be2466e608cd8534898a94ebbb2139
+Description-en: simple interprocess messaging system (session bus configuration)
+ D-Bus is a message bus, used for sending messages between applications.
+ Conceptually, it fits somewhere in between raw sockets and CORBA in
+ terms of complexity.
+ .
+ This package contains the configuration files defining the behaviour of
+ the D-Bus session bus, used for applications and per-user services.
+ These are used by the reference implementation in the dbus package,
+ and by the reimplementation in the dbus-broker package.
+ .
+ To provide a complete D-Bus session bus, install one of the packages
+ that implement the dbus-session-bus virtual package, such as
+ dbus-user-session. The recommended implementation is indicated by
+ the default-dbus-session-bus virtual package.
+
+Package: dbus-system-bus-common
+Description-md5: 32f105b16334dd8e7426fbb63aea36a3
+Description-en: simple interprocess messaging system (system bus configuration)
+ D-Bus is a message bus, used for sending messages between applications.
+ Conceptually, it fits somewhere in between raw sockets and CORBA in
+ terms of complexity.
+ .
+ This package contains the configuration files defining the behaviour of
+ the D-Bus system bus, used for system services such as networking and
+ storage management services. It is also responsible for creating the
+ 'messagebus' system user account used to run the system bus.
+ These are used by the reference implementation in the dbus package,
+ and by the reimplementation in the dbus-broker package.
+ .
+ To provide a complete D-Bus system bus, install one of the packages
+ that implement the dbus-system-bus virtual package, such as dbus.
+ The recommended implementation is indicated by the default-dbus-system-bus
+ virtual package.
+
+Package: dbus-tests
+Description-md5: 21d8962af3ce2eb690155b3d6c1a7f1b
+Description-en: simple interprocess messaging system (test infrastructure)
+ D-Bus is a message bus, used for sending messages between applications.
+ Conceptually, it fits somewhere in between raw sockets and CORBA in
+ terms of complexity.
+ .
+ This package provides automated and manual tests for D-Bus, and the
+ dbus-test-tool utility. It also provides copies of the D-Bus libraries and
+ executables compiled with extra debug information and logging.
+ .
+ See the dbus package description for more information about D-Bus in general.
+
+Package: dbus-user-session
+Description-md5: be4453093922af92deac14b4e8458a83
+Description-en: simple interprocess messaging system (systemd --user integration)
+ D-Bus is a message bus, used for sending messages between applications.
+ Conceptually, it fits somewhere in between raw sockets and CORBA in
+ terms of complexity.
+ .
+ On systemd systems, this package opts in to the session model in which
+ a user's session starts the first time they log in, and does not end
+ until all their login sessions have ended. This model merges all
+ parallel non-graphical login sessions (text mode, ssh, cron, etc.), and up
+ to one graphical session, into a single "user-session" or "super-session"
+ within which all background D-Bus services are shared.
+ .
+ Multiple graphical sessions per user are not currently supported in this
+ mode; as a result, it is particularly suitable for gdm, which responds to
+ requests to open a parallel graphical session by switching to the existing
+ graphical session and unlocking it.
+ .
+ To retain dbus' traditional session semantics, in which login sessions
+ are artificially isolated from each other, remove this package and install
+ dbus-x11 instead.
+ .
+ See the dbus package description for more information about D-Bus in general.
+
+Package: dbus-x11
+Description-md5: 45c23195ec583590a9da6a179b645dca
+Description-en: simple interprocess messaging system (X11 deps)
+ D-Bus is a message bus, used for sending messages between applications.
+ Conceptually, it fits somewhere in between raw sockets and CORBA in
+ terms of complexity.
+ .
+ This package contains the dbus-launch utility, which automatically
+ launches one D-Bus session bus per X11 display per user. If the
+ dbus-user-session package is also installed, it takes precedence over
+ this package.
+ .
+ See the dbus description for more information about D-Bus in general.
+
+Package: libdbus-1-3
+Description-md5: ea868cc8f9762fbcb9f449cc8b3a7a62
+Description-en: simple interprocess messaging system (library)
+ D-Bus is a message bus, used for sending messages between applications.
+ Conceptually, it fits somewhere in between raw sockets and CORBA in
+ terms of complexity.
+ .
+ D-Bus supports broadcast messages, asynchronous messages (thus
+ decreasing latency), authentication, and more. It is designed to be
+ low-overhead; messages are sent using a binary protocol, not using
+ XML. D-Bus also supports a method call mapping for its messages, but
+ it is not required; this makes using the system quite simple.
+ .
+ It comes with several bindings, including GLib, Python, Qt and Java.
+ .
+ The message bus daemon can be found in the dbus-daemon package.
+
+Package: libdbus-1-dev
+Description-md5: 59e71e7e764b950dc1184788af416a7e
+Description-en: simple interprocess messaging system (development headers)
+ D-Bus is a message bus, used for sending messages between applications.
+ Conceptually, it fits somewhere in between raw sockets and CORBA in
+ terms of complexity.
+ .
+ See the dbus description for more information about D-Bus in general.
+
 Package: designate
 Description-md5: 5e5faeb3467a3894a663a0991a2ae390
 Description-en: OpenStack DNS as a Service - metapackage
@@ -22917,6 +23093,32 @@ Description-en: Linux 6.1 for 64-bit PCs, PREEMPT_RT (signed)
  .
  The kernel image and modules are signed for use with Secure Boot.
 
+Package: linux-image-6.1.0-58-amd64
+Description-md5: eaf7b81be84ec12eb25fe90a4bac0f60
+Description-en: Linux 6.1 for 64-bit PCs (signed)
+ The Linux kernel 6.1 and modules for use on PCs with AMD64, Intel 64 or
+ VIA Nano processors.
+ .
+ The kernel image and modules are signed for use with Secure Boot.
+
+Package: linux-image-6.1.0-58-cloud-amd64
+Description-md5: e242fc20b020c823e8161e99ef4b93ef
+Description-en: Linux 6.1 for x86-64 cloud (signed)
+ The Linux kernel 6.1 and modules for use on cloud platforms including
+ Amazon EC2, Microsoft Azure, and Google Compute Engine.
+ .
+ The kernel image and modules are signed for use with Secure Boot.
+
+Package: linux-image-6.1.0-58-rt-amd64
+Description-md5: 13d930b82f9ee59ba93802293a9c893c
+Description-en: Linux 6.1 for 64-bit PCs, PREEMPT_RT (signed)
+ The Linux kernel 6.1 and modules for use on PCs with AMD64, Intel 64 or
+ VIA Nano processors.
+ .
+ This kernel includes the PREEMPT_RT realtime patch set.
+ .
+ The kernel image and modules are signed for use with Secure Boot.
+
 Package: linux-image-amd64
 Description-md5: 6a25122b463a5515998ee600e16b3daf
 Description-en: Linux for 64-bit PCs (meta-package)
@@ -23282,6 +23484,30 @@ Description-en: Linux 6.1 for arm64 cloud (signed)
  The kernel image and modules are signed for use with Secure Boot.
 
 Package: linux-image-6.1.0-57-rt-arm64
+Description-md5: 04cbadd7c10c8c4c440bfeb58bb1ece4
+Description-en: Linux 6.1 for 64-bit ARMv8 machines, PREEMPT_RT (signed)
+ The Linux kernel 6.1 and modules for use on 64-bit ARMv8 machines.
+ .
+ This kernel includes the PREEMPT_RT realtime patch set.
+ .
+ The kernel image and modules are signed for use with Secure Boot.
+
+Package: linux-image-6.1.0-58-arm64
+Description-md5: 8984a74982020a0fd2ccf51053a84d0e
+Description-en: Linux 6.1 for 64-bit ARMv8 machines (signed)
+ The Linux kernel 6.1 and modules for use on 64-bit ARMv8 machines.
+ .
+ The kernel image and modules are signed for use with Secure Boot.
+
+Package: linux-image-6.1.0-58-cloud-arm64
+Description-md5: 22db14b4e038eec4f42d28d1d8171061
+Description-en: Linux 6.1 for arm64 cloud (signed)
+ The Linux kernel 6.1 and modules for use on cloud platforms supporting
+ arm64 virtual machines.
+ .
+ The kernel image and modules are signed for use with Secure Boot.
+
+Package: linux-image-6.1.0-58-rt-arm64
 Description-md5: 04cbadd7c10c8c4c440bfeb58bb1ece4
 Description-en: Linux 6.1 for 64-bit ARMv8 machines, PREEMPT_RT (signed)
  The Linux kernel 6.1 and modules for use on 64-bit ARMv8 machines.
@@ -23816,6 +24042,42 @@ Description-en: Linux 6.1 for modern PCs (signed)
  The kernel image and modules are signed for use with Secure Boot.
 
 Package: linux-image-6.1.0-57-rt-686-pae
+Description-md5: 33ad131d459fb34ce14f5df1218f8117
+Description-en: Linux 6.1 for modern PCs, PREEMPT_RT (signed)
+ The Linux kernel 6.1 and modules for use on PCs with one or more
+ processors supporting PAE.
+ .
+ This kernel requires PAE (Physical Address Extension). This feature is
+ supported by the Intel Pentium Pro/II/III/4/4M/D, Xeon, Core and Atom; AMD
+ Geode NX, Athlon (K7), Duron, Opteron, Sempron, Turion or Phenom;
+ Transmeta Efficeon; VIA C7; and some other processors.
+ .
+ This kernel includes the PREEMPT_RT realtime patch set.
+ .
+ The kernel image and modules are signed for use with Secure Boot.
+
+Package: linux-image-6.1.0-58-686
+Description-md5: 70542f91c467e54998c2a76ee608bcec
+Description-en: Linux 6.1 for older PCs (signed)
+ The Linux kernel 6.1 and modules for use on PCs with one or more
+ processors not supporting PAE.
+ .
+ The kernel image and modules are signed for use with Secure Boot.
+
+Package: linux-image-6.1.0-58-686-pae
+Description-md5: 7fd348fe0bef1aad8c50ae598cfc39dd
+Description-en: Linux 6.1 for modern PCs (signed)
+ The Linux kernel 6.1 and modules for use on PCs with one or more
+ processors supporting PAE.
+ .
+ This kernel requires PAE (Physical Address Extension). This feature is
+ supported by the Intel Pentium Pro/II/III/4/4M/D, Xeon, Core and Atom; AMD
+ Geode NX, Athlon (K7), Duron, Opteron, Sempron, Turion or Phenom;
+ Transmeta Efficeon; VIA C7; and some other processors.
+ .
+ The kernel image and modules are signed for use with Secure Boot.
+
+Package: linux-image-6.1.0-58-rt-686-pae
 Description-md5: 33ad131d459fb34ce14f5df1218f8117
 Description-en: Linux 6.1 for modern PCs, PREEMPT_RT (signed)
  The Linux kernel 6.1 and modules for use on PCs with one or more

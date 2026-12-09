@@ -834,6 +834,119 @@ Filename: pool/updates/main/c/corosync-qdevice/corosync-qnetd_3.0.3-2+deb13u1_am
 Size: 71236
 SHA256: 7e955f83f111420634950b48a51af8a7c0d4e58f87c1dad207e561d5d6f20e8b
 
+Package: dbus
+Version: 1.16.6-0+deb13u1
+Installed-Size: 156
+Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Provides: dbus-system-bus (= 1.16.6-0+deb13u1), default-dbus-system-bus
+Depends: dbus-bin (= 1.16.6-0+deb13u1), dbus-daemon (= 1.16.6-0+deb13u1), dbus-system-bus-common (>= 1.16.6-0+deb13u1), base-files (>= 13.4~), libc6 (>= 2.34), libdbus-1-3 (= 1.16.6-0+deb13u1), libexpat1 (>= 2.9.0), libsystemd0
+Suggests: default-dbus-session-bus | dbus-session-bus
+Description: simple interprocess messaging system (system message bus)
+Homepage: https://dbus.freedesktop.org/
+Description-md5: 7c48e5e44b120f1b0ed0784fa95d28b4
+Multi-Arch: foreign
+Pre-Depends: init-system-helpers (>= 1.54~)
+admin
+Priority: standard
+Filename: pool/updates/main/d/dbus/dbus_1.16.6-0+deb13u1_amd64.deb
+Size: 74344
+SHA256: 52a555806e87c876f4a29918e3cb10e57b245b7b15a4712ec62250a0567096fd
+
+Package: dbus-bin
+Source: dbus
+Version: 1.16.6-0+deb13u1
+Installed-Size: 193
+Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Replaces: dbus (<< 1.13.18-2~)
+Depends: libc6 (>= 2.38), libdbus-1-3 (= 1.16.6-0+deb13u1)
+Breaks: dbus (<< 1.13.18-2~)
+Description: simple interprocess messaging system (command line utilities)
+Homepage: https://dbus.freedesktop.org/
+Description-md5: 60c953ae48eea76127af3e4d45509b3a
+Multi-Arch: foreign
+admin
+Priority: optional
+Filename: pool/updates/main/d/dbus/dbus-bin_1.16.6-0+deb13u1_amd64.deb
+Size: 82868
+SHA256: 749af5481ce26326b6b5febd5d43c2cbeafbe2a989f069e1dffa374863dd215f
+
+Package: dbus-daemon
+Source: dbus
+Version: 1.16.6-0+deb13u1
+Installed-Size: 355
+Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Replaces: dbus (<< 1.13.18-2~)
+Depends: dbus-bin (= 1.16.6-0+deb13u1), dbus-session-bus-common (>= 1.16.6-0+deb13u1), libapparmor1 (>= 2.8.94), libaudit1 (>= 1:2.2.1), libc6 (>= 2.34), libcap-ng0 (>= 0.7.9), libdbus-1-3 (= 1.16.6-0+deb13u1), libexpat1 (>= 2.9.0), libselinux1 (>= 3.1~), libsystemd0
+Breaks: dbus (<< 1.13.18-2~)
+Description: simple interprocess messaging system (reference message bus)
+Homepage: https://dbus.freedesktop.org/
+Description-md5: e4a95da24915a6ba2421c56a99e0f414
+Multi-Arch: foreign
+admin
+Priority: optional
+Filename: pool/updates/main/d/dbus/dbus-daemon_1.16.6-0+deb13u1_amd64.deb
+Size: 161888
+SHA256: 37b0bb08391522f51e9fa335eba0a006cccf23798ec87a779c19ebcb7cef25a2
+
+Package: dbus-session-bus-common
+Source: dbus
+Version: 1.16.6-0+deb13u1
+Installed-Size: 83
+Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@lists.alioth.debian.org>
+Architecture: all
+Replaces: dbus (<< 1.13.18-2~)
+Breaks: dbus (<< 1.13.18-2~)
+Description: simple interprocess messaging system (session bus configuration)
+Homepage: https://dbus.freedesktop.org/
+Description-md5: 28be2466e608cd8534898a94ebbb2139
+Multi-Arch: foreign
+admin
+Priority: optional
+Filename: pool/updates/main/d/dbus/dbus-session-bus-common_1.16.6-0+deb13u1_all.deb
+Size: 55056
+SHA256: 4c4226e33b3b1b9270fe7ee9493d4f5673bf2c6c484e9527417302ad52ee6a88
+
+Package: dbus-system-bus-common
+Source: dbus
+Version: 1.16.6-0+deb13u1
+Installed-Size: 94
+Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@lists.alioth.debian.org>
+Architecture: all
+Replaces: dbus (<< 1.13.18-2~)
+Depends: adduser (>= 3.130) | systemd-sysusers
+Breaks: dbus (<< 1.13.18-2~)
+Description: simple interprocess messaging system (system bus configuration)
+Homepage: https://dbus.freedesktop.org/
+Description-md5: 32f105b16334dd8e7426fbb63aea36a3
+Multi-Arch: foreign
+admin
+Priority: optional
+Filename: pool/updates/main/d/dbus/dbus-system-bus-common_1.16.6-0+deb13u1_all.deb
+Size: 56356
+SHA256: 015d0f220a5e4592e53026b0ffc3e5fd74e2a9297b99ff971dce4f295918ddd6
+
+Package: dbus-user-session
+Source: dbus
+Version: 1.16.6-0+deb13u1
+Installed-Size: 87
+Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Provides: dbus-session-bus, default-dbus-session-bus
+Depends: dbus-daemon (= 1.16.6-0+deb13u1) | dbus-broker, dbus-session-bus-common (>= 1.16.6-0+deb13u1), libpam-systemd, systemd
+Description: simple interprocess messaging system (systemd --user integration)
+Homepage: https://dbus.freedesktop.org/
+Description-md5: be4453093922af92deac14b4e8458a83
+Multi-Arch: foreign
+Recommends: systemd-sysv
+admin
+Priority: optional
+Filename: pool/updates/main/d/dbus/dbus-user-session_1.16.6-0+deb13u1_amd64.deb
+Size: 54988
+SHA256: 20f02aca0c92708aeba5def0976d02e5c70c50d7fb1feb34ce208e62efc57ff5
+
 Package: docker-cli
 Source: docker.io
 Version: 26.1.5+dfsg1-9+deb13u1
@@ -929,6 +1042,25 @@ Priority: optional
 Filename: pool/updates/main/f/flatpak/flatpak_1.16.6-1~deb13u4_amd64.deb
 Size: 1554588
 SHA256: 260ee92630b133f269bd38e3364763e913323e5007e21ea7e39e9da790bf86c4
+
+Package: nscd
+Source: glibc
+Version: 2.41-12+deb13u6
+Installed-Size: 261
+Maintainer: GNU Libc Maintainers <debian-glibc@lists.debian.org>
+Architecture: amd64
+Depends: libaudit1 (>= 1:2.2.1), libc6 (>> 2.41), libc6 (<< 2.42), libcap2 (>= 1:2.10), libselinux1 (>= 3.1~)
+Conflicts: unscd
+Description: GNU C Library: Name Service Cache Daemon
+Homepage: https://www.gnu.org/software/libc/libc.html
+Description-md5: e8172254ec0df735a3e44c0f557100bc
+Multi-Arch: foreign
+Pre-Depends: init-system-helpers (>= 1.54~)
+admin
+Priority: optional
+Filename: pool/updates/main/g/glibc/nscd_2.41-12+deb13u6_amd64.deb
+Size: 108748
+SHA256: 4e1838243fc8cca5d3841f6572698ae81846b2783fbf4e1250db2b7b12b859f8
 
 Package: icinga2
 Version: 2.14.6-1+deb13u1

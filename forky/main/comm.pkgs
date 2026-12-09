@@ -32,6 +32,159 @@ Size: 19620
 MD5sum: b7562c1243e8282395293fa28b8067bc
 SHA256: 16f73ee90d5885a70a873dd2db1b999b1d6fab8ab45230e98c1981e787f6e508
 
+Package: asterisk
+Version: 1:24.0.0+dfsg+~cs6.17.60671434-1
+Installed-Size: 9004
+Maintainer: Debian VoIP Team <pkg-voip-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Provides: asterisk-abi-1fb7f5c06d7a2052e38d021b3d8ca151
+Depends: adduser, asterisk-config (= 1:24.0.0+dfsg+~cs6.17.60671434-1) | asterisk-config-custom, asterisk-core-sounds-en, asterisk-modules (= 1:24.0.0+dfsg+~cs6.17.60671434-1), libc6 (>= 2.38), libcap2 (>= 1:2.10), libcrypt1 (>= 1:4.1.0), libedit2 (>= 2.11-20080614-0), libgcc-s1 (>= 3.0), libjansson4 (>= 2.14), libpopt0 (>= 1.14), libsqlite3-0 (>= 3.7.15), libssl3t64 (>= 3.0.0), libstdc++6 (>= 4.1.1), libsystemd0, liburiparser1 (>= 0.6.0), libuuid1 (>= 2.16), libxml2-16 (>= 2.14.1), libxslt1.1 (>= 1.1.25)
+Recommends: asterisk-moh-opsound-gsm, sox
+Suggests: asterisk-dahdi, asterisk-dev, asterisk-doc, asterisk-ooh323, asterisk-opus
+Description: Open Source Private Branch Exchange (PBX)
+Homepage: https://www.asterisk.org/
+Commands: aelparse, astcanary, asterisk, asterisk-config-custom, astgenkey, astversion, autosupport, rasterisk, safe_asterisk, smsq
+Description-md5: 0d5a19208822100a8940b0e2a15d49ea
+Tag: implemented-in::c, interface::daemon, interface::text-mode,
+ network::server, protocol::ssl, protocol::voip, role::program,
+ scope::utility, uitoolkit::ncurses, works-with::audio, works-with::db
+comm
+Priority: optional
+Filename: pool/main/a/asterisk/asterisk_24.0.0+dfsg+~cs6.17.60671434-1_amd64.deb
+Size: 2637672
+MD5sum: 4eb7a432890de0af95748e8f3a295e50
+SHA256: d5630a847a5c553189db2011d2bdf914ffecf91fd68b1d2c66f489f0d153c092
+
+Package: asterisk-config
+Source: asterisk
+Version: 1:24.0.0+dfsg+~cs6.17.60671434-1
+Installed-Size: 1770
+Maintainer: Debian VoIP Team <pkg-voip-maintainers@lists.alioth.debian.org>
+Architecture: all
+Replaces: asterisk-config-custom
+Recommends: asterisk
+Conflicts: asterisk-config-custom
+Description: Configuration files for Asterisk
+Homepage: https://www.asterisk.org/
+Description-md5: e6341811f25f903eb6ed725a945b19f5
+Tag: role::app-data
+comm
+Priority: optional
+Filename: pool/main/a/asterisk/asterisk-config_24.0.0+dfsg+~cs6.17.60671434-1_all.deb
+Size: 258880
+MD5sum: 0bfcdd048e59c920dbf22de3781a4853
+SHA256: 7a282894e6926f6ede64349e6d546ffabc9def591bc210a37b95346128fe56fc
+
+Package: asterisk-dahdi
+Source: asterisk
+Version: 1:24.0.0+dfsg+~cs6.17.60671434-1
+Installed-Size: 892
+Maintainer: Debian VoIP Team <pkg-voip-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Replaces: asterisk-modules (<< 1:11.6.0~dfsg-2)
+Depends: asterisk (= 1:24.0.0+dfsg+~cs6.17.60671434-1), dahdi, libc6 (>= 2.38), libopenr2-3 (>= 1.3.2), libpri1.4 (>= 1.4.15), libss7-2.0 (>= 2.0.0), libtonezone2.0 (>= 1:2.2.1.1)
+Breaks: asterisk-modules (<< 1:11.6.0~dfsg-2)
+Description: DAHDI devices support for the Asterisk PBX
+Homepage: https://www.asterisk.org/
+Description-md5: 73c1e6c431561d79ef7e49d91d2f0024
+Tag: role::plugin, role::shared-lib
+comm
+Priority: optional
+Filename: pool/main/a/asterisk/asterisk-dahdi_24.0.0+dfsg+~cs6.17.60671434-1_amd64.deb
+Size: 338412
+MD5sum: 2d13f39af081fd53d330dbe885bdd4df
+SHA256: 48a99bd2d5e8e0a3c5cf78d7ebc7ade2e105656c6d2e4583117a0f860b4a176c
+
+Package: asterisk-mobile
+Source: asterisk
+Version: 1:24.0.0+dfsg+~cs6.17.60671434-1
+Installed-Size: 235
+Maintainer: Debian VoIP Team <pkg-voip-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Depends: asterisk (= 1:24.0.0+dfsg+~cs6.17.60671434-1), libbluetooth3 (>= 4.91), libc6 (>= 2.38)
+Description: Bluetooth phone support for the Asterisk PBX
+Homepage: https://www.asterisk.org/
+Description-md5: 9af5b755acba6fb502bd5c4b7ff414b5
+Tag: role::plugin, role::shared-lib
+comm
+Priority: optional
+Filename: pool/main/a/asterisk/asterisk-mobile_24.0.0+dfsg+~cs6.17.60671434-1_amd64.deb
+Size: 98988
+MD5sum: 5223584d232228df050c1028ed7894bb
+SHA256: 78d5e3d0ee65df60a707b14aef239b38bc30f8157f72645e26305fb6bde5aa85
+
+Package: asterisk-mp3
+Source: asterisk
+Version: 1:24.0.0+dfsg+~cs6.17.60671434-1
+Installed-Size: 202
+Maintainer: Debian VoIP Team <pkg-voip-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Depends: asterisk (= 1:24.0.0+dfsg+~cs6.17.60671434-1), libc6 (>= 2.14)
+Description: MP3 playback support for the Asterisk PBX
+Homepage: https://www.asterisk.org/
+Description-md5: a8b7fcd5ca383240900347228ea7d3d3
+Tag: role::program, role::shared-lib, works-with-format::mp3,
+ works-with::audio
+comm
+Priority: optional
+Filename: pool/main/a/asterisk/asterisk-mp3_24.0.0+dfsg+~cs6.17.60671434-1_amd64.deb
+Size: 89476
+MD5sum: e3c61c3a5464d550cc73520b228e3c7c
+SHA256: 235a2afeb0f8e50eea274bb0e4abe613900d9cd55d1eb3ec4f3d85a13161ef43
+
+Package: asterisk-mysql
+Source: asterisk
+Version: 1:24.0.0+dfsg+~cs6.17.60671434-1
+Installed-Size: 194
+Maintainer: Debian VoIP Team <pkg-voip-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Depends: asterisk (= 1:24.0.0+dfsg+~cs6.17.60671434-1), libc6 (>= 2.38), libmariadb3 (>= 3.0.0)
+Description: MySQL database protocol support for the Asterisk PBX
+Homepage: https://www.asterisk.org/
+Description-md5: b4e04ad174e2e515b790e93ae02fb236
+Tag: protocol::db:mysql, role::shared-lib
+comm
+Priority: optional
+Filename: pool/main/a/asterisk/asterisk-mysql_24.0.0+dfsg+~cs6.17.60671434-1_amd64.deb
+Size: 85572
+MD5sum: cd08bc88b37b6e592f76cee07adbdc9f
+SHA256: e2f1450637104633ad13d49114794672907cadd9bd3c2f19d44cb39fba1de90b
+
+Package: asterisk-ooh323
+Source: asterisk
+Version: 1:24.0.0+dfsg+~cs6.17.60671434-1
+Installed-Size: 1539
+Maintainer: Debian VoIP Team <pkg-voip-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Depends: asterisk (= 1:24.0.0+dfsg+~cs6.17.60671434-1), libc6 (>= 2.42)
+Description: H.323 protocol support for the Asterisk PBX - ooH323c
+Homepage: https://www.asterisk.org/
+Description-md5: f76cdd460d16207dcf81055573c61b7d
+Tag: protocol::voip, role::shared-lib
+comm
+Priority: optional
+Filename: pool/main/a/asterisk/asterisk-ooh323_24.0.0+dfsg+~cs6.17.60671434-1_amd64.deb
+Size: 414888
+MD5sum: 83bb13e2df83398de9146d52a0f33030
+SHA256: 48495277b1dd23ccd08a21adcc400ab75c2dfb03dfece99da8979d3e2bf5994a
+
+Package: asterisk-tests
+Source: asterisk
+Version: 1:24.0.0+dfsg+~cs6.17.60671434-1
+Installed-Size: 3187
+Maintainer: Debian VoIP Team <pkg-voip-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Depends: asterisk (= 1:24.0.0+dfsg+~cs6.17.60671434-1), libc6 (>= 2.38), libcurl4t64 (>= 7.16.2)
+Description: internal test modules of the Asterisk PBX
+Homepage: https://www.asterisk.org/
+Description-md5: 5bc70ce8ad925fa9cd857d8b59105af6
+comm
+Priority: optional
+Filename: pool/main/a/asterisk/asterisk-tests_24.0.0+dfsg+~cs6.17.60671434-1_amd64.deb
+Size: 643880
+MD5sum: 4bb0d66483d65da6e71f66db99bfd798
+SHA256: 47959bcf13564c81d5079dc831265b9545d3b5f2241705c4b2f7391bf6fff3f2
+
 Package: asterisk-core-sounds-en
 Source: asterisk-core-sounds
 Version: 1.6.1-1
@@ -373,6 +526,38 @@ Filename: pool/main/a/asterisk-core-sounds/asterisk-core-sounds-ru-wav_1.6.1-1_a
 Size: 18788860
 MD5sum: ab6cde935fa18160b1f72556989a89e3
 SHA256: ccbfaebfa450b7a9ddf644ae0f3d1e9017d5df7c0aebe816e946345589d38201
+
+Package: asterisk-espeak
+Version: 5.0~1-5
+Installed-Size: 43
+Maintainer: Debian VoIP Team <pkg-voip-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Depends: asterisk-abi-1fb7f5c06d7a2052e38d021b3d8ca151, libc6 (>= 2.38), libespeak-ng1 (>= 1.52.0+dfsg), libsamplerate0 (>= 0.1.7)
+Description: eSpeak module for Asterisk
+Homepage: https://zaf.github.com/Asterisk-eSpeak/
+Description-md5: 1c95aef9393ef961171fa3c024e3bdf7
+comm
+Priority: optional
+Filename: pool/main/a/asterisk-espeak/asterisk-espeak_5.0~1-5_amd64.deb
+Size: 11880
+MD5sum: 97dfbfd81289a712744b7055f057654c
+SHA256: 2b068ba152341126b75f538ef4a9b5a257cf57aedc4d30838b5af36479eabdc6
+
+Package: asterisk-flite
+Version: 3.0-5
+Installed-Size: 42
+Maintainer: Debian VoIP Team <pkg-voip-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Depends: asterisk-abi-1fb7f5c06d7a2052e38d021b3d8ca151, libc6 (>= 2.38), libflite1 (>= 1.4-release-9~)
+Description: flite module for Asterisk
+Homepage: https://zaf.github.com/Asterisk-Flite/
+Description-md5: b9be22e6118306efe62c81bb71b89039
+comm
+Priority: optional
+Filename: pool/main/a/asterisk-flite/asterisk-flite_3.0-5_amd64.deb
+Size: 10212
+MD5sum: 7b5b6a8550d06e9981f71a4bae99dbe9
+SHA256: 3a6ca1a441ec453467d9a311708fb03251132c2c4daa71c4937270c1f8392844
 
 Package: asterisk-moh-opsound-g722
 Source: asterisk-moh-opsound
