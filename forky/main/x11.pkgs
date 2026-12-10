@@ -5862,11 +5862,11 @@ MD5sum: ea15c2cfcd89159a6f21996cf465c321
 SHA256: f1780524b0ec12b21f0873f2d86db5000b8c5d2f22fb4ec83eadcaad5214c825
 
 Package: lxde-common
-Version: 0.99.3-2
-Installed-Size: 905
+Version: 0.99.4-1
+Installed-Size: 906
 Maintainer: Debian LXDE Maintainers <team+lxde@tracker.debian.org>
 Architecture: all
-Recommends: gnome-screenshot, lxde-core, lxde-session, lxlock, lxpanel, lxrandr, lxsession-logout, lxtask, pcmanfm, xdg-user-dirs-gtk
+Recommends: lxde-core, lxde-session, lxlock, lxpanel, lxrandr, lxsession-logout, lxtask, pcmanfm, scrot, xdg-user-dirs-gtk
 Suggests: lxlauncher
 Description: LXDE common configuration files
 Homepage: http://www.lxde.org/
@@ -5875,28 +5875,29 @@ Tag: made-of::icons, made-of::xml, role::app-data, role::program,
  suite::TODO, use::configuring, x11::theme
 x11
 Priority: optional
-Filename: pool/main/l/lxde-common/lxde-common_0.99.3-2_all.deb
-Size: 803460
-MD5sum: a1d849c20785871c8ccb3d18ebbcbaf9
-SHA256: ac95239fd9d142b72941aefe3524d2667673cc04eec3a59f59efa2596d5630cb
+Filename: pool/main/l/lxde-common/lxde-common_0.99.4-1_all.deb
+Size: 803536
+MD5sum: 7f986ebcff6dd9d34848c756d182e1e2
+SHA256: 7aaee1cfe14dd26e4ed197748eb2236d27f3980dbf597391c8caa11a2bd5dce7
 
 Package: openbox-lxde-session
 Source: lxde-common
-Version: 0.99.3-2
-Installed-Size: 69
+Version: 0.99.4-1
+Installed-Size: 68
 Maintainer: Debian LXDE Maintainers <team+lxde@tracker.debian.org>
 Architecture: all
 Provides: lxde-session, x-session-manager
 Depends: lxde-common, lxsession, openbox
 Description: LXDE session manager and configuration files
 Homepage: http://www.lxde.org/
+Commands: lxde-logout, openbox-lxde, startlxde
 Description-md5: 5475097460208980d4b5d0d46ed3a34c
 x11
 Priority: optional
-Filename: pool/main/l/lxde-common/openbox-lxde-session_0.99.3-2_all.deb
+Filename: pool/main/l/lxde-common/openbox-lxde-session_0.99.4-1_all.deb
 Size: 14500
-MD5sum: ef5b894fbbf89ded28183e0c934a8878
-SHA256: f29543b4a9b401c451ae328109870e285d04c33ad5d0bd0b5f4003607787f409
+MD5sum: 2b23569ca3f5ecccd2e717e824f20e5f
+SHA256: a1676de984e003ca05eba7a9a564f31a65c228ae804a952f7816e6274c2abce3
 
 Package: lxde-icon-theme
 Version: 0.5.2-1
@@ -6573,171 +6574,164 @@ SHA256: 3eea61933e756ea8e4cff0840feee887b1332eb5e513cb9860b7524fd12451d7
 
 Package: lxde-settings-daemon
 Source: lxsession
-Version: 0.5.6-3
-Installed-Size: 48
+Version: 0.5.7-1
+Installed-Size: 44
 Maintainer: Debian LXDE Maintainers <team+lxde@tracker.debian.org>
 Architecture: amd64
-Replaces: lxsession (<< 0.5.3-1)
 Depends: libc6 (>= 2.34), libglib2.0-0t64 (>= 2.24.0), libx11-6
-Breaks: lxsession (<< 0.5.3-1)
 Description: xsettings compliant configuration manager for LXDE
 Multi-Arch: allowed
 Homepage: https://github.com/lxde/lxsession
+Commands: lxsettings-daemon
 Description-md5: 3abb5b944b77f34e48248e719f9f65ce
 x11
 Priority: optional
-Filename: pool/main/l/lxsession/lxde-settings-daemon_0.5.6-3_amd64.deb
-Size: 13660
-MD5sum: 63acef636e63168ccc17da143ecfa8b9
-SHA256: 67f5933e6ab5b546a2a7d6e29e6fd9435cbb5eb1417c3c326cd8167c958663b3
+Filename: pool/main/l/lxsession/lxde-settings-daemon_0.5.7-1_amd64.deb
+Size: 13892
+MD5sum: c36803530eb194276bfcfdcb1e23c4a5
+SHA256: 035c3b16641d935cf51b3182f67a3e36141c0965f9e3ba5b548da70f1e57da40
 
 Package: lxlock
 Source: lxsession
-Version: 0.5.6-3
+Version: 0.5.7-1
 Installed-Size: 19
 Maintainer: Debian LXDE Maintainers <team+lxde@tracker.debian.org>
 Architecture: all
-Replaces: lxsession (<< 0.5.3-1)
-Depends: light-locker | xscreensaver | gnome-screensaver | suckless-tools | i3lock | slim | xtrlock
-Breaks: lxsession (<< 0.5.3-1)
+Depends: light-locker | xscreensaver | xtrlock | i3lock | suckless-tools | xsecurelock | slim, procps
 Description: simple locking utility for LXDE
 Multi-Arch: foreign
 Homepage: https://github.com/lxde/lxsession
+Commands: lxlock
 Description-md5: c620dcfc7bafcc2200b56eb982c4eeea
 x11
 Priority: optional
-Filename: pool/main/l/lxsession/lxlock_0.5.6-3_all.deb
-Size: 5708
-MD5sum: 74ab7658b6cc5b88e9feaaabb8a56d6b
-SHA256: 5e5c45625feb9b17c9d28aa42990a34e782a7521f3f07d4e398e98d3dc95bdad
+Filename: pool/main/l/lxsession/lxlock_0.5.7-1_all.deb
+Size: 5776
+MD5sum: 75cfbc44672a391ef241cb4d7c02b0aa
+SHA256: 509b1d941785ab6e024e9b814e0773e0d4d39c357f9ee2f5a8e458beb99485ab
 
 Package: lxpolkit
 Source: lxsession
-Version: 0.5.6-3
-Installed-Size: 47
+Version: 0.5.7-1
+Installed-Size: 59
 Maintainer: Debian LXDE Maintainers <team+lxde@tracker.debian.org>
 Architecture: amd64
-Replaces: lxsession (<< 0.5.3-1)
+Replaces: lxsession-data (<< 0.5.7-1)
 Provides: polkit-1-auth-agent
-Depends: libc6 (>= 2.34), libglib2.0-0t64 (>= 2.80.0), libgtk-3-0t64 (>= 3.0.0), libpolkit-agent-1-0 (>= 0.94), libpolkit-gobject-1-0 (>= 0.94), lxsession-data, polkitd
-Breaks: lxsession (<< 0.5.3-1)
+Depends: lxsession-data, polkitd, libc6 (>= 2.34), libglib2.0-0t64 (>= 2.80.0), libgtk-3-0t64 (>= 3.0.0), libpolkit-agent-1-0 (>= 0.94), libpolkit-gobject-1-0 (>= 0.94)
+Breaks: lxsession-data (<< 0.5.7-1)
 Description: LXDE PolicyKit authentication agent
 Multi-Arch: allowed
 Homepage: https://github.com/lxde/lxsession
+Commands: lxpolkit
 Description-md5: 3bec12442556fc0d05b306911eacfa75
 Tag: uitoolkit::gtk
 x11
 Priority: optional
-Filename: pool/main/l/lxsession/lxpolkit_0.5.6-3_amd64.deb
-Size: 12148
-MD5sum: 8a64e8c47efa1e4b686a381846a852f6
-SHA256: 1a0b372a250106d75518a7c1096873095aa1c3fa9d12e1f4fded3843cb53a3ba
+Filename: pool/main/l/lxsession/lxpolkit_0.5.7-1_amd64.deb
+Size: 13112
+MD5sum: 3bba70e18191ffefba872751ba65cb9b
+SHA256: 9fd4b6599bff98ac18ea3b00536d29c489327d96df1035601d1746e0d5fded69
 
 Package: lxsession
-Version: 0.5.6-3
-Installed-Size: 426
+Version: 0.5.7-1
+Installed-Size: 422
 Maintainer: Debian LXDE Maintainers <team+lxde@tracker.debian.org>
 Architecture: amd64
-Replaces: lxsession-data (<< 0.5.3-1)
 Provides: lxde-settings-daemon, x-session-manager
-Depends: libc6 (>= 2.38), libglib2.0-0t64 (>= 2.80.0), libgtk-3-0t64 (>= 3.0.0), libx11-6, laptop-detect, lxpolkit | polkit-1-auth-agent, lxsession-data, lxsession-logout
+Depends: dbus-bin, laptop-detect, lxpolkit | polkit-1-auth-agent, lxsession-data, lxsession-logout, libc6 (>= 2.38), libglib2.0-0t64 (>= 2.80.0), libgtk-3-0t64 (>= 3.0.0), libx11-6
 Recommends: lxde-session, lxsession-default-apps | lxsession-edit, openssh-client | ssh-client
 Suggests: gpicview, lxpanel, pcmanfm, pkexec, consolekit | libpam-systemd
-Breaks: lxsession-data (<< 0.5.3-1)
 Description: LXDE default session manager
 Multi-Arch: allowed
 Homepage: https://github.com/lxde/lxsession
+Commands: lxclipboard, lxsession, lxsession-db, lxsession-default, lxsession-default-terminal, lxsession-xdg-autostart
 Description-md5: b1c7a3a2017d1b5ecb4aee1adb2da870
 Tag: interface::graphical, interface::x11, role::program, uitoolkit::gtk
 x11
 Priority: optional
-Filename: pool/main/l/lxsession/lxsession_0.5.6-3_amd64.deb
-Size: 114400
-MD5sum: 5ba64963fd0f0a149ee73424f391ec54
-SHA256: 1047871b6ce2098d16a85af09b0a04ef1baaf9c8fe635e2147925bee08748f59
+Filename: pool/main/l/lxsession/lxsession_0.5.7-1_amd64.deb
+Size: 114992
+MD5sum: 3aedd1fca348a5e0b65234347ff13762
+SHA256: bdd22b9efa1e97ec386388caed48b2d5b2124368e87cb9408811e40441b26d99
 
 Package: lxsession-data
 Source: lxsession
-Version: 0.5.6-3
-Installed-Size: 789
+Version: 0.5.7-1
+Installed-Size: 807
 Maintainer: Debian LXDE Maintainers <team+lxde@tracker.debian.org>
 Architecture: all
-Replaces: lxsession (<< 0.5.3-1)
-Breaks: lxsession (<< 0.5.3-1)
 Description: Common files for lxsession
 Multi-Arch: foreign
 Homepage: https://github.com/lxde/lxsession
 Description-md5: 9935ce0d794cba32507b386192dc6dcd
 x11
 Priority: optional
-Filename: pool/main/l/lxsession/lxsession-data_0.5.6-3_all.deb
-Size: 125956
-MD5sum: 4f4fcdf7ba0994c79c0414ec3dc23432
-SHA256: 716593e4b00fec374c7c148978de9047e4b9e2f068e8c025c0189aef6956c049
+Filename: pool/main/l/lxsession/lxsession-data_0.5.7-1_all.deb
+Size: 129300
+MD5sum: 01ea0bb38d3f1f781d49eb9f128d3d58
+SHA256: 400d66c00b3d0d77560b435587e52c8f6d4bf405a9eb1b098cd281f414b8fbe0
 
 Package: lxsession-default-apps
 Source: lxsession
-Version: 0.5.6-3
+Version: 0.5.7-1
 Installed-Size: 471
 Maintainer: Debian LXDE Maintainers <team+lxde@tracker.debian.org>
 Architecture: amd64
-Replaces: lxsession (<< 0.5.3-1)
-Depends: libc6 (>= 2.34), libgdk-pixbuf-2.0-0 (>= 2.22.0), libglib2.0-0t64 (>= 2.80.0), libgtk-3-0t64 (>= 3.0.0), lxsession, lxsession-data
-Breaks: lxsession (<< 0.5.3-1)
+Depends: lxsession, lxsession-data, libc6 (>= 2.34), libgdk-pixbuf-2.0-0 (>= 2.22.0), libglib2.0-0t64 (>= 2.80.0), libgtk-3-0t64 (>= 3.0.0)
 Description: utility to configure lxsession and its default applications
 Multi-Arch: allowed
 Homepage: https://github.com/lxde/lxsession
+Commands: lxsession-default-apps
 Description-md5: 95a4d37510f015e141e803aaebef0642
 Tag: uitoolkit::gtk
 x11
 Priority: optional
-Filename: pool/main/l/lxsession/lxsession-default-apps_0.5.6-3_amd64.deb
-Size: 53712
-MD5sum: d6c7167955faa00786fe3db5b39d4845
-SHA256: 05a264a4eb63e81331afa1261a59ede12b30032c04f8591a6134ddd584291956
+Filename: pool/main/l/lxsession/lxsession-default-apps_0.5.7-1_amd64.deb
+Size: 53768
+MD5sum: a9e4c47eff69cf8dfbd5362aac79962d
+SHA256: 246510457f0771ab00ef21aa44f69ee38b0e9ab369cc05c77c041036d333799b
 
 Package: lxsession-edit
 Source: lxsession
-Version: 0.5.6-3
-Installed-Size: 64
+Version: 0.5.7-1
+Installed-Size: 65
 Maintainer: Debian LXDE Maintainers <team+lxde@tracker.debian.org>
 Architecture: amd64
-Replaces: lxsession (<< 0.5.3-1)
-Depends: libc6 (>= 2.34), libgdk-pixbuf-2.0-0 (>= 2.22.0), libglib2.0-0t64 (>= 2.24.0), libgtk-3-0t64 (>= 3.0.0), lxsession-data
-Breaks: lxsession (<< 0.5.3-1)
+Depends: lxsession-data, libc6 (>= 2.34), libgdk-pixbuf-2.0-0 (>= 2.22.0), libglib2.0-0t64 (>= 2.24.0), libgtk-3-0t64 (>= 3.0.0)
 Description: configure what application start up automatically in LXDE
 Multi-Arch: allowed
 Homepage: https://github.com/lxde/lxsession
+Commands: lxsession-edit
 Description-md5: 403d448ab7d3cf936daccc0f442b17b0
 Tag: interface::graphical, interface::x11, role::program, uitoolkit::gtk
 x11
 Priority: optional
-Filename: pool/main/l/lxsession/lxsession-edit_0.5.6-3_amd64.deb
-Size: 15324
-MD5sum: ef29d427eea24cc93a45cc103eb6897d
-SHA256: 6d4c997dd332604d29f6237b3400d8545c63132f6e9dd3095d09097c35d1f1b2
+Filename: pool/main/l/lxsession/lxsession-edit_0.5.7-1_amd64.deb
+Size: 15688
+MD5sum: c4b3696cc711c1b3459834eb1692c09f
+SHA256: 3c3fb9fd10478a2416a9146fd8897732398ed5d2a26aa1db93a6a3c274875e4d
 
 Package: lxsession-logout
 Source: lxsession
-Version: 0.5.6-3
+Version: 0.5.7-1
 Installed-Size: 53
 Maintainer: Debian LXDE Maintainers <team+lxde@tracker.debian.org>
 Architecture: amd64
-Replaces: lxsession (<< 0.5.3-1)
-Depends: libc6 (>= 2.38), libcairo2 (>= 1.2.4), libgdk-pixbuf-2.0-0 (>= 2.22.0), libglib2.0-0t64 (>= 2.64.0), libgtk-3-0t64 (>= 3.0.0), libx11-6, lxsession-data, lxlock | xdg-utils
+Depends: lxsession-data, lxlock | xdg-utils, libc6 (>= 2.38), libcairo2 (>= 1.2.4), libgdk-pixbuf-2.0-0 (>= 2.22.0), libglib2.0-0t64 (>= 2.64.0), libgtk-3-0t64 (>= 3.0.0), libx11-6
 Recommends: consolekit | logind | default-logind, polkitd
-Breaks: lxsession (<< 0.5.3-1)
 Description: utility to logout from a LXDE or an Openbox session
 Multi-Arch: allowed
 Homepage: https://github.com/lxde/lxsession
+Commands: lxsession-logout
 Description-md5: 0487baba3d88fe612cdde2250455703e
 Tag: uitoolkit::gtk
 x11
 Priority: optional
-Filename: pool/main/l/lxsession/lxsession-logout_0.5.6-3_amd64.deb
-Size: 14432
-MD5sum: fd6df0cfa0f5770989649ba717a6b6b0
-SHA256: e7efbd2e916dd5727930c414831992bf33356df6e28af5bc5a233731232b6ce2
+Filename: pool/main/l/lxsession/lxsession-logout_0.5.7-1_amd64.deb
+Size: 14368
+MD5sum: 49ca489267adf46b5ffe4736ba2dcab7
+SHA256: 2b58ac0b28d09b18d373982fff90c0ca9359f8e97e2d99014222c6bcd21d1a08
 
 Package: lxtask
 Version: 0.1.12-1
@@ -10533,8 +10527,8 @@ MD5sum: 99724ef1dba9527e9f460b5360a7a45f
 SHA256: a96a639e99eff5abdac01ac99e51af8603e8d8a2e3744a93b90e9100f2303a13
 
 Package: recoll
-Version: 1.43.16-1
-Installed-Size: 14
+Version: 1.46.1-1
+Installed-Size: 15
 Maintainer: Kartik Mistry <kartik@debian.org>
 Architecture: all
 Depends: recollcmd, recollgui
@@ -10548,40 +10542,40 @@ Tag: implemented-in::c++, interface::graphical, interface::x11,
  works-with::text, x11::application
 x11
 Priority: optional
-Filename: pool/main/r/recoll/recoll_1.43.16-1_all.deb
-Size: 5356
-MD5sum: dc38a96909c4be64ffcd8f7566294eb5
-SHA256: 67a5e8e40c0d35810a43f2cb87b4366b9e79148581e8a3883975246b3cfe708f
+Filename: pool/main/r/recoll/recoll_1.46.1-1_all.deb
+Size: 5608
+MD5sum: 93d14139aed2c06a3916fc4b21930545
+SHA256: 30e43edbd32e6d32eb06e81ecb11485526a140b7c1d70fd2584cd53ff6826ff5
 
 Package: recollcmd
-Source: recoll (1.43.16-1)
-Version: 1.43.16-1+b2
-Installed-Size: 2136
+Source: recoll
+Version: 1.46.1-1
+Installed-Size: 2741
 Maintainer: Kartik Mistry <kartik@debian.org>
 Architecture: amd64
 Replaces: recollgui (<< 1.28.5-1)
-Depends: librecoll39 (= 1.43.16-1+b2), libaspell15 (>= 0.60.8.2), libc6 (>= 2.38), libchm1 (>= 0.40), libgcc-s1 (>= 3.0), libstdc++6 (>= 13.1), libxapian30 (>= 1.4.28~)
+Depends: librecoll39 (= 1.46.1-1), libaspell15 (>= 0.60.8.3), libc6 (>= 2.38), libchm1 (>= 0.40), libgcc-s1 (>= 3.0), libstdc++6 (>= 13.1), libxapian30 (>= 1.4.28~)
 Recommends: aspell, python3, python3-recoll, xdg-utils, xsltproc
-Suggests: antiword, djvulibre-bin, ghostscript, groff, libimage-exiftool-perl, libinotifytools0, libwpd-tools, poppler-utils, pstotext, python3-chardet, python3-chm, python3-icalendar, python3-lxml, python3-mido, python3-mutagen, python3-py7zr, python3-rarfile, texlive-binaries, unrtf, wv
+Suggests: antiword, djvulibre-bin, ghostscript, groff, libimage-exiftool-perl, libinotifytools0, libwpd-tools, poppler-utils, python3-chardet, python3-chm, python3-icalendar, python3-lxml, python3-mido, python3-mutagen, python3-py7zr, python3-rarfile, texlive-binaries, unrtf, wv
 Breaks: recollgui (<< 1.28.5-1)
 Description: Command line programs for recoll
 Homepage: https://www.recoll.org
 Description-md5: bf16c7cda652f39b17d973a474875c9f
 x11
 Priority: optional
-Filename: pool/main/r/recoll/recollcmd_1.43.16-1+b2_amd64.deb
-Size: 579124
-MD5sum: 713b69c3b013ba8676fb81d6ac6e21f8
-SHA256: c26238c4beae17b14bbbb7857b5a22fff05c1707d395a1889a6545220e02ac07
+Filename: pool/main/r/recoll/recollcmd_1.46.1-1_amd64.deb
+Size: 683780
+MD5sum: 1eac92988ea8864b4c4fed985ab2a29b
+SHA256: 903fd2b0a1488ef1e4ac7e5cfe94c9fc141eaf109d77ec7ad3dd202b37511054
 
 Package: recollgui
-Source: recoll (1.43.16-1)
-Version: 1.43.16-1+b2
-Installed-Size: 5379
+Source: recoll
+Version: 1.46.1-1
+Installed-Size: 5271
 Maintainer: Kartik Mistry <kartik@debian.org>
 Architecture: amd64
 Replaces: recollcmd (<< 1.28.5-1)
-Depends: recollcmd (= 1.43.16-1+b2), libc6 (>= 2.38), libgcc-s1 (>= 3.0), libqt6core6t64 (>= 6.11.2), libqt6gui6 (>= 6.6.0), libqt6network6 (>= 6.1.2), libqt6webenginecore6 (>= 6.6.0), libqt6webenginecore6-bin (>= 6.6.0), libqt6webenginewidgets6 (>= 6.6.0), libqt6widgets6 (>= 6.3.0), librecoll39 (>= 1.43.16), libstdc++6 (>= 13.1)
+Depends: recollcmd (= 1.46.1-1), libc6 (>= 2.38), libgcc-s1 (>= 3.0), libqt6core6t64 (>= 6.11.2), libqt6gui6 (>= 6.6.0), libqt6network6 (>= 6.1.2), libqt6webenginecore6 (>= 6.6.0), libqt6webenginecore6-bin (>= 6.6.0), libqt6webenginewidgets6 (>= 6.6.0), libqt6widgets6 (>= 6.3.0), librecoll39 (>= 1.46.1), libstdc++6 (>= 13.1)
 Breaks: recollcmd (<< 1.28.5-1)
 Description: GUI program and elements for recoll
 Homepage: https://www.recoll.org
@@ -10589,10 +10583,10 @@ Description-md5: ab58186618d6df83918beb63bf0e9546
 Tag: uitoolkit::qt
 x11
 Priority: optional
-Filename: pool/main/r/recoll/recollgui_1.43.16-1+b2_amd64.deb
-Size: 1144888
-MD5sum: 434524dadfdd82332abff2d9b279ff56
-SHA256: 3c46505f6ec9762d5c628535c76b9e3460f865e53a001086fa050019eff69717
+Filename: pool/main/r/recoll/recollgui_1.46.1-1_amd64.deb
+Size: 1150892
+MD5sum: 16233c799f17e02fbea83d4837ab496f
+SHA256: 56e538bd33e1e8e82ee0b7718dc7645781e61f5aedeb923799d8c447334fcf33
 
 Package: redet
 Version: 8.26-3
@@ -15683,11 +15677,11 @@ MD5sum: 5173067a0988108c8cb1b9736b52c321
 SHA256: c76d75fd10a6765c6ac189de0d7cbdbdd531351ba366424196d9c5b097831cd6
 
 Package: xchm
-Version: 2:1.39-1
-Installed-Size: 886
+Version: 2:1.40-1
+Installed-Size: 890
 Maintainer: Kartik Mistry <kartik@debian.org>
 Architecture: amd64
-Depends: libc6 (>= 2.34), libchm1 (>= 0.40), libgcc-s1 (>= 3.0), libstdc++6 (>= 13.1), libwxbase3.2-1t64 (>= 3.2.9+dfsg), libwxgtk3.2-1t64 (>= 3.2.9+dfsg)
+Depends: libc6 (>= 2.34), libchm1 (>= 0.40), libgcc-s1 (>= 3.0), libstdc++6 (>= 13.1), libwxbase3.2-1t64 (>= 3.2.12+dfsg), libwxgtk3.2-1t64 (>= 3.2.12+dfsg)
 Conflicts: chmlib
 Description: Compiled HTML Help (CHM) file viewer for X
 Homepage: https://github.com/rzvncj/xCHM
@@ -15698,10 +15692,10 @@ Tag: implemented-in::c++, interface::graphical, interface::x11,
  works-with::text, x11::application
 x11
 Priority: optional
-Filename: pool/main/x/xchm/xchm_1.39-1_amd64.deb
-Size: 229096
-MD5sum: 0a6452e195554674a1637db18879afbe
-SHA256: 7ab7c8213bd99400136068f2b58ee99acb8014b570adb7abddc2ff8f3ba1fbb6
+Filename: pool/main/x/xchm/xchm_1.40-1_amd64.deb
+Size: 232088
+MD5sum: b30f1534000b123edfe58a4073636c9f
+SHA256: 21426a9836d883a6ae3e957ea8387b1aea4a89a9eaba0a4f26097d3a44a6b2f1
 
 Package: xclicker
 Version: 1.5.1+git20250726.45dbe5b-2
