@@ -28110,6 +28110,17 @@ Description-en: I/O library for biomedical data - dynamic library
  .
  This package provides dynamic library.
 
+Package: libbiosig4
+Description-md5: a1388f677015db309f32c54a43c91768
+Description-en: I/O library for biomedical data - dynamic library
+ BioSig is a library for accessing files in several biomedical data formats
+ (including EDF, BDF, GDF, BrainVision, BCI2000, CFWB, HL7aECG,
+ SCP_ECG (EN1064), MFER, ACQ, CNT(Neuroscan), DEMG, EGI, EEG1100,
+ FAMOS, SigmaPLpro, TMS32).  The complete list of supported file
+ formats is available at http://pub.ist.ac.at/~schloegl/biosig/TESTED .
+ .
+ This package provides dynamic library.
+
 Package: octave-biosig
 Description-md5: b0044c920d91a87c2291b5a8c74d15d8
 Description-en: Octave bindings for BioSig library
@@ -37188,24 +37199,6 @@ Description-en: Informational list of cross-build-essential packages
  to build-depend on, you can always leave out the packages this
  package depends on.
 
-Package: crossbuild-essential-armel
-Description-md5: 9b2629bcd07961cfcb27934f1371078a
-Description-en: Informational list of cross-build-essential packages
- If you do not plan to cross build Debian packages, you don't need
- this package.  Starting with sbuild (>= 0.63.0) this package is
- required for cross building Debian packages in a chroot.
- .
- This package contains an informational list of packages which are
- considered essential for cross building Debian packages.  This
- package also depends on the packages on that list, to make it easy to
- have the cross-build-essential packages installed.
- .
- If you have this package installed, you only need to install whatever
- a package specifies as its build-time dependencies to cross build the
- package.  Conversely, if you are determining what your package needs
- to build-depend on, you can always leave out the packages this
- package depends on.
-
 Package: crossbuild-essential-armhf
 Description-md5: 9b2629bcd07961cfcb27934f1371078a
 Description-en: Informational list of cross-build-essential packages
@@ -37225,6 +37218,24 @@ Description-en: Informational list of cross-build-essential packages
  package depends on.
 
 Package: crossbuild-essential-i386
+Description-md5: 9b2629bcd07961cfcb27934f1371078a
+Description-en: Informational list of cross-build-essential packages
+ If you do not plan to cross build Debian packages, you don't need
+ this package.  Starting with sbuild (>= 0.63.0) this package is
+ required for cross building Debian packages in a chroot.
+ .
+ This package contains an informational list of packages which are
+ considered essential for cross building Debian packages.  This
+ package also depends on the packages on that list, to make it easy to
+ have the cross-build-essential packages installed.
+ .
+ If you have this package installed, you only need to install whatever
+ a package specifies as its build-time dependencies to cross build the
+ package.  Conversely, if you are determining what your package needs
+ to build-depend on, you can always leave out the packages this
+ package depends on.
+
+Package: crossbuild-essential-loong64
 Description-md5: 9b2629bcd07961cfcb27934f1371078a
 Description-en: Informational list of cross-build-essential packages
  If you do not plan to cross build Debian packages, you don't need
@@ -83849,6 +83860,44 @@ Description-en: x86 emulator with DOS - debugger
  .
  This package contains the DOSBox debugger.
 
+Package: dosbox-x
+Description-md5: 7acebf815c1856c2d3150b4041caf4fe
+Description-en: DOS emulator with complete, accurate hardware emulation
+ DOSBox-X is a comprehensive DOS emulator, supporting DOS applications
+ including Windows 3.x and Windows 9x, and striving to provide accurate
+ hardware emulation. It is based on the original DOSBox and includes
+ features from a number of forks including SVN Daum, ECE, DOSBox
+ Staging, DOSVAX, and vDosPlus.
+ .
+ Its features include:
+  - a built-in drop-down menu
+  - a graphical configuration tool
+  - support for save-states
+  - NEC PC-98, AX, and J-3100 emulations
+  - DOS/V support for Chinese, Japanese, and Korean language support
+  - support for CONFIG.SYS commands
+  - printing support
+  - long filename support
+  - DOS SHARE emulation
+  - wheel mouse support (including the CuteMouse wheel mouse API)
+  - 3Dfx Voodoo chip emulation
+  - NE2000 emulation
+  - MT-32 emulation
+ .
+ DOSBox-X isn't a direct upgrade from DOSBox, but DOSBox users should
+ be able to use DOSBox-X without difficulty.
+
+Package: dosbox-x-data
+Description-md5: c234e23b235ea6939902a456194405fd
+Description-en: DOS emulator with accurate hardware emulation - data
+ DOSBox-X is a comprehensive DOS emulator, supporting DOS applications
+ including Windows 3.x and Windows 9x, and striving to provide accurate
+ hardware emulation. It is based on the original DOSBox and includes
+ features from a number of forks including SVN Daum, ECE, DOSBox
+ Staging, DOSVAX, and vDosPlus.
+ .
+ This package contains the DOSBox-X shared data.
+
 Package: doschk
 Description-md5: a0bc6c87988c2b63e4637f36be8038e7
 Description-en: SYSV and DOS filename conflicts check
@@ -111360,16 +111409,6 @@ Description-en: development files for ffmpegthumbnailer
  .
  This package contains the development files distributed with ffmpegthumbnailer.
 
-Package: libffmpegthumbnailer4v5
-Description-md5: 756d9a238963548499e08c59d36f8749
-Description-en: shared library for ffmpegthumbnailer
- FFmpegthumbnailer is a lightweight video thumbnailer that can be used by file
- managers to create thumbnails for your video files. The thumbnailer uses ffmpeg
- to decode frames from the video files, so supported videoformats depend on the
- configuration flags of ffmpeg.
- .
- This package contains the shared library for ffmpegthumbnailer framework.
-
 Package: libffmpegthumbnailer5
 Description-md5: 756d9a238963548499e08c59d36f8749
 Description-en: shared library for ffmpegthumbnailer
@@ -128177,342 +128216,6 @@ Description-en: Advanced proxy management for Firefox
  .
  It features automatically switching the internet connection across one or more
  proxy servers based on URL patterns.
-
-Package: fp-units-win-base
-Description-md5: ac8ae251072c9a38e311648315a7b0fc
-Description-en: Free Pascal - base units dependency package
- The Free Pascal Compiler is an Object Pascal compiler supporting both Delphi
- and Turbo Pascal 7.0 dialects, as well as Mac Pascal dialects. It provides a
- completely portable RunTime Library (RTL) available on many platforms and
- compatible with Turbo Pascal, along with a platform-independent class-based
- Free Component Library (FCL) adding many Delphi extensions and interfacing
- with many popular open source libraries.
- .
- This dependency package always depends on the latest available version of
- the package containing Free Pascal units for common libraries (some of which
- are also required by the Free Component Library): NCurses, X11 (Xlib,
- Xutil), and ZLib.
-
-Package: fp-units-win-base-3.2.2
-Description-md5: 1f5b86e2d3012a425e60c02e04941229
-Description-en: Free Pascal - base units
- The Free Pascal Compiler is an Object Pascal compiler supporting both Delphi
- and Turbo Pascal 7.0 dialects, as well as Mac Pascal dialects. It provides a
- completely portable RunTime Library (RTL) available on many platforms and
- compatible with Turbo Pascal, along with a platform-independent class-based
- Free Component Library (FCL) adding many Delphi extensions and interfacing
- with many popular open source libraries.
- .
- This package contains Free Pascal units for common libraries (some of which
- are also required by the Free Component Library): NCurses, X11 (Xlib,
- Xutil), and ZLib.
-
-Package: fp-units-win-db
-Description-md5: 7cc1ac6e7f8c271a06030379ab8c6e9d
-Description-en: Free Pascal - database-library units dependency package
- The Free Pascal Compiler is an Object Pascal compiler supporting both Delphi
- and Turbo Pascal 7.0 dialects, as well as Mac Pascal dialects. It provides a
- completely portable RunTime Library (RTL) available on many platforms and
- compatible with Turbo Pascal, along with a platform-independent class-based
- Free Component Library (FCL) adding many Delphi extensions and interfacing
- with many popular open source libraries.
- .
- This dependency package always depends on the latest available version of
- the package containing Free Pascal units with bindings for GDBM, Interbase,
- MySQL, PostgreSQL, ODBC, Oracle, and SQLite.
-
-Package: fp-units-win-db-3.2.2
-Description-md5: fc9677bc51d01a4478e803f7fe8ebdea
-Description-en: Free Pascal - database-library units
- The Free Pascal Compiler is an Object Pascal compiler supporting both Delphi
- and Turbo Pascal 7.0 dialects, as well as Mac Pascal dialects. It provides a
- completely portable RunTime Library (RTL) available on many platforms and
- compatible with Turbo Pascal, along with a platform-independent class-based
- Free Component Library (FCL) adding many Delphi extensions and interfacing
- with many popular open source libraries.
- .
- This package contains Free Pascal units with bindings for GDBM, Interbase,
- MySQL, PostgreSQL, ODBC, Oracle, and SQLite.
-
-Package: fp-units-win-fcl
-Description-md5: 263bb8d2c3929df6845ebc00e421b61c
-Description-en: Free Pascal - Free Component Library dependency package
- The Free Pascal Compiler is an Object Pascal compiler supporting both Delphi
- and Turbo Pascal 7.0 dialects, as well as Mac Pascal dialects. It provides a
- completely portable RunTime Library (RTL) available on many platforms and
- compatible with Turbo Pascal, along with a platform-independent class-based
- Free Component Library (FCL) adding many Delphi extensions and interfacing
- with many popular open source libraries.
- .
- This dependency package always depends on the latest available version of
- the package containing the Free Component Library for the Free Pascal Compiler.
-
-Package: fp-units-win-fcl-3.2.2
-Description-md5: 998a24bd855977c5f2247590e4fa39fa
-Description-en: Free Pascal - Free Component Library
- The Free Pascal Compiler is an Object Pascal compiler supporting both Delphi
- and Turbo Pascal 7.0 dialects, as well as Mac Pascal dialects. It provides a
- completely portable RunTime Library (RTL) available on many platforms and
- compatible with Turbo Pascal, along with a platform-independent class-based
- Free Component Library (FCL) adding many Delphi extensions and interfacing
- with many popular open source libraries.
- .
- This package contains the Free Component Library for the Free Pascal Compiler.
-
-Package: fp-units-win-fv
-Description-md5: b01fcc2bc910452afc8844b23d128541
-Description-en: Free Pascal - Free Vision units dependency package
- The Free Pascal Compiler is an Object Pascal compiler supporting both Delphi
- and Turbo Pascal 7.0 dialects, as well as Mac Pascal dialects. It provides a
- completely portable RunTime Library (RTL) available on many platforms and
- compatible with Turbo Pascal, along with a platform-independent class-based
- Free Component Library (FCL) adding many Delphi extensions and interfacing
- with many popular open source libraries.
- .
- This dependency package always depends on the latest available version of
- the package containing the Free Vision units for the Free Pascal Compiler
- (which provide a framework for developing text user interfaces).
-
-Package: fp-units-win-fv-3.2.2
-Description-md5: 4d0968ad113531e9ffaf936115d98458
-Description-en: Free Pascal - Free Vision units
- The Free Pascal Compiler is an Object Pascal compiler supporting both Delphi
- and Turbo Pascal 7.0 dialects, as well as Mac Pascal dialects. It provides a
- completely portable RunTime Library (RTL) available on many platforms and
- compatible with Turbo Pascal, along with a platform-independent class-based
- Free Component Library (FCL) adding many Delphi extensions and interfacing
- with many popular open source libraries.
- .
- This package contains the Free Vision units for the Free Pascal Compiler
- (which provide a framework for developing text user interfaces).
-
-Package: fp-units-win-gfx
-Description-md5: 759f11e7a44580a56a488edd8342a616
-Description-en: Free Pascal - graphics-library units dependency package
- The Free Pascal Compiler is an Object Pascal compiler supporting both Delphi
- and Turbo Pascal 7.0 dialects, as well as Mac Pascal dialects. It provides a
- completely portable RunTime Library (RTL) available on many platforms and
- compatible with Turbo Pascal, along with a platform-independent class-based
- Free Component Library (FCL) adding many Delphi extensions and interfacing
- with many popular open source libraries.
- .
- This dependency package always depends on the latest available version of
- the package containing Free Pascal units with bindings for cairo, forms, ggi,
- graph, libgd, libpng, opengl, and svgalib.
- .
- SVGALib is no longer packaged by Debian and should be installed manually by
- users who want to link against it.
-
-Package: fp-units-win-gfx-3.2.2
-Description-md5: 5004bf55c210eff05cd526d9f1d316dd
-Description-en: Free Pascal - graphics-library units
- The Free Pascal Compiler is an Object Pascal compiler supporting both Delphi
- and Turbo Pascal 7.0 dialects, as well as Mac Pascal dialects. It provides a
- completely portable RunTime Library (RTL) available on many platforms and
- compatible with Turbo Pascal, along with a platform-independent class-based
- Free Component Library (FCL) adding many Delphi extensions and interfacing
- with many popular open source libraries.
- .
- This package contains Free Pascal units with bindings for cairo, forms, ggi,
- graph, libgd, libpng, opengl, and svgalib.
- .
- SVGALib is no longer packaged by Debian and should be installed manually by
- users who want to link against it.
-
-Package: fp-units-win-gtk2
-Description-md5: e564d7cf698380a9efe635d9f2c3d9f6
-Description-en: Free Pascal - GTK+ 2.x units dependency package
- The Free Pascal Compiler is an Object Pascal compiler supporting both Delphi
- and Turbo Pascal 7.0 dialects, as well as Mac Pascal dialects. It provides a
- completely portable RunTime Library (RTL) available on many platforms and
- compatible with Turbo Pascal, along with a platform-independent class-based
- Free Component Library (FCL) adding many Delphi extensions and interfacing
- with many popular open source libraries.
- .
- This dependency package always depends on the latest available version of
- the package containing Free Pascal units and examples to create
- programs with GTK+ 2.x.
-
-Package: fp-units-win-gtk2-3.2.2
-Description-md5: deb572a4c869b97386961af09a7346d7
-Description-en: Free Pascal - GTK+ 2.x units
- The Free Pascal Compiler is an Object Pascal compiler supporting both Delphi
- and Turbo Pascal 7.0 dialects, as well as Mac Pascal dialects. It provides a
- completely portable RunTime Library (RTL) available on many platforms and
- compatible with Turbo Pascal, along with a platform-independent class-based
- Free Component Library (FCL) adding many Delphi extensions and interfacing
- with many popular open source libraries.
- .
- This package contains Free Pascal units and examples to create
- programs with GTK+ 2.x.
-
-Package: fp-units-win-math
-Description-md5: 73e070ec4f1ad53b77254e382bc7856d
-Description-en: Free Pascal - math units dependency package
- The Free Pascal Compiler is an Object Pascal compiler supporting both Delphi
- and Turbo Pascal 7.0 dialects, as well as Mac Pascal dialects. It provides a
- completely portable RunTime Library (RTL) available on many platforms and
- compatible with Turbo Pascal, along with a platform-independent class-based
- Free Component Library (FCL) adding many Delphi extensions and interfacing
- with many popular open source libraries.
- .
- This dependency package always depends on the latest available version of
- the package containing Free Pascal math interfacing units for:
-  * gmp (the GNU Multiple Precision arithmetic library);
-  * numlib (numerical computing);
-  * proj4 (cartographic projections);
-  * symbolic (symbolic computing).
-
-Package: fp-units-win-math-3.2.2
-Description-md5: 32f8990183224659357bc760d29e6c7a
-Description-en: Free Pascal - math units
- The Free Pascal Compiler is an Object Pascal compiler supporting both Delphi
- and Turbo Pascal 7.0 dialects, as well as Mac Pascal dialects. It provides a
- completely portable RunTime Library (RTL) available on many platforms and
- compatible with Turbo Pascal, along with a platform-independent class-based
- Free Component Library (FCL) adding many Delphi extensions and interfacing
- with many popular open source libraries.
- .
- This package contains Free Pascal math interfacing units for:
-  * gmp (the GNU Multiple Precision arithmetic library);
-  * numlib (numerical computing);
-  * proj4 (cartographic projections);
-  * symbolic (symbolic computing).
-
-Package: fp-units-win-misc
-Description-md5: 8ceac8a7b9ad07aadac92dac389ce805
-Description-en: Free Pascal - miscellaneous units dependency package
- The Free Pascal Compiler is an Object Pascal compiler supporting both Delphi
- and Turbo Pascal 7.0 dialects, as well as Mac Pascal dialects. It provides a
- completely portable RunTime Library (RTL) available on many platforms and
- compatible with Turbo Pascal, along with a platform-independent class-based
- Free Component Library (FCL) adding many Delphi extensions and interfacing
- with many popular open source libraries.
- .
- This dependency package always depends on the latest available version of
- the package containing miscellaneous Free Pascal units: fppkg (the FPC
- packaging system), PasZLib (a Pascal-only zlib implementation), and Utmp.
-
-Package: fp-units-win-misc-3.2.2
-Description-md5: c7020a40d9768d977adda0cf8c053d78
-Description-en: Free Pascal - miscellaneous units
- The Free Pascal Compiler is an Object Pascal compiler supporting both Delphi
- and Turbo Pascal 7.0 dialects, as well as Mac Pascal dialects. It provides a
- completely portable RunTime Library (RTL) available on many platforms and
- compatible with Turbo Pascal, along with a platform-independent class-based
- Free Component Library (FCL) adding many Delphi extensions and interfacing
- with many popular open source libraries.
- .
- This package contains miscellaneous Free Pascal units: fppkg (the FPC
- packaging system), PasZLib (a Pascal-only zlib implementation), and Utmp.
-
-Package: fp-units-win-multimedia
-Description-md5: 6ea49b46460db675563eee2e20685944
-Description-en: Free Pascal - multimedia units dependency package
- The Free Pascal Compiler is an Object Pascal compiler supporting both Delphi
- and Turbo Pascal 7.0 dialects, as well as Mac Pascal dialects. It provides a
- completely portable RunTime Library (RTL) available on many platforms and
- compatible with Turbo Pascal, along with a platform-independent class-based
- Free Component Library (FCL) adding many Delphi extensions and interfacing
- with many popular open source libraries.
- .
- This dependency package always depends on the latest available version of
- the package containing Free Pascal multimedia units: a52, dts, mad, modplug,
- oggvorbis, openal, and vlc.
-
-Package: fp-units-win-multimedia-3.2.2
-Description-md5: 5104ed16e2a6fb716d7e7d859ac1d9d6
-Description-en: Free Pascal - multimedia units
- The Free Pascal Compiler is an Object Pascal compiler supporting both Delphi
- and Turbo Pascal 7.0 dialects, as well as Mac Pascal dialects. It provides a
- completely portable RunTime Library (RTL) available on many platforms and
- compatible with Turbo Pascal, along with a platform-independent class-based
- Free Component Library (FCL) adding many Delphi extensions and interfacing
- with many popular open source libraries.
- .
- This package contains Free Pascal multimedia units: a52, dts, mad, modplug,
- oggvorbis, openal, and vlc.
-
-Package: fp-units-win-net
-Description-md5: c0cbe4cce5252033a0619131316d8893
-Description-en: Free Pascal - networking units dependency package
- The Free Pascal Compiler is an Object Pascal compiler supporting both Delphi
- and Turbo Pascal 7.0 dialects, as well as Mac Pascal dialects. It provides a
- completely portable RunTime Library (RTL) available on many platforms and
- compatible with Turbo Pascal, along with a platform-independent class-based
- Free Component Library (FCL) adding many Delphi extensions and interfacing
- with many popular open source libraries.
- .
- This dependency package always depends on the latest available version of
- the package containing Free Pascal units for creating network tools: D-Bus,
- httpd-1.3, httpd-2.0, httpd-2.2, ldap, libasync, libcurl, netdb, openssl,
- and pcap.
-
-Package: fp-units-win-net-3.2.2
-Description-md5: 817164b48d34728d272d528595974deb
-Description-en: Free Pascal - networking units
- The Free Pascal Compiler is an Object Pascal compiler supporting both Delphi
- and Turbo Pascal 7.0 dialects, as well as Mac Pascal dialects. It provides a
- completely portable RunTime Library (RTL) available on many platforms and
- compatible with Turbo Pascal, along with a platform-independent class-based
- Free Component Library (FCL) adding many Delphi extensions and interfacing
- with many popular open source libraries.
- .
- This package contains Free Pascal units for creating network tools: D-Bus,
- httpd-1.3, httpd-2.0, httpd-2.2, ldap, libasync, libcurl, netdb, openssl,
- and pcap.
-
-Package: fp-units-win-rtl
-Description-md5: 19ba7fc0b1618747f892772b63502125
-Description-en: Free Pascal - runtime libraries dependency package
- The Free Pascal Compiler is an Object Pascal compiler supporting both Delphi
- and Turbo Pascal 7.0 dialects, as well as Mac Pascal dialects. It provides a
- completely portable RunTime Library (RTL) available on many platforms and
- compatible with Turbo Pascal, along with a platform-independent class-based
- Free Component Library (FCL) adding many Delphi extensions and interfacing
- with many popular open source libraries.
- .
- This dependency package always depends on the latest available version of
- the package containing the RunTime Libraries for the Free Pascal Compiler.
-
-Package: fp-units-win-rtl-3.2.2
-Description-md5: 55969a41e7006e4059f6e696dfead87b
-Description-en: Free Pascal - runtime libraries
- The Free Pascal Compiler is an Object Pascal compiler supporting both Delphi
- and Turbo Pascal 7.0 dialects, as well as Mac Pascal dialects. It provides a
- completely portable RunTime Library (RTL) available on many platforms and
- compatible with Turbo Pascal, along with a platform-independent class-based
- Free Component Library (FCL) adding many Delphi extensions and interfacing
- with many popular open source libraries.
- .
- This package contains the RunTime Libraries for the Free Pascal Compiler.
-
-Package: fp-units-win-wasm
-Description-md5: c88688a1e2fbdb543fcb347685efac69
-Description-en: Free Pascal - Web assembly support units dependency package
- The Free Pascal Compiler is an Object Pascal compiler supporting both Delphi
- and Turbo Pascal 7.0 dialects, as well as Mac Pascal dialects. It provides a
- completely portable RunTime Library (RTL) available on many platforms and
- compatible with Turbo Pascal, along with a platform-independent class-based
- Free Component Library (FCL) adding many Delphi extensions and interfacing
- with many popular open source libraries.
- .
- This dependency package always depends on the latest available version of
- the package containing the Free Pascal web assembly support units: pas2js,
- utils-pas2js, webidl ...
-
-Package: fp-units-win-wasm-3.2.2
-Description-md5: 2d09d00fd5db083fb065b6869eb2c5b0
-Description-en: Free Pascal - Web assembly support units
- The Free Pascal Compiler is an Object Pascal compiler supporting both Delphi
- and Turbo Pascal 7.0 dialects, as well as Mac Pascal dialects. It provides a
- completely portable RunTime Library (RTL) available on many platforms and
- compatible with Turbo Pascal, along with a platform-independent class-based
- Free Component Library (FCL) adding many Delphi extensions and interfacing
- with many popular open source libraries.
- .
- This package contains Free Pascal web assembly support units: pas2js,
- utils-pas2js, webidl ...
 
 Package: libfp16-dev
 Description-md5: f72a07d5091f47ab4f7b48edeca20bc5
@@ -186322,13 +186025,6 @@ Description-en: Stuff that's missing in Go stdlib, or hasn't made it into its ow
  .
  This package provides Go source code for the missinggo.
 
-Package: golang-github-anacrolix-sync-dev
-Description-md5: ee46f146b3c025553c632681f54153af
-Description-en: sync clone to help with diagnosing deadlocks (Go library)
- Go sync clone to help with diagnosing deadlocks.
- .
- This package contains the Go development library.
-
 Package: golang-github-anacrolix-tagflag-dev
 Description-md5: 7800c8d58cc863be6efcfac175156241
 Description-en: declarative flag parsing for Go using struct tags
@@ -186698,6 +186394,14 @@ Description-en: API Handler Testing for Golang Web framework
   - HttpRouter
   - Pat
   - beego
+
+Package: golang-github-approvals-go-approval-tests-dev
+Description-md5: 77cd229526a33048fa5bcf398e94f4dd
+Description-en: ApprovalTests for go
+ Golden master Verification Library.
+ .
+ ApprovalTests allows for easy testing of larger objects, strings and
+ anything else that can be saved to a file(images, sounds, csv, etc.)
 
 Package: golang-github-apptainer-container-key-client-dev
 Description-md5: 5f800949bafa405f38a26733a0600cd9
@@ -196601,6 +196305,13 @@ Description-en: functions for loading root certificates for TLS connections
  System and Login keychains from being loaded. This library contains
  Darwin-specific behavior that works around that bug.
 
+Package: golang-github-hashicorp-go-secure-stdlib-dev
+Description-md5: c88928aee546a4045f6d4b2721a8798a
+Description-en: Stdlib for HashiCorp Secure products (Go library)
+ These libraries are maintained by engineers in the HashiCorp's Secure
+ division as a stdlib for its projects -- Vault, Vault plugins, Boundary,
+ etc. -- to reduce code duplication and increase consistency.
+
 Package: golang-github-hashicorp-go-sockaddr-dev
 Description-md5: ad96b19803c8948df11cfcc7ee8a3c9c
 Description-en: IP address/UNIX socket convenience functions for Go
@@ -196802,6 +196513,21 @@ Description-en: Module for logging from Terraform plugins. (library)
  terraform-plugin-log is a helper module for logging from Terraform
  providers. It uses RPC-specific loggers to attach context and
  information
+
+Package: golang-github-hashicorp-vault-api-dev
+Description-md5: 400c5f8461785422fe73e9d91a652dd4
+Description-en: Go client library for the HashiCorp Vault HTTP API
+ This package provides github.com/hashicorp/vault/api, the official Go
+ client for the HTTP API of HashiCorp Vault, a tool for managing secrets
+ and protecting sensitive data.
+ .
+ It covers authentication and token handling, reading and writing
+ secrets (including the KV v1 and v2 engines), lease renewal, and the
+ sys/ endpoints for managing mounts, policies, plugins, seal status and
+ other server administration.
+ .
+ The separate auth method helper modules under api/auth/ are not
+ included.
 
 Package: golang-github-hashicorp-yamux-dev
 Description-md5: ce35ea01ca154858acf19f5156aea013
@@ -204997,6 +204723,22 @@ Description-en: Easy column formatted output for golang
  to make each column is a boring problem to solve and eats your valuable time.
  .
  This package contains the source.
+
+Package: golang-github-ryanuber-go-glob-dev
+Description-md5: 28350801ff15ea4303af36a2732e67fb
+Description-en: Basic string globs in golang
+ Go-glob is a single-function
+ library implementing basic string glob support.
+ .
+ Globs are an extremely user-friendly way of supporting string matching
+ without requiring knowledge of regular expressions or Go's particular
+ regex engine. Most people understand that if you put a * character
+ somewhere in a string, it is treated as a wildcard. Surprisingly,
+ this functionality isn't found in Go's standard library, except for
+ path.Match, which is intended to be used while comparing paths (not
+ arbitrary strings), and contains specialized logic for this use case.
+ A better solution might be a POSIX basic (non-ERE) regular expression
+ engine for Go, which doesn't exist currently.
 
 Package: golang-github-ryszard-goskiplist-dev
 Description-md5: a0a48591752e93727d18d391cef4592d
@@ -213847,19 +213589,6 @@ Description-en: Global Positioning System - development files
  .
  This package contains the header and development files needed to build
  programs and packages using libgps.
-
-Package: libgps32
-Description-md5: dc7f47fc942723b517c23aead9afc361
-Description-en: Global Positioning System - library
- The gpsd service daemon can monitor one or more GPS devices connected to
- a host computer, making all data on the location and movements of the
- sensors available to be queried on TCP port 2947.
- .
- This package provides libgps, a C service library for querying GPS
- devices. It supports both a low-level interface, which communicates
- directly with the device to which the GPS is connected, and a high-level
- interface, which goes through gpsd and is intended for concurrent use by
- several applications.
 
 Package: libgps33
 Description-md5: dc7f47fc942723b517c23aead9afc361
@@ -332004,14 +331733,14 @@ Description-en: OpenSSL support for LWP
  the libnet-ssleay-perl package).
 
 Package: libcrypt-sysrandom-perl
-Description-md5: 881934bc935db5523fcab10682fb9512
+Description-md5: 1e461f5a37088d65ed3fd2d533315d9c
 Description-en: Perl interface to system randomness
  Crypt::SysRandom uses whatever interface is available to procure
  cryptographically random data from the system.
  .
  The current backends are tried in order:
   - Crypt::SysRandom::XS
-  - RtlGenRandom> using Win32::API
+  - RtlGenRandom using Win32::API
   - /dev/urandom
 
 Package: libcrypt-sysrandom-xs-perl
@@ -450690,29 +450419,6 @@ Description-en: D-Bus service for managing modems - documentation files
  This package contains documentation of the D-Bus protocol to interface
  ModemManager.
 
-Package: libkf5modemmanagerqt-doc
-Description-md5: d586dc53a141e20675d31e6296887a3b
-Description-en: Qt wrapper library for ModemManager (documentation)
- Qt wrapper for ModemManager DBus API.
- .
- This package contains the qch documentation files.
-
-Package: libkf5modemmanagerqt6
-Description-md5: 0f7f78eaecf3fb6ad3c1c69e3e325adf
-Description-en: Qt wrapper library for ModemManager
- Qt wrapper for ModemManager DBus API.
- .
- This package is part of the KDE Frameworks.
-
-Package: modemmanager-qt-dev
-Description-md5: a0faf1088b83744b57f33b5670b26a4d
-Description-en: Qt wrapper for ModemManager - devel files
- Qt wrapper for ModemManager DBus API.
- .
- This package is part of KDE Frameworks.
- .
- This package contains the development files
-
 Package: libjs-modernizr
 Description-md5: 81dadda481ff3ef82beddebc032e971e
 Description-en: JavaScript library to detect HTML5 and CSS3 features in the user's browser
@@ -463463,6 +463169,17 @@ Description-en: Lua utility functions for Neovim
  It includes utilities for async execution, path handling and tests.
  .
  This is a neovim-only plugin.
+
+Package: neovim-project
+Description-md5: 6c9e3d632b459c5f468eb61c0ea5164d
+Description-en: all-in-one project manager for neovim
+ Project.nvim is a dependency-free, lua-powered plugin that provides project
+ management for neovim.
+ .
+ Project.nvim automatically moves you to a project directory by making
+ use of nvim lsp or by using pattern-matching, in cases where LSP is
+ not available. It also provides integration with the Telescope plugin,
+ and the pattern-matching engine uses the same expressions as vim-rooter.
 
 Package: lua-promise-async
 Description-md5: 6406aae27f020dc7cedb494da18dc982
@@ -492737,6 +492454,28 @@ Description-en: FFmpeg headers for interfacing with NVIDIA's codec APIs
  .
  This package contains header files defining the API to use NVDEC and NVENC in
  applications, e.g., in ffmpeg.
+
+Package: nvchecker
+Description-md5: 867d3015947909b4cee8acacbb45b12f
+Description-en: new-version checker for software releases
+ nvchecker (short for new version checker) is for checking if a new
+ version of some software has been released.
+
+Package: python-nvchecker-doc
+Description-md5: a6982b23ddc29ba5cf914cb7eec33a00
+Description-en: new-version checker for software releases (documentation)
+ nvchecker (short for new version checker) is for checking if a new
+ version of some software has been released.
+ .
+ This package contains the documentation in HTML format.
+
+Package: python3-nvchecker
+Description-md5: 1cc9adf48fc5dd26a7eb04e0734af6a9
+Description-en: new-version checker for software releases (Python 3)
+ nvchecker (short for new version checker) is for checking if a new
+ version of some software has been released.
+ .
+ This package contains the Python 3 module.
 
 Package: nvi
 Description-md5: d33b900d5fbc5906f27b67a2e320fec3
@@ -525159,18 +524898,6 @@ Description-en: Realtime PostgreSQL database server monitoring tool
  It also provides interactive commands to sort, filter, scroll and extend the
  queries list displayed.
 
-Package: pg-auto-failover-cli
-Description-md5: 051c2ce207fd38c10b658d5735db5730
-Description-en: Command line interface and service to manage pg auto failover Clusters
- This CLI is used to manage pg_auto_failover installations to provide High
- Availability to Postgres.
-
-Package: postgresql-18-auto-failover
-Description-md5: 78a03e427a51a85e3c326e034fef9437
-Description-en: Postgres high availability support
- This extension implements a set of functions to provide High Availability to
- Postgres.
-
 Package: postgresql-19-pg-background
 Description-md5: 191c30e05e2b0dbb5525d0125ca46ccc
 Description-en: Background SQL extension for PostgreSQL
@@ -525473,20 +525200,6 @@ Description-en: Show query plans of currently running PostgreSQL statements
  This PostgreSQL extension shows the query plans of all currently running SQL
  statements. Plan output format can be plain text (default), JSON, YAML, or
  XML.
-
-Package: postgresql-18-similarity
-Description-md5: 016915125f3f037a27ce1e3311d2fc9c
-Description-en: PostgreSQL similarity functions extension
- pg_similarity is an extension to support similarity queries on PostgreSQL.
- The extension consists of:
- .
-  * Functions implementing similarity algorithms available in the literature.
-    These functions can be used as UDFs and are the base for implementing
-    the similarity operators;
-  * Operators defined on top of the similarity functions. They use similarity
-    functions to obtain the similarity threshold and compare its value to a
-    user-defined threshold to decide if it is a match or not;
-  * Session variables storing similarity function parameters.
 
 Package: postgresql-19-snakeoil
 Description-md5: 8cd2fd1a5fb69b47b2ec6bc17f7dcd91
@@ -541245,107 +540958,6 @@ Description-en: Fixture for creating PostgreSQL clusters and databases (Python 3
  .
  This package installs the library for Python 3.
 
-Package: postgresql-18
-Description-md5: dcb0488ab35080ca4e8e57faa4716e66
-Description-en: The World's Most Advanced Open Source Relational Database
- PostgreSQL, also known as Postgres, is a free and open-source relational
- database management system (RDBMS) emphasizing extensibility and SQL
- compliance. It features transactions with Atomicity, Consistency, Isolation,
- Durability (ACID) properties, automatically updatable views, materialized
- views, triggers, foreign keys, and stored procedures. It is designed to handle
- a range of workloads, from single machines to data warehouses or Web services
- with many concurrent users.
- .
- This package provides the database server for PostgreSQL 18.
-
-Package: postgresql-18-jit
-Description-md5: d6473045d91a06e2d8a9b3940cf9e428
-Description-en: LLVM JIT support for PostgreSQL 18
- PostgreSQL, also known as Postgres, is a free and open-source relational
- database management system (RDBMS) emphasizing extensibility and SQL
- compliance. It features transactions with Atomicity, Consistency, Isolation,
- Durability (ACID) properties, automatically updatable views, materialized
- views, triggers, foreign keys, and stored procedures. It is designed to handle
- a range of workloads, from single machines to data warehouses or Web services
- with many concurrent users.
- .
- This package provides LLVM-based query JITing for PostgreSQL 18.
-
-Package: postgresql-client-18
-Description-md5: 2521718fad80ea50b924172bfcb11d91
-Description-en: front-end programs for PostgreSQL 18
- This package contains client and administrative programs for
- PostgreSQL: these are the interactive terminal client psql and
- programs for creating and removing users and databases.
- .
- This is the client package for PostgreSQL 18. If you install
- PostgreSQL 18 on a standalone machine, you need the server package
- postgresql-18, too. On a network, you can install this package on
- many client machines, while the server package may be installed on
- only one machine.
- .
- PostgreSQL is an object-relational SQL database management system.
-
-Package: postgresql-doc-18
-Description-md5: 905f41443bd43e4eb846897a4d4c61e3
-Description-en: documentation for the PostgreSQL database management system
- This package contains all README files, user manual, and examples for
- PostgreSQL 18. The manual is in HTML format.
- .
- PostgreSQL is an object-relational SQL database management system.
-
-Package: postgresql-plperl-18
-Description-md5: bef0ae96461b3098bdeaa43d6ad22e86
-Description-en: PL/Perl procedural language for PostgreSQL 18
- PL/Perl enables an SQL developer to write procedural language functions
- for PostgreSQL 18 in Perl.  You need this package if you have any
- PostgreSQL 18 functions that use the languages plperl or plperlu.
- .
- PostgreSQL is an object-relational SQL database management system.
-
-Package: postgresql-plpython3-18
-Description-md5: 06aefbd4f15d365710e64c69fbb67e3c
-Description-en: PL/Python 3 procedural language for PostgreSQL 18
- PL/Python 3 enables an SQL developer to write procedural language functions
- for PostgreSQL 18 in Python 3.  You need this package if you have any
- PostgreSQL 18 functions that use the languages plpython3 or plpython3u.
- .
- PostgreSQL is an object-relational SQL database management system.
-
-Package: postgresql-pltcl-18
-Description-md5: 7f093863638480777ffb50ead25dfa06
-Description-en: PL/Tcl procedural language for PostgreSQL 18
- PL/Tcl enables an SQL developer to write procedural language functions
- for PostgreSQL 18 in Tcl.  You need this package if you have any
- PostgreSQL 18 functions that use the languages pltcl or pltclu.
- .
- PostgreSQL is an object-relational SQL database management system.
-
-Package: postgresql-server-dev-18
-Description-md5: 04dffac7249eb589f5406e22bce0dc7b
-Description-en: development files for PostgreSQL 18 server-side programming
- Header files for compiling SPI code to link into PostgreSQL's backend; for
- example, for C functions to be called from SQL.
- .
- This package also contains the Makefiles necessary for building add-on
- modules of PostgreSQL, which would otherwise have to be built in the
- PostgreSQL source-code tree.
- .
- PostgreSQL is an object-relational SQL database management system.
-
-Package: postgresql-18-age
-Description-md5: 20bb0cd13e44ab4726a7edb2a0124ed1
-Description-en: Graph database optimized for fast analysis and real-time data processing
- Apache AGE is an extension for PostgreSQL that enables users to leverage a
- graph database on top of the existing relational databases. AGE is an acronym
- for A Graph Extension and is inspired by Bitnine's AgensGraph, a multi-model
- database fork of PostgreSQL. The basic principle of the project is to create a
- single storage that handles both the relational and graph data model so that
- the users can use the standard ANSI SQL along with openCypher, one of the most
- popular graph query languages today.
- .
- This package contains Apache AGE for PostgreSQL 18.
-
 Package: libecpg-compat3
 Description-md5: 66ce228306ea5636e1cb757bd540255b
 Description-en: older version of run-time library for ECPG programs
@@ -541783,12 +541395,6 @@ Description-en: PostgreSQL 19 extension used for indexing the sky
  .
  This extension allows a user to perform fast circular, elliptical or
  polygonal searches on the sky as well as fast cross-matches.
-
-Package: postgresql-18-rum
-Description-md5: b7dba2c6afb67ab874f4efb53b54803d
-Description-en: PostgreSQL RUM access method
- This PostgreSQL extension provides the RUM access method, an inverted index
- with additional information in posting lists.
 
 Package: postgresql-19-semver
 Description-md5: 6e7b09416aeb5ddbe8da8252b83e5a71
@@ -598709,14 +598315,6 @@ Description-en: Retrieve data from the Swedish Trafikverket API
  stations, train station details, train schedules, ferry routes, and other
  transportation-related information.
 
-Package: pytrainer
-Description-md5: bc61f5ca803d3457b80955d82faa0e78
-Description-en: desktop application for logging sport activities
- Pytrainer is a desktop application for logging and graphing sporting
- activities such as running or cycling sessions. Data can be imported from GPS
- devices, files or input manually. Currently pytrainer supports GPX, TCX and
- FIT files.
-
 Package: python3-pytrydan
 Description-md5: 752ec000fd05ac333a37f41a421f7ec1
 Description-en: Library to interface with V2C Trydan EVSE
@@ -618203,19 +617801,18 @@ Description-en: Functions for Epidemiological Analysis using Population Data
  and other computations achieved using 'data.table'.
 
 Package: r-cran-posterior
-Description-md5: d0b2e2cd79cf33d96742c46004cd3c04
-Description-en: GNU R tools for working with posterior distributions
- Provides useful tools for both users and developers of packages
- for fitting Bayesian models or working with output from Bayesian models.
- The primary goals of the package are to:
- (a) Efficiently convert between many different useful formats of
- draws (samples) from posterior or prior distributions.
- (b) Provide consistent methods for operations commonly performed on draws,
- for example, subsetting, binding, or mutating draws.
- (c) Provide various summaries of draws in convenient formats.
- (d) Provide lightweight implementations of state of the art posterior
- inference diagnostics. References: Vehtari et al. (2021)
- <doi:10.1214/20-BA1221>.
+Description-md5: d34f438456863aa039cfd9b7a759b340
+Description-en: Tools for Working with Posterior Distributions
+ Provides useful tools for both users and developers of Bayesian
+ modeling software, focusing on manipulating, summarizing, and diagnosing
+ the output of Bayesian models. The primary goals of the package are to:
+ (a) Efficiently convert between many different useful formats of draws
+ (samples) from posterior or prior distributions. (b) Provide consistent
+ methods for operations commonly performed on draws, for example,
+ subsetting, binding, or mutating draws. (c) Provide various summaries of draws
+ in convenient formats. (d) Provide lightweight implementations of state
+ of the art posterior inference diagnostics. References: Vehtari et al.
+ (2021) <doi:10.1214/20-BA1221>.
 
 Package: r-cran-postlogic
 Description-md5: a435f383e1c5f2b72f6ad0e85ac8d8df
@@ -620048,8 +619645,8 @@ Description-en: Spherical Geometry Operators Using the S2 Geometry Library
  about geometries.
 
 Package: r-cran-s7
-Description-md5: ab9e731a7ce0b219ac1dc2f64a55627b
-Description-en: An Object Oriented System Meant to Become a Successor to S3 and S4
+Description-md5: 64ae1c0c5c7725f760d00a0f6a380e29
+Description-en: Object Oriented System Meant to Become a Successor to S3 and S4
  A new object oriented programming system designed to be a successor to S3
  and S4. It includes formal class, generic, and method specification,
  and a limited form of multiple dispatch. It has been designed and implemented
@@ -660113,8 +659710,8 @@ Description-en: Use PCRE2 with the 'grep' crate - Rust source code
  Source code for Debianized Rust crate "grep-pcre2"
 
 Package: librust-grep-printer-dev
-Description-md5: 2368a878669d4936bda4186bae49fdb4
-Description-en: The grep crate's Sink trait that provides standard printing of search results, similar to grep itself - Rust source code
+Description-md5: 5d3fe7573789dc7a1c5ede4e6502595d
+Description-en: Standard printing of search results - Rust source code
  Source code for Debianized Rust crate "grep-printer"
 
 Package: librust-grep-regex-dev
@@ -670038,6 +669635,11 @@ Package: librust-reqsign-file-read-tokio-dev
 Description-md5: a035568cc67d1a53855475e8b9a7f80d
 Description-en: Tokio-based file reader implementation for reqsign - Rust source code
  Source code for Debianized Rust crate "reqsign-file-read-tokio"
+
+Package: librust-reqsign-google-dev
+Description-md5: 2994f755b608bd78d3fb4fc1fbad997f
+Description-en: Google Cloud Platform signing implementation for reqsign - Rust source code
+ Source code for Debianized Rust crate "reqsign-google"
 
 Package: librust-reqsign-http-send-reqwest-dev
 Description-md5: 723fa21977bc0d62ab21764aee6332dc
@@ -698478,6 +698080,18 @@ Description-en: sequential object-oriented simplex solver
  This package provides the standalone solver which can read MPS or LP format
  files.
 
+Package: sops
+Description-md5: 48112270138432fd5c888f5a1852b9d8
+Description-en: editor of encrypted files
+ SOPS (Secrets OPerationS) is an editor of encrypted files that supports
+ YAML, JSON, ENV, INI and binary formats. Only the values are encrypted,
+ leaving the keys readable, which keeps encrypted files diffable and
+ reviewable in version control.
+ .
+ Data keys can be protected with age, OpenPGP, AWS KMS, GCP KMS, Azure
+ Key Vault, HashiCorp Vault and HuaweiCloud KMS, and several master keys
+ can be combined, including Shamir secret sharing across key groups.
+
 Package: libsopt-dev
 Description-md5: ba9b7754a5bac80355a0263f4fdce0f7
 Description-en: Development package for Sparse OPTimisation library
@@ -708529,7 +708143,7 @@ Description-en: strongSwan charon library (extra plugins)
   - xauth-pam (XAuth backend that uses PAM modules to verify passwords)
 
 Package: libstrongswan
-Description-md5: 0b46334e5836484ac84173dff23d28ff
+Description-md5: 1554c9ac395f357967a1627dfb005df1
 Description-en: strongSwan utility and crypto library
  The strongSwan VPN suite uses the native IPsec stack in the standard
  Linux kernel and uses the IKEv2 protocol to establish connections.
@@ -708540,6 +708154,9 @@ Description-en: strongSwan utility and crypto library
  .
  Some default (as specified by the strongSwan projet) plugins are included.
  For libstrongswan (cryptographic backends, URI fetchers and database layers):
+  - compsigs (wrapper for composite keys and signature, handling
+  encoding/decoding of the keys and signatures while delegating the actual
+  cryptographic operations to other plugins)
   - constraints (X.509 certificate advanced constraint checking)
   - dnskey (Parse RFC 4034 public keys)
   - drbg (NIST SP-800-90A Deterministic Random Bit Generator)
@@ -737893,16 +737510,6 @@ Description-en: timeout decorator for Python functions
  main thread. For functions running in other threads, such as the workers of
  a web application, it can run the function in a separate process instead,
  using multiprocessing; the return value must then be picklable.
-
-Package: postgresql-18-timescaledb
-Description-md5: f3d0875bf9c2c7fade8070bdaf559f20
-Description-en: time-series SQL database optimized for fast ingest and complex queries
- TimescaleDB is an open-source database designed to make SQL scalable for
- time-series data. It is engineered up from PostgreSQL and packaged as a
- PostgreSQL extension, providing automatic partitioning across time and space
- (partitioning key), as well as full SQL support.
- .
- This package contains the Apache-licensed version of timescaledb.
 
 Package: timeshift
 Description-md5: 111bc23f71315a6e4f214d083796ab9c
