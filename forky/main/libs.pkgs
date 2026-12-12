@@ -29484,23 +29484,41 @@ Size: 3626928
 MD5sum: 54bf15e3930579c0e8fc738372c836ff
 SHA256: f28dbd22be0bb2a2930f7084089289d9ea4f2854f0878429515162883d4c3c7a
 
-Package: libgecodeflatzinc51
+Package: libgecode53
 Source: gecode
-Version: 6.4.0-2
-Installed-Size: 993
+Version: 6.6.0-2
+Installed-Size: 21295
 Maintainer: Kari Pahula <kaol@debian.org>
 Architecture: amd64
-Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.0), libgecode51 (>= 6.4.0), libgecodegist51 (>= 6.4.0), libqt6core6t64 (>= 6.10.2), libstdc++6 (>= 13.1)
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.0), libmpfr6 (>= 3.1.3), libstdc++6 (>= 14)
+Suggests: libgecode-dev
+Description: generic constraint development environment
+Homepage: https://www.gecode.dev/
+Description-md5: bd5ffd15fb795577fcf16728edcab518
+libs
+Priority: optional
+Filename: pool/main/g/gecode/libgecode53_6.6.0-2_amd64.deb
+Size: 4130248
+MD5sum: 300ca18ae5488120491257c70233fdaa
+SHA256: 5043e25a7205f614e7978251ab9fb1dcd74fcf2e664113fca955a21320029936
+
+Package: libgecodeflatzinc53
+Source: gecode
+Version: 6.6.0-2
+Installed-Size: 1065
+Maintainer: Kari Pahula <kaol@debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.0), libgecode53 (>= 6.6.0), libgecodegist53 (>= 6.6.0), libqt6core6t64 (>= 6.11.2), libstdc++6 (>= 13.1)
 Suggests: libgecode-dev
 Description: Gecode support for FlatZinc modelling language
 Homepage: http://www.gecode.dev/flatzinc.html
 Description-md5: 15609d9d58be81d3ba9428b026f99426
 libs
 Priority: optional
-Filename: pool/main/g/gecode/libgecodeflatzinc51_6.4.0-2_amd64.deb
-Size: 300960
-MD5sum: c3b260ed2661e8ddc0477191c87c91b9
-SHA256: 869e9cc73937f57c17dea5ca68d5a0932600181e94f883f6771dfd741bade1ea
+Filename: pool/main/g/gecode/libgecodeflatzinc53_6.6.0-2_amd64.deb
+Size: 327740
+MD5sum: 102d2e62e7a06a12270abf96ba2a8855
+SHA256: 876461ca039d828d79214902a8e7828d9fb3bbf92571e9a3b6c886cba990d6c5
 
 Package: libgecodegist51
 Source: gecode
@@ -29519,6 +29537,24 @@ Filename: pool/main/g/gecode/libgecodegist51_6.4.0-2_amd64.deb
 Size: 129632
 MD5sum: af5a6a9974b86793246228e5823b0796
 SHA256: 7290859e4313d1c687d569f4d6f083a9762639a373fb771076b6604cc92e4912
+
+Package: libgecodegist53
+Source: gecode
+Version: 6.6.0-2
+Installed-Size: 461
+Maintainer: Kari Pahula <kaol@debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.0), libgecode53 (>= 6.6.0), libqt6core6t64 (>= 6.11.2), libqt6gui6 (>= 6.11.2), libqt6printsupport6 (>= 6.1.2), libqt6widgets6 (>= 6.3.0), libstdc++6 (>= 13.1)
+Suggests: libgecode-dev
+Description: Gecode Interactive Search Tool library
+Homepage: https://www.gecode.dev/
+Description-md5: c7dfef157ee1635bf682744be40ef8ee
+libs
+Priority: optional
+Filename: pool/main/g/gecode/libgecodegist53_6.6.0-2_amd64.deb
+Size: 137536
+MD5sum: 203e293cbe3b6b8bd52c5d2d0193e98b
+SHA256: 542ba29cce684e7be4c9f08188c74e5f3c953bda583a7b8f009411220c934f91
 
 Package: gegl
 Version: 1:0.4.72-3
@@ -65871,23 +65907,23 @@ SHA256: f649eaa414858db6b768bb55f06b61c37c81ab39a13661421305683c06441af0
 
 Package: libkazv8
 Source: libkazv
-Version: 1.0.0-2
-Installed-Size: 18892
+Version: 1.0.0-6
+Installed-Size: 19044
 Maintainer: Yifei Zhan <debian@zhan.science>
 Architecture: amd64
 Depends: libc6 (>= 2.39), libcrypto++8t64 (>= 8.9.0), libgcc-s1 (>= 4.2), libstdc++6 (>= 14)
 Description: Matrix client SDK (shared libraries)
 Multi-Arch: same
 Homepage: https://r.lily-is.land/the-kazv-project/libkazv
-Built-Using: rustc (= 1.97.1+dfsg1-1)
+Built-Using: rust-hpke (= 0.15.1+ds-2), rustc (= 1.99.1+dfsg1-1)
 Description-md5: dbb9b02e00c89ec13c53a53654a87c54
-Static-Built-Using: rust-aead-0.5 (= 0.5.2-1), rust-aes-0.8 (= 0.8.4+dfsg-1), rust-anyhow (= 1.0.103-1), rust-arrayvec (= 0.7.8-1), rust-base64 (= 0.22.1-3), rust-base64ct (= 1.8.3-1), rust-block-buffer-0.10 (= 0.10.4-1), rust-block-padding-0.3 (= 0.3.3-1), rust-bytes (= 1.12.1-1), rust-cbc-0.1 (= 0.1.2-1), rust-cfg-if (= 1.0.4-1), rust-chacha20-0.9 (= 0.9.1-1), rust-chacha20poly1305-0.10 (= 0.10.1-1), rust-cipher-0.4 (= 0.4.4-1), rust-cpufeatures-0.2 (= 0.2.17-1), rust-crypto-common-0.1 (= 0.1.7-2), rust-curve25519-dalek-4 (= 4.2.0+dfsg-1), rust-cxx (= 1.0.202-1), rust-digest-0.10 (= 0.10.7-1), rust-ed25519-2 (= 2.2.3-1), rust-ed25519-dalek-2 (= 2.2.0+dfsg-1), rust-foldhash (= 0.2.0-2), rust-generic-array-0.14 (= 0.14.9-2), rust-getrandom (= 0.4.2-3), rust-hkdf-0.12 (= 0.12.4-1), rust-hmac-0.12 (= 0.12.1-1), rust-inout-0.1 (= 0.1.4-1), rust-itoa (= 1.0.18-1), rust-libc (= 0.2.186-1), rust-link-cplusplus (= 1.0.10-1), rust-matrix-pickle (= 0.2.3-1), rust-memchr (= 2.8.3-1), rust-opaque-debug (= 0.3.0-1), rust-poly1305-0.8 (= 0.8.0-1), rust-ppv-lite86 (= 0.2.21-2), rust-prost (= 0.14.4-1), rust-rand-0.8 (= 0.8.8+ds-1), rust-rand-chacha-0.3 (= 0.3.1-4), rust-rand-core-0.6 (= 0.6.4-5), rust-serde (= 1.0.229-1), rust-serde-bytes (= 0.11.19-1), rust-serde-core (= 1.0.229-1), rust-serde-json (= 1.0.151-1), rust-sha2-0.10 (= 0.10.9-2), rust-signature-2 (= 2.2.0-2), rust-subtle (= 2.6.1-1), rust-thiserror (= 2.0.21-1), rust-typenum (= 1.20.1-1), rust-universal-hash-0.5 (= 0.5.1-1), rust-vodozemac (= 0.10.0-1), rust-x25519-dalek-2 (= 2.0.1+dfsg-1), rust-zerocopy (= 0.8.26-4), rust-zeroize (= 1.9.0-2), rust-zmij (= 1.0.23-1), rustc (= 1.97.1+dfsg1-1)
+Static-Built-Using: rust-aead (= 0.6.1-1), rust-aes (= 0.9.3-1), rust-anyhow (= 1.0.104-1), rust-arrayvec (= 0.7.8-1), rust-base16ct (= 1.0.0-1), rust-base64 (= 0.22.1-3), rust-base64ct (= 1.8.3-1), rust-block-buffer (= 0.12.1-1), rust-block-padding (= 0.4.2-1), rust-bytes (= 1.12.1-1), rust-cbc (= 0.2.1-1), rust-cfg-if (= 1.0.5-1), rust-chacha20 (= 0.10.2-1), rust-chacha20poly1305 (= 0.11.0-1), rust-cipher (= 0.5.2-1), rust-cmov (= 0.5.4-1), rust-const-oid (= 0.10.2-1), rust-cpubits (= 0.1.1-1), rust-cpufeatures (= 0.3.1-1), rust-cpufeatures-0.2 (= 0.2.17-1), rust-crypto-common (= 0.2.2-1), rust-ctutils (= 0.4.8-1), rust-curve25519-dalek (= 5.0.0+dfsg-1), rust-cxx (= 1.0.205-1), rust-digest (= 0.11.3-4), rust-ed25519 (= 3.0.0-1), rust-ed25519-dalek (= 3.0.0+ds-1), rust-foldhash (= 0.2.0-2), rust-getrandom (= 0.4.2-3), rust-hkdf (= 0.13.0-1), rust-hmac (= 0.13.0-1), rust-hpke (= 0.15.1+ds-2), rust-hybrid-array (= 0.4.15-1), rust-inout (= 0.2.6-1), rust-itoa (= 1.0.18-1), rust-libc (= 0.2.186-1), rust-link-cplusplus (= 1.0.10-1), rust-matrix-pickle (= 0.2.3-1), rust-memchr (= 2.8.3-1), rust-poly1305 (= 0.9.1-1), rust-prost (= 0.14.4-1), rust-rand (= 0.10.3+ds-1), rust-rand-core (= 0.10.1-1), rust-serde (= 1.0.229-1), rust-serde-bytes (= 0.11.19-1), rust-serde-core (= 1.0.229-1), rust-serde-json (= 1.0.154-1), rust-serdect (= 0.4.3-1), rust-sha2 (= 0.11.1-1), rust-signature (= 3.0.0-1), rust-subtle (= 2.6.1-1), rust-thiserror (= 2.0.21-1), rust-typenum (= 1.20.1-1), rust-universal-hash (= 0.6.1-1), rust-vodozemac (= 0.11.2-1), rust-x25519-dalek (= 3.0.0+dfsg-1), rust-zeroize (= 1.9.1-1), rust-zmij (= 1.0.23-1), rustc (= 1.99.1+dfsg1-1)
 libs
 Priority: optional
-Filename: pool/main/libk/libkazv/libkazv8_1.0.0-2_amd64.deb
-Size: 3676472
-MD5sum: 0739f33f7e4636c9a80c4589e93c446b
-SHA256: 352ba703d88db5048c181049c6cb5f948885fd016caf0c12edfbbbee858f9caf
+Filename: pool/main/libk/libkazv/libkazv8_1.0.0-6_amd64.deb
+Size: 3709460
+MD5sum: ec9697b5b4728c73a0aabb4ec424e3b3
+SHA256: c2184e4a74b9e5383f2294ea208ae4d3c4a026d78af2356328c0f4b8d422050e
 
 Package: libkcapi1
 Source: libkcapi
@@ -74028,9 +74064,9 @@ MD5sum: 7974c5bbedd3e6a8f33e6c1e19709c00
 SHA256: 89afa79795bd01e0589bc50e5732770a9dff1250b0ecff1f6e384b6397ca764e
 
 Package: libqt6xdg4
-Source: libqtxdg (4.4.0-1)
-Version: 4.4.0-1+b1
-Installed-Size: 364
+Source: libqtxdg
+Version: 4.5.0-1
+Installed-Size: 363
 Maintainer: LXQt Packaging Team <team+lxqt@tracker.debian.org>
 Architecture: amd64
 Provides: libqt6xdg
@@ -74043,15 +74079,15 @@ Homepage: https://github.com/lxqt/libqtxdg
 Description-md5: 682beb74b0058e6395eb1a9511e2158e
 libs
 Priority: optional
-Filename: pool/main/libq/libqtxdg/libqt6xdg4_4.4.0-1+b1_amd64.deb
-Size: 121924
-MD5sum: 30fbbbb4794986c0ae0494faca81f81b
-SHA256: b2106996489536f2189b188e2f7cdbf01b0765f36f607f4beeca4f6c7dae0611
+Filename: pool/main/libq/libqtxdg/libqt6xdg4_4.5.0-1_amd64.deb
+Size: 122456
+MD5sum: a0c252c39467178ac90b4881af3df47b
+SHA256: 2620858bed87cc53e6a14cc128a25dccdeecf573c682848646917345c33946d8
 
 Package: libqt6xdgiconloader4
-Source: libqtxdg (4.4.0-1)
-Version: 4.4.0-1+b1
-Installed-Size: 122
+Source: libqtxdg
+Version: 4.5.0-1
+Installed-Size: 121
 Maintainer: LXQt Packaging Team <team+lxqt@tracker.debian.org>
 Architecture: amd64
 Provides: libqt6xdgiconloader
@@ -74063,10 +74099,10 @@ Homepage: https://github.com/lxqt/libqtxdg
 Description-md5: f52ca23c74d3bb1788b5787d10a785b4
 libs
 Priority: optional
-Filename: pool/main/libq/libqtxdg/libqt6xdgiconloader4_4.4.0-1+b1_amd64.deb
-Size: 46688
-MD5sum: 4ff1aa41b1752339e3014757e21546b4
-SHA256: ee856a2f7505e2162822465107a9cb4c113bcfce2d7417303fcba4da640f2807
+Filename: pool/main/libq/libqtxdg/libqt6xdgiconloader4_4.5.0-1_amd64.deb
+Size: 46496
+MD5sum: 488d7599add673a9bb5a41ae14742acf
+SHA256: 405bfd9350d2454e99c32c016b95157833ff0f3b50292cc3aeb1c763e9f2e01d
 
 Package: libquantum8
 Source: libquantum (1.1.1-8)
@@ -78137,12 +78173,12 @@ SHA256: d452376b4e53ff3070764d07e24bcf04c5d2c8ff1897ae7ed9904d707226658b
 
 Package: libtecla1t64
 Source: libtecla
-Version: 1.6.3-5
-Installed-Size: 228
+Version: 1.6.3-6
+Installed-Size: 240
 Maintainer: Debian Med Packaging Team <debian-med-packaging@lists.alioth.debian.org>
 Architecture: amd64
 Replaces: libtecla1
-Provides: libtecla1 (= 1.6.3-5)
+Provides: libtecla1 (= 1.6.3-6)
 Depends: libc6 (>= 2.38)
 Conflicts: libtecla1 (<< 1.6.3-3.1)
 Description: interactive command line editing facilities
@@ -78151,10 +78187,10 @@ Homepage: https://www.astro.caltech.edu/~mcs/tecla/
 Description-md5: 550fd5029b3b03d2dcc601bba3712aaa
 libs
 Priority: optional
-Filename: pool/main/libt/libtecla/libtecla1t64_1.6.3-5_amd64.deb
-Size: 107004
-MD5sum: 7a363931da2d919019e0bb1e3cf2c3f6
-SHA256: 65275d890d5f135c5b1fe26332b5288edf23a295f28125043a8ae62dd26f7044
+Filename: pool/main/libt/libtecla/libtecla1t64_1.6.3-6_amd64.deb
+Size: 113052
+MD5sum: 7593a43d7943366942641e3d9c9ce05b
+SHA256: 71c38203d942824facfd2fee52b475dc304ad4319e09962ebd3a447ca23ea853
 
 Package: libtelnet2
 Source: libtelnet (0.23-1)
@@ -83752,8 +83788,8 @@ SHA256: 403f56fc777757ba3fd4a5769a52e163660ef20af86bf1afa5e8dce122225cb3
 
 Package: libcpupower1
 Source: linux
-Version: 7.3.6-1
-Installed-Size: 459
+Version: 7.3.8-1
+Installed-Size: 499
 Maintainer: Debian Kernel Team <debian-kernel@lists.debian.org>
 Architecture: amd64
 Depends: libc6 (>= 2.38)
@@ -83763,10 +83799,10 @@ Description-md5: 651921d653a527bee29dc6a45156f066
 Tag: role::shared-lib
 libs
 Priority: optional
-Filename: pool/main/l/linux/libcpupower1_7.3.6-1_amd64.deb
-Size: 423864
-MD5sum: bde3d58e4438a70dacdc386a1dee1055
-SHA256: 986bcb49f707e19b7355dc947562af5f2716c8715af25f6a8350b2ee906a735f
+Filename: pool/main/l/linux/libcpupower1_7.3.8-1_amd64.deb
+Size: 464516
+MD5sum: 657c797704f34f998bdb52198cbcaa25
+SHA256: 8e6fd96f642a136c0f3e62fbc592bcb14106ec2854b1dac48e90e0e5402cd81d
 
 Package: libatm1t64
 Source: linux-atm (1:2.5.1-9)
@@ -86474,6 +86510,41 @@ Filename: pool/main/l/lomiri-online-accounts/qml6-module-lomiri-onlineaccounts-p
 Size: 87404
 MD5sum: 43603468d83177d14f5fca375766a694
 SHA256: feed23cbe6173560d045e957b729505b358b2f5fb2c448de80c3876feda6ff2e
+
+Package: lomiri-platformtheme
+Version: 0.0.1-3
+Installed-Size: 298
+Maintainer: Debian UBports Team <team+ubports@tracker.debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.14), libgcc-s1 (>= 3.0), libqt5core5t64 (>= 5.15.1), libqt5dbus5t64 (>= 5.14.1), libqt5gui5t64 (>= 5.14.1) | libqt5gui5-gles (>= 5.14.1), libstdc++6 (>= 5), qtbase-abi-5-15-19
+Description: Lomiri Qt platform theme plugin (Qt 5)
+Multi-Arch: same
+Homepage: https://gitlab.com/ubports/development/core/lomiri-platformtheme
+Description-md5: c319d77929ea0dfbaf3f7a932c3713c1
+libs
+Priority: optional
+Filename: pool/main/l/lomiri-platformtheme/lomiri-platformtheme_0.0.1-3_amd64.deb
+Size: 86852
+MD5sum: d10b9abfdde3a8d461bb9b4e584a6a07
+SHA256: fe4fee35408709fd1cb2e3439aff4052fc61e993e375254ca3d388340ebc22ee
+
+Package: lomiri-platformtheme-qt6
+Source: lomiri-platformtheme
+Version: 0.0.1-3
+Installed-Size: 38
+Maintainer: Debian UBports Team <team+ubports@tracker.debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.4), libgcc-s1 (>= 3.0), libqt6core6t64 (>= 6.11.2), libqt6gui6 (>= 6.1.2), libstdc++6 (>= 5), qt6-base-private-abi (= 6.11.2)
+Description: Lomiri Qt platform theme plugin (Qt 6)
+Multi-Arch: same
+Homepage: https://gitlab.com/ubports/development/core/lomiri-platformtheme
+Description-md5: 5e23a5221dbc23f981cd0b48bec1ba1c
+libs
+Priority: optional
+Filename: pool/main/l/lomiri-platformtheme/lomiri-platformtheme-qt6_0.0.1-3_amd64.deb
+Size: 9036
+MD5sum: 9da2944e0c3f3e045a038c0330ed07fe
+SHA256: 512e386e6d90651f6f38ff75981ad8c8933f63eabaa3a8f35d64d4721b28eb8f
 
 Package: liblomiri-storage-framework-provider1
 Source: lomiri-storage-framework (0.5.0-3)
@@ -93700,11 +93771,11 @@ SHA256: 4c12840d9fc8a132bd869367ca1dcb0a6968f3852b276e725b2ae5e625465339
 
 Package: libncbi-vdb3
 Source: ncbi-vdb
-Version: 3.4.1+dfsg-1
-Installed-Size: 3642
+Version: 3.4.1+dfsg-2
+Installed-Size: 3635
 Maintainer: Debian Med Packaging Team <debian-med-packaging@lists.alioth.debian.org>
 Architecture: amd64
-Depends: libbz2-1.0, libc6 (>= 2.38), libmbedcrypto16 (>= 3.6.0), libmbedtls21 (>= 3.6.0), libmbedx509-7 (>= 3.6.0), libstdc++6 (>= 5), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.2.2), ncbi-vdb-data (>= 3.4.1+dfsg-1)
+Depends: libbz2-1.0, libc6 (>= 2.38), libgnutls30t64 (>= 3.8.1), libstdc++6 (>= 5), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.2.2), ncbi-vdb-data (>= 3.4.1+dfsg-2)
 Description: libraries for using data in the INSDC Sequence Read Archives
 Multi-Arch: same
 Homepage: https://github.com/ncbi/ncbi-vdb
@@ -93712,18 +93783,18 @@ Description-md5: 33dc6d15c524be0c91a0944c83f0ee7c
 Tag: role::shared-lib
 libs
 Priority: optional
-Filename: pool/main/n/ncbi-vdb/libncbi-vdb3_3.4.1+dfsg-1_amd64.deb
-Size: 1260292
-MD5sum: 0c69f66582019615f98703969e01cc21
-SHA256: f88d2b96dbb8fd9e0e0db4c2c73712ebf26cb699214532a984f59774b2bf9e60
+Filename: pool/main/n/ncbi-vdb/libncbi-vdb3_3.4.1+dfsg-2_amd64.deb
+Size: 1258068
+MD5sum: fafacaf3733b2deb5eef0285b14ce2c0
+SHA256: 2581ef6131886045998ea1b34750b0b8d36db72a702709b16a3af7628894ebdc
 
 Package: libncbi-wvdb3
 Source: ncbi-vdb
-Version: 3.4.1+dfsg-1
-Installed-Size: 3643
+Version: 3.4.1+dfsg-2
+Installed-Size: 3640
 Maintainer: Debian Med Packaging Team <debian-med-packaging@lists.alioth.debian.org>
 Architecture: amd64
-Depends: libbz2-1.0, libc6 (>= 2.38), libmbedcrypto16 (>= 3.6.0), libmbedtls21 (>= 3.6.0), libmbedx509-7 (>= 3.6.0), libstdc++6 (>= 5), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.2.2), ncbi-vdb-data (>= 3.4.1+dfsg-1)
+Depends: libbz2-1.0, libc6 (>= 2.38), libgnutls30t64 (>= 3.8.1), libstdc++6 (>= 5), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.2.2), ncbi-vdb-data (>= 3.4.1+dfsg-2)
 Description: virtual layer update module of ncbi-vdb library
 Multi-Arch: same
 Homepage: https://github.com/ncbi/ncbi-vdb
@@ -93731,15 +93802,15 @@ Description-md5: 8a7b8bf0ce8fc54e15a4863648ce9ebb
 Tag: role::shared-lib
 libs
 Priority: optional
-Filename: pool/main/n/ncbi-vdb/libncbi-wvdb3_3.4.1+dfsg-1_amd64.deb
-Size: 1262416
-MD5sum: 79dce9fac7e3eeddb6db3011f446c6b9
-SHA256: 3b165448404950712d859cf3daea652a8c6595504816a28a98909be7b8434814
+Filename: pool/main/n/ncbi-vdb/libncbi-wvdb3_3.4.1+dfsg-2_amd64.deb
+Size: 1260200
+MD5sum: 62ce709518680cad8d140a21806484c5
+SHA256: b26dc49ab203048df22b6e276b5a9c924fa81265ef1727ef951bce7370907028
 
 Package: libsam-extract3
 Source: ncbi-vdb
-Version: 3.4.1+dfsg-1
-Installed-Size: 123
+Version: 3.4.1+dfsg-2
+Installed-Size: 124
 Maintainer: Debian Med Packaging Team <debian-med-packaging@lists.alioth.debian.org>
 Architecture: amd64
 Depends: libc6 (>= 2.34), libstdc++6 (>= 4.1.1)
@@ -93750,15 +93821,15 @@ Description-md5: 790b8f4b51a6bede61cd755bbbe073d2
 Tag: role::shared-lib
 libs
 Priority: optional
-Filename: pool/main/n/ncbi-vdb/libsam-extract3_3.4.1+dfsg-1_amd64.deb
-Size: 44076
-MD5sum: 630ac153e47f8548a76af113c84840b1
-SHA256: cc9a6153d597cf3bac77e1b1f87bafec6dcbc457b5d79e8ef47bccb310257723
+Filename: pool/main/n/ncbi-vdb/libsam-extract3_3.4.1+dfsg-2_amd64.deb
+Size: 44416
+MD5sum: f4dc10133411f356b4d8d2d62f1a7d16
+SHA256: 1f9801dd8f44d283c4d4235882aaedda4e4f90a7601955efb7d315da0ca6db8a
 
 Package: ncbi-vdb-data
 Source: ncbi-vdb
-Version: 3.4.1+dfsg-1
-Installed-Size: 527
+Version: 3.4.1+dfsg-2
+Installed-Size: 528
 Maintainer: Debian Med Packaging Team <debian-med-packaging@lists.alioth.debian.org>
 Architecture: all
 Replaces: sra-toolkit (<< 3.2)
@@ -93771,10 +93842,10 @@ Description-md5: c1dc8b10449fa8ced5610833baf57aa1
 Tag: role::shared-lib
 libs
 Priority: optional
-Filename: pool/main/n/ncbi-vdb/ncbi-vdb-data_3.4.1+dfsg-1_all.deb
-Size: 86140
-MD5sum: f377ea3d0e8527f353d03abc26ddaeeb
-SHA256: 0e9cf43dc7e1f752dbe3c415bc3966f3c936873233a739f6891b9fbeead76ce3
+Filename: pool/main/n/ncbi-vdb/ncbi-vdb-data_3.4.1+dfsg-2_all.deb
+Size: 86496
+MD5sum: 27a73e92aa3786e64ba7a6cf7e8f72f6
+SHA256: eefa08739ab5be5ec402daeb9ad54d5e7feff231c32caaab0c413f55d91bd4e6
 
 Package: libncarg0t64
 Source: ncl
@@ -94526,8 +94597,8 @@ SHA256: ec65ca655da1526ff15aa9f9594ee76b837b532ebb7fcb171ed3fecc50836b83
 
 Package: libnetplan1
 Source: netplan.io
-Version: 1.2.2-3
-Installed-Size: 391
+Version: 1.2.3-1
+Installed-Size: 399
 Maintainer: Debian Networking Team <team+networking@tracker.debian.org>
 Architecture: amd64
 Depends: libc6 (>= 2.38), libglib2.0-0t64 (>= 2.76.0), libuuid1 (>= 2.16), libyaml-0-2
@@ -94537,10 +94608,10 @@ Homepage: https://netplan.io/
 Description-md5: 5ca30dda355e82ee118297c73d03d7ea
 libs
 Priority: optional
-Filename: pool/main/n/netplan.io/libnetplan1_1.2.2-3_amd64.deb
-Size: 131996
-MD5sum: 0b47931b0b2643b60f060c7736614604
-SHA256: 347b14c36ab9ab2fc23c8d2ba70c1dc0fe4c19922417ba86be90e9472be0486c
+Filename: pool/main/n/netplan.io/libnetplan1_1.2.3-1_amd64.deb
+Size: 133084
+MD5sum: fe36820659717d3c6874526dfcdc2335
+SHA256: 9b890707c04f555b589a96c5d7bebe00e1985b448404771b0cafc1f4e18f81b9
 
 Package: libhogweed6t64
 Source: nettle (3.10.2-1)
@@ -94647,24 +94718,24 @@ SHA256: c5685c16c7c096896b38107630b7536c760466b55ff06b4e3cc9af2c50fd0b2f
 
 Package: libnextcloudsync0t64
 Source: nextcloud-desktop
-Version: 35.0.0-1
-Installed-Size: 4316
+Version: 35.0.5-1
+Installed-Size: 4351
 Maintainer: ownCloud for Debian maintainers <pkg-owncloud-maintainers@lists.alioth.debian.org>
 Architecture: amd64
 Replaces: libnextcloudsync0
-Provides: libnextcloudsync0 (= 35.0.0-1)
+Provides: libnextcloudsync0 (= 35.0.5-1)
 Depends: libc6 (>= 2.33), libgcc-s1 (>= 3.3.1), libkf6archive6 (>= 6.0.0), libp11-3t64 (>= 0.4.9), libqt6core5compat6 (>= 6.6.0), libqt6core6t64 (>= 6.11.2), libqt6gui6 (>= 6.11.2), libqt6keychain1 (>= 0.13.2), libqt6network6 (>= 6.8.2), libqt6sql6 (>= 6.8.2), libqt6svg6 (>= 6.6.0), libqt6websockets6 (>= 6.6.0), libqt6widgets6 (>= 6.7.0~), libqt6xml6 (>= 6.7.0~), libsqlite3-0 (>= 3.12.0), libssl3t64 (>= 3.0.0), libstdc++6 (>= 14), zlib1g (>= 1:1.1.4)
-Breaks: libnextcloudsync0 (<< 35.0.0-1)
+Breaks: libnextcloudsync0 (<< 35.0.5-1)
 Description: Nextcloud folder synchronization - libraries
 Multi-Arch: same
 Homepage: https://nextcloud.com/install/#install-clients
 Description-md5: 1c95ec7efdb6cd473a548e7a1a6a0129
 libs
 Priority: optional
-Filename: pool/main/n/nextcloud-desktop/libnextcloudsync0t64_35.0.0-1_amd64.deb
-Size: 1249048
-MD5sum: df1cead15c3dd607b1debdd2745d46c0
-SHA256: ab0c7700ad7c6296a263369103787983c28aeaa39db0bc66514cc95aef759d2b
+Filename: pool/main/n/nextcloud-desktop/libnextcloudsync0t64_35.0.5-1_amd64.deb
+Size: 1261276
+MD5sum: 2a2e3becae1609d7865c5377d98d4922
+SHA256: abe75886be6003d11e65eccce8e2dfbb5b40a9e334fdb31d4f947cc138ad2df8
 
 Package: libnexus1
 Source: nexus
@@ -133017,28 +133088,28 @@ SHA256: 9be8f306dbd5ec9ed3a70b4b55e674883f1396605989d455b6298f7479ab92b6
 
 Package: libvtk9.6
 Source: vtk9
-Version: 9.6.2+ds-3
-Installed-Size: 357808
+Version: 9.6.2+ds-5
+Installed-Size: 358712
 Maintainer: Debian Science Maintainers <debian-science-maintainers@lists.alioth.debian.org>
 Architecture: amd64
 Replaces: libvtk9 (<< 9.1.0+really9.1.0), libvtk9.1
 Depends: libadios2-mpi-c++-2.12 (>= 2.12.1+dfsg1), libavcodec63 (>= 7:9.0.2), libavformat63 (>= 7:9.0.2), libavutil61 (>= 7:9.0.2), libc6 (>= 2.43), libexpat1 (>= 2.0.1), libfontconfig1 (>= 2.12.6), libfreetype6 (>= 2.3.5), libgcc-s1 (>= 4.0), libgdal39 (>= 3.10.0), libgl2ps1.4 (>= 1.4.2+dfsg1), libhdf5-320 (>= 2.1.0), libhdf5-hl-320 (>= 1.8.13), libjpeg62-turbo (>= 1.3.1), libjsoncpp26 (>= 1.9.6), liblz4-1 (>= 0.0~r130), liblzma5 (>= 5.1.1alpha+20110809), libmariadb3 (>= 3.0.0), libnetcdf22 (>= 1:4.9.0), libogg0 (>= 1.0rc3), libopenmpi40 (>= 6.0.0~rc2), libpng16-16t64 (>= 1.6.46), libpq5, libproj25 (>= 6.1.0), libsqlite3-0 (>= 3.5.9), libstdc++6 (>= 14), libswscale10 (>= 7:9.0.2), libtbb12 (>= 2022.0.0), libtheoradec2 (>= 1.2), libtheoraenc2 (>= 1.2), libtiff6 (>= 4.0.3), libxml2-16 (>= 2.14.1), zlib1g (>= 1:1.2.3.4)
 Suggests: mpi-default-bin, vtk9-doc, vtk9-examples
-Breaks: libvtk9 (<< 9.1.0+really9.1.0), libvtk9.1 (<< 9.6.2+ds-3)
+Breaks: libvtk9 (<< 9.1.0+really9.1.0), libvtk9.1 (<< 9.6.2+ds-5)
 Description: VTK libraries
 Multi-Arch: same
 Homepage: https://www.vtk.org/
 Description-md5: 144756a6093ffa63465fde3c11e8a81a
 libs
 Priority: optional
-Filename: pool/main/v/vtk9/libvtk9.6_9.6.2+ds-3_amd64.deb
-Size: 52391692
-MD5sum: 1f5796b50f50d07b4aa5ee1a99163147
-SHA256: e0cb4dbf6b227517feacc0721252913a3153c0a62a6ec49aa6316ee22346f01d
+Filename: pool/main/v/vtk9/libvtk9.6_9.6.2+ds-5_amd64.deb
+Size: 52476984
+MD5sum: 77fc3480c70f2653b14915aa2067afce
+SHA256: 6619bdb6f86a327d9a341fc99656a7bc6029154ebf63627c36354c363a04c8bc
 
 Package: libvtk9.6-qt
 Source: vtk9
-Version: 9.6.2+ds-3
+Version: 9.6.2+ds-5
 Installed-Size: 1018
 Maintainer: Debian Science Maintainers <debian-science-maintainers@lists.alioth.debian.org>
 Architecture: amd64
@@ -133049,10 +133120,10 @@ Homepage: https://www.vtk.org/
 Description-md5: 372a6934e0333f048f30bec2359bcec5
 libs
 Priority: optional
-Filename: pool/main/v/vtk9/libvtk9.6-qt_9.6.2+ds-3_amd64.deb
-Size: 249980
-MD5sum: 3e9fc4ffe1a819af990862f973893bec
-SHA256: 9aa2b2b96794748d065fa352b99ee3bbf04e0d7eff5f4a7216c839024985ff6d
+Filename: pool/main/v/vtk9/libvtk9.6-qt_9.6.2+ds-5_amd64.deb
+Size: 250188
+MD5sum: f0aadbc6df4984d302260fe1af9371f8
+SHA256: 3965460834ebab821b5ddae30e65b69f3fcd436f2d765dac23964e3f093f5214
 
 Package: libvulkan1
 Source: vulkan-loader
@@ -133775,12 +133846,12 @@ SHA256: c3a66acd104ef2e8ab4ea775d5410b41682ad6a963db8b220c222ae55b9d76eb
 
 Package: libwine
 Source: wine
-Version: 11.0~repack-1
-Installed-Size: 1229188
+Version: 11.0~repack-3
+Installed-Size: 1229275
 Maintainer: Debian Wine Party <debian-wine@lists.debian.org>
 Architecture: amd64
 Replaces: wine (<< 6.9~repack-1~), wine32 (<< 4.7-2~), wine64 (<< 4.7-2~)
-Depends: wine-common (>= 11.0~repack-1), libc6 (>= 2.38), libfontconfig1 (>= 2.12.6), libfreetype6 (>= 2.2.1), libasound2t64 (>= 1.0.16), libavcodec63 (>= 7:9.0.2), libavformat63 (>= 7:9.0.2), libavutil61 (>= 7:9.0.2), libglib2.0-0t64 (>= 2.80.0), libgphoto2-6t64 (>= 2.5.10), libgphoto2-port12t64 (>= 2.5.10), libgstreamer-plugins-base1.0-0 (>= 1.8.0), libgstreamer1.0-0 (>= 1.14.0), libpcap0.8t64 (>= 1.10.0), libpcsclite1 (>= 1.3.3), libpulse0 (>= 0.99.1), libudev1 (>= 183), libunwind8, libusb-1.0-0 (>= 2:1.0.21), libwayland-client0 (>= 1.20.0), libwayland-egl1 (>= 1.15.0), libx11-6, libxext6, libxkbcommon0 (>= 1.0.0), libxkbregistry0 (>= 1.0.0), ocl-icd-libopencl1 | libopencl1, ocl-icd-libopencl1 (>= 1.0) | libopencl-1.2-1, libz-mingw-w64 (>= 1.2.11+dfsg-4)
+Depends: wine-common (>= 11.0~repack-3), libc6 (>= 2.38), libfontconfig1 (>= 2.12.6), libfreetype6 (>= 2.2.1), libasound2t64 (>= 1.0.16), libavcodec63 (>= 7:9.1), libavformat63 (>= 7:9.1), libavutil61 (>= 7:9.1), libglib2.0-0t64 (>= 2.80.0), libgphoto2-6t64 (>= 2.5.10), libgphoto2-port12t64 (>= 2.5.10), libgstreamer-plugins-base1.0-0 (>= 1.8.0), libgstreamer1.0-0 (>= 1.14.0), libpcap0.8t64 (>= 1.10.0), libpcsclite1 (>= 1.3.3), libpulse0 (>= 0.99.1), libudev1 (>= 183), libunwind8, libusb-1.0-0 (>= 2:1.0.21), libwayland-client0 (>= 1.20.0), libwayland-egl1 (>= 1.15.0), libx11-6, libxext6, libxkbcommon0 (>= 1.0.0), libxkbregistry0 (>= 1.0.0), ocl-icd-libopencl1 | libopencl1, ocl-icd-libopencl1 (>= 1.0) | libopencl-1.2-1, libz-mingw-w64 (>= 1.2.11+dfsg-4)
 Recommends: libcups2t64 (>= 1.4.0), libdbus-1-3 (>= 1.10), libegl1, libgl1, libgnutls30t64 (>= 3.7.0), libgssapi-krb5-2 (>= 1.6.dfsg.2), libkrb5-3 (>= 1.6.dfsg.2), libodbc2 (>= 2.3.1), libsdl2-2.0-0 (>= 2.0.12), libv4l-0t64 (>= 0.5.0), libvulkan1 (>= 1.2.189.0), libxcomposite1 (>= 1:0.4.6), libxcursor1 (>> 1.1.2), libxfixes3, libxi6, libxinerama1 (>= 2:1.1.4), libxrandr2, libxrender1 (>= 1:0.9.13), libxxf86vm1 (>= 1:1.1.4), fonts-liberation, gstreamer1.0-plugins-good, libgl1-mesa-dri, libasound2-plugins
 Suggests: cups-bsd, gstreamer1.0-libav, gstreamer1.0-plugins-bad, gstreamer1.0-plugins-ugly, ttf-mscorefonts-installer
 Breaks: wine (<< 6.9~repack-1~), wine32 (<< 4.7-2~), wine64 (<< 4.7-2~)
@@ -133792,10 +133863,10 @@ Description-md5: 3db6a8ba0d26a391d504eae7a2076cb6
 Tag: role::shared-lib
 libs
 Priority: optional
-Filename: pool/main/w/wine/libwine_11.0~repack-1_amd64.deb
-Size: 210264840
-MD5sum: f7b9ca474a971f0c5369128aaaa9c51a
-SHA256: 58a0efcce6fdf144a15cc32c02dd884aaaa32dc56f945f0fc7edbf9cd319d1fc
+Filename: pool/main/w/wine/libwine_11.0~repack-3_amd64.deb
+Size: 210270236
+MD5sum: 46fdb59d4ff7a92d9b10b00ad95ad580
+SHA256: f63add35f484c6bdff55f5d2e51c1daac434527f86809b8790b491780d1fb39d
 
 Package: libwiredtiger0
 Source: wiredtiger
@@ -134116,8 +134187,8 @@ SHA256: 76f20c76bf52bc98e9ee5df47ec3232fb4e953f53bc68fe8d658f12038e36e04
 
 Package: libwpewebkit-2.0-1
 Source: wpewebkit
-Version: 2.54.3-1
-Installed-Size: 126958
+Version: 2.54.4-1
+Installed-Size: 126535
 Maintainer: Debian WebKit Maintainers <pkg-webkit-maintainers@lists.alioth.debian.org>
 Architecture: amd64
 Depends: libatk-bridge2.0-0t64 (>= 2.5.3), libatk1.0-0t64 (>= 2.2.0), libatomic1 (>= 4.8), libavif16 (>= 1.4.2), libc6 (>= 2.43), libdrm2 (>= 2.4.114), libenchant-2-2 (>= 2.2.3), libepoxy0 (>= 1.5.2), libexpat1 (>= 2.1~beta3), libfontconfig1 (>= 2.12.6), libfreetype6 (>= 2.11.1), libgbm1 (>= 21.3.0~rc1), libgcc-s1 (>= 4.0), libgcrypt20 (>= 1.12.0), libglib2.0-0t64 (>= 2.78.0), libgpg-error0 (>= 1.14), libgstreamer-gl1.0-0 (>= 1.14.0), libgstreamer-plugins-base1.0-0 (>= 1.23.1), libgstreamer1.0-0 (>= 1.27.50), libharfbuzz-icu0 (>= 0.9.9), libharfbuzz0b (>= 1.8.6), libhyphen0 (>= 2.7.1), libicu78 (>= 78.1-1~), libinput10 (>= 1.19.1), libjpeg62-turbo (>= 1:1.5.0), libjxl0.13 (>= 0.6.1), liblcms2-2 (>= 2.2+git20110628), libpng16-16t64 (>= 1.6.46), libseccomp2 (>= 0.0.0~20120605), libsoup-3.0-0 (>= 3.0.3), libsqlite3-0 (>= 3.8.7), libstdc++6 (>= 12), libsystemd0 (>= 213), libtasn1-6 (>= 4.14), libudev1 (>= 183), libwayland-client0 (>= 1.20.0), libwayland-egl1 (>= 1.15.0), libwayland-server0 (>= 1.0.2), libwebp7 (>= 1.6.0), libwebpdemux2 (>= 1.6.0), libwebpmux3 (>= 1.6.0), libwpe-1.0-1 (>= 1.14.0), libxkbcommon0 (>= 0.5.0), libxml2-16 (>= 2.14.1), libxslt1.1 (>= 1.1.25), zlib1g (>= 1:1.2.11.dfsg), bubblewrap (>= 0.3.1), xdg-dbus-proxy
@@ -134128,10 +134199,10 @@ Homepage: https://wpewebkit.org/
 Description-md5: ba5faa15773d8a53f02150fb6e4abb15
 libs
 Priority: optional
-Filename: pool/main/w/wpewebkit/libwpewebkit-2.0-1_2.54.3-1_amd64.deb
-Size: 32381980
-MD5sum: 5e025735d57a88e689c1ead1bf2deb19
-SHA256: ac711e8164a0219da7ba4e93fc19b031282ca1122adea78198255c7fca8dc5b2
+Filename: pool/main/w/wpewebkit/libwpewebkit-2.0-1_2.54.4-1_amd64.deb
+Size: 32384252
+MD5sum: a18268f5db8f00e38c10e6000df6a1c3
+SHA256: 0bd35c0f17ae04c2b54f1bb5bebe4a690e5e80eca2ef3b3f2b67e35d8877cc79
 
 Package: libwreport3t64
 Source: wreport
@@ -134469,24 +134540,6 @@ Filename: pool/main/x/x264/libx264-165_0.165.3223+git20250910.0480cb0-1+b1_amd64
 Size: 556208
 MD5sum: 9b842ee96273f2a00ad5cea5e7caf0b3
 SHA256: bb5d222fa7517b2371e1e333aea661c2a540b6c6684f2a16251e3ab2ba9fbdb9
-
-Package: libx265-216
-Source: x265
-Version: 4.2-4
-Installed-Size: 17114
-Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
-Architecture: amd64
-Depends: libc6 (>= 2.38), libnuma1 (>= 2.0.11), libstdc++6 (>= 13.1)
-Description: H.265/HEVC video stream encoder (shared library)
-Multi-Arch: same
-Homepage: https://bitbucket.org/multicoreware/x265_git
-Description-md5: 9a85cf11805d7cd3e922b7e2ad8ea348
-libs
-Priority: optional
-Filename: pool/main/x/x265/libx265-216_4.2-4_amd64.deb
-Size: 1252556
-MD5sum: b6342c0ff9f5537d53fe5d4f91dde7f6
-SHA256: 8f6175fefcd63336d3e285f3775a794e3c60320f7ce6a309d521f279e3aaf7cd
 
 Package: libx265-217
 Source: x265

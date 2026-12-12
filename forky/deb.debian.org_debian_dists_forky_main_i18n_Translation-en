@@ -11868,6 +11868,15 @@ Description-en: tool for reverse engineering Android apk files
  makes working with an app easier because of project-like file structure and
  automation of some repetitive tasks like building apk.
 
+Package: python3-aplpy
+Description-md5: 15757c37e39a14068119c4de0a4ef3a1
+Description-en: Astronomical Plotting Library in Python
+ APLpy is a Python module aimed at producing publication-quality plots
+ of astronomical imaging data in FITS format. The module uses
+ Matplotlib, a powerful and interactive plotting package. It is capable
+ of creating output files in several graphical formats, including EPS,
+ PDF, PS, PNG, and SVG.
+
 Package: apng2gif
 Description-md5: 6822f873e4f9ce2936f34c1d1d777d4e
 Description-en: tool for converting APNG images to animated GIF format
@@ -15704,6 +15713,73 @@ Description-en: Joystick to ALSA MIDI Sequencer Converter
  For a more detailed description on what it does and how to use it have a
  look the manpage.
 
+Package: python3-asf-search
+Description-md5: 02a15ce196aa2a7d4235ae8ec4d4fd5f
+Description-en: Python wrapper for ASF's SearchAPI
+ ASF Data Search is an easy to use search tool for finding SAR
+ data and freely processing higher level SAR products such as
+ InSAR and AutoRIFT products with ASF's HyP3 service.
+
+Package: asfsmd
+Description-md5: b40eceacb01db6c8e628c55d2c27b2b1
+Description-en: ASF Sentinel-1 Metadata Download tool - CLI tool
+ Small Python tool (`asfsmd`) that allows one to download XML
+ files containing Sentinel-1 products metadata from the ASF
+ archive.
+ .
+ Sentinel-1 products are stored in the ASF arcive as ZIP files
+ that are quite large because they contain both the products
+ annotations and the binary image data.
+ .
+ The `asfsmd` tool is able to retrieve only the relatively samll
+ annotation files (in XML format) without downloading the entire
+ ZIP archive.
+ .
+ `asfsmd` exploits Python packages like `fsspec` or `httpio` for
+ reading HTTP resources as random-access file-like objects.
+ In order to do it the remote server must support the `Range`
+ header.
+ .
+ This approach allows one to open the ZIP archive remotely, inspects
+ contents, and download only the pieces of data that are actually
+ necessary to the user.
+ .
+ Performnces of this approach are quite poor but, in the specific
+ case of Sentinel-1 products, the entire process results to be
+ faster than downloading the entire ZIP archive and extracting only
+ annotation files.
+ .
+ This package contains the command line tool for asfsmd.
+
+Package: python3-asfsmd
+Description-md5: 22c2e3ac74dc0357a976f58a64384e0d
+Description-en: ASF Sentinel-1 Metadata Download tool
+ Small Python tool (`asfsmd`) that allows one to download XML
+ files containing Sentinel-1 products metadata from the ASF
+ archive.
+ .
+ Sentinel-1 products are stored in the ASF arcive as ZIP files
+ that are quite large because they contain both the products
+ annotations and the binary image data.
+ .
+ The `asfsmd` tool is able to retrieve only the relatively samll
+ annotation files (in XML format) without downloading the entire
+ ZIP archive.
+ .
+ `asfsmd` exploits Python packages like `fsspec` or `httpio` for
+ reading HTTP resources as random-access file-like objects.
+ In order to do it the remote server must support the `Range`
+ header.
+ .
+ This approach allows one to open the ZIP archive remotely, inspects
+ contents, and download only the pieces of data that are actually
+ necessary to the user.
+ .
+ Performnces of this approach are quite poor but, in the specific
+ case of Sentinel-1 products, the entire process results to be
+ faster than downloading the entire ZIP archive and extracting only
+ annotation files.
+
 Package: python3-asgi-csrf
 Description-md5: bf8af49d588460eba38c77bda09aa0dc
 Description-en: ASGI middleware for protecting against CSRF attacks
@@ -17047,6 +17123,23 @@ Description-en: Calculations for the position of the sun and moon (Python 3)
  phases of the moon.
  .
  This package contains the module for Python 3.
+
+Package: python3-astroalign
+Description-md5: 2c561877ae96bc0eb8bed56bcefb01fa
+Description-en: Astrometric registration of images when no WCS info is available
+ Astroalign is a Python module that will try to align two stellar
+ astronomical images, especially when there is no WCS information
+ available.
+ .
+ It does so by finding similar 3-point asterisms (triangles) in both
+ images and deducing the affine transformation between them.
+ .
+ Generic registration routines try to match feature points, using
+ corner detection routines to make the point correspondence. These
+ generally fail for stellar astronomical images, since stars have very
+ little stable structure and so, in general, indistinguishable from
+ each other. Asterism matching is more robust, and closer to the human
+ way of matching stellar images.
 
 Package: python3-astrodendro
 Description-md5: c63461a16e92fbee251415a57aa31535
@@ -28841,6 +28934,34 @@ Description-en: Tools to create (and analyze) RIPE Atlas network measurements
  on the network of RIPE Atlas probes <https://atlas.ripe.net/>, and to analyze
  their results.
 
+Package: blag
+Description-md5: 82878453de6f36627c4e67c7ccb8a446
+Description-en: Blog-aware, static site generator
+ Blag is a blog-aware, static site generator, written in Python. It supports
+ the following features:
+   * Write content in Markdown
+   * Good looking default theme
+   * Theming support using Jinja2 templates
+   * Generation of Atom feeds for blog content
+   * Fenced code blocks and syntax highlighting using Pygments
+   * Integrated devserver
+   * Available on PyPI
+
+Package: blag-doc
+Description-md5: 2ee96a2007c10e7ff82d0b3ca26ade0b
+Description-en: Blog-aware, static site generator (documentation)
+ Blag is a blog-aware, static site generator, written in Python. It supports
+ the following features:
+   * Write content in Markdown
+   * Good looking default theme
+   * Theming support using Jinja2 templates
+   * Generation of Atom feeds for blog content
+   * Fenced code blocks and syntax highlighting using Pygments
+   * Integrated devserver
+   * Available on PyPI
+ .
+ This is the common documentation package.
+
 Package: fortune-anarchism
 Description-md5: 55d68a63ebf7964185e78bb2768142f8
 Description-en: anarchist quotes for fortune
@@ -34707,6 +34828,19 @@ Description-en: Resource monitor that shows usage and stats
   - Shows current read and write speeds for disks
  .
  Python port of bashtop.
+
+Package: python3-bqplot
+Description-md5: f9da8cc4645f7ac1fdd89c843f3a79d6
+Description-en: Interactive plotting for the Jupyter notebook
+ 2-D plotting library for Project Jupyter
+ .
+ bqplot is a 2-D visualization system for Jupyter, based on the constructs of
+ the *Grammar of Graphics*.
+ .
+ In bqplot, every component of a plot is an interactive widget. This
+ allows the user to integrate visualizations with other Jupyter
+ interactive widgets to create integrated GUIs with a few lines of
+ Python code.
 
 Package: brazilian-conjugate
 Description-md5: 2fcba94d33f2256e9be5a9fcc39f8db3
@@ -41672,6 +41806,16 @@ Description-en: Perl module dependency manager (aka Bundler for Perl)
  easier and allows other developers of your application to have the exact same
  versions of the modules.
 
+Package: python3-casa-formats-io
+Description-md5: d5495f3a29cd02a87b753b73ad1fafdf
+Description-en: Code to handle I/O from/to data in CASA format
+ The casa-formats-io package is a small package which implements
+ functionality to read data stored in CASA formats (such as .image
+ datasets). This implementation is independent of and does not use
+ casacore. The motivation for this package is to provide efficient
+ data access via dask arraye, cross-platform data access, and data
+ access with all modern Python versions.
+
 Package: casacore-dev
 Description-md5: 96dfc7b8d66b63d03c6e0e9d427747f8
 Description-en: CASA core library development files
@@ -42956,6 +43100,13 @@ Description-en: Colored Character Diff
  feel of `diff --color` or `colordiff`, but extending the display of colored
  output from colored deleted and added lines to colors for deleted and added
  characters within the changed lines.
+
+Package: python3-ccdproc
+Description-md5: b3c621c03c0ea9624aa6d6a6429ef1c1
+Description-en: Basic data reductions of astronomy CCD images
+ The ccdproc package provides many of the necessary tools for processing
+ of ccd images built on a framework to provide error propagation and bad
+ pixel tracking throughout the reduction process.
 
 Package: libccfits-dev
 Description-md5: b1a69cd2870d3ecb447ccde7530c1109
@@ -45336,6 +45487,15 @@ Package: python3-cffsubr
 Description-md5: 10eb9c431852d08d906beb22a7a61371
 Description-en: CFF subroutinizer based on the AFDKO tx
  This is a python wrapper to CFF subroutinizer in AFDKO tx.
+
+Package: python3-cfgrib
+Description-md5: 5d9c4ff679c9e2745faf3100b25ec9e3
+Description-en: Python 3 module supporting the CF convention in GRIB files
+ This module provides a Python3 interface to map GRIB files to the NetCDF
+ Common Data Model following the CF Conventions.
+ The high level API is designed to support a GRIB backend for xarray and it is
+ inspired by NetCDF-python and h5netcdf.
+ Low level access and decoding is performed via the ECMWF ecCodes library.
 
 Package: python3-cfgv
 Description-md5: 17611cf3687fe05c263305c773ff562b
@@ -49317,6 +49477,13 @@ Description-en: simple regression testing framework for Common Lisp
   - Specification based testing ala QuickCheck.
   - Redefined macros are instantly seen by the test code, no explicit
     recompilation required (this is exactly what LispUnit and FReT do).
+
+Package: cl-ftp
+Description-md5: 4d64fb2c3cc09ddc9e7d0361f1b673ac
+Description-en: Common Lisp FTP library
+ Provides basic FTP client functionality to Common Lisp programs as well as
+ macros to assist in writing additional functionality, and a few helpful
+ utility functions.
 
 Package: cl-garbage-pools
 Description-md5: 1b783bed39b79fd0e181c67f8e477fc8
@@ -68615,6 +68782,62 @@ Description-en: Data files for dasher
   * letter colours settings
   * training files in all languages
 
+Package: python-dask-doc
+Description-md5: 249a6cc0e56c6f4be343e8b38a334beb
+Description-en: Minimal task scheduling abstraction documentation
+ Dask is a flexible parallel computing library for analytics,
+ containing two components.
+ .
+ 1. Dynamic task scheduling optimized for computation. This is similar
+ to Airflow, Luigi, Celery, or Make, but optimized for interactive
+ computational workloads.
+ 2. "Big Data" collections like parallel arrays, dataframes, and lists
+ that extend common interfaces like NumPy, Pandas, or Python iterators
+ to larger-than-memory or distributed environments. These parallel
+ collections run on top of the dynamic task schedulers.
+ .
+ This contains the documentation
+
+Package: python3-dask
+Description-md5: 8ccf60b157f0812944e076d85706353a
+Description-en: Minimal task scheduling abstraction for Python 3
+ Dask is a flexible parallel computing library for analytics,
+ containing two components.
+ .
+ 1. Dynamic task scheduling optimized for computation. This is similar
+ to Airflow, Luigi, Celery, or Make, but optimized for interactive
+ computational workloads.
+ 2. "Big Data" collections like parallel arrays, dataframes, and lists
+ that extend common interfaces like NumPy, Pandas, or Python iterators
+ to larger-than-memory or distributed environments. These parallel
+ collections run on top of the dynamic task schedulers.
+ .
+ This contains the Python 3 version.
+
+Package: python-dask-image-doc
+Description-md5: 51ce2a08259d819dd16b30f52b421d9d
+Description-en: Distributed image processing with dask (documentation)
+ Features:
+  * Support focuses on Dask Arrays.
+  * Provides support for loading image files.
+  * Implements commonly used N-D filters.
+  * Includes a few N-D Fourier filters.
+  * Provides some functions for working with N-D label images.
+  * Supports a few N-D morphological operators.
+ .
+ This package provides HTML documentation.
+
+Package: python3-dask-image
+Description-md5: 34399d944a7f3786a411c786cb72873b
+Description-en: Distributed image processing with dask
+ Features:
+  * Support focuses on Dask Arrays.
+  * Provides support for loading image files.
+  * Implements commonly used N-D filters.
+  * Includes a few N-D Fourier filters.
+  * Provides some functions for working with N-D label images.
+  * Supports a few N-D morphological operators.
+
 Package: python3-dask-sphinx-theme
 Description-md5: 8011197cc03058fd6c8fda3661b936e2
 Description-en: Dask theme for Sphinx
@@ -71375,6 +71598,45 @@ Description-en: List of packages the Debian cloud images needs
  This empty package contains dependencies on all packages the cloud images
  need.  It helps the release team to make sure those packages are available.
 
+Package: debian-codemods
+Description-md5: 7b502237285f92aeb570b7041c6a11e9
+Description-en: codemods for automatically fixing problems in Debian packages
+ This package contains a set of scripts that can automatically fix common
+ problems in Debian packages:
+ .
+  * apply-multiarch-hints: applies multiarch hints to debian/control
+  * deb-scrub-obsolete: removes obsolete dependencies and maintscript snippets
+  * deb-vcs-publish: adds VCS metadata to debian/control
+  * fix-watch-file: updates the debian/watch file to use the latest format
+
+Package: librust-debian-workspace-dev
+Description-md5: 6705fe5b67a5e91cfafa708971da3806
+Description-en: Debian package manipulation workspace - Rust source code
+ This package contains the source for the Rust debian-workspace crate,
+ packaged for use with cargo, debcargo, and pkg-rust-autopkgtest.
+
+Package: librust-lintian-brush-dev
+Description-md5: 0760cc853ddf9206e3cb5a0c6b0dcd16
+Description-en: lintian issue fixer - Rust source code
+ This package contains the source for the Rust lintian-brush crate,
+ packaged for use with cargo, debcargo, and pkg-rust-autopkgtest.
+
+Package: librust-multiarch-hints-dev
+Description-md5: 2dca2f345b25dd8610b63829c0311f0b
+Description-en: apply multiarch hints to Debian packages - Rust source code
+ This package contains the source for the Rust multiarch-hints crate,
+ packaged for use with cargo, debcargo, and pkg-rust-autopkgtest.
+
+Package: lintian-brush
+Description-md5: 702d37c69cd2067b837ea7650ab558ea
+Description-en: automatically fix lintian problems
+ This package contains a set of scripts that can automatically fix more than 160
+ common lintian issues in Debian packages.
+ .
+ It comes with a wrapper script that invokes the scripts, updates
+ the changelog (if desired) and commits each change to
+ version control.
+
 Package: debian-codesearch-cli
 Description-md5: 229e6e0b95cdc6a17d608ac62f35b174
 Description-en: client for Debian Code Search
@@ -73887,6 +74149,68 @@ Description-en: generate a static manpage HTML repository out of a Debian archiv
  .
  speed: manpages should be quick to load, new manpages should be quickly
  ingested, the program should run quickly for pleasant development
+
+Package: deblur
+Description-md5: 4921fec74cbf30ee8bccd475c9017e08
+Description-en: deconvolution for Illumina amplicon sequencing
+ Deblur is a greedy deconvolution algorithm for amplicon sequencing
+ based on Illumina Miseq/Hiseq error profiles.  The authors recommend
+ using Deblur via the QIIME2 plugin q2-deblur. Examples of its use can be
+ found within the plugin itself. However, Deblur itself does not depend
+ on QIIME2.
+ .
+ The input to Deblur workflow is a directory of FASTA or FASTQ files
+ (1 per sample) or a single demultiplexed FASTA or FASTQ file. These
+ files can be gzip'd. The output directory will contain three BIOM
+ tables in which the observation IDs are the Deblurred sequences. The
+ outputs are contingent on the reference databases used and a more
+ focused discussion on them is in the subsequent README section titled
+ "Positive and Negative Filtering." The output files are as follows:
+ .
+  * reference-hit.biom : contains only Deblurred reads matching the
+    positive filtering database. By default, a reference composed of 16S
+    sequences is used, and this resulting table will contain only those
+    reads which recruit at a coarse level to it will be retained. Reads
+    are also filtered against the negative reference, which by default
+    will remove any read which appears to be PhiX or adapter.
+ .
+  * reference-hit.seqs.fa : a fasta file containing all the sequences
+    in reference-hit.biom
+ .
+  * reference-non-hit.biom : contains only Deblurred reads that did not
+    align to the positive filtering database. Negative filtering is also
+    appied to this table, so by default, PhiX and adapter are removed.
+ .
+  * reference-non-hit.seqs.fa : a fasta file containing all the
+    sequences in reference-non-hit.biom
+ .
+  * all.biom : contains all Deblurred reads. This file represents the
+    union of the "reference-hit.biom" and "reference-non-hit.biom" tables.
+ .
+    * all.seqs.fa : a fasta file containing all the sequences in all.biom
+ .
+ Deblur uses two types of filtering on the sequences:
+ .
+  * Negative mode - removes known artifact sequences (i.e. sequences
+    aligning to PhiX or Adapter with >=95% identity and coverage).
+ .
+  * Positive mode - keeps only sequences similar to a reference database
+    (by default known 16S sequences). SortMeRNA is used, and any sequence
+    with an e-value <= 10 is retained. Deblur also outputs a BIOM table
+    without this positive filtering step (named all.biom).
+ .
+ The FASTA files for both of these filtering steps can be supplied via
+ the --neg-ref-fp and --pos-ref-fp options. By default, the negative
+ database is composed of PhiX and adapter sequence and the positive
+ database of known 16S sequences.
+ .
+ Deblur uses negative mode filtering to remove known artifact (i.e. PhiX
+ and Adapter sequences) prior to denoising. The output of Deblur contains
+ three files: all.biom, which includes all sOTUs, reference-hit.biom,
+ which contains the output of positive filtering of the sOTUs (default
+ only sOTUs similar to 16S sequences), and reference-non-hit.biom,
+ which contains only sOTUs failing the positive filtering (default only
+ non-16S sOTUs).
 
 Package: debmake
 Description-md5: 550de7d58ffad3a8525f1ae19db5cc54
@@ -78494,6 +78818,13 @@ Description-en: GTK+ Clipboard manager (main library)
  This library is only useful within Diodon. You should not have to
  manually install this package.
 
+Package: dioptas
+Description-md5: a2cc8ccc7184ab7fb40ac850ddecd87e
+Description-en: GUI for reduction and exploration of X-ray diffraction images
+ A GUI program for fast analysis of powder X-ray diffraction
+ Images. It provides the capability of calibrating, creating masks,
+ having pattern overlays and showing phase lines.
+
 Package: diploma
 Description-md5: 81ac7fb287ee55efbe659258131220cc
 Description-en: Write scientific papers with Debian
@@ -79846,6 +80177,14 @@ Description-en: package for tracking dirty fields on a Django model instance (Py
  different.
  .
  This is the Python 3 version of the package.
+
+Package: python3-django-distill
+Description-md5: 1277cd7ac2d3baa24b23c96d98280c3f
+Description-en: Static site generator and publisher for Django
+ Django-distill extends existing Django sites with the ability to export
+ fully functional static sites. It is suitable for sites such as blogs that have
+ a mostly static front end but you still want to use a CMS to manage the
+ content.
 
 Package: python3-django-downloadview
 Description-md5: 9a4a618ff4df998d873abcb8f01ba0a8
@@ -98442,6 +98781,38 @@ Description-en: Emacs MultiMedia System
  small application to play multimedia files from Emacs using external
  players.
 
+Package: python3-emperor
+Description-md5: bc8684a696d0a82e86fe5a6704738fbd
+Description-en: visualizing high-throughput microbial community data
+ Emperor is an interactive next generation tool for the analysis,
+ visualization and understanding of high throughput microbial
+ ecology datasets.
+ .
+ Due to its tailor-made graphical user interface, delving into a new
+ dataset to elucidate the patterns hidden in the data, has never been
+ easier. Emperor brings a rich set of customizations and modifications
+ that can be integrated into any QIIME or scikit-bio compliant dataset;
+ with lightweight data files and hardware accelerated graphics,
+ constitutes itself as the state of the art for analyzing N-dimensional
+ data using principal coordinates analysis.
+
+Package: python3-emperor-doc
+Description-md5: 3d68594c96408e425f33182651655b8e
+Description-en: visualizing high-throughput microbial community data (coc)
+ Emperor is an interactive next generation tool for the analysis,
+ visualization and understanding of high throughput microbial
+ ecology datasets.
+ .
+ Due to its tailor-made graphical user interface, delving into a new
+ dataset to elucidate the patterns hidden in the data, has never been
+ easier. Emperor brings a rich set of customizations and modifications
+ that can be integrated into any QIIME or scikit-bio compliant dataset;
+ with lightweight data files and hardware accelerated graphics,
+ constitutes itself as the state of the art for analyzing N-dimensional
+ data using principal coordinates analysis.
+ .
+ This package provides the documentation for python3-emperor.
+
 Package: empire
 Description-md5: d205890baf87822e252a10ec1fdcc64c
 Description-en: war game of the century
@@ -103935,6 +104306,11 @@ Description-en: extended standard library for OCaml
  references on lists, Unicode characters and UTF-8 encoded
  strings, additional and improved functions for hashtables,
  strings, lists and option types.
+
+Package: python3-extra-data
+Description-md5: 8588d0c68c7def77381624427dcfafad
+Description-en: Tools to read and analyse data from European XFEL
+ Python 3 tools for reading European XFEL's HDF5 files.
 
 Package: postgresql-19-extra-window-functions
 Description-md5: e3d70016c60ab838baeaea0b308b04ae
@@ -116695,6 +117071,16 @@ Description-en: Debugging version of flowgrind
  This package contains debugging symbols for flowgrind, a
  distributed network performance measurement tool.
 
+Package: python3-flox
+Description-md5: d9944d4c03e35b51d60d2533beb076eb
+Description-en: GroupBy operations for dask.array
+ This project explores strategies for fast GroupBy reductions with dask.array.
+ It used to be called `dask_groupby`.
+ It was motivated by
+ .
+   1.  Dask Dataframe GroupBy
+   2.  numpy_groupies in Xarray
+
 Package: flpsed
 Description-md5: ae1da8c08c90881eeebd071fc4254775
 Description-en: Postscript and PDF annotator
@@ -125391,6 +125777,26 @@ Description-en: Free fonts for Telugu script
  This package contains following fonts:
  * Pothana2000
  * Vemana2000
+
+Package: fonts-tgl
+Description-md5: 0442addd689f3d1b2f221e51d7b90f64
+Description-en: technical drawing lettering fonts based on DIN 16 and DIN 17
+ TGL is a family of technical drawing lettering fonts created by
+ Peter Wiegel.
+ .
+ The fonts are digital revivals of the historic DIN 16 and DIN 17
+ lettering standards used for technical drawings and engineering
+ documentation. These standards were later adopted unchanged as
+ TGL 0-16 and TGL 0-17 in the former German Democratic Republic.
+ .
+ The family includes upright and inclined variants reflecting the
+ original standardized drafting alphabets. The design features the
+ rounded stroke endings characteristic of hand-lettered technical
+ drawing text and is suitable for engineering documentation,
+ technical illustration, industrial signage, restoration work,
+ and historical reproductions.
+ .
+ This package contains the TGL 0-16, TGL 0-17, and related variants.
 
 Package: fonts-the-neue-black
 Description-md5: a9ac9e4d9948bea4472bbc1bda559283
@@ -138185,6 +138591,14 @@ Description-en: data files for gamine game
  This package contains sound and level data for the game.
  .
  You need the gamine package to use these data files.
+
+Package: python3-gammapy
+Description-md5: c47c36129622c5a0efe91bdf8f8da940
+Description-en: Python package for gamma-ray astronomy
+ Gammapy is an in-development affiliated package of Astropy
+ that builds on the core scientific Python stack to provide
+ tools to simulate and analyse the gamma-ray sky for telescopes
+ such as CTA, H.E.S.S., VERITAS, MAGIC, HAWC and Fermi-LAT.
 
 Package: gammaray
 Description-md5: a94b1d7900b1873c06348fe2f3b56605
@@ -166937,7 +167351,21 @@ Description-en: generic constraint development environment
  level of efficiency as finite domain and integer set variables that
  come predefined with Gecode.
 
-Package: libgecodeflatzinc51
+Package: libgecode53
+Description-md5: bd5ffd15fb795577fcf16728edcab518
+Description-en: generic constraint development environment
+ Gecode is a toolkit for developing constraint-based systems and
+ applications. Gecode provides a constraint solver with
+ state-of-the-art performance while being modular and extensible.
+ .
+ Gecode is radically open for programming: it can be easily
+ interfaced to other systems. It supports the programming of new
+ propagators (as implementation of constraints), branching strategies,
+ and search engines. New variable domains can be programmed at the same
+ level of efficiency as finite domain and integer set variables that
+ come predefined with Gecode.
+
+Package: libgecodeflatzinc53
 Description-md5: 15609d9d58be81d3ba9428b026f99426
 Description-en: Gecode support for FlatZinc modelling language
  Gecode is a toolkit for developing constraint-based systems and
@@ -166950,6 +167378,18 @@ Description-en: Gecode support for FlatZinc modelling language
  to the MiniZinc pages of the G12 project <https://minizinc.org/>.
 
 Package: libgecodegist51
+Description-md5: c7dfef157ee1635bf682744be40ef8ee
+Description-en: Gecode Interactive Search Tool library
+ Gecode is a toolkit for developing constraint-based systems and
+ applications. Gecode provides a constraint solver with
+ state-of-the-art performance while being modular and extensible.
+ .
+ This package contains libgecodegist, a graphical debugging tool, and
+ libgecodedriver, a set of helper classes for writing standalone
+ programs.  They have been separated from the main Gecode library
+ package to avoid pulling in Qt as a dependency.
+
+Package: libgecodegist53
 Description-md5: c7dfef157ee1635bf682744be40ef8ee
 Description-en: Gecode Interactive Search Tool library
  Gecode is a toolkit for developing constraint-based systems and
@@ -186025,6 +186465,13 @@ Description-en: Stuff that's missing in Go stdlib, or hasn't made it into its ow
  .
  This package provides Go source code for the missinggo.
 
+Package: golang-github-anacrolix-sync-dev
+Description-md5: ee46f146b3c025553c632681f54153af
+Description-en: sync clone to help with diagnosing deadlocks (Go library)
+ Go sync clone to help with diagnosing deadlocks.
+ .
+ This package contains the Go development library.
+
 Package: golang-github-anacrolix-tagflag-dev
 Description-md5: 7800c8d58cc863be6efcfac175156241
 Description-en: declarative flag parsing for Go using struct tags
@@ -190683,12 +191130,6 @@ Description-en: DHCP packet creation library for Go
  This library contains functions to generate DHCP request and
  response packets in the Go language.
 
-Package: golang-github-d2g-dhcp4client-dev
-Description-md5: 85bb4b288b85e51cbdd369f59925bcc3
-Description-en: DHCP client written in Go
- A DHCP4 client implementation written in Go using AF_PACKET
- support.
-
 Package: golang-github-d2r2-go-bsbmp-dev
 Description-md5: f043267a33f0a3e6963f9d4b01ffa3c4
 Description-en: interact with Bosch Sensortec BMP180/BMP280/BME280/BMP388 sensors (library)
@@ -192423,25 +192864,11 @@ Description-en: Go SDK for the Extism WebAssembly plugin runtime (library)
  Install this library into your host Go applications to run Extism
  plugins.
 
-Package: golang-github-facebookgo-clock-dev
-Description-md5: 133c263b647363cb2042a1e301a58046
-Description-en: Clock is a small Go library for mocking time
- Clock is a small library for mocking time in Go. It provides an interface
- around the standard library's time package so that the application can use
- the realtime clock while tests can use the mock clock.
-
 Package: golang-github-facebookgo-ensure-dev
 Description-md5: 7e497b04567ee71cce0f7b8acf0589ce
 Description-en: Provides utilities for testing to ensure conditions are met
  The ensure library provides utilities for testing to ensure conditions
  are met and generates Fatal if they are not.
-
-Package: golang-github-facebookgo-freeport-dev
-Description-md5: f26e8f5a33900abc957b19b0c2493bf7
-Description-en: Go library to find a free TCP port for binding
- Freeport provides a golang library for binding to a free TCP port.
- .
- Note: This library uses "tcp,127.0.0.1:0".
 
 Package: golang-github-facebookgo-stack-dev
 Description-md5: 306290d648a5247d1b07c89635884188
@@ -192449,13 +192876,6 @@ Description-en: Stack provides utilities to capture and handle stack traces
  Stack is a Go library that provides utilities to capture and handle stack
  traces. This is useful for tracing where an error originated from or
  tracking where a certain log event occurred.
-
-Package: golang-github-facebookgo-stats-dev
-Description-md5: 3fbf64db8e3934cb03dce9724f903850
-Description-en: defines a lightweight interface for collecting statistics
- This Go library defines a lightweight interface for collecting statistics.
- It provides methods for holding aggregate data such as running sums,
- averages, and histograms.
 
 Package: golang-github-facebookgo-subset-dev
 Description-md5: fc8d031810de4549b617a40854cfcf80
@@ -197783,17 +198203,6 @@ Description-en: For parsing, creating and editing unknown or dynamic JSON in Go
  structures in golang. It's pretty much just a helpful wrapper around the
  golang json.Marshal/json.Unmarshal behaviour and map[string]interface{}
  objects. It does nothing spectacular except for being fabulous.
-
-Package: golang-github-jefferai-jsonx-dev
-Description-md5: 4b84c3f4cb0af33ff646625da8620ecd
-Description-en: Object or JSON -> JSONx
- A Go library to transform an object or existing JSON bytes into JSONx
- Because sometimes your luck runs out.
- .
- This follows the "standard" except for the handling of special and escaped
- characters. Names and values are properly XML-escaped but there is no
- special handling of values already escaped in JSON if they are valid
- in XML.
 
 Package: golang-github-jellydator-ttlcache-dev
 Description-md5: d619c719b3a89d0fa4801506587ffd7a
@@ -208479,17 +208888,6 @@ Description-md5: 9da8f5c0b5ac87f86c9e7df6e520c363
 Description-en: Go library for HTTP probing
  Library for simple probing via HTTP.
 
-Package: golang-github-xlab-handysort-dev
-Description-md5: 9bfe1794eca7a793555b0ff8dedf9aed
-Description-en: Alphanumeric string sorting algorithm implementation in Go
- This is a Go package implementing a correct comparison function to compare
- alphanumeric strings with respect to their integer parts.
- .
- For example, this is the default result of strings sort:
- hello1 hello10 hello11 hello2 hello3
- .
- This is the result from handysort: hello1 hello2 hello3 hello10 hello11
-
 Package: golang-github-xlab-treeprint-dev
 Description-md5: 680fe520653ff45f18a7bf94006b87cd
 Description-en: simple ASCII tree composing tool
@@ -210429,23 +210827,6 @@ Description-md5: 3ecb7499500b19d61ae09d69ba4a6074
 Description-en: Macaroon implementation in go
  The macaroon package implements macaroons in go
 
-Package: golang-gopkg-mail.v2-dev
-Description-md5: bcc7fb3a61d27fb9abb45687ea5c703b
-Description-en: simple and efficient package to send emails
- This package is an actively maintained fork of Gomail and includes
- fixes and improvements for a number of outstanding issues.
- The current progress is as follows:
-    - Timeouts and retries can be specified outside of the 10 second default.
-    - Proxying is supported through specifying a custom NetDialTimeout.
-    - not yet: Filenames are properly encoded for non-ASCII characters.
-    - not yet: Email addresses are properly encoded for non-ASCII characters.
-    - not yet: Embedded files and attachments are tested for their existence.
-    - not yet: An io.Reader can be supplied when embedding and attaching files.
- .
- Gomail can only send emails using an SMTP server. But the API is flexible
- and it is easy to implement other methods for sending emails using a local
- Postfix, an API, etc.
-
 Package: golang-gopkg-mgo.v2-dev
 Description-md5: b1f67a470d275681a2fcea0689870e70
 Description-en: Go library for MongoDB
@@ -211832,21 +212213,6 @@ Description-en: Command line tool for golang-v2ray-core
  This package provides command line tool for V2Ray, which is a set of
  network tools that help you to build your own computer network.
  It secures your network connections and thus protects your privacy.
-
-Package: golang-vbom-util-dev
-Description-md5: 795da8f1a4e05c01e480e27b1839ab5a
-Description-en: Go utility packages (library)
- Package util includes various small pieces of code.
- .
- rope
- .
-   Package rope implements a "heavy-weight string", which represents very
-   long strings more efficiently (especially when many concatenations are
-   performed).
- .
- sortorder
- .
-   Package sortorder implements sort orders and comparison functions.
 
 Package: golang-vhost-dev
 Description-md5: 1374e9d41d5e3b89074ae5ada0cb9c3b
@@ -297388,6 +297754,82 @@ Description-en: Configuration files for Kerberos Version 5
  implementations of Kerberos in Debian, or with a locally built Kerberos.
  Generally this package will be installed as part of installing some
  Kerberos implementation.
+
+Package: python-kerchunk-doc
+Description-md5: 114729469a51e8625d712fc56f2a6755
+Description-en: Cloud-friendly access to archival data (documentation)
+ Kerchunk is a library that provides a unified way to represent a
+ variety of chunked, compressed data formats (e.g. NetCDF, HDF5, GRIB),
+ allowing efficient access to the data from traditional file systems or
+ cloud object storage.  It also provides a flexible way to create
+ virtual datasets from multiple files.  It does this by extracting the
+ byte ranges, compression information and other information about the
+ data and storing this metadata in a new, separate object.
+ This means that you can create a virtual aggregate dataset over
+ potentially many source files, for efficient, parallel and
+ cloud-friendly *in-situ* access without having to copy or translate
+ the originals. It is a gateway to in-the-cloud massive data processing
+ while the data providers still insist on using legacy formats for
+ archival storage.
+ .
+ Features:
+ .
+  * completely serverless architecture
+  * metadata consolidation, so you can understand a many-file dataset
+    (metadata plus physical storage) in a single read
+  * read from all of the storage backends supported by fsspec,
+    including object storage (s3, gcs, abfs, alibaba), http, cloud user
+    storage (dropbox, gdrive) and network protocols (ftp, ssh, hdfs,
+    smb...)
+  * loading of various file types (currently netcdf4/HDF, grib2, tiff,
+    fits, zarr), potentially heterogeneous within a single dataset,
+    without a need to go via the specific driver (e.g., no need for
+    h5py)
+  * asynchronous concurrent fetch of many data chunks in one go,
+    amortizing the cost of latency
+  * parallel access with a library like zarr without any locks
+  * logical datasets viewing many (>~millions) data files, and direct
+    access/subselection to them via coordinate indexing across an
+    arbitrary number of dimensions
+ .
+ This package provides the HTML documentation for kerchunk.
+
+Package: python3-kerchunk
+Description-md5: 577b0ba09f025cf647495f94a6b1deac
+Description-en: Cloud-friendly access to archival data
+ Kerchunk is a library that provides a unified way to represent a
+ variety of chunked, compressed data formats (e.g. NetCDF, HDF5, GRIB),
+ allowing efficient access to the data from traditional file systems or
+ cloud object storage.  It also provides a flexible way to create
+ virtual datasets from multiple files.  It does this by extracting the
+ byte ranges, compression information and other information about the
+ data and storing this metadata in a new, separate object.
+ This means that you can create a virtual aggregate dataset over
+ potentially many source files, for efficient, parallel and
+ cloud-friendly *in-situ* access without having to copy or translate
+ the originals. It is a gateway to in-the-cloud massive data processing
+ while the data providers still insist on using legacy formats for
+ archival storage.
+ .
+ Features:
+ .
+  * completely serverless architecture
+  * metadata consolidation, so you can understand a many-file dataset
+    (metadata plus physical storage) in a single read
+  * read from all of the storage backends supported by fsspec,
+    including object storage (s3, gcs, abfs, alibaba), http, cloud user
+    storage (dropbox, gdrive) and network protocols (ftp, ssh, hdfs,
+    smb...)
+  * loading of various file types (currently netcdf4/HDF, grib2, tiff,
+    fits, zarr), potentially heterogeneous within a single dataset,
+    without a need to go via the specific driver (e.g., no need for
+    h5py)
+  * asynchronous concurrent fetch of many data chunks in one go,
+    amortizing the cost of latency
+  * parallel access with a library like zarr without any locks
+  * logical datasets viewing many (>~millions) data files, and direct
+    access/subselection to them via coordinate indexing across an
+    arbitrary number of dimensions
 
 Package: debian-kernel-handbook
 Description-md5: d2ace2401cdb0f2dd8472494b68d4750
@@ -417551,101 +417993,101 @@ Description-en: CPU frequency and voltage scaling tools for Linux (libraries)
  .
  This package contains the shared library.
 
-Package: linux-base-7.3.6+deb14-amd64
-Description-md5: b172327f02515967faa1d4501b4c9d80
-Description-en: Linux 7.3.6 for 64-bit PCs (base files)
- This package contains files for Linux 7.3.6 on PCs with AMD64, Intel 64 or
+Package: linux-base-7.3.8+deb14-amd64
+Description-md5: 9d9e4552fa5ee1a4cace08f6ef4bd99e
+Description-en: Linux 7.3.8 for 64-bit PCs (base files)
+ This package contains files for Linux 7.3.8 on PCs with AMD64, Intel 64 or
  VIA Nano processors that are used for both installing the kernel and
  building additional modules.
 
-Package: linux-base-7.3.6+deb14-arm64
-Description-md5: c3eddf0e494e410926a0931dddddfb25
-Description-en: Linux 7.3.6 for 64-bit ARMv8 machines (base files)
- This package contains files for Linux 7.3.6 on 64-bit ARMv8 machines that
+Package: linux-base-7.3.8+deb14-arm64
+Description-md5: 478dbba6f207a3499f0901cc3ebee1bc
+Description-en: Linux 7.3.8 for 64-bit ARMv8 machines (base files)
+ This package contains files for Linux 7.3.8 on 64-bit ARMv8 machines that
  are used for both installing the kernel and building additional modules.
 
-Package: linux-base-7.3.6+deb14-arm64-16k
-Description-md5: eaa45823806eed084456bd3a1e02241f
-Description-en: Linux 7.3.6 for 64-bit ARMv8 machines with 16k pages (base files)
- This package contains files for Linux 7.3.6 on 64-bit ARMv8 machines with
+Package: linux-base-7.3.8+deb14-arm64-16k
+Description-md5: 268ed2216d733a89a53dffd6ee110b9c
+Description-en: Linux 7.3.8 for 64-bit ARMv8 machines with 16k pages (base files)
+ This package contains files for Linux 7.3.8 on 64-bit ARMv8 machines with
  16k pages that are used for both installing the kernel and building
  additional modules.
 
-Package: linux-base-7.3.6+deb14-armmp
-Description-md5: 67c1b2389b7cf18c1b98ed3cc345b66f
-Description-en: Linux 7.3.6 for ARMv7 multiplatform compatible SoCs (base files)
- This package contains files for Linux 7.3.6 on ARMv7 multiplatform kernel.
+Package: linux-base-7.3.8+deb14-armmp
+Description-md5: 15688c86789e2ff6a773639623173c59
+Description-en: Linux 7.3.8 for ARMv7 multiplatform compatible SoCs (base files)
+ This package contains files for Linux 7.3.8 on ARMv7 multiplatform kernel.
  See https://wiki.debian.org/DebianKernel/ARMMP for details of supported
  platforms that are used for both installing the kernel and building
  additional modules.
 
-Package: linux-base-7.3.6+deb14-armmp-lpae
-Description-md5: 8d1619c2d5c0f898232c00a52f8b081e
-Description-en: Linux 7.3.6 for ARMv7 multiplatform compatible SoCs supporting LPAE (base files)
- This package contains files for Linux 7.3.6 on ARMv7 multiplatform kernel
+Package: linux-base-7.3.8+deb14-armmp-lpae
+Description-md5: 12aa487b77d444657921db2306eeb430
+Description-en: Linux 7.3.8 for ARMv7 multiplatform compatible SoCs supporting LPAE (base files)
+ This package contains files for Linux 7.3.8 on ARMv7 multiplatform kernel
  supporting LPAE. See https://wiki.debian.org/DebianKernel/ARMMP for
  details of supported platforms.  that are used for both installing the
  kernel and building additional modules.
 
-Package: linux-base-7.3.6+deb14-cloud-amd64
-Description-md5: 82ed50b8fb39d3943805480de59680c2
-Description-en: Linux 7.3.6 for x86-64 cloud (base files)
- This package contains files for Linux 7.3.6 on cloud platforms including
+Package: linux-base-7.3.8+deb14-cloud-amd64
+Description-md5: ae51a2bd64410942a172c08cf0e13100
+Description-en: Linux 7.3.8 for x86-64 cloud (base files)
+ This package contains files for Linux 7.3.8 on cloud platforms including
  Amazon EC2, Microsoft Azure, and Google Compute Engine that are used for
  both installing the kernel and building additional modules.
 
-Package: linux-base-7.3.6+deb14-cloud-arm64
-Description-md5: e8580b7ee55388f2225e9c96c706669b
-Description-en: Linux 7.3.6 for arm64 cloud (base files)
- This package contains files for Linux 7.3.6 on cloud platforms supporting
+Package: linux-base-7.3.8+deb14-cloud-arm64
+Description-md5: 506905f4678b9190cdf84e9babf25f3b
+Description-en: Linux 7.3.8 for arm64 cloud (base files)
+ This package contains files for Linux 7.3.8 on cloud platforms supporting
  arm64 virtual machines that are used for both installing the kernel and
  building additional modules.
 
-Package: linux-base-7.3.6+deb14-loong64
-Description-md5: c65304e12428513e84736fba7ac1a670
-Description-en: Linux 7.3.6 for 64-bit LoongArch platforms (base files)
- This package contains files for Linux 7.3.6 on 64-bit LoongArch platforms
+Package: linux-base-7.3.8+deb14-loong64
+Description-md5: 8551c12be40cc4561e9f9482306ecd9b
+Description-en: Linux 7.3.8 for 64-bit LoongArch platforms (base files)
+ This package contains files for Linux 7.3.8 on 64-bit LoongArch platforms
  that are used for both installing the kernel and building additional
  modules.
 
-Package: linux-base-7.3.6+deb14-powerpc64le
-Description-md5: f71543c5bce6445d6e0cc3ad2f8761a1
-Description-en: Linux 7.3.6 for Little-endian 64-bit PowerPC with 4k pages (base files)
- This package contains files for Linux 7.3.6 on Little-endian 64-bit
+Package: linux-base-7.3.8+deb14-powerpc64le
+Description-md5: e2754361d5b8c84880cde2a38636937b
+Description-en: Linux 7.3.8 for Little-endian 64-bit PowerPC with 4k pages (base files)
+ This package contains files for Linux 7.3.8 on Little-endian 64-bit
  PowerPC with 4k pages that are used for both installing the kernel and
  building additional modules.
 
-Package: linux-base-7.3.6+deb14-powerpc64le-64k
-Description-md5: 9ed97c9d19438a566a375e1225595f90
-Description-en: Linux 7.3.6 for Little-endian 64-bit PowerPC with 64k pages (base files)
- This package contains files for Linux 7.3.6 on Little-endian 64-bit
+Package: linux-base-7.3.8+deb14-powerpc64le-64k
+Description-md5: f4ac6f820b46689b6a898c0725d6b621
+Description-en: Linux 7.3.8 for Little-endian 64-bit PowerPC with 64k pages (base files)
+ This package contains files for Linux 7.3.8 on Little-endian 64-bit
  PowerPC with 64k pages that are used for both installing the kernel and
  building additional modules.
 
-Package: linux-base-7.3.6+deb14-riscv64
-Description-md5: 35c9f75e1e5e3080ad2f57f8588ee851
-Description-en: Linux 7.3.6 for 64-bit RISC-V platforms (base files)
- This package contains files for Linux 7.3.6 on 64-bit RISC-V platforms
+Package: linux-base-7.3.8+deb14-riscv64
+Description-md5: 849072ad59d0f12a419c304fc44bf5f3
+Description-en: Linux 7.3.8 for 64-bit RISC-V platforms (base files)
+ This package contains files for Linux 7.3.8 on 64-bit RISC-V platforms
  that are used for both installing the kernel and building additional
  modules.
 
-Package: linux-base-7.3.6+deb14-rt-amd64
-Description-md5: b172327f02515967faa1d4501b4c9d80
-Description-en: Linux 7.3.6 for 64-bit PCs (base files)
- This package contains files for Linux 7.3.6 on PCs with AMD64, Intel 64 or
+Package: linux-base-7.3.8+deb14-rt-amd64
+Description-md5: 9d9e4552fa5ee1a4cace08f6ef4bd99e
+Description-en: Linux 7.3.8 for 64-bit PCs (base files)
+ This package contains files for Linux 7.3.8 on PCs with AMD64, Intel 64 or
  VIA Nano processors that are used for both installing the kernel and
  building additional modules.
 
-Package: linux-base-7.3.6+deb14-rt-arm64
-Description-md5: c3eddf0e494e410926a0931dddddfb25
-Description-en: Linux 7.3.6 for 64-bit ARMv8 machines (base files)
- This package contains files for Linux 7.3.6 on 64-bit ARMv8 machines that
+Package: linux-base-7.3.8+deb14-rt-arm64
+Description-md5: 478dbba6f207a3499f0901cc3ebee1bc
+Description-en: Linux 7.3.8 for 64-bit ARMv8 machines (base files)
+ This package contains files for Linux 7.3.8 on 64-bit ARMv8 machines that
  are used for both installing the kernel and building additional modules.
 
-Package: linux-base-7.3.6+deb14-s390x
-Description-md5: bf48e366ec4b6bd845a9d067b71d6316
-Description-en: Linux 7.3.6 for IBM zSeries (base files)
- This package contains files for Linux 7.3.6 on IBM zSeries that are used
+Package: linux-base-7.3.8+deb14-s390x
+Description-md5: 27e269782094e997cb8b27d64f9c473f
+Description-en: Linux 7.3.8 for IBM zSeries (base files)
+ This package contains files for Linux 7.3.8 on IBM zSeries that are used
  for both installing the kernel and building additional modules.
 
 Package: linux-base-armmp
@@ -417697,134 +418139,134 @@ Description-en: Linux for IBM zSeries (dummy package)
  This empty package is used to keep the installed versions of
  linux-headers-IBM zSeries and linux-image-IBM zSeries synchronised.
 
-Package: linux-binary-7.3.6+deb14-armmp
-Description-md5: 97892d4deadd6efa1589939e3a09fbf2
-Description-en: Linux 7.3.6 for ARMv7 multiplatform compatible SoCs (kernel image)
- This package contains the kernel image for Linux 7.3.6 on ARMv7
+Package: linux-binary-7.3.8+deb14-armmp
+Description-md5: 1dde2215eb6cfa8ced20bbd7737fa1cc
+Description-en: Linux 7.3.8 for ARMv7 multiplatform compatible SoCs (kernel image)
+ This package contains the kernel image for Linux 7.3.8 on ARMv7
  multiplatform kernel.  See https://wiki.debian.org/DebianKernel/ARMMP for
  details of supported platforms.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-armmp.
+ install linux-image-7.3.8+deb14-armmp.
 
-Package: linux-binary-7.3.6+deb14-armmp-lpae
-Description-md5: 911fbdc2f7ccae680d5a8a840aa17404
-Description-en: Linux 7.3.6 for ARMv7 multiplatform compatible SoCs supporting LPAE (kernel image)
- This package contains the kernel image for Linux 7.3.6 on ARMv7
+Package: linux-binary-7.3.8+deb14-armmp-lpae
+Description-md5: 99d617fa34b87d061200413aa27d344d
+Description-en: Linux 7.3.8 for ARMv7 multiplatform compatible SoCs supporting LPAE (kernel image)
+ This package contains the kernel image for Linux 7.3.8 on ARMv7
  multiplatform kernel supporting LPAE. See
  https://wiki.debian.org/DebianKernel/ARMMP for details of supported
  platforms..
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-armmp-lpae.
+ install linux-image-7.3.8+deb14-armmp-lpae.
 
-Package: linux-binary-7.3.6+deb14-loong64
-Description-md5: bcb9e2a7ac3d988446179b660ad8690b
-Description-en: Linux 7.3.6 for 64-bit LoongArch platforms (kernel image)
- This package contains the kernel image for Linux 7.3.6 on 64-bit LoongArch
+Package: linux-binary-7.3.8+deb14-loong64
+Description-md5: a3b130d74e40f9ff151a376d1306d7dc
+Description-en: Linux 7.3.8 for 64-bit LoongArch platforms (kernel image)
+ This package contains the kernel image for Linux 7.3.8 on 64-bit LoongArch
  platforms.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-loong64.
+ install linux-image-7.3.8+deb14-loong64.
 
-Package: linux-binary-7.3.6+deb14-powerpc64le
-Description-md5: 0f8f9218f0113eb3c730006714b3682b
-Description-en: Linux 7.3.6 for Little-endian 64-bit PowerPC with 4k pages (kernel image)
- This package contains the kernel image for Linux 7.3.6 on Little-endian
+Package: linux-binary-7.3.8+deb14-powerpc64le
+Description-md5: 38adc42d8257ee656c3383949fdd55b2
+Description-en: Linux 7.3.8 for Little-endian 64-bit PowerPC with 4k pages (kernel image)
+ This package contains the kernel image for Linux 7.3.8 on Little-endian
  64-bit PowerPC with 4k pages.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-powerpc64le.
+ install linux-image-7.3.8+deb14-powerpc64le.
 
-Package: linux-binary-7.3.6+deb14-powerpc64le-64k
-Description-md5: 058c19f968a77d96e897780d47a5ff04
-Description-en: Linux 7.3.6 for Little-endian 64-bit PowerPC with 64k pages (kernel image)
- This package contains the kernel image for Linux 7.3.6 on Little-endian
+Package: linux-binary-7.3.8+deb14-powerpc64le-64k
+Description-md5: ccbfc755deea18499fbf430d3d1e9998
+Description-en: Linux 7.3.8 for Little-endian 64-bit PowerPC with 64k pages (kernel image)
+ This package contains the kernel image for Linux 7.3.8 on Little-endian
  64-bit PowerPC with 64k pages.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-powerpc64le-64k.
+ install linux-image-7.3.8+deb14-powerpc64le-64k.
 
-Package: linux-binary-7.3.6+deb14-riscv64
-Description-md5: ecc83a9e979cbe0e9ffaa3efc97af4a1
-Description-en: Linux 7.3.6 for 64-bit RISC-V platforms (kernel image)
- This package contains the kernel image for Linux 7.3.6 on 64-bit RISC-V
+Package: linux-binary-7.3.8+deb14-riscv64
+Description-md5: 4ab8d119e379190fad361a6d6832e050
+Description-en: Linux 7.3.8 for 64-bit RISC-V platforms (kernel image)
+ This package contains the kernel image for Linux 7.3.8 on 64-bit RISC-V
  platforms.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-riscv64.
+ install linux-image-7.3.8+deb14-riscv64.
 
-Package: linux-binary-7.3.6+deb14-s390x
-Description-md5: 644181bfc9e5f44d2ddcd2689e78ade5
-Description-en: Linux 7.3.6 for IBM zSeries (kernel image)
- This package contains the kernel image for Linux 7.3.6 on IBM zSeries.
+Package: linux-binary-7.3.8+deb14-s390x
+Description-md5: 3dd3c34831c941c61a05f4fae5d164ed
+Description-en: Linux 7.3.8 for IBM zSeries (kernel image)
+ This package contains the kernel image for Linux 7.3.8 on IBM zSeries.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-s390x.
+ install linux-image-7.3.8+deb14-s390x.
 
-Package: linux-binary-unsigned-7.3.6+deb14-amd64
-Description-md5: 750726dc9fe16622786ae0c0d457fcd4
-Description-en: Linux 7.3.6 for 64-bit PCs (unsigned kernel image)
- This package contains the unsigned kernel image for Linux 7.3.6 on PCs
+Package: linux-binary-unsigned-7.3.8+deb14-amd64
+Description-md5: 17e77db5a80ad3313dab4ec9e8e3cad7
+Description-en: Linux 7.3.8 for 64-bit PCs (unsigned kernel image)
+ This package contains the unsigned kernel image for Linux 7.3.8 on PCs
  with AMD64, Intel 64 or VIA Nano processors.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-amd64.
+ install linux-image-7.3.8+deb14-amd64.
 
-Package: linux-binary-unsigned-7.3.6+deb14-arm64
-Description-md5: 9528656b61a59bdadc77ceeedd7fada7
-Description-en: Linux 7.3.6 for 64-bit ARMv8 machines (unsigned kernel image)
- This package contains the unsigned kernel image for Linux 7.3.6 on 64-bit
+Package: linux-binary-unsigned-7.3.8+deb14-arm64
+Description-md5: 2e9a6891e18852ca6c48a9949aeb5463
+Description-en: Linux 7.3.8 for 64-bit ARMv8 machines (unsigned kernel image)
+ This package contains the unsigned kernel image for Linux 7.3.8 on 64-bit
  ARMv8 machines.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-arm64.
+ install linux-image-7.3.8+deb14-arm64.
 
-Package: linux-binary-unsigned-7.3.6+deb14-arm64-16k
-Description-md5: 61e8caad1eebaef9d6821fafd7cb8ba3
-Description-en: Linux 7.3.6 for 64-bit ARMv8 machines with 16k pages (unsigned kernel image)
- This package contains the unsigned kernel image for Linux 7.3.6 on 64-bit
+Package: linux-binary-unsigned-7.3.8+deb14-arm64-16k
+Description-md5: a3da525e4d7abdf645adc1703899619d
+Description-en: Linux 7.3.8 for 64-bit ARMv8 machines with 16k pages (unsigned kernel image)
+ This package contains the unsigned kernel image for Linux 7.3.8 on 64-bit
  ARMv8 machines with 16k pages.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-arm64-16k.
+ install linux-image-7.3.8+deb14-arm64-16k.
 
-Package: linux-binary-unsigned-7.3.6+deb14-cloud-amd64
-Description-md5: d1bededd76f782f40013c058d54ba166
-Description-en: Linux 7.3.6 for x86-64 cloud (unsigned kernel image)
- This package contains the unsigned kernel image for Linux 7.3.6 on cloud
+Package: linux-binary-unsigned-7.3.8+deb14-cloud-amd64
+Description-md5: eaf6ec83208eaada51204f883d25038b
+Description-en: Linux 7.3.8 for x86-64 cloud (unsigned kernel image)
+ This package contains the unsigned kernel image for Linux 7.3.8 on cloud
  platforms including Amazon EC2, Microsoft Azure, and Google Compute
  Engine.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-cloud-amd64.
+ install linux-image-7.3.8+deb14-cloud-amd64.
 
-Package: linux-binary-unsigned-7.3.6+deb14-cloud-arm64
-Description-md5: 8b427eec9c4873e58fa7a028a75e323c
-Description-en: Linux 7.3.6 for arm64 cloud (unsigned kernel image)
- This package contains the unsigned kernel image for Linux 7.3.6 on cloud
+Package: linux-binary-unsigned-7.3.8+deb14-cloud-arm64
+Description-md5: 36829b913609d6f0004783e148570482
+Description-en: Linux 7.3.8 for arm64 cloud (unsigned kernel image)
+ This package contains the unsigned kernel image for Linux 7.3.8 on cloud
  platforms supporting arm64 virtual machines.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-cloud-arm64.
+ install linux-image-7.3.8+deb14-cloud-arm64.
 
-Package: linux-binary-unsigned-7.3.6+deb14-rt-amd64
-Description-md5: 63646f2adfe0bd3035239c87e1453fae
-Description-en: Linux 7.3.6 for 64-bit PCs (unsigned kernel image)
- This package contains the unsigned kernel image for Linux 7.3.6 on PCs
+Package: linux-binary-unsigned-7.3.8+deb14-rt-amd64
+Description-md5: 2928f50942d1e21e2d1add81af32878c
+Description-en: Linux 7.3.8 for 64-bit PCs (unsigned kernel image)
+ This package contains the unsigned kernel image for Linux 7.3.8 on PCs
  with AMD64, Intel 64 or VIA Nano processors.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-rt-amd64.
+ install linux-image-7.3.8+deb14-rt-amd64.
 
-Package: linux-binary-unsigned-7.3.6+deb14-rt-arm64
-Description-md5: baa88283c75a816f6056e48c8fa9e396
-Description-en: Linux 7.3.6 for 64-bit ARMv8 machines (unsigned kernel image)
- This package contains the unsigned kernel image for Linux 7.3.6 on 64-bit
+Package: linux-binary-unsigned-7.3.8+deb14-rt-arm64
+Description-md5: 34aed9a0b2e131d308ca629cf5635253
+Description-en: Linux 7.3.8 for 64-bit ARMv8 machines (unsigned kernel image)
+ This package contains the unsigned kernel image for Linux 7.3.8 on 64-bit
  ARMv8 machines.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-rt-arm64.
+ install linux-image-7.3.8+deb14-rt-arm64.
 
 Package: linux-bpf-dev
 Description-md5: ef487f2f846252f409f3ebb8ece1c714
@@ -417882,157 +418324,157 @@ Description-en: Linux kernel specific documentation for version 7.3
  notes and the like.  An index to the documentation is installed as
  /usr/share/doc/linux-doc-7.3/html/index.html.
 
-Package: linux-headers-7.3.6+deb14-amd64
-Description-md5: e95aefd9032790f6d28b83eeb4ebf168
-Description-en: Linux 7.3.6 for 64-bit PCs (module development)
+Package: linux-headers-7.3.8+deb14-amd64
+Description-md5: 53a1f0167f184300f4e6bf1aa295910c
+Description-en: Linux 7.3.8 for 64-bit PCs (module development)
  This package provides the architecture-specific kernel header files for
- Linux kernel 7.3.6+deb14-amd64, generally used for building out-of-tree
+ Linux kernel 7.3.8+deb14-amd64, generally used for building out-of-tree
  kernel modules.  These files are going to be installed into
- /usr/src/linux-headers-7.3.6+deb14-amd64, and can be used for building
+ /usr/src/linux-headers-7.3.8+deb14-amd64, and can be used for building
  modules that load into the kernel provided by the
- linux-image-7.3.6+deb14-amd64 package.
+ linux-image-7.3.8+deb14-amd64 package.
 
-Package: linux-headers-7.3.6+deb14-arm64
-Description-md5: 9e56c99f5b2edfaac9c995fd567b5e2d
-Description-en: Linux 7.3.6 for 64-bit ARMv8 machines (module development)
+Package: linux-headers-7.3.8+deb14-arm64
+Description-md5: 9b7f964f538d68d6b56bc5087df97448
+Description-en: Linux 7.3.8 for 64-bit ARMv8 machines (module development)
  This package provides the architecture-specific kernel header files for
- Linux kernel 7.3.6+deb14-arm64, generally used for building out-of-tree
+ Linux kernel 7.3.8+deb14-arm64, generally used for building out-of-tree
  kernel modules.  These files are going to be installed into
- /usr/src/linux-headers-7.3.6+deb14-arm64, and can be used for building
+ /usr/src/linux-headers-7.3.8+deb14-arm64, and can be used for building
  modules that load into the kernel provided by the
- linux-image-7.3.6+deb14-arm64 package.
+ linux-image-7.3.8+deb14-arm64 package.
 
-Package: linux-headers-7.3.6+deb14-arm64-16k
-Description-md5: 0bea0557452cddefb6b8dc89d3cb2843
-Description-en: Linux 7.3.6 for 64-bit ARMv8 machines with 16k pages (module development)
+Package: linux-headers-7.3.8+deb14-arm64-16k
+Description-md5: fb9ecfa1d4f715439175e99d00f3648e
+Description-en: Linux 7.3.8 for 64-bit ARMv8 machines with 16k pages (module development)
  This package provides the architecture-specific kernel header files for
- Linux kernel 7.3.6+deb14-arm64-16k, generally used for building
+ Linux kernel 7.3.8+deb14-arm64-16k, generally used for building
  out-of-tree kernel modules.  These files are going to be installed into
- /usr/src/linux-headers-7.3.6+deb14-arm64-16k, and can be used for building
+ /usr/src/linux-headers-7.3.8+deb14-arm64-16k, and can be used for building
  modules that load into the kernel provided by the
- linux-image-7.3.6+deb14-arm64-16k package.
+ linux-image-7.3.8+deb14-arm64-16k package.
 
-Package: linux-headers-7.3.6+deb14-armmp
-Description-md5: 06288df2c8359ca42b0f67c56ec1ff6b
-Description-en: Linux 7.3.6 for ARMv7 multiplatform compatible SoCs (module development)
+Package: linux-headers-7.3.8+deb14-armmp
+Description-md5: aa1090e9f752288c6022586a450aca8b
+Description-en: Linux 7.3.8 for ARMv7 multiplatform compatible SoCs (module development)
  This package provides the architecture-specific kernel header files for
- Linux kernel 7.3.6+deb14-armmp, generally used for building out-of-tree
+ Linux kernel 7.3.8+deb14-armmp, generally used for building out-of-tree
  kernel modules.  These files are going to be installed into
- /usr/src/linux-headers-7.3.6+deb14-armmp, and can be used for building
+ /usr/src/linux-headers-7.3.8+deb14-armmp, and can be used for building
  modules that load into the kernel provided by the
- linux-image-7.3.6+deb14-armmp package.
+ linux-image-7.3.8+deb14-armmp package.
 
-Package: linux-headers-7.3.6+deb14-armmp-lpae
-Description-md5: a4474fadc8aaee05d60b93729da7f88e
-Description-en: Linux 7.3.6 for ARMv7 multiplatform compatible SoCs supporting LPAE (module development)
+Package: linux-headers-7.3.8+deb14-armmp-lpae
+Description-md5: b08d8df810545467b2806367b102421e
+Description-en: Linux 7.3.8 for ARMv7 multiplatform compatible SoCs supporting LPAE (module development)
  This package provides the architecture-specific kernel header files for
- Linux kernel 7.3.6+deb14-armmp-lpae, generally used for building
+ Linux kernel 7.3.8+deb14-armmp-lpae, generally used for building
  out-of-tree kernel modules.  These files are going to be installed into
- /usr/src/linux-headers-7.3.6+deb14-armmp-lpae, and can be used for
+ /usr/src/linux-headers-7.3.8+deb14-armmp-lpae, and can be used for
  building modules that load into the kernel provided by the
- linux-image-7.3.6+deb14-armmp-lpae package.
+ linux-image-7.3.8+deb14-armmp-lpae package.
 
-Package: linux-headers-7.3.6+deb14-cloud-amd64
-Description-md5: b5f844681e8205b3fec387028362d9dd
-Description-en: Linux 7.3.6 for x86-64 cloud (module development)
+Package: linux-headers-7.3.8+deb14-cloud-amd64
+Description-md5: 74cf0c0aa4ccd371eb53416a8eefbbc9
+Description-en: Linux 7.3.8 for x86-64 cloud (module development)
  This package provides the architecture-specific kernel header files for
- Linux kernel 7.3.6+deb14-cloud-amd64, generally used for building
+ Linux kernel 7.3.8+deb14-cloud-amd64, generally used for building
  out-of-tree kernel modules.  These files are going to be installed into
- /usr/src/linux-headers-7.3.6+deb14-cloud-amd64, and can be used for
+ /usr/src/linux-headers-7.3.8+deb14-cloud-amd64, and can be used for
  building modules that load into the kernel provided by the
- linux-image-7.3.6+deb14-cloud-amd64 package.
+ linux-image-7.3.8+deb14-cloud-amd64 package.
 
-Package: linux-headers-7.3.6+deb14-cloud-arm64
-Description-md5: 18507398792f54816f77d7bdbe4e3383
-Description-en: Linux 7.3.6 for arm64 cloud (module development)
+Package: linux-headers-7.3.8+deb14-cloud-arm64
+Description-md5: 36b6817f0c49439623ef02142f993d5f
+Description-en: Linux 7.3.8 for arm64 cloud (module development)
  This package provides the architecture-specific kernel header files for
- Linux kernel 7.3.6+deb14-cloud-arm64, generally used for building
+ Linux kernel 7.3.8+deb14-cloud-arm64, generally used for building
  out-of-tree kernel modules.  These files are going to be installed into
- /usr/src/linux-headers-7.3.6+deb14-cloud-arm64, and can be used for
+ /usr/src/linux-headers-7.3.8+deb14-cloud-arm64, and can be used for
  building modules that load into the kernel provided by the
- linux-image-7.3.6+deb14-cloud-arm64 package.
+ linux-image-7.3.8+deb14-cloud-arm64 package.
 
-Package: linux-headers-7.3.6+deb14-common
-Description-md5: 605b7d26c7e6e394813cd7a790cfba52
-Description-en: Common header files for Linux 7.3.6+deb14
+Package: linux-headers-7.3.8+deb14-common
+Description-md5: 110639208fc117553c65845412bbe440
+Description-en: Common header files for Linux 7.3.8+deb14
  This package provides the common kernel header files for Linux kernel
- version 7.3.6+deb14, generally used for building out-of-tree kernel
+ version 7.3.8+deb14, generally used for building out-of-tree kernel
  modules.  These files are going to be installed into
- /usr/src/linux-headers-7.3.6+deb14-common.
+ /usr/src/linux-headers-7.3.8+deb14-common.
  .
  To obtain a complete set of headers you also need to install the
- linux-headers-7.3.6+deb14-(flavour) package, matching the flavour of the
+ linux-headers-7.3.8+deb14-(flavour) package, matching the flavour of the
  kernel you intend the build for.
 
-Package: linux-headers-7.3.6+deb14-loong64
-Description-md5: 8f4e9d169c606913ec5879b0e03321b0
-Description-en: Linux 7.3.6 for 64-bit LoongArch platforms (module development)
+Package: linux-headers-7.3.8+deb14-loong64
+Description-md5: 6ef087ef32967e1dbdd506fe48fc9ebe
+Description-en: Linux 7.3.8 for 64-bit LoongArch platforms (module development)
  This package provides the architecture-specific kernel header files for
- Linux kernel 7.3.6+deb14-loong64, generally used for building out-of-tree
+ Linux kernel 7.3.8+deb14-loong64, generally used for building out-of-tree
  kernel modules.  These files are going to be installed into
- /usr/src/linux-headers-7.3.6+deb14-loong64, and can be used for building
+ /usr/src/linux-headers-7.3.8+deb14-loong64, and can be used for building
  modules that load into the kernel provided by the
- linux-image-7.3.6+deb14-loong64 package.
+ linux-image-7.3.8+deb14-loong64 package.
 
-Package: linux-headers-7.3.6+deb14-powerpc64le
-Description-md5: b52dfeb7de1c58d3fc7e21cdfcf624b6
-Description-en: Linux 7.3.6 for Little-endian 64-bit PowerPC with 4k pages (module development)
+Package: linux-headers-7.3.8+deb14-powerpc64le
+Description-md5: dc5a7460242d2500e4de2c6a0d98e27f
+Description-en: Linux 7.3.8 for Little-endian 64-bit PowerPC with 4k pages (module development)
  This package provides the architecture-specific kernel header files for
- Linux kernel 7.3.6+deb14-powerpc64le, generally used for building
+ Linux kernel 7.3.8+deb14-powerpc64le, generally used for building
  out-of-tree kernel modules.  These files are going to be installed into
- /usr/src/linux-headers-7.3.6+deb14-powerpc64le, and can be used for
+ /usr/src/linux-headers-7.3.8+deb14-powerpc64le, and can be used for
  building modules that load into the kernel provided by the
- linux-image-7.3.6+deb14-powerpc64le package.
+ linux-image-7.3.8+deb14-powerpc64le package.
 
-Package: linux-headers-7.3.6+deb14-powerpc64le-64k
-Description-md5: 9d0a880d3c4d98f4091cc5a017235cef
-Description-en: Linux 7.3.6 for Little-endian 64-bit PowerPC with 64k pages (module development)
+Package: linux-headers-7.3.8+deb14-powerpc64le-64k
+Description-md5: 09da2b8e648ec250f3b663930caa8f2b
+Description-en: Linux 7.3.8 for Little-endian 64-bit PowerPC with 64k pages (module development)
  This package provides the architecture-specific kernel header files for
- Linux kernel 7.3.6+deb14-powerpc64le-64k, generally used for building
+ Linux kernel 7.3.8+deb14-powerpc64le-64k, generally used for building
  out-of-tree kernel modules.  These files are going to be installed into
- /usr/src/linux-headers-7.3.6+deb14-powerpc64le-64k, and can be used for
+ /usr/src/linux-headers-7.3.8+deb14-powerpc64le-64k, and can be used for
  building modules that load into the kernel provided by the
- linux-image-7.3.6+deb14-powerpc64le-64k package.
+ linux-image-7.3.8+deb14-powerpc64le-64k package.
 
-Package: linux-headers-7.3.6+deb14-riscv64
-Description-md5: d16025e0e33ba2d64eeba98c692107cd
-Description-en: Linux 7.3.6 for 64-bit RISC-V platforms (module development)
+Package: linux-headers-7.3.8+deb14-riscv64
+Description-md5: b99542f52c1229f2ab1c8f7546c9b28b
+Description-en: Linux 7.3.8 for 64-bit RISC-V platforms (module development)
  This package provides the architecture-specific kernel header files for
- Linux kernel 7.3.6+deb14-riscv64, generally used for building out-of-tree
+ Linux kernel 7.3.8+deb14-riscv64, generally used for building out-of-tree
  kernel modules.  These files are going to be installed into
- /usr/src/linux-headers-7.3.6+deb14-riscv64, and can be used for building
+ /usr/src/linux-headers-7.3.8+deb14-riscv64, and can be used for building
  modules that load into the kernel provided by the
- linux-image-7.3.6+deb14-riscv64 package.
+ linux-image-7.3.8+deb14-riscv64 package.
 
-Package: linux-headers-7.3.6+deb14-rt-amd64
-Description-md5: c13466aca7b66fed73bf9db5fea3b444
-Description-en: Linux 7.3.6 for 64-bit PCs (module development)
+Package: linux-headers-7.3.8+deb14-rt-amd64
+Description-md5: dee764941886cce5208f026cb44d43ca
+Description-en: Linux 7.3.8 for 64-bit PCs (module development)
  This package provides the architecture-specific kernel header files for
- Linux kernel 7.3.6+deb14-rt-amd64, generally used for building out-of-tree
+ Linux kernel 7.3.8+deb14-rt-amd64, generally used for building out-of-tree
  kernel modules.  These files are going to be installed into
- /usr/src/linux-headers-7.3.6+deb14-rt-amd64, and can be used for building
+ /usr/src/linux-headers-7.3.8+deb14-rt-amd64, and can be used for building
  modules that load into the kernel provided by the
- linux-image-7.3.6+deb14-rt-amd64 package.
+ linux-image-7.3.8+deb14-rt-amd64 package.
 
-Package: linux-headers-7.3.6+deb14-rt-arm64
-Description-md5: 7297b003a4c062d37e1a028fd09d2362
-Description-en: Linux 7.3.6 for 64-bit ARMv8 machines (module development)
+Package: linux-headers-7.3.8+deb14-rt-arm64
+Description-md5: a77f132effee5249acf418e1ae9a2dbd
+Description-en: Linux 7.3.8 for 64-bit ARMv8 machines (module development)
  This package provides the architecture-specific kernel header files for
- Linux kernel 7.3.6+deb14-rt-arm64, generally used for building out-of-tree
+ Linux kernel 7.3.8+deb14-rt-arm64, generally used for building out-of-tree
  kernel modules.  These files are going to be installed into
- /usr/src/linux-headers-7.3.6+deb14-rt-arm64, and can be used for building
+ /usr/src/linux-headers-7.3.8+deb14-rt-arm64, and can be used for building
  modules that load into the kernel provided by the
- linux-image-7.3.6+deb14-rt-arm64 package.
+ linux-image-7.3.8+deb14-rt-arm64 package.
 
-Package: linux-headers-7.3.6+deb14-s390x
-Description-md5: f7881df39098343eece3dd54942b1830
-Description-en: Linux 7.3.6 for IBM zSeries (module development)
+Package: linux-headers-7.3.8+deb14-s390x
+Description-md5: 77ef6060364742843da786879916db9c
+Description-en: Linux 7.3.8 for IBM zSeries (module development)
  This package provides the architecture-specific kernel header files for
- Linux kernel 7.3.6+deb14-s390x, generally used for building out-of-tree
+ Linux kernel 7.3.8+deb14-s390x, generally used for building out-of-tree
  kernel modules.  These files are going to be installed into
- /usr/src/linux-headers-7.3.6+deb14-s390x, and can be used for building
+ /usr/src/linux-headers-7.3.8+deb14-s390x, and can be used for building
  modules that load into the kernel provided by the
- linux-image-7.3.6+deb14-s390x package.
+ linux-image-7.3.8+deb14-s390x package.
 
 Package: linux-headers-armmp
 Description-md5: 8a845be4b24bac682bd58c219e9df427
@@ -418076,130 +418518,130 @@ Description-en: Linux for IBM zSeries (module development meta-package)
  This package depends on the architecture-specific header files for the
  latest Linux kernel s390x configuration.
 
-Package: linux-image-7.3.6+deb14-amd64-dbg
-Description-md5: b192b2c5598e712dfecb313e89ba51cf
-Description-en: Linux 7.3.6 for 64-bit PCs (debug symbols)
+Package: linux-image-7.3.8+deb14-amd64-dbg
+Description-md5: 381a704e04fce8c98fcdb62834df38e8
+Description-en: Linux 7.3.8 for 64-bit PCs (debug symbols)
  This package provides the detached debug symbols for the Linux kernel and
- modules in linux-image-7.3.6+deb14-amd64.
+ modules in linux-image-7.3.8+deb14-amd64.
 
-Package: linux-image-7.3.6+deb14-arm64-16k-dbg
-Description-md5: 22eda0a0602ac55cd205145ed3623e23
-Description-en: Linux 7.3.6 for 64-bit ARMv8 machines with 16k pages (debug symbols)
+Package: linux-image-7.3.8+deb14-arm64-16k-dbg
+Description-md5: 4024576dd4444b66f0829daccaff41f7
+Description-en: Linux 7.3.8 for 64-bit ARMv8 machines with 16k pages (debug symbols)
  This package provides the detached debug symbols for the Linux kernel and
- modules in linux-image-7.3.6+deb14-arm64-16k.
+ modules in linux-image-7.3.8+deb14-arm64-16k.
 
-Package: linux-image-7.3.6+deb14-arm64-dbg
-Description-md5: 41704e144c04f3240eb61b1f762a8434
-Description-en: Linux 7.3.6 for 64-bit ARMv8 machines (debug symbols)
+Package: linux-image-7.3.8+deb14-arm64-dbg
+Description-md5: a324d5c50592a6f94ebe973e959ffc2d
+Description-en: Linux 7.3.8 for 64-bit ARMv8 machines (debug symbols)
  This package provides the detached debug symbols for the Linux kernel and
- modules in linux-image-7.3.6+deb14-arm64.
+ modules in linux-image-7.3.8+deb14-arm64.
 
-Package: linux-image-7.3.6+deb14-armmp
-Description-md5: 8a3a84cd0ad46b12c3436f465ef3cc68
-Description-en: Linux 7.3.6 for ARMv7 multiplatform compatible SoCs
- The Linux kernel 7.3.6 and modules for use on ARMv7 multiplatform kernel.
+Package: linux-image-7.3.8+deb14-armmp
+Description-md5: 643c7bc2df838e9d4ee0e3ceb3d2ebea
+Description-en: Linux 7.3.8 for ARMv7 multiplatform compatible SoCs
+ The Linux kernel 7.3.8 and modules for use on ARMv7 multiplatform kernel.
  See https://wiki.debian.org/DebianKernel/ARMMP for details of supported
  platforms.
 
-Package: linux-image-7.3.6+deb14-armmp-dbg
-Description-md5: 1529777919fb0f032c3d6e0e8b79eee1
-Description-en: Linux 7.3.6 for ARMv7 multiplatform compatible SoCs (debug symbols)
+Package: linux-image-7.3.8+deb14-armmp-dbg
+Description-md5: bf48dfee0f4d8487ec932e4bf54f3f3b
+Description-en: Linux 7.3.8 for ARMv7 multiplatform compatible SoCs (debug symbols)
  This package provides the detached debug symbols for the Linux kernel and
- modules in linux-image-7.3.6+deb14-armmp.
+ modules in linux-image-7.3.8+deb14-armmp.
 
-Package: linux-image-7.3.6+deb14-armmp-lpae
-Description-md5: eab85a04e88675350e8741036c3c3efa
-Description-en: Linux 7.3.6 for ARMv7 multiplatform compatible SoCs supporting LPAE
- The Linux kernel 7.3.6 and modules for use on ARMv7 multiplatform kernel
+Package: linux-image-7.3.8+deb14-armmp-lpae
+Description-md5: 85f4a0cf974eefe3c10b13429f177c27
+Description-en: Linux 7.3.8 for ARMv7 multiplatform compatible SoCs supporting LPAE
+ The Linux kernel 7.3.8 and modules for use on ARMv7 multiplatform kernel
  supporting LPAE. See https://wiki.debian.org/DebianKernel/ARMMP for
  details of supported platforms..
 
-Package: linux-image-7.3.6+deb14-armmp-lpae-dbg
-Description-md5: 76348126884423052b79fa3d94bd7859
-Description-en: Linux 7.3.6 for ARMv7 multiplatform compatible SoCs supporting LPAE (debug symbols)
+Package: linux-image-7.3.8+deb14-armmp-lpae-dbg
+Description-md5: 253626fe1f29de3662b140b037c25fed
+Description-en: Linux 7.3.8 for ARMv7 multiplatform compatible SoCs supporting LPAE (debug symbols)
  This package provides the detached debug symbols for the Linux kernel and
- modules in linux-image-7.3.6+deb14-armmp-lpae.
+ modules in linux-image-7.3.8+deb14-armmp-lpae.
 
-Package: linux-image-7.3.6+deb14-cloud-amd64-dbg
-Description-md5: 10481db808b4ff7efe911a87d64cd22c
-Description-en: Linux 7.3.6 for x86-64 cloud (debug symbols)
+Package: linux-image-7.3.8+deb14-cloud-amd64-dbg
+Description-md5: 5317a12764dcf0ce04ac1a9b1e1d645d
+Description-en: Linux 7.3.8 for x86-64 cloud (debug symbols)
  This package provides the detached debug symbols for the Linux kernel and
- modules in linux-image-7.3.6+deb14-cloud-amd64.
+ modules in linux-image-7.3.8+deb14-cloud-amd64.
 
-Package: linux-image-7.3.6+deb14-cloud-arm64-dbg
-Description-md5: ea6de464c1c54fc2b973a0234e3245d1
-Description-en: Linux 7.3.6 for arm64 cloud (debug symbols)
+Package: linux-image-7.3.8+deb14-cloud-arm64-dbg
+Description-md5: 91d8ce9176fe51a7754182ed9f637949
+Description-en: Linux 7.3.8 for arm64 cloud (debug symbols)
  This package provides the detached debug symbols for the Linux kernel and
- modules in linux-image-7.3.6+deb14-cloud-arm64.
+ modules in linux-image-7.3.8+deb14-cloud-arm64.
 
-Package: linux-image-7.3.6+deb14-loong64
-Description-md5: 5ece5c3da071f2575be83cd06a449d31
-Description-en: Linux 7.3.6 for 64-bit LoongArch platforms
- The Linux kernel 7.3.6 and modules for use on 64-bit LoongArch platforms.
+Package: linux-image-7.3.8+deb14-loong64
+Description-md5: c377f723a6ac75b3f9062476762c232e
+Description-en: Linux 7.3.8 for 64-bit LoongArch platforms
+ The Linux kernel 7.3.8 and modules for use on 64-bit LoongArch platforms.
 
-Package: linux-image-7.3.6+deb14-loong64-dbg
-Description-md5: 7f63b8bf22c9ec8e940015f2a4e189de
-Description-en: Linux 7.3.6 for 64-bit LoongArch platforms (debug symbols)
+Package: linux-image-7.3.8+deb14-loong64-dbg
+Description-md5: 8ae018f4436695df648b94f8b585e4f5
+Description-en: Linux 7.3.8 for 64-bit LoongArch platforms (debug symbols)
  This package provides the detached debug symbols for the Linux kernel and
- modules in linux-image-7.3.6+deb14-loong64.
+ modules in linux-image-7.3.8+deb14-loong64.
 
-Package: linux-image-7.3.6+deb14-powerpc64le
-Description-md5: 7d7a64ca52a739f1c8fb6f4afc32f355
-Description-en: Linux 7.3.6 for Little-endian 64-bit PowerPC with 4k pages
- The Linux kernel 7.3.6 and modules for use on Little-endian 64-bit PowerPC
+Package: linux-image-7.3.8+deb14-powerpc64le
+Description-md5: 430845b2549509901e71edd9f1d3a0b9
+Description-en: Linux 7.3.8 for Little-endian 64-bit PowerPC with 4k pages
+ The Linux kernel 7.3.8 and modules for use on Little-endian 64-bit PowerPC
  with 4k pages.
 
-Package: linux-image-7.3.6+deb14-powerpc64le-64k
-Description-md5: 54816d1dd76cc0418d7adb57ada923b1
-Description-en: Linux 7.3.6 for Little-endian 64-bit PowerPC with 64k pages
- The Linux kernel 7.3.6 and modules for use on Little-endian 64-bit PowerPC
+Package: linux-image-7.3.8+deb14-powerpc64le-64k
+Description-md5: 44dbd30fafee0ff704bc8aff5d2957c1
+Description-en: Linux 7.3.8 for Little-endian 64-bit PowerPC with 64k pages
+ The Linux kernel 7.3.8 and modules for use on Little-endian 64-bit PowerPC
  with 64k pages.
 
-Package: linux-image-7.3.6+deb14-powerpc64le-64k-dbg
-Description-md5: 2ebf2811714f9e9c6b4dbfdb780e8467
-Description-en: Linux 7.3.6 for Little-endian 64-bit PowerPC with 64k pages (debug symbols)
+Package: linux-image-7.3.8+deb14-powerpc64le-64k-dbg
+Description-md5: 61fe2c4c7ee5e4961f8c7b65823a151c
+Description-en: Linux 7.3.8 for Little-endian 64-bit PowerPC with 64k pages (debug symbols)
  This package provides the detached debug symbols for the Linux kernel and
- modules in linux-image-7.3.6+deb14-powerpc64le-64k.
+ modules in linux-image-7.3.8+deb14-powerpc64le-64k.
 
-Package: linux-image-7.3.6+deb14-powerpc64le-dbg
-Description-md5: 5821d97aae1cc6b808f93f31036f3c95
-Description-en: Linux 7.3.6 for Little-endian 64-bit PowerPC with 4k pages (debug symbols)
+Package: linux-image-7.3.8+deb14-powerpc64le-dbg
+Description-md5: b8339ff8c966e041a64041dcd7f2a1ba
+Description-en: Linux 7.3.8 for Little-endian 64-bit PowerPC with 4k pages (debug symbols)
  This package provides the detached debug symbols for the Linux kernel and
- modules in linux-image-7.3.6+deb14-powerpc64le.
+ modules in linux-image-7.3.8+deb14-powerpc64le.
 
-Package: linux-image-7.3.6+deb14-riscv64
-Description-md5: f24be7ea04b872395b272b40bbef0cee
-Description-en: Linux 7.3.6 for 64-bit RISC-V platforms
- The Linux kernel 7.3.6 and modules for use on 64-bit RISC-V platforms.
+Package: linux-image-7.3.8+deb14-riscv64
+Description-md5: da3194fb67081da8a3be757ff4f44309
+Description-en: Linux 7.3.8 for 64-bit RISC-V platforms
+ The Linux kernel 7.3.8 and modules for use on 64-bit RISC-V platforms.
 
-Package: linux-image-7.3.6+deb14-riscv64-dbg
-Description-md5: 7f29e1fd7a0004a8e316a0bedd3d3b1d
-Description-en: Linux 7.3.6 for 64-bit RISC-V platforms (debug symbols)
+Package: linux-image-7.3.8+deb14-riscv64-dbg
+Description-md5: 626567e325694bc077ebf5bbaf7c2aaf
+Description-en: Linux 7.3.8 for 64-bit RISC-V platforms (debug symbols)
  This package provides the detached debug symbols for the Linux kernel and
- modules in linux-image-7.3.6+deb14-riscv64.
+ modules in linux-image-7.3.8+deb14-riscv64.
 
-Package: linux-image-7.3.6+deb14-rt-amd64-dbg
-Description-md5: c934149014d431f491c01c7442389c4e
-Description-en: Linux 7.3.6 for 64-bit PCs (debug symbols)
+Package: linux-image-7.3.8+deb14-rt-amd64-dbg
+Description-md5: 608333492286544d694731818fa86dd2
+Description-en: Linux 7.3.8 for 64-bit PCs (debug symbols)
  This package provides the detached debug symbols for the Linux kernel and
- modules in linux-image-7.3.6+deb14-rt-amd64.
+ modules in linux-image-7.3.8+deb14-rt-amd64.
 
-Package: linux-image-7.3.6+deb14-rt-arm64-dbg
-Description-md5: d444252fc2a0468f11dcd7557ee4126d
-Description-en: Linux 7.3.6 for 64-bit ARMv8 machines (debug symbols)
+Package: linux-image-7.3.8+deb14-rt-arm64-dbg
+Description-md5: 312f77daf0055c53bb11ce7472db6004
+Description-en: Linux 7.3.8 for 64-bit ARMv8 machines (debug symbols)
  This package provides the detached debug symbols for the Linux kernel and
- modules in linux-image-7.3.6+deb14-rt-arm64.
+ modules in linux-image-7.3.8+deb14-rt-arm64.
 
-Package: linux-image-7.3.6+deb14-s390x
-Description-md5: 8e6aa85943bb97b75300f859824ab85f
-Description-en: Linux 7.3.6 for IBM zSeries
- The Linux kernel 7.3.6 and modules for use on IBM zSeries.
+Package: linux-image-7.3.8+deb14-s390x
+Description-md5: 8916e4c30eef860b6a46455ebc88c9e1
+Description-en: Linux 7.3.8 for IBM zSeries
+ The Linux kernel 7.3.8 and modules for use on IBM zSeries.
 
-Package: linux-image-7.3.6+deb14-s390x-dbg
-Description-md5: ceb3a54ae86ae156425caa5cad8be58d
-Description-en: Linux 7.3.6 for IBM zSeries (debug symbols)
+Package: linux-image-7.3.8+deb14-s390x-dbg
+Description-md5: a9b1b635ded461c8c1dfec237098f9bd
+Description-en: Linux 7.3.8 for IBM zSeries (debug symbols)
  This package provides the detached debug symbols for the Linux kernel and
- modules in linux-image-7.3.6+deb14-s390x.
+ modules in linux-image-7.3.8+deb14-s390x.
 
 Package: linux-image-armmp
 Description-md5: 6e23c7da79075220d673bf3c62982c44
@@ -418289,9 +418731,9 @@ Description-en: Linux for IBM zSeries (debug symbols meta-package)
  This package depends on the detached debugging symbols for the latest
  Linux kernel s390x configuration.
 
-Package: linux-kbuild-7.3.6+deb14
-Description-md5: 349184658e223e97bf1cd17225df8808
-Description-en: Kbuild infrastructure for Linux 7.3.6+deb14
+Package: linux-kbuild-7.3.8+deb14
+Description-md5: e6cac53cad64d795c6d1aeef7684af56
+Description-en: Kbuild infrastructure for Linux 7.3.8+deb14
  This package provides the kbuild infrastructure for the headers packages
  for Linux kernel version 7.3.
 
@@ -418522,130 +418964,130 @@ Description-en: miscellaneous tools from the Linux source tree
  Create profile of thermal zones * tmon: Monitor and test thermal
  management
 
-Package: linux-modules-7.3.6+deb14-amd64
-Description-md5: d36e3b94cbe16fefef91f249ad939d00
-Description-en: Linux 7.3.6 for 64-bit PCs (modules)
- This contains the kernel modules for Linux 7.3.6 on PCs with AMD64, Intel
+Package: linux-modules-7.3.8+deb14-amd64
+Description-md5: 798f982571c632e2384fea2d2a6c2f0d
+Description-en: Linux 7.3.8 for 64-bit PCs (modules)
+ This contains the kernel modules for Linux 7.3.8 on PCs with AMD64, Intel
  64 or VIA Nano processors.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-amd64.
+ install linux-image-7.3.8+deb14-amd64.
 
-Package: linux-modules-7.3.6+deb14-arm64
-Description-md5: a78c59d9bba77dd38e9ecfbf2579eadc
-Description-en: Linux 7.3.6 for 64-bit ARMv8 machines (modules)
- This contains the kernel modules for Linux 7.3.6 on 64-bit ARMv8 machines.
+Package: linux-modules-7.3.8+deb14-arm64
+Description-md5: dc37edc423da2f6e686c50ae7fb0974c
+Description-en: Linux 7.3.8 for 64-bit ARMv8 machines (modules)
+ This contains the kernel modules for Linux 7.3.8 on 64-bit ARMv8 machines.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-arm64.
+ install linux-image-7.3.8+deb14-arm64.
 
-Package: linux-modules-7.3.6+deb14-arm64-16k
-Description-md5: 5df07a55e9597888c4495f2ca12ef610
-Description-en: Linux 7.3.6 for 64-bit ARMv8 machines with 16k pages (modules)
- This contains the kernel modules for Linux 7.3.6 on 64-bit ARMv8 machines
+Package: linux-modules-7.3.8+deb14-arm64-16k
+Description-md5: cf5111efa5b29c370528859fa81285d7
+Description-en: Linux 7.3.8 for 64-bit ARMv8 machines with 16k pages (modules)
+ This contains the kernel modules for Linux 7.3.8 on 64-bit ARMv8 machines
  with 16k pages.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-arm64-16k.
+ install linux-image-7.3.8+deb14-arm64-16k.
 
-Package: linux-modules-7.3.6+deb14-armmp
-Description-md5: 89e51de8ae45b595437fba4332422b7e
-Description-en: Linux 7.3.6 for ARMv7 multiplatform compatible SoCs (modules)
- This contains the kernel modules for Linux 7.3.6 on ARMv7 multiplatform
+Package: linux-modules-7.3.8+deb14-armmp
+Description-md5: 439128a42ada39f28abcd86270bea17b
+Description-en: Linux 7.3.8 for ARMv7 multiplatform compatible SoCs (modules)
+ This contains the kernel modules for Linux 7.3.8 on ARMv7 multiplatform
  kernel.  See https://wiki.debian.org/DebianKernel/ARMMP for details of
  supported platforms.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-armmp.
+ install linux-image-7.3.8+deb14-armmp.
 
-Package: linux-modules-7.3.6+deb14-armmp-lpae
-Description-md5: 0d11eefb9be7fcb020dae06b4aca069c
-Description-en: Linux 7.3.6 for ARMv7 multiplatform compatible SoCs supporting LPAE (modules)
- This contains the kernel modules for Linux 7.3.6 on ARMv7 multiplatform
+Package: linux-modules-7.3.8+deb14-armmp-lpae
+Description-md5: 5443721622c7ec71e98f215b61d896d7
+Description-en: Linux 7.3.8 for ARMv7 multiplatform compatible SoCs supporting LPAE (modules)
+ This contains the kernel modules for Linux 7.3.8 on ARMv7 multiplatform
  kernel supporting LPAE. See https://wiki.debian.org/DebianKernel/ARMMP for
  details of supported platforms..
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-armmp-lpae.
+ install linux-image-7.3.8+deb14-armmp-lpae.
 
-Package: linux-modules-7.3.6+deb14-cloud-amd64
-Description-md5: c4c2cac8bd3422e128df62b0d3df286d
-Description-en: Linux 7.3.6 for x86-64 cloud (modules)
- This contains the kernel modules for Linux 7.3.6 on cloud platforms
+Package: linux-modules-7.3.8+deb14-cloud-amd64
+Description-md5: 4caa8727fdef3c4ec04350f002109978
+Description-en: Linux 7.3.8 for x86-64 cloud (modules)
+ This contains the kernel modules for Linux 7.3.8 on cloud platforms
  including Amazon EC2, Microsoft Azure, and Google Compute Engine.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-cloud-amd64.
+ install linux-image-7.3.8+deb14-cloud-amd64.
 
-Package: linux-modules-7.3.6+deb14-cloud-arm64
-Description-md5: 5e8fce38cb707c49c902e3e9cb30c58e
-Description-en: Linux 7.3.6 for arm64 cloud (modules)
- This contains the kernel modules for Linux 7.3.6 on cloud platforms
+Package: linux-modules-7.3.8+deb14-cloud-arm64
+Description-md5: 23db91437e6df91b4e3c2da2bf8a3bc6
+Description-en: Linux 7.3.8 for arm64 cloud (modules)
+ This contains the kernel modules for Linux 7.3.8 on cloud platforms
  supporting arm64 virtual machines.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-cloud-arm64.
+ install linux-image-7.3.8+deb14-cloud-arm64.
 
-Package: linux-modules-7.3.6+deb14-loong64
-Description-md5: 9a43dcdbb930967a58b9f158066f3265
-Description-en: Linux 7.3.6 for 64-bit LoongArch platforms (modules)
- This contains the kernel modules for Linux 7.3.6 on 64-bit LoongArch
+Package: linux-modules-7.3.8+deb14-loong64
+Description-md5: fd2faed0ea0262b6e8eda28140402bb4
+Description-en: Linux 7.3.8 for 64-bit LoongArch platforms (modules)
+ This contains the kernel modules for Linux 7.3.8 on 64-bit LoongArch
  platforms.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-loong64.
+ install linux-image-7.3.8+deb14-loong64.
 
-Package: linux-modules-7.3.6+deb14-powerpc64le
-Description-md5: c9374d7ca16759582f64cc4bae8eed72
-Description-en: Linux 7.3.6 for Little-endian 64-bit PowerPC with 4k pages (modules)
- This contains the kernel modules for Linux 7.3.6 on Little-endian 64-bit
+Package: linux-modules-7.3.8+deb14-powerpc64le
+Description-md5: 2883929d1ab4f8f19e29b33768c21053
+Description-en: Linux 7.3.8 for Little-endian 64-bit PowerPC with 4k pages (modules)
+ This contains the kernel modules for Linux 7.3.8 on Little-endian 64-bit
  PowerPC with 4k pages.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-powerpc64le.
+ install linux-image-7.3.8+deb14-powerpc64le.
 
-Package: linux-modules-7.3.6+deb14-powerpc64le-64k
-Description-md5: 830d1d2587913662aa0d838aab56cc2a
-Description-en: Linux 7.3.6 for Little-endian 64-bit PowerPC with 64k pages (modules)
- This contains the kernel modules for Linux 7.3.6 on Little-endian 64-bit
+Package: linux-modules-7.3.8+deb14-powerpc64le-64k
+Description-md5: f1db365f4a5f6bed4d8cbcc8ec94002b
+Description-en: Linux 7.3.8 for Little-endian 64-bit PowerPC with 64k pages (modules)
+ This contains the kernel modules for Linux 7.3.8 on Little-endian 64-bit
  PowerPC with 64k pages.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-powerpc64le-64k.
+ install linux-image-7.3.8+deb14-powerpc64le-64k.
 
-Package: linux-modules-7.3.6+deb14-riscv64
-Description-md5: 85105d6ed5fa01e7438d6d0a82d93d9c
-Description-en: Linux 7.3.6 for 64-bit RISC-V platforms (modules)
- This contains the kernel modules for Linux 7.3.6 on 64-bit RISC-V
+Package: linux-modules-7.3.8+deb14-riscv64
+Description-md5: b0b4e5ff81eab63d11789a41e252dbc0
+Description-en: Linux 7.3.8 for 64-bit RISC-V platforms (modules)
+ This contains the kernel modules for Linux 7.3.8 on 64-bit RISC-V
  platforms.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-riscv64.
+ install linux-image-7.3.8+deb14-riscv64.
 
-Package: linux-modules-7.3.6+deb14-rt-amd64
-Description-md5: b67915c5d3511e77cddd2a703fdb8b85
-Description-en: Linux 7.3.6 for 64-bit PCs (modules)
- This contains the kernel modules for Linux 7.3.6 on PCs with AMD64, Intel
+Package: linux-modules-7.3.8+deb14-rt-amd64
+Description-md5: 84da60e458212bd978bb336f4437f8db
+Description-en: Linux 7.3.8 for 64-bit PCs (modules)
+ This contains the kernel modules for Linux 7.3.8 on PCs with AMD64, Intel
  64 or VIA Nano processors.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-rt-amd64.
+ install linux-image-7.3.8+deb14-rt-amd64.
 
-Package: linux-modules-7.3.6+deb14-rt-arm64
-Description-md5: dc06164a4a82564cccf04d2c01705f50
-Description-en: Linux 7.3.6 for 64-bit ARMv8 machines (modules)
- This contains the kernel modules for Linux 7.3.6 on 64-bit ARMv8 machines.
+Package: linux-modules-7.3.8+deb14-rt-arm64
+Description-md5: 23d31820ad5985e1d1f1c8db861a5f20
+Description-en: Linux 7.3.8 for 64-bit ARMv8 machines (modules)
+ This contains the kernel modules for Linux 7.3.8 on 64-bit ARMv8 machines.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-rt-arm64.
+ install linux-image-7.3.8+deb14-rt-arm64.
 
-Package: linux-modules-7.3.6+deb14-s390x
-Description-md5: 02ad5ec6c75c0ffdfaaba84070be5b91
-Description-en: Linux 7.3.6 for IBM zSeries (modules)
- This contains the kernel modules for Linux 7.3.6 on IBM zSeries.
+Package: linux-modules-7.3.8+deb14-s390x
+Description-md5: 0bb7eb22054d85f97c53618f081fe171
+Description-en: Linux 7.3.8 for IBM zSeries (modules)
+ This contains the kernel modules for Linux 7.3.8 on IBM zSeries.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-s390x.
+ install linux-image-7.3.8+deb14-s390x.
 
 Package: linux-modules-armmp
 Description-md5: ef752b262ae2448cbd086c175fde3111
@@ -418923,32 +419365,32 @@ Description-en: Linux for 64-bit PCs (dummy package)
  This empty package is used to keep the installed versions of
  linux-headers-64-bit PCs and linux-image-64-bit PCs synchronised.
 
-Package: linux-binary-7.3.6+deb14-amd64
-Description-md5: 5dd97ab501c074ba485523fb6babbaa9
-Description-en: Linux 7.3.6 for 64-bit PCs (kernel image)
- This package contains the kernel image for Linux 7.3.6 on PCs with AMD64,
+Package: linux-binary-7.3.8+deb14-amd64
+Description-md5: 8d317376a4377156eea100f37ee18ccc
+Description-en: Linux 7.3.8 for 64-bit PCs (kernel image)
+ This package contains the kernel image for Linux 7.3.8 on PCs with AMD64,
  Intel 64 or VIA Nano processors.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-amd64.
+ install linux-image-7.3.8+deb14-amd64.
 
-Package: linux-binary-7.3.6+deb14-cloud-amd64
-Description-md5: 75054e2e516e145ac9c809282a201b51
-Description-en: Linux 7.3.6 for x86-64 cloud (kernel image)
- This package contains the kernel image for Linux 7.3.6 on cloud platforms
+Package: linux-binary-7.3.8+deb14-cloud-amd64
+Description-md5: 35b38e86a1089c94cc662081867d15de
+Description-en: Linux 7.3.8 for x86-64 cloud (kernel image)
+ This package contains the kernel image for Linux 7.3.8 on cloud platforms
  including Amazon EC2, Microsoft Azure, and Google Compute Engine.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-cloud-amd64.
+ install linux-image-7.3.8+deb14-cloud-amd64.
 
-Package: linux-binary-7.3.6+deb14-rt-amd64
-Description-md5: dd8a044f78f3df1d530af9fe7c0a2a8b
-Description-en: Linux 7.3.6 for 64-bit PCs (kernel image)
- This package contains the kernel image for Linux 7.3.6 on PCs with AMD64,
+Package: linux-binary-7.3.8+deb14-rt-amd64
+Description-md5: 4d537b277070bcadbe014a81a6d2b043
+Description-en: Linux 7.3.8 for 64-bit PCs (kernel image)
+ This package contains the kernel image for Linux 7.3.8 on PCs with AMD64,
  Intel 64 or VIA Nano processors.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-rt-amd64.
+ install linux-image-7.3.8+deb14-rt-amd64.
 
 Package: linux-headers-amd64
 Description-md5: e6cd01c3f051de3860a1b10938a309d7
@@ -418968,22 +419410,22 @@ Description-en: Linux for 64-bit PCs (module development meta-package)
  This package depends on the architecture-specific header files for the
  latest Linux kernel rt-amd64 configuration.
 
-Package: linux-image-7.3.6+deb14-amd64
-Description-md5: 1bfc3d72b4bbbd278eea05cb38ef50cd
-Description-en: Linux 7.3.6 for 64-bit PCs
- The Linux kernel 7.3.6 and modules for use on PCs with AMD64, Intel 64 or
+Package: linux-image-7.3.8+deb14-amd64
+Description-md5: 1bb7031916ba51a7cce4fe6cd33bd7c8
+Description-en: Linux 7.3.8 for 64-bit PCs
+ The Linux kernel 7.3.8 and modules for use on PCs with AMD64, Intel 64 or
  VIA Nano processors.
 
-Package: linux-image-7.3.6+deb14-cloud-amd64
-Description-md5: 3e9307e8c9b4c1c337c0cb10dda2295d
-Description-en: Linux 7.3.6 for x86-64 cloud
- The Linux kernel 7.3.6 and modules for use on cloud platforms including
+Package: linux-image-7.3.8+deb14-cloud-amd64
+Description-md5: 9e0de93f32c42aa78ed83b3bee0948c3
+Description-en: Linux 7.3.8 for x86-64 cloud
+ The Linux kernel 7.3.8 and modules for use on cloud platforms including
  Amazon EC2, Microsoft Azure, and Google Compute Engine.
 
-Package: linux-image-7.3.6+deb14-rt-amd64
-Description-md5: c8d93b67070203e2b0d2f36690975204
-Description-en: Linux 7.3.6 for 64-bit PCs, PREEMPT_RT
- The Linux kernel 7.3.6 and modules for use on PCs with AMD64, Intel 64 or
+Package: linux-image-7.3.8+deb14-rt-amd64
+Description-md5: 86c11ef937ffeb6e639d62378d1d9d92
+Description-en: Linux 7.3.8 for 64-bit PCs, PREEMPT_RT
+ The Linux kernel 7.3.8 and modules for use on PCs with AMD64, Intel 64 or
  VIA Nano processors.
  .
  This kernel is configured with PREEMPT_RT real time support.
@@ -419071,41 +419513,41 @@ Description-en: Linux for 64-bit ARMv8 machines (dummy package)
  linux-headers-64-bit ARMv8 machines and linux-image-64-bit ARMv8 machines
  synchronised.
 
-Package: linux-binary-7.3.6+deb14-arm64
-Description-md5: 2f936eaae421c59f382475db55faf40d
-Description-en: Linux 7.3.6 for 64-bit ARMv8 machines (kernel image)
- This package contains the kernel image for Linux 7.3.6 on 64-bit ARMv8
+Package: linux-binary-7.3.8+deb14-arm64
+Description-md5: 004d93df34ab2e03c6359384df694cd0
+Description-en: Linux 7.3.8 for 64-bit ARMv8 machines (kernel image)
+ This package contains the kernel image for Linux 7.3.8 on 64-bit ARMv8
  machines.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-arm64.
+ install linux-image-7.3.8+deb14-arm64.
 
-Package: linux-binary-7.3.6+deb14-arm64-16k
-Description-md5: f6afe986eeae7bcdede9b6136c8016c5
-Description-en: Linux 7.3.6 for 64-bit ARMv8 machines with 16k pages (kernel image)
- This package contains the kernel image for Linux 7.3.6 on 64-bit ARMv8
+Package: linux-binary-7.3.8+deb14-arm64-16k
+Description-md5: 6722adbe4ef8136ce2630e39b7e63106
+Description-en: Linux 7.3.8 for 64-bit ARMv8 machines with 16k pages (kernel image)
+ This package contains the kernel image for Linux 7.3.8 on 64-bit ARMv8
  machines with 16k pages.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-arm64-16k.
+ install linux-image-7.3.8+deb14-arm64-16k.
 
-Package: linux-binary-7.3.6+deb14-cloud-arm64
-Description-md5: 523fcfbe5c2cb80b6529abb506e96d06
-Description-en: Linux 7.3.6 for arm64 cloud (kernel image)
- This package contains the kernel image for Linux 7.3.6 on cloud platforms
+Package: linux-binary-7.3.8+deb14-cloud-arm64
+Description-md5: 0c3cfe9c4207d498916846220fd5abd8
+Description-en: Linux 7.3.8 for arm64 cloud (kernel image)
+ This package contains the kernel image for Linux 7.3.8 on cloud platforms
  supporting arm64 virtual machines.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-cloud-arm64.
+ install linux-image-7.3.8+deb14-cloud-arm64.
 
-Package: linux-binary-7.3.6+deb14-rt-arm64
-Description-md5: 368fefff7159351eb9eefd24d07b2730
-Description-en: Linux 7.3.6 for 64-bit ARMv8 machines (kernel image)
- This package contains the kernel image for Linux 7.3.6 on 64-bit ARMv8
+Package: linux-binary-7.3.8+deb14-rt-arm64
+Description-md5: 86fecaa1fafa026c9a069b2091edd175
+Description-en: Linux 7.3.8 for 64-bit ARMv8 machines (kernel image)
+ This package contains the kernel image for Linux 7.3.8 on 64-bit ARMv8
  machines.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.6+deb14-rt-arm64.
+ install linux-image-7.3.8+deb14-rt-arm64.
 
 Package: linux-headers-arm64
 Description-md5: 231f90302db24abcd69d22b4af8a1008
@@ -419131,27 +419573,27 @@ Description-en: Linux for 64-bit ARMv8 machines (module development meta-package
  This package depends on the architecture-specific header files for the
  latest Linux kernel rt-arm64 configuration.
 
-Package: linux-image-7.3.6+deb14-arm64
-Description-md5: d4f37c03e1a5482eb60c65736d39aca7
-Description-en: Linux 7.3.6 for 64-bit ARMv8 machines
- The Linux kernel 7.3.6 and modules for use on 64-bit ARMv8 machines.
+Package: linux-image-7.3.8+deb14-arm64
+Description-md5: a252c62386f33bf971c26a635f3c0bdb
+Description-en: Linux 7.3.8 for 64-bit ARMv8 machines
+ The Linux kernel 7.3.8 and modules for use on 64-bit ARMv8 machines.
 
-Package: linux-image-7.3.6+deb14-arm64-16k
-Description-md5: 88609b6d9fb9d7f8b2e52edda57db5c8
-Description-en: Linux 7.3.6 for 64-bit ARMv8 machines with 16k pages
- The Linux kernel 7.3.6 and modules for use on 64-bit ARMv8 machines with
+Package: linux-image-7.3.8+deb14-arm64-16k
+Description-md5: fc8396d44b53a4b1896c5a4534419b62
+Description-en: Linux 7.3.8 for 64-bit ARMv8 machines with 16k pages
+ The Linux kernel 7.3.8 and modules for use on 64-bit ARMv8 machines with
  16k pages.
 
-Package: linux-image-7.3.6+deb14-cloud-arm64
-Description-md5: e4ea8c5e4101a0cfc8d74ee6d05045d2
-Description-en: Linux 7.3.6 for arm64 cloud
- The Linux kernel 7.3.6 and modules for use on cloud platforms supporting
+Package: linux-image-7.3.8+deb14-cloud-arm64
+Description-md5: d3a61599b1cc63f8782ae3aeb464e934
+Description-en: Linux 7.3.8 for arm64 cloud
+ The Linux kernel 7.3.8 and modules for use on cloud platforms supporting
  arm64 virtual machines.
 
-Package: linux-image-7.3.6+deb14-rt-arm64
-Description-md5: 3c52d6e3e081d8e6d057da92668561c7
-Description-en: Linux 7.3.6 for 64-bit ARMv8 machines, PREEMPT_RT
- The Linux kernel 7.3.6 and modules for use on 64-bit ARMv8 machines.
+Package: linux-image-7.3.8+deb14-rt-arm64
+Description-md5: becd319962fa87244a060759a8a30cb8
+Description-en: Linux 7.3.8 for 64-bit ARMv8 machines, PREEMPT_RT
+ The Linux kernel 7.3.8 and modules for use on 64-bit ARMv8 machines.
  .
  This kernel is configured with PREEMPT_RT real time support.
 
@@ -425973,6 +426415,22 @@ Description-en: Online account plugin for Lomiri - Owncloud CardDAV
  .
  This package provides a LOA plugin for managing CardDAV credentials
  stored in ownCloud.
+
+Package: lomiri-platformtheme
+Description-md5: c319d77929ea0dfbaf3f7a932c3713c1
+Description-en: Lomiri Qt platform theme plugin (Qt 5)
+ Qt platform theme for Lomiri. It contains settings for mouse/touch
+ interaction and sets the default icon theme and fonts.
+ .
+ This package contains the Qt 5 variant of the plugin.
+
+Package: lomiri-platformtheme-qt6
+Description-md5: 5e23a5221dbc23f981cd0b48bec1ba1c
+Description-en: Lomiri Qt platform theme plugin (Qt 6)
+ Qt platform theme for Lomiri. It contains settings for mouse/touch
+ interaction and sets the default icon theme and fonts.
+ .
+ This package contains the Qt 6 variant of the plugin.
 
 Package: lomiri-polkit-agent
 Description-md5: 88a3c7ad91ac792fcd554ad1c9928c28
@@ -435925,6 +436383,26 @@ Description-en: Parseable specifications of mapnik - Node.js module
  .
  Node.js is an event-based server-side javascript engine.
 
+Package: python-mapraster-doc
+Description-md5: a50ef0779f36ebd501f2644b61c7a65a
+Description-en: Python library to interpolate xarray data in image geometry (documentation)
+ mapraster provides utilities to map a lon/lat raster onto an image
+ grid defined by 2D longitude/latitude coordinates.
+ .
+ It works with xarray datasets and supports antimeridian crossing and
+ NaN handling.
+ .
+ This package provides HTML documentation.
+
+Package: python3-mapraster
+Description-md5: 4edf7e215882839fb2771bf12e5e2c40
+Description-en: Python library to interpolate xarray data in image geometry
+ mapraster provides utilities to map a lon/lat raster onto an image
+ grid defined by 2D longitude/latitude coordinates.
+ .
+ It works with xarray datasets and supports antimeridian crossing and
+ NaN handling.
+
 Package: mapsembler2
 Description-md5: a2484fb65a6be17eb178830b19618b72
 Description-en: bioinformatics targeted assembly software
@@ -442037,16 +442515,6 @@ Description-en: BSD manpage compiler toolset
  validating compiler, to format output for UNIX terminals (with support for
  wide-character locales), XHTML, HTML, PostScript, and PDF.
 
-Package: python3-mdp
-Description-md5: 1d1a8383495e0c98318017ef535d0552
-Description-en: Modular toolkit for Data Processing
- Python data processing framework for building complex data processing software
- by combining widely used machine learning algorithms into pipelines and
- networks. Implemented algorithms include: Principal Component Analysis (PCA),
- Independent Component Analysis (ICA), Slow Feature Analysis (SFA), Independent
- Slow Feature Analysis (ISFA), Growing Neural Gas (GNG), Factor Analysis,
- Fisher Discriminant Analysis (FDA), and Gaussian Classifiers.
-
 Package: mdp
 Description-md5: d83b8e5d0cceb12266844d45e963e700
 Description-en: command-line based Markdown presentation tool
@@ -445138,6 +445606,12 @@ Description-en: Python3 parser and utilities for ISO 8601 date format
  Python ISO 8601 full-specification parser and data model/manipulation
  utilities.
  Intended to be used in a similar way to Python's datetime module.
+
+Package: python3-metpy
+Description-md5: ed903773f7d29e0bee42dea5a989dfdf
+Description-en: Collection of tools for reading, visualizing and performing calculations with we
+ MetPy is a collection of tools in Python for reading,
+ visualizing and performing calculations with weather data.
 
 Package: libmetrics-clojure
 Description-md5: 79bcc98430caabc53c6042e27b593df1
@@ -465374,6 +465848,29 @@ Description-en: network management framework (SSH plugin GNOME GUI)
  services.
  .
  This package provides the GNOME bits of NetworkManager's SSH plugin.
+
+Package: network-manager-sstp
+Description-md5: 6a5c6b13f879cef9e2b74bf314ed194d
+Description-en: network management framework (SSTP plugin core)
+ NetworkManager is a system network service that manages your network devices
+ and connections, attempting to keep active network connectivity when
+ available. It manages ethernet, WiFi, mobile broadband (WWAN), and PPPoE
+ devices, and provides VPN integration with a variety of different VPN
+ services.
+ .
+ This package provides a VPN plugin for SSTP, commonly used for connecting
+ to Microsoft VPN servers.
+
+Package: network-manager-sstp-gnome
+Description-md5: e4beac8fee2fc789ed33ca2bfbae6b4c
+Description-en: network management framework (SSTP plugin GNOME GUI)
+ NetworkManager is a system network service that manages your network devices
+ and connections, attempting to keep active network connectivity when
+ available. It manages ethernet, WiFi, mobile broadband (WWAN), and PPPoE
+ devices, and provides VPN integration with a variety of different VPN
+ services.
+ .
+ This package provides the GNOME bits of NetworkManager's SSTP plugin.
 
 Package: network-manager-strongswan
 Description-md5: d5f9a35e1e6495ea14e01b891e4dc2eb
@@ -491840,6 +492337,12 @@ Description-en: Number Theory Library, shared library
  .
  This package contains the NTL shared library.
 
+Package: ntldd
+Description-md5: 0adcfed9a07424160ad425d0b898fffb
+Description-en: ldd for windows PE files
+ Prints the dlls required by each windows portable executable (PE) specified
+ on the command line.  Mimics output from ldd, but for PE files.
+
 Package: python3-ntplib
 Description-md5: cd83c15448982ccf31ba96b0a24aac2d
 Description-en: Python NTP library (Python 3.x)
@@ -492409,31 +492912,6 @@ Description-en: Fast, light-weight proxy for memcached and Redis
      distribution.
    * High-availability by disabling nodes on failures.
    * Observability through stats exposed on stats monitoring port.
-
-Package: nutsqlite
-Description-md5: 7378f0e51220240d4e7102a98439416c
-Description-en: Dietary nutrition analysis software
- NUTsqlite uses the USDA database and stores this along with your personal data
- in a portable SQLite database allowing you to perform analysis and plan for
- your nutrition. Features include:
- .
-  * The complete USDA database, your personal data, and the program code all
-    stored in a portable SQLite database
-  * Foods easy to find and add to daily meals
-  * Configurable for 1-19 meals per day and any dietary plan--including
-    ketogenic, low carb, zone, low fat
-  * Comprehensive meal analysis for any number of consecutive meals
-  * Presents both easy-to-read percentage summaries and in-depth nutrient
-    analysis, including Omega-3 and Omega-6 essential fatty acids
-  * Foods can be weighed in grams or ounces
-  * Includes novel meal planning feature: you choose the food, NUT adjusts the
-    quantities to your plan
-  * Calorie Auto-Set feature uses linear regression on daily scale measurements
-    of weight and body fat percentage to find optimal calorie level for
-    improved body composition
-  * Allows recording of recipes and customary meals for fast data entry
-  * Sorts foods richest in each of the 150 nutrients
-  * Reveals which foods contribute most to user's nutrition
 
 Package: nuttcp
 Description-md5: 89b21c7f70c896e749456d4f61fc51c9
@@ -497967,20 +498445,6 @@ Description-md5: d9e8867baecb2b338acffd1ff697a350
 Description-en: patch library purely in OCaml (dev files)
  This is a library which parses unified diff and git diff output, and
  can apply a patch in memory.
- .
- This package contains development files.
-
-Package: libpbkdf-ocaml
-Description-md5: 16ff13cd38142590aa8543d2828f897d
-Description-en: password based key derivation functions from PKCS#5 (runtime)
- An implementation of PBKDF 1 and 2 as defined by PKCS#5.
- .
- This package contains runtime files.
-
-Package: libpbkdf-ocaml-dev
-Description-md5: 3aeadbd0743956df310be57de312fcdb
-Description-en: password based key derivation functions from PKCS#5 (dev)
- An implementation of PBKDF 1 and 2 as defined by PKCS#5.
  .
  This package contains development files.
 
@@ -533486,6 +533950,16 @@ Description-en: meta-search engine for local files and web queries
  To use plugin Xapian Omega, install the package xapian-omega,
  and also apache2 or another CGI-cabable web server.
 
+Package: python3-pint-xarray
+Description-md5: 7c2a3d58a32ba9de84ca4a2fccec81e9
+Description-en: Physical units interface to xarray using Pint
+ pint-xarray is a convenience wrapper for using pint with xarray.
+ .
+ It can be used for creating and saving objects with units.
+ .
+ A pint unit definition, as accepted by pint.Unit, may be either a str
+ or a pint.Unit instance.
+
 Package: pinto
 Description-md5: 8c61f11b8072b9b2e24f590a25caf9d3
 Description-en: application for curating a repository of Perl modules
@@ -549940,22 +550414,6 @@ Description-en: Shell pipeline element to meter data passing through
  appropriate options. Its standard input will be passed through to its
  standard output and progress will be shown on standard error.
 
-Package: libpvec-dev
-Description-md5: d0dc24cdcee5f4a1530a133b7f5ad6fd
-Description-en: Development files for the Power Vector Library
- Functions leveraging the PowerISA Vector Facilities: Vector Multimedia
- Extension (VMX aka Altivec) and Vector Scalar Extension (VSX).
- .
- This package contains the development files.
-
-Package: libpvec1
-Description-md5: 170e7b50dbf0fef5b6682ed3f79af8d6
-Description-en: Power Vector Library
- Functions leveraging the PowerISA Vector Facilities: Vector Multimedia
- Extension (VMX aka Altivec) and Vector Scalar Extension (VSX).
- .
- This package contains the runtime support.
-
 Package: pvrg-jpeg
 Description-md5: f767012c5e7858317c635900e09309b9
 Description-en: Stanford PVRG JPEG tool
@@ -551610,6 +552068,14 @@ Description-en: Python library for communicating with deCONZ REST-API
  A Python library designed for interaction with the deCONZ REST-API utilized
  primarily in Home-Assistant environments. It supports a wide array of devices,
  ensuring smooth and efficient communication with the deCONZ system.
+
+Package: python3-pydecorate
+Description-md5: 8b632f8e8e23f55e34ca16b951415edc
+Description-en: Decorating PIL images with logos, texts, pallettes
+ Pydecorate is a package for decorating PIL images with logos, texts,
+ and color scales.
+ .
+ It is part of the PyTroll package suite.
 
 Package: python3-pydenticon
 Description-md5: d465d44d9a451b21c00c98b08699c7ee
@@ -553802,6 +554268,21 @@ Description-en: Library for interacting with the Mailgun API
  applications by providing methods to send emails, handle webhooks, and manage
  your Mailgun configuration.
 
+Package: python3-pymap3d
+Description-md5: c6787c7535f83fc88243f8e5d3f1d836
+Description-en: pure-Python 3D coordinate conversions for geospace
+ Pure Python (no prerequistes beyond Python itself) 3-D geographic
+ coordinate conversions and geodesy.
+ API similar to popular $1000 Matlab Mapping Toolbox routines for Python.
+ .
+ PyMap3D is intended for non-interactive use on massively parallel (HPC)
+ and embedded systems.
+ Includes some relevant Vallado algorithms.
+ .
+ The package provides conversion functions between the following
+ coordinate systens:
+ aer, ecef, eci, enu, geodetic, geocentric, ned, azel, radec.
+
 Package: python3-markups
 Description-md5: d2b05685ee3ea2c13104830b8786aecb
 Description-en: Wrapper around various text markups, implemented in Python 3
@@ -554505,6 +554986,19 @@ Description-en: Python API wrapper to retrieve warnings from the German NINA app
  a usable format for applications that benefit from real-time warning
  information.
 
+Package: python3-pyninjotiff
+Description-md5: d60fb3ff465c37546ea88047dd7521b6
+Description-en: Python library for writing NinJo-compatible TIFF files
+ A small Python library for writing TIFF files that are compatible with
+ NinJo.
+ .
+ The NinJo Workstation Project is a meteorological workstation system
+ for viewing various weather images.
+ NinJo in some ways is like AWIPS is to the United States Nation Weather
+ Service (NWS), but is used by various countries around the world.
+ .
+ This package is part of the PyTroll software suite.
+
 Package: python3-pynn
 Description-md5: 26c14f73192bba7e584490820ae5faf1
 Description-en: simulator-independent specification of neuronal network models
@@ -554808,6 +555302,24 @@ Description-en: Library providing access to weather data from OpenWeatherMap
  weather conditions. The library requires an API key and supports various
  languages and configuration options for precise location-based weather
  forecasts.
+
+Package: python-pyorbital-doc
+Description-md5: af9934b68ea322fceb786818ffbdd035
+Description-en: Orbital and astronomy computations in Python (documentation)
+ Python package for computing orbital parameters from TLE
+ files, and making diverse astronomical computations.
+ .
+ This package is part of the PyTroll toolset.
+ .
+ This package contains the common HTML documentation.
+
+Package: python3-pyorbital
+Description-md5: 2a2f897ad676c9add67111e3bef8d2a5
+Description-en: Orbital and astronomy computations in Python
+ Python package for computing orbital parameters from TLE
+ files, and making diverse astronomical computations.
+ .
+ This package is part of the PyTroll toolset.
 
 Package: pyosmium
 Description-md5: 44cc9411ac4846772df01ae6a7baa004
@@ -555879,6 +556391,43 @@ Description-en: Python module to parse ds9 region files (Python 3)
  region files.
  .
  This is the Python 3 version of the package.
+
+Package: python-pyresample-doc
+Description-md5: 34b1d80fa8e748003f193a5c8ce8c837
+Description-en: Resampling of remote sensing data in Python (documentation)
+ Pyresample is a Python package for resampling (reprojection) of earth
+ observing satellite data. It handles both resampling of gridded data
+ (e.g. geostationary satellites) and swath data (polar orbiting
+ satellites).
+ .
+ Pyresample can use multiple processor cores for resampling.
+ Pyresample supports masked arrays.
+ .
+ This is the common documentation package.
+
+Package: python-pyresample-test
+Description-md5: 5647e6951f174751be278b8c57f3a3db
+Description-en: Resampling of remote sensing data in Python (test data)
+ Pyresample is a Python package for resampling (reprojection) of earth
+ observing satellite data. It handles both resampling of gridded data
+ (e.g. geostationary satellites) and swath data (polar orbiting
+ satellites).
+ .
+ Pyresample can use multiple processor cores for resampling.
+ Pyresample supports masked arrays.
+ .
+ This package contains the test data for pyresample.
+
+Package: python3-pyresample
+Description-md5: 93a37f7c3d3fc51e99985759bd77da43
+Description-en: Resampling of remote sensing data in Python
+ Pyresample is a Python package for resampling (reprojection) of earth
+ observing satellite data. It handles both resampling of gridded data
+ (e.g. geostationary satellites) and swath data (polar orbiting
+ satellites).
+ .
+ Pyresample can use multiple processor cores for resampling.
+ Pyresample supports masked arrays.
 
 Package: python3-rfc3339
 Description-md5: 349fac33c56badce1875d16f4356362b
@@ -557183,6 +557732,76 @@ Description-en: Python 3 audio module based on libsndfile
  Python buffers are supported as well.
  .
  This package provides the Python 3.x module.
+
+Package: pyspectral-bin
+Description-md5: 683c12ec339dd4e7adef4419d3e4b4e2
+Description-en: Reading and manipulaing satellite sensor spectral responses -- scripts
+ Reading and manipulaing satellite sensor spectral responses and the
+ solar spectrum, to perform various corrections to VIS and NIR band data.
+ .
+ Given a passive sensor on a meteorological satellite PySpectral
+ provides the relative spectral response (rsr) function(s) and offer
+ some basic operations like convolution with the solar spectrum to
+ derive the in band solar flux, for instance.
+ .
+ The focus is on imaging sensors like AVHRR, VIIRS, MODIS, ABI, AHI,
+ OLCI and SEVIRI. But more sensors are included and if others are
+ needed they can be easily added. With PySpectral it is possible to
+ derive the reflective and emissive parts of the signal observed in any
+ NIR band around 3-4 microns where both passive terrestrial emission
+ and solar backscatter mix the information received by the satellite.
+ Furthermore PySpectral allows correcting true color imagery for the
+ background (climatological) atmospheric signal due to Rayleigh
+ scattering of molecules, absorption by atmospheric gases and aerosols,
+ and Mie scattering of aerosols.
+ .
+ This package provides utilities and executable scripts.
+
+Package: python3-pyspectral
+Description-md5: 9d7e2a3a66a7d34f9db7adde61193bac
+Description-en: Reading and manipulaing satellite sensor spectral responses
+ Reading and manipulaing satellite sensor spectral responses and the
+ solar spectrum, to perform various corrections to VIS and NIR band data.
+ .
+ Given a passive sensor on a meteorological satellite PySpectral
+ provides the relative spectral response (rsr) function(s) and offer
+ some basic operations like convolution with the solar spectrum to
+ derive the in band solar flux, for instance.
+ .
+ The focus is on imaging sensors like AVHRR, VIIRS, MODIS, ABI, AHI,
+ OLCI and SEVIRI. But more sensors are included and if others are
+ needed they can be easily added. With PySpectral it is possible to
+ derive the reflective and emissive parts of the signal observed in any
+ NIR band around 3-4 microns where both passive terrestrial emission
+ and solar backscatter mix the information received by the satellite.
+ Furthermore PySpectral allows correcting true color imagery for the
+ background (climatological) atmospheric signal due to Rayleigh
+ scattering of molecules, absorption by atmospheric gases and aerosols,
+ and Mie scattering of aerosols.
+
+Package: python3-pyspectral-doc
+Description-md5: b22a8f024067413afb825c879d7e2151
+Description-en: Reading and manipulaing satellite sensor spectral responses -- documentation
+ Reading and manipulaing satellite sensor spectral responses and the
+ solar spectrum, to perform various corrections to VIS and NIR band data.
+ .
+ Given a passive sensor on a meteorological satellite PySpectral
+ provides the relative spectral response (rsr) function(s) and offer
+ some basic operations like convolution with the solar spectrum to
+ derive the in band solar flux, for instance.
+ .
+ The focus is on imaging sensors like AVHRR, VIIRS, MODIS, ABI, AHI,
+ OLCI and SEVIRI. But more sensors are included and if others are
+ needed they can be easily added. With PySpectral it is possible to
+ derive the reflective and emissive parts of the signal observed in any
+ NIR band around 3-4 microns where both passive terrestrial emission
+ and solar backscatter mix the information received by the satellite.
+ Furthermore PySpectral allows correcting true color imagery for the
+ background (climatological) atmospheric signal due to Rayleigh
+ scattering of molecules, absorption by atmospheric gases and aerosols,
+ and Mie scattering of aerosols.
+ .
+ This package includes the PySpectral documentation in HTML format.
 
 Package: python3-pyspeex-noise
 Description-md5: e38e0ead8a854b496c19cd591223d238
@@ -561286,6 +561905,23 @@ Description-en: library for accessing "ar" archives
  format. Right now it does not support the symbol tables, but can
  ignore them gracefully.
 
+Package: python3-array-api-compat
+Description-md5: 0e67e21f04974002f131bb1a57b671ad
+Description-en: Python3 array API compatibility library
+ This is a small wrapper around common array libraries that is compatible
+ with the Array API standard. Currently, NumPy, CuPy, and PyTorch are
+ supported. If you want support for other array libraries, or if you
+ encounter any issues, please open an issue.
+ .
+ Note that some of the functionality in this library is backwards
+ incompatible with the corresponding wrapped libraries. The end-goal is
+ to eventually make each array library itself fully compatible with the
+ array API, but this requires making backwards incompatible changes in
+ many cases, so this will take some time.
+ .
+ Currently all libraries here are implemented against the 2022.12 version
+ of the standard.
+
 Package: python3-arris-tg2492lg
 Description-md5: e88c3ae4331c778ed967c1547fc57d40
 Description-en: Client for retrieving connected-device information from Arris TG2492LG routers
@@ -564418,6 +565054,14 @@ Description-en: Interface to Midea CCM15 air conditioner gateway
  Supported operations include setting target temperature and changing fan and
  air conditioning modes.
 
+Package: python3-cdo
+Description-md5: 137a5154e61d3f7a95c37400e9687389
+Description-en: Python3 module for Climate Data Operators
+ Climate Data Operators are a collection of command line Operators
+ to manipulate and analyse Climate model Data.  Supported data formats are GRIB,
+ netCDF, SERVICE, EXTRA and IEG. There are more than 400 operators available.
+ This package provides a Python3 wrapper for CDO.
+
 Package: python3-cdsapi
 Description-md5: 59f6938582dd4213360ddf1329fdf90e
 Description-en: Python 3 interface for the ECMWF CDS API
@@ -566069,6 +566713,32 @@ Description-en: Python 3 RFC 6265-compliant cookie parser and renderer
  and exposing a convenient API for creating and modifying cookies. It can be
  used as a replacement of Python's Cookie.py (aka http.cookies).
  It provides robust and lenient parsing and extensive documentation.
+
+Package: python3-cooler
+Description-md5: f04c7d556ed6b402bb9348e2b135c202
+Description-en: library for a sparse, compressed, binary persistent storage
+ Cooler is a support library for a sparse, compressed, binary persistent
+ storage format, also called cooler, used to store genomic interaction
+ data, such as Hi-C contact matrices.
+ .
+ The cooler file format is an implementation of a genomic matrix data
+ model using HDF5 as the container format. The cooler package includes a
+ suite of command line tools and a Python API to facilitate creating,
+ querying and manipulating cooler files.
+
+Package: python3-cooler-examples
+Description-md5: a1c94822d01af17c20ec0230d0ba6569
+Description-en: library for a sparse, compressed, binary persistent storage (examples)
+ Cooler is a support library for a sparse, compressed, binary persistent
+ storage format, also called cooler, used to store genomic interaction
+ data, such as Hi-C contact matrices.
+ .
+ The cooler file format is an implementation of a genomic matrix data
+ model using HDF5 as the container format. The cooler package includes a
+ suite of command line tools and a Python API to facilitate creating,
+ querying and manipulating cooler files.
+ .
+ This package contains some example data.
 
 Package: python3-coriolisclient
 Description-md5: 19cb116da5a3bc20f65e007472dc24bd
@@ -571227,6 +571897,20 @@ Description-en: client for etcd3 grpc-gateway v3 API - Python 3.x
  .
  This package contains the Python 3.x module.
 
+Package: python3-ete3
+Description-md5: 62fa80cd1d7a708098c4e11beda86263
+Description-en: Python Environment for (phylogenetic) Tree Exploration - Python 3.X
+ The Environment for Tree Exploration (ETE) is a Python programming
+ toolkit that assists in the recontruction, manipulation, analysis and
+ visualization of phylogenetic trees (although clustering trees or any
+ other tree-like data structure are also supported).
+ .
+ ETE is currently developed as a tool for researchers working in
+ phylogenetics and genomics. If you use ETE for a published work,
+ please cite:
+ .
+ Visit http://etetoolkit.org for more info.
+
 Package: python3-etelemetry
 Description-md5: c6db375c741d936dfd4ee2bf7ab96e92
 Description-en: lightweight Python3 client to communicate with the etelemetry server
@@ -572991,6 +573675,20 @@ Description-en: Python GeoRSS client library
  updates over time, notifying the consumer about new entries, updates, and
  removed entries. The library ensures efficient data retrieval and management
  from GeoRSS feeds, providing structured data for further processing.
+
+Package: python3-geotiepoints
+Description-md5: 45fcb520afb037b4ef2ee9e6f17bfd5b
+Description-en: Interpolation of geographic tiepoints in Python
+ Python-geotiepoints is a Python module that interpolates (and extrapolates
+ if needed) geographical tiepoints into a larger geographical grid.
+ This is useful when the full resolution lon/lat grid is needed while only
+ a lower resolution grid of tiepoints was provided.
+ .
+ Some helper functions are provided to accommodate for satellite data, but
+ the package should be generic enough to be used for any kind of data.
+ .
+ In addition python-geotiepoints provides a fast multilinear interpolation
+ of regular gridded data using Cython.
 
 Package: python-getdns-doc
 Description-md5: 57f77cf7a7d116cb5a545e713d04b5cf
@@ -575468,6 +576166,12 @@ Description-en: Python SDK for the Ionos Cloud API
  ProfitBricks representational state transfer (REST) application programming
  interface (API). The client library supports both simple and complex requests.
  It is designed for developers who are building applications in Python.
+
+Package: python3-iow
+Description-md5: ca3ce21afa545ec432fdd7b203741438
+Description-en: balanced parentheses tree structure
+ This Python3 module is an implementation of the balanced parentheses
+ tree structure as described by Cordova and Navarro.
 
 Package: python3-iowait
 Description-md5: fc59bde767ae328033150148ba8a18de
@@ -583196,6 +583900,14 @@ Description-en: RabbitMQ Focused AMQP low-level library (Python3 version)
  .
  This package contains the Python 3 version of the library.
 
+Package: python3-pandas-flavor
+Description-md5: 7faef25a797f58006033ba916d5769a9
+Description-en: Easy way to write your own Pandas flavor.
+ Pandas-flavor extends Pandas' extension API by adding
+ support for registering methods as well, and making
+ each of these functions backwards compatible with
+ older versions of Pandas.
+
 Package: python3-pandocfilters
 Description-md5: c8cf59100d2a51b65f2126def916148b
 Description-en: python3 bindings for Pandoc's filters
@@ -584553,6 +585265,32 @@ Description-en: dynamic versioning Python plugin for Poetry
  .
  Many different version control systems are supported, including Git and
  Mercurial.
+
+Package: python-polsarpro-doc
+Description-md5: fb47ca00a8e242396b0541262d0410fe
+Description-en: Python implementation of selected PolSARpro functions -- (documentation)
+ PolSARPro is a SW for polarimetric analysis of Synthetic Aperture
+ Radar (SAR) data.
+ It was originally developed in C and Tcl/Tk language.
+ This package provides a re-implementation in Python of a selected
+ subset of the functions of the original SW, like:
+  * polarimetric decompositions
+  * I/O routines
+  * polarimetric speckle filtering
+ .
+ This package contains the HTML documentation.
+
+Package: python3-polsarpro
+Description-md5: a26cb125537fc5c99cf38f7284527d5e
+Description-en: Python implementation of selected PolSARpro functions
+ PolSARPro is a SW for polarimetric analysis of Synthetic Aperture
+ Radar (SAR) data.
+ It was originally developed in C and Tcl/Tk language.
+ This package provides a re-implementation in Python of a selected
+ subset of the functions of the original SW, like:
+  * polarimetric decompositions
+  * I/O routines
+  * polarimetric speckle filtering
 
 Package: python-polyfactory-doc
 Description-md5: 6dc8672b2a49203dfbe8df28fb0e36ad
@@ -588189,6 +588927,15 @@ Description-en: Python library to build pretty command line user prompts
  Questionary is a Python library for effortlessly building pretty command line
  interfaces. It makes it very easy to query users for input.
 
+Package: python3-questplus
+Description-md5: 239b2bc02f3cdf3398476898f0840875
+Description-en: QUEST+ implementation in Python3
+ QUEST+ is a Bayesian adaptive psychometric testing method that allows an
+ arbitrary number of stimulus dimensions, psychometric function
+ parameters, and trial outcomes.
+ .
+ This package provides an implementation in Python3.
+
 Package: python3-queuelib
 Description-md5: d5ce4b0477917afaee5ee04e8c4fae63
 Description-en: collection of persistent (disk-based) queues
@@ -588410,6 +589157,38 @@ Description-en: CSS Minifier - Python 3.x
  distribution contains the details.
  .
  This package contains the Python 3.x module.
+
+Package: python3-rdata
+Description-md5: dc5b88ed5c465e430f3a91ad163cc1a4
+Description-en: parses R dataset (.rda) files
+ The common way of reading an R dataset consists on two steps:
+ .
+  * First, the file is parsed using the function parse_file. This provides
+    a literal description of the file contents as a hierarchy of Python
+    objects representing the basic R objects. This step is unambiguous
+    and always the same.
+  * Then, each object must be converted to an appropriate Python
+    object. In this step there are several choices on which Python type
+    is the most appropriate as the conversion for a given R object. Thus,
+    we provide a default convert routine, which tries to select Python
+    objects that preserve most information of the original R object. For
+    custom R classes, it is also possible to specify conversion routines
+    to Python objects.
+ .
+ The basic convert routine only constructs a SimpleConverter objects and
+ calls its convert method. All arguments of convert are directly passed
+ to the SimpleConverter initialization method.
+ .
+ It is possible, although not trivial, to make a custom Converter object
+ to change the way in which the basic R objects are transformed to
+ Python objects. However, a more common situation is that one does not
+ want to change how basic R objects are converted, but instead wants
+ to provide conversions for specific R classes. This can be done by
+ passing a dictionary to the SimpleConverter initialization method,
+ containing as keys the names of R classes and as values, callables
+ that convert a R object of that class to a Python object. By default,
+ the dictionary used is DEFAULT_CLASS_MAP, which can convert commonly
+ used R classes such as data.frame and factor.
 
 Package: python3-rdflib-endpoint
 Description-md5: 26d45bb6922b1a46babfd713ed588178
@@ -589154,6 +589933,20 @@ Description-en: Expose Ring.com devices as Python objects
  devices, show events, download videos, display videos, control lights, etc.
  .
  This package installs the library for Python 3 and the ring-doorbell command.
+
+Package: python3-rioxarray
+Description-md5: e4aca770e7e4d9a49b6ca4f11f7a2f03
+Description-en: rasterio xarray extension
+ rioxarray is an extension to the xarray package that
+  - supports multidimensional datasets such as netCDF
+  - stores the CRS as a WKT, which is the recommended format
+  - loads in the CRS, transform, and nodata metadata in standard CF & GDAL
+    locations
+  - supports masking and scaling data with the masked and mask_and_scale kwargs
+  - adds the coordinate axis CF metadata
+  - loads in raster metadata into the attributes
+ .
+ This package provides the Python 3 library
 
 Package: python3-rjsmin
 Description-md5: 95d5c84b8b0c2e3703cd6e6462cfb6ab
@@ -590678,6 +591471,22 @@ Description-en: streaming-capable SipHash implementation - Python 3 module
  streaming-capable implementation and an interface compatible to the
  hash functions provided by the hashlib standard library module.
 
+Package: python-skbio-doc
+Description-md5: 0d2719e1e5874e7a73c3d5bcf116e25d
+Description-en: Data structures, algorithms, educational resources for bioinformatics (docs)
+ Scikit-bio is a Python package providing data structures, algorithms, and
+ educational resources for bioinformatics.
+ .
+ This is the HTML documentation for skbio.
+
+Package: python3-skbio
+Description-md5: 9caa43e0cee032d2bb48b12de52df499
+Description-en: Python3 data structures, algorithms, educational resources for bioinformatic
+ Scikit-bio is a Python package providing data structures, algorithms, and
+ educational resources for bioinformatics.
+ .
+ This is the package for Python3
+
 Package: python3-skytools
 Description-md5: 64f4a1f90937a89ae5d4802c73743b55
 Description-en: Skytools Python modules
@@ -591105,6 +591914,29 @@ Description-en: SparkPost Python API client (Python 3)
  .
  Python and Python-Django integration with SparkPost's email transmission
  API.
+
+Package: python3-sparse
+Description-md5: 1562b1a9e9bf72cd7e4a98f4c276b81c
+Description-en: multidimensional sparse arrays for Python
+ This package implements sparse multidimensional arrays on top of NumPy
+ and scipy.sparse. It generalizes the scipy.sparse.coo_matrix layout but
+ extends beyond just rows and columns to an arbitrary number of
+ dimensions. The original motivation is for machine learning algorithms,
+ but it is intended for somewhat general use.
+ .
+ It supports:
+ .
+   - NumPy ufuncs (where zeros are preserved)
+   - Arithmetic with scalars (where zeros are preserved)
+   - Reductions (sum, max)
+   - Reshape
+   - Transpose
+   - Tensordot
+   - Slicing with integers, lists, and slices (with no step value)
+   - Concatenation and stacking
+   - Addition with other sparse arrays of the same shape
+ .
+ This package provides the modules for Python 3.
 
 Package: python3-spdx-tools
 Description-md5: 0f41059cf33d4f63f33d848c4e4fce15
@@ -595948,6 +596780,32 @@ Description-md5: aa93aca45558b39a888f0a2deace34db
 Description-en: Python 3 XApp library
  This package contains the Python 3 version of the library.
 
+Package: python-xarray-doc
+Description-md5: 339ce566fd52e78ec265b192fec88195
+Description-en: documentation for xarray
+ xarray (formerly xray) is an open source project and Python package that aims
+ to bring the labeled data power of pandas to the physical sciences, by
+ providing N-dimensional variants of the core pandas data structures.
+ .
+ It provides a pandas-like and pandas-compatible toolkit for analytics on
+ multi-dimensional arrays, rather than the tabular data for which pandas
+ excels.
+ .
+ This package provides the documentation.
+
+Package: python3-xarray
+Description-md5: 61c5f2b61ddf27daa81c47ccbfa8a651
+Description-en: N-D labeled arrays and datasets in Python 3
+ xarray (formerly xray) is an open source project and Python package that aims
+ to bring the labeled data power of pandas to the physical sciences, by
+ providing N-dimensional variants of the core pandas data structures.
+ .
+ It provides a pandas-like and pandas-compatible toolkit for analytics on
+ multi-dimensional arrays, rather than the tabular data for which pandas
+ excels.
+ .
+ This package provides the Python 3 library
+
 Package: python3-xattr
 Description-md5: 58b45fd1f3219493478e8bc53bdc67cc
 Description-en: module for manipulating filesystem extended attributes - Python 3
@@ -598968,6 +599826,186 @@ Description-en: performs SQL-like statements on tabular text data - Python 3.x
  provides full support for multiple encodings.
  .
  This package provides the Python 3 version.
+
+Package: q2-alignment
+Description-md5: 16319b0f0409648deaf558cab608af9a
+Description-en: QIIME 2 plugin for generating and manipulating alignments
+ QIIME 2 is a powerful, extensible, and decentralized microbiome analysis
+ package with a focus on data and analysis transparency. QIIME 2 enables
+ researchers to start an analysis with raw DNA sequence data and finish with
+ publication-quality figures and statistical results.
+ Key features:
+  * Integrated and automatic tracking of data provenance
+  * Semantic type system
+  * Plugin system for extending microbiome analysis functionality
+  * Support for multiple types of user interfaces (e.g. API, command line,
+ graphical)
+ .
+ QIIME 2 is a complete redesign and rewrite of the QIIME 1 microbiome analysis
+ pipeline. QIIME 2 will address many of the limitations of QIIME 1, while
+ retaining the features that makes QIIME 1 a powerful and widely-used analysis
+ pipeline.
+ .
+ QIIME 2 currently supports an initial end-to-end microbiome analysis pipeline.
+ New functionality will regularly become available through QIIME 2 plugins. You
+ can view a list of plugins that are currently available on the QIIME 2 plugin
+ availability page. The future plugins page lists plugins that are being
+ developed.
+
+Package: q2-demux
+Description-md5: 05b91ceb8fd2ec60141762897fc7565d
+Description-en: QIIME 2 plugin for demultiplexing of sequence reads
+ QIIME 2 is a powerful, extensible, and decentralized microbiome analysis
+ package with a focus on data and analysis transparency. QIIME 2 enables
+ researchers to start an analysis with raw DNA sequence data and finish with
+ publication-quality figures and statistical results.
+ Key features:
+  * Integrated and automatic tracking of data provenance
+  * Semantic type system
+  * Plugin system for extending microbiome analysis functionality
+  * Support for multiple types of user interfaces (e.g. API, command line,
+    graphical)
+ .
+ QIIME 2 is a complete redesign and rewrite of the QIIME 1 microbiome analysis
+ pipeline. QIIME 2 will address many of the limitations of QIIME 1, while
+ retaining the features that makes QIIME 1 a powerful and widely-used analysis
+ pipeline.
+ .
+ QIIME 2 currently supports an initial end-to-end microbiome analysis pipeline.
+ New functionality will regularly become available through QIIME 2 plugins. You
+ can view a list of plugins that are currently available on the QIIME 2 plugin
+ availability page. The future plugins page lists plugins that are being
+ developed.
+
+Package: q2-emperor
+Description-md5: b9d1af22bcb8ca3de67af720e4f304b0
+Description-en: QIIME2 plugin for display of ordination plots
+ QIIME 2 is a powerful, extensible, and decentralized microbiome analysis
+ package with a focus on data and analysis transparency. QIIME 2 enables
+ researchers to start an analysis with raw DNA sequence data and finish with
+ publication-quality figures and statistical results.
+ Key features:
+  * Integrated and automatic tracking of data provenance
+  * Semantic type system
+  * Plugin system for extending microbiome analysis functionality
+  * Support for multiple types of user interfaces (e.g. API, command line,
+    graphical)
+ .
+ QIIME 2 is a complete redesign and rewrite of the QIIME 1 microbiome analysis
+ pipeline. QIIME 2 will address many of the limitations of QIIME 1, while
+ retaining the features that makes QIIME 1 a powerful and widely-used analysis
+ pipeline.
+ .
+ QIIME 2 currently supports an initial end-to-end microbiome analysis pipeline.
+ New functionality will regularly become available through QIIME 2 plugins. You
+ can view a list of plugins that are currently available on the QIIME 2 plugin
+ availability page. The future plugins page lists plugins that are being
+ developed.
+
+Package: q2-phylogeny
+Description-md5: 7b1649a94bd76814078c247c136b4f5e
+Description-en: QIIME 2 plugin for phylogeny
+ QIIME 2 plugin for phylogenetic reconstruction, and operations on
+ phylogenetic trees.
+
+Package: q2-quality-filter
+Description-md5: 4a31d7ab9f35f8ce66d24fef8642555b
+Description-en: QIIME2 plugin for PHRED-based filtering and trimming
+ QIIME 2 is a powerful, extensible, and decentralized microbiome analysis
+ package with a focus on data and analysis transparency. QIIME 2 enables
+ researchers to start an analysis with raw DNA sequence data and finish with
+ publication-quality figures and statistical results.
+ Key features:
+  * Integrated and automatic tracking of data provenance
+  * Semantic type system
+  * Plugin system for extending microbiome analysis functionality
+  * Support for multiple types of user interfaces (e.g. API, command line,
+    graphical)
+ .
+ QIIME 2 is a complete redesign and rewrite of the QIIME 1 microbiome analysis
+ pipeline. QIIME 2 will address many of the limitations of QIIME 1, while
+ retaining the features that makes QIIME 1 a powerful and widely-used analysis
+ pipeline.
+ .
+ QIIME 2 currently supports an initial end-to-end microbiome analysis pipeline.
+ New functionality will regularly become available through QIIME 2 plugins. You
+ can view a list of plugins that are currently available on the QIIME 2 plugin
+ availability page. The future plugins page lists plugins that are being
+ developed.
+
+Package: q2-taxa
+Description-md5: 175194ce17a327ce185389bacc5917dc
+Description-en: QIIME 2 plugin for working with feature taxonomy annotations
+ QIIME 2 is a powerful, extensible, and decentralized microbiome analysis
+ package with a focus on data and analysis transparency. QIIME 2 enables
+ researchers to start an analysis with raw DNA sequence data and finish with
+ publication-quality figures and statistical results.
+ Key features:
+  * Integrated and automatic tracking of data provenance
+  * Semantic type system
+  * Plugin system for extending microbiome analysis functionality
+  * Support for multiple types of user interfaces (e.g. API, command line,
+    graphical)
+ .
+ QIIME 2 is a complete redesign and rewrite of the QIIME 1 microbiome analysis
+ pipeline. QIIME 2 will address many of the limitations of QIIME 1, while
+ retaining the features that makes QIIME 1 a powerful and widely-used analysis
+ pipeline.
+ .
+ QIIME 2 currently supports an initial end-to-end microbiome analysis pipeline.
+ New functionality will regularly become available through QIIME 2 plugins. You
+ can view a list of plugins that are currently available on the QIIME 2 plugin
+ availability page. The future plugins page lists plugins that are being
+ developed.
+
+Package: q2-types
+Description-md5: 9e1c7ebcaea2dba02eee7928a88a617c
+Description-en: QIIME 2 plugin defining types for microbiome analysis
+ QIIME 2 is a powerful, extensible, and decentralized microbiome analysis
+ package with a focus on data and analysis transparency. QIIME 2 enables
+ researchers to start an analysis with raw DNA sequence data and finish with
+ publication-quality figures and statistical results.
+ Key features:
+  * Integrated and automatic tracking of data provenance
+  * Semantic type system
+  * Plugin system for extending microbiome analysis functionality
+  * Support for multiple types of user interfaces (e.g. API, command line,
+    graphical)
+ .
+ QIIME 2 currently supports an initial end-to-end microbiome analysis pipeline.
+ New functionality will regularly become available through QIIME 2 plugins. You
+ can view a list of plugins that are currently available on the QIIME 2 plugin
+ availability page. The future plugins page lists plugins that are being
+ developed.
+ .
+ This plugin provides the core semantic types used by QIIME 2 plugins to
+ exchange microbiome data such as feature tables and phylogenetic trees.
+
+Package: q2-types-examples
+Description-md5: 6be3dbb1ca21a4e9224a1a7053b250b1
+Description-en: QIIME 2 plugin defining types for microbiome analysis (example data)
+ QIIME 2 is a powerful, extensible, and decentralized microbiome analysis
+ package with a focus on data and analysis transparency. QIIME 2 enables
+ researchers to start an analysis with raw DNA sequence data and finish with
+ publication-quality figures and statistical results.
+ Key features:
+  * Integrated and automatic tracking of data provenance
+  * Semantic type system
+  * Plugin system for extending microbiome analysis functionality
+  * Support for multiple types of user interfaces (e.g. API, command line,
+    graphical)
+ .
+ QIIME 2 currently supports an initial end-to-end microbiome analysis pipeline.
+ New functionality will regularly become available through QIIME 2 plugins. You
+ can view a list of plugins that are currently available on the QIIME 2 plugin
+ availability page. The future plugins page lists plugins that are being
+ developed.
+ .
+ This plugin provides the core semantic types used by QIIME 2 plugins to
+ exchange microbiome data such as feature tables and phylogenetic trees.
+ .
+ This package contains the reference_db test data for q2-types, which is not
+ needed for normal operation.
 
 Package: q2templates
 Description-md5: b5c65a8cc00ecdab8f4247b217e708ab
@@ -627417,6 +628455,19 @@ Description-en: protein secondary structure and accessibility predictor
  interface to the functionality provided by the modules in
  librg-reprof-bundle-perl.
 
+Package: python3-reproject
+Description-md5: cdd4088b40055416ef594e6c7c496963
+Description-en: Reproject astronomical images with Python 3
+ This is a package to reproject astronomical images using various techniques
+ via a uniform interface. Reprojection means the re-gridding of images from
+ one world coordinate system to another (for example changing the pixel
+ resolution, orientation, coordinate system). Currently implemented are
+ reprojection of celestial images by interpolation, as well as by finding the
+ exact overlap between pixels on the celestial sphere. It can also reproject
+ to/from HEALPIX projections.
+ .
+ This package contains the Python 3 version of the package.
+
 Package: python3-reprounzip
 Description-md5: 3f644358e7b08ea9a5fa8089bd2b263b
 Description-en: modules for the ReproZip unpacker
@@ -635430,6 +636481,16 @@ Description-en: Routing Recognition and Generation Tools for Python 3
   * Easily extensible utilizing custom condition functions and route generation
     functions
   * Extensive unit tests
+
+Package: routine-update
+Description-md5: b278878e0ac53abad116c91b61e09af8
+Description-en: routine updater for a Debian source package
+ Will pull new upstream version first and then will perform common cleanups.
+ .
+ It contains several steps all with the intention to
+ .
+  * reduce lintian warnings
+  * keep all packages in a "modern" packaging shape
 
 Package: libroutino-dev
 Description-md5: 966d0e8199fe023d28b9d9ec8eea72ee
@@ -655607,6 +656668,17 @@ Description-md5: 057e04906739ade312f610c5a60d7736
 Description-en: Parser for Debian copyright files - Rust source code
  Source code for Debianized Rust crate "debian-copyright"
 
+Package: debian-lsp
+Description-md5: b7d64c67ad22168f2bfd721de9e125ff
+Description-en: LSP server for Debian package control files
+ debcargo is a Language Server Protocol (LSP) server for Debian package control
+ files.
+ .
+ At the moment this is fairly basic, providing support for:
+  - field name completion
+  - common pacakge name suggestions
+  - quick fixes for common mistakes
+
 Package: debian-repro-status
 Description-md5: 5163f9feb8675888ec9c576e6d774ff3
 Description-en: Check the reproducibility status of your installed Debian packages
@@ -655652,11 +656724,6 @@ Package: librust-debian-watch-dev
 Description-md5: 4840e7c8f793cbc8bb8f1d6661eaeabc
 Description-en: Parser for Debian watch files - Rust source code
  Source code for Debianized Rust crate "debian-watch"
-
-Package: librust-debian-workbench-dev
-Description-md5: 675507f0a621122edf6541757f721ad2
-Description-en: Debian workbench - Rust source code
- Source code for Debianized Rust crate "debian-workbench"
 
 Package: librust-debug-ignore-dev
 Description-md5: b6a43fd901eb6165dad77c793e484d7d
@@ -665824,6 +666891,11 @@ Description-en: Detect and run any build system
  parameters.
  .
  It can also detect and install missing dependencies.
+
+Package: librust-ohttp-dev
+Description-md5: 8115fdf573784363b9135334bae3871d
+Description-en: Oblivious HTTP - Rust source code
+ Source code for Debianized Rust crate "ohttp"
 
 Package: librust-oid-dev
 Description-md5: 0f4a19165fec81ec41c39439b4c246c0
@@ -680642,6 +681714,63 @@ Description-en: squid analysis report generator
  your users are going to on the Internet. Sarg generate reports in html,
  with many fields, like: users, IP Addresses, bytes, sites and times.
 
+Package: python3-sarsen
+Description-md5: 098de54c06c59776fb4c922e9d383a23
+Description-en: Algorithms and utilities for Synthetic Aperture Radar (SAR) sensors
+ Enables cloud-native SAR processing via Xarray and Dask.
+ .
+ Sarsen is a Python library and command line tool with the following
+ functionalities:
+ .
+   * provides algorithms to terrain-correct satellite SAR data
+     - geometric terrain correction (geocoding)
+       * fast mode: to terrain-correct images
+       * accurate mode: for interferometric processing
+     - radiometric terrain correction (gamma flattening)
+   * accesses SAR data via xarray-sentinel:
+     - supports most Sentinel-1 data products as distributed by ESA:
+       * Sentinel-1 Single Look Complex (SLC) SM/IW/EW
+       * Sentinel-1 Ground Range Detected (GRD) SM/IW/EW
+     - reads uncompressed and compressed SAFE data products on the local
+       computer or on a network via fsspec
+   * accesses DEM data via rioxarray:
+     - reads local and remote data in virtually any raster format via
+       rasterio / GDAL
+   * supports larger-than-memory and distributed data access and processing
+     via Dask
+     - efficient geometric terrain-correction for a full GRD
+     - efficient radiometric terrain-correction for a full GRD.
+
+Package: sarsen
+Description-md5: 80af1cc000c62fda2d7ebeee163c2229
+Description-en: Algorithms and utilities for Synthetic Aperture Radar (SAR) sensors -- scripts
+ Enables cloud-native SAR processing via Xarray and Dask.
+ .
+ Sarsen is a Python library and command line tool with the following
+ functionalities:
+ .
+   * provides algorithms to terrain-correct satellite SAR data
+     - geometric terrain correction (geocoding)
+       * fast mode: to terrain-correct images
+       * accurate mode: for interferometric processing
+     - radiometric terrain correction (gamma flattening)
+   * accesses SAR data via xarray-sentinel:
+     - supports most Sentinel-1 data products as distributed by ESA:
+       * Sentinel-1 Single Look Complex (SLC) SM/IW/EW
+       * Sentinel-1 Ground Range Detected (GRD) SM/IW/EW
+     - reads uncompressed and compressed SAFE data products on the local
+       computer or on a network via fsspec
+   * accesses DEM data via rioxarray:
+     - reads local and remote data in virtually any raster format via
+       rasterio / GDAL
+   * supports larger-than-memory and distributed data access and processing
+     via Dask
+     - efficient geometric terrain-correction for a full GRD
+     - efficient radiometric terrain-correction for a full GRD.
+ .
+ This package contain executable programs provided by the sarsen Python
+ package.
+
 Package: sasa
 Description-md5: 1c4aa24abd38688bef1a5c9551bad4b8
 Description-en: standalone systemd-style socket activation implementation
@@ -683499,6 +684628,14 @@ Description-en: scheme mathematical library
  .
  This code was developed for educational and research use at the
  Massachusetts Institute of Technology.
+
+Package: scoary
+Description-md5: 7cc373b23ea67fb43af0b4321f3400cc
+Description-en: pangenome-wide association studies
+ Scoary is designed to take the gene_presence_absence.csv file from
+ Roary as well as a traits file created by the user and calculate the
+ associations between all genes in the accessory genome and the traits. It
+ reports a list of genes sorted by strength of association per trait.
 
 Package: scolasync
 Description-md5: 162ae820323856a7ee0d3803431fefce
@@ -699294,6 +700431,14 @@ Description-en: library for large scale eigenvalue problems (development files)
  the eigenvalues of interest, such as the largest k eigenvalues, or eigenvalues
  with largest real parts, etc.
 
+Package: python3-spectral-cube
+Description-md5: b5e9fc227b9f5dd7c0cd2db37a57b0dc
+Description-en: Manipulate astronomical data cubes with Python
+ The spectral-cube package provides an easy way to read, manipulate,
+ analyze, and write data cubes with two positional dimensions and one
+ spectral dimension, optionally with Stokes parameters. It aims to be a
+ versatile data container for building custom analysis routines.
+
 Package: spectre-meltdown-checker
 Description-md5: f9821144f958810f6827bf8f26fb25e3
 Description-en: Spectre & Meltdown vulnerability/mitigation checker
@@ -709986,6 +711131,14 @@ Description-en: Simplified Chinese Input Method from SUN (utilities)
  .
  and some Python programs which maybe used to import user dictionary
  from other input method such as sougou, google, fcitx etc.
+
+Package: python3-sunpy
+Description-md5: ba6f18197c4305a9a0573526e1bee82a
+Description-en: Software library for solar physics based on Python
+ SunPy is a community-developed free and open-source software package for
+ solar physics. SunPy is meant to be a free alternative to the SolarSoft data
+ analysis environment. The aim of the SunPy project is to provide the
+ software tools necessary so that anyone can analyze solar data.
 
 Package: python3-sunpy-sphinx-theme
 Description-md5: dd8735ae18f5f6901bdb98da7b0ea1ab
@@ -735633,16 +736786,6 @@ Description-en: The Hacker Choice's IPv6 Attack Toolkit
  .
  toobig6: mtu decreaser with the same intelligence as redir6.
 
-Package: thefuck
-Description-md5: 4ab7c88569831274fa9c0e7040f3004d
-Description-en: spelling corrector of console commands
- The Fuck attempts to fix user's command line mistakes, by
- composing new commands applying a series of matching rules.
- It supports various shells, such as bash, fish, tcsh, and
- zsh.
- .
- The 'sudo' matching rule has been disabled for users' safety.
-
 Package: python3-thefuzz
 Description-md5: 347b04037cadff5a9926bcbad86a723e
 Description-en: Fuzzy string matching in Python
@@ -742082,6 +743225,24 @@ Description-en: Lightweight Traits-like package for Python (Python 3 library)
  .
  This package contains the library for Python 3.
 
+Package: python3-traittypes
+Description-md5: 5618df9648d8a54f10553724d24f1f2b
+Description-en: Scipy trait types
+ Custom trait types for scientific computing (NumPy, SciPy and
+ friends).
+ .
+ The goal of this library is to provide a reference implementation of
+ trait types for common data structuresused in the scipy stack such as
+ numpy arrays, pandas and xarray data structures which are out of the
+ scope of the main traitlets project but are a common requirement to
+ build applications with traitlets in combination with the scipy
+ stack.
+ .
+ Another goal is to create adequate serialization and deserialization
+ routines for these trait types to be used with the ipywidgets project
+ (to_json and from_json). These could also return a list of binary
+ buffers as allowed by the current messaging protocol.
+
 Package: tralics
 Description-md5: 199c1fd01e27c850490445543323bf5e
 Description-en: LaTeX to XML translator
@@ -744393,6 +745554,14 @@ Description-en: fast and lightweight proxy that helps you bypass firewalls
  detections and ISP QoS limitations. It tries to hide a proxy service
  behind a normal HTTPS service. Trojan claims to be unidentifiable.
 
+Package: python3-trollimage
+Description-md5: ab847e94496bbef0a2e6bcc73b9a7ca9
+Description-en: Pytroll imaging library
+ Trollimage is a collection of modules that assist with basic image
+ management in pytroll packages.
+ It provides modules for easy management of images, colorspaces and
+ colormaps.
+
 Package: python3-trollsift
 Description-md5: 4222304d947c3e60aa768c780e4c3694
 Description-en: String parser/formatter for PyTroll packages
@@ -744400,18 +745569,6 @@ Description-en: String parser/formatter for PyTroll packages
  parsing and filtering satellite granule file names.
  These modules are useful and necessary for writing higher level
  applications and api’s for satellite batch processing.
-
-Package: python3-trololio
-Description-md5: 66b45b2ea9173cc1208f49757cea9fbb
-Description-en: Trollius and asyncio compatibility library (Python 3)
- Trololio provides a compatibility layer for Trollius and asyncio (aka
- Tulip). It addresses the differences listed in Trollius and Tulip:
- .
-  * Allows the use of Trollius' syntax with asyncio.
-  * Provides missing objects and aliases for the others.
-  * Synchronizes debug environnement variables.
- .
- This package installs the library for Python 3.
 
 Package: libtrompeloeil-cpp-dev
 Description-md5: 3749f85723b77079ca6f51a0c5568dac
@@ -754680,6 +755837,21 @@ Description-en: PCF (bitmap) version of GNU Unifont
  Consider using the OpenType version instead (fonts-unifont), because
  that version is scalable to any point size and has proper combining
  character support.
+
+Package: python3-unifrac
+Description-md5: d968493756bc6c4b0655277bddba48f3
+Description-en: high-performance phylogenetic diversity calculations
+ The de facto repository for high-performance phylogenetic diversity
+ calculations. The methods in this repository are based on an
+ implementation of the Strided State UniFrac algorithm which is faster,
+ and uses less memory than Fast UniFrac. Strided State UniFrac supports
+ Unweighted UniFrac, Weighted UniFrac, Generalized UniFrac, Variance
+ Adjusted UniFrac and meta UniFrac. This repository also includes Stacked
+ Faith (manuscript in preparation), a method for calculating Faith's PD
+ that is faster and uses less memory than the Fast UniFrac-based
+ reference implementation.
+ .
+ This package contains the Python3 module.
 
 Package: libssu-dev
 Description-md5: 2d14aa5ce7b46f9304f353b887c48258
@@ -773738,14 +774910,6 @@ Description-en: video encoder for the H.264/MPEG-4 AVC standard
   * parallel encoding on multiple CPUs
   * interlaced streams
 
-Package: libx265-216
-Description-md5: 9a85cf11805d7cd3e922b7e2ad8ea348
-Description-en: H.265/HEVC video stream encoder (shared library)
- libx265 is an encoding library for creating H.265/High Efficiency Video Coding
- (HEVC) video streams.
- .
- This package contains the shared library.
-
 Package: libx265-217
 Description-md5: 9a85cf11805d7cd3e922b7e2ad8ea348
 Description-en: H.265/HEVC video stream encoder (shared library)
@@ -775051,6 +776215,101 @@ Description-en: reversed xclock
  features are: Configurable direction of rotation and font support in
  analog mode.
 
+Package: python3-xarray-ceos-alos2
+Description-md5: b8dcebc0d659f0f482cbb8ee22c9e6b3
+Description-en: Reader for ALOS2 CEOS files
+ xarray reader for Advanced Land Observing Satellite 2 (ALOS2)
+ CEOS files.
+ It reads ALOS2 CEOS files into `xarray.DataTree` objects.
+
+Package: python3-xarray-eopf
+Description-md5: 8b2d1e5e766e135c15223addb0cc99f3
+Description-en: EOPF Zarr backend for xarray
+ An xarray backend implementation for ESA EOPF data products in
+ Zarr format.
+ .
+ After installing this package, user can specify a new xarray backend
+ named `"eopf-zarr"` to open EOPF sample products. The backend has
+ two modes of operation, default analysis mode and the native mode.
+ Both modes allow
+ .
+  * to open EOPF sample products from the local filesystem or from
+    their original object storage using URLs with both `https` or `s3`
+    protocols;
+  * to open entire products as `xarray.DataTree` or `xarray.Dataset`;
+  * to open a subgroup as `xarray.Dataset`. This works with
+    local filesystem or `s3`-URLs.
+ .
+ The default analysis mode has the aim to represent the EOPF data
+ products in an analysis-ready and convenient way. It provides the
+ following features:
+ .
+  * Open the deeply nested EOPF products as flat `xarray.Dataset`
+    objects.
+  * All bands and quality images resampled to a single, user provided
+    resolution, hence, spatial dimensions will be just `x` and `y`.
+  * User-specified resampling by passing interpolation methods for
+    up-scaling and aggregation methods for downscaling.
+  * CF-compliant spatial referencing of datasets using a shared grid
+    mapping variable `spatial_ref`.
+  * Attach other CF-compliant metadata enhancements such as flag values
+    and meanings for pixel quality information, such as the Sentinel-2
+    scene classification (variable `scl`).
+ .
+ The native mode does not modify any contents or data, instead it
+ basically delegates to the built-in `zarr` backend.
+
+Package: python3-xarray-safe-rcm
+Description-md5: 5f9d30afdbf10ffbd4c812708d63213a
+Description-en: Xarray reader for radarsat constellation mission (RCM) SAFE files
+ safe_rcm rely on xarray.open_rasterio and rasterio to read
+ digital_number from SAFE product to return an xarray-datatree.
+ .
+ Luts are decoded from xml files following ESA Sentinel-1 Product
+ Specification.
+
+Package: python3-xarray-safe-s1
+Description-md5: 8b2173b4c0e960d760f8c11d82890497
+Description-en: Xarray Sentinel1 Python SAFE files reader
+ safe_s1 rely on xarray.open_rasterio and rasterio to read
+ digital_number from SAFE product to return an xarray-datatree.
+ .
+ Luts are decoded from xml files following ESA Sentinel-1 Product
+ Specification.
+ .
+ safe_s1.metadata.Sentinel1reader is the main class and contains
+ a xarray-datatree with the useful data.
+
+Package: python3-xarray-sentinel
+Description-md5: dcf3038cd502856e7454da335c3e11d7
+Description-en: Easily access SAR data products of the Copernicus Sentinel-1 satellite mission
+ Easily access and explore the SAR data products of the Copernicus Sentinel-1
+ satellite mission in Python.
+ xarray-sentinel is a Python library and Xarray backend with the following
+ functionalities:
+ .
+   * supports the following data products as distributed by ESA:
+     - Sentinel-1 Ground Range Detected (GRD):
+       * Stripmap (SM)
+       * Interferometric Wide Swath (IW)
+       * Extra Wide Swath (EW)
+     - Sentinel-1 Single Look Complex (SLC) SM/IW/EW
+   * creates ready-to-use Xarray `Dataset`s that map the data
+     lazily and efficiently in terms of both memory usage and disk/network
+     access
+   * reads all SAR imagery data: GRD images, SLC swaths and SLC bursts
+   * reads several metadata elements:
+     satellite orbit and attitude, ground control points, radiometric
+     calibration look up tables, Doppler centroid estimation and more
+   * reads uncompressed and compressed SAFE data products on the local
+     computer or on a network via fsspec
+   * supports larger-than-memory and distributed data access via Dask and
+     rioxarray / rasterio / GDAL
+   * provides a few helpers for simple operations involving metadata like
+     cropping individual bursts out of IW SLC swaths, applying radiometric
+     calibration polynomials, converting slant to ground range for GRD
+     products and computing geospatial metadata.
+
 Package: xastir
 Description-md5: a4cd1e8ccacbd273ba783304d62cefd7
 Description-en: X Amateur Station Tracking and Information Reporting
@@ -776037,6 +777296,24 @@ Description-md5: 2dfee6394d81cbe7f921d7f7f3f4c1cd
 Description-en: Transition Package, xcscope-el to elpa-xcscope
  The xcscope emacs addon has been elpafied.  This dummy package
  helps ease transition from xcscope-el to elpa-xcscope.
+
+Package: python3-xcube-resampling
+Description-md5: 8bc9cbfe7b1cc5013465e27208b5508d
+Description-en: Low-level, dask-aware spatial resampling algorithms
+ xcube-resampling provides efficient algorithms for transforming
+ datasets into different spatial grid mappings. It is designed for
+ geospatial workflows that need flexible resampling and reprojection.
+ .
+ Features:
+  * Affine resampling – simple resampling using affine transformations
+  * Reprojection – convert datasets between different coordinate
+    reference systems (CRS)
+  * Rectification – transform irregular grids into regular,
+    well-structured grids
+ .
+ All methods work seamlessly with chunked (lazily loaded)
+ xarray.Datasets and are powered by Dask for scalable, out-of-core
+ computation.
 
 Package: xcur2png
 Description-md5: 2f4b2e59e4fe68e1dbf00369e7746794
@@ -782596,6 +783873,20 @@ Description-en: Futuristic racing game - developer tools
  .
  These are a few tools to design your own game data. In order to play the game,
  you will need the xracer package.
+
+Package: python-xradarsat2-doc
+Description-md5: 2b162bff9f3e5983eeab6c89cf751f48
+Description-en: L1 SAR file reader for RadarSat2 (documentation)
+ Efficient RadarSat2 Level 1 SAR data reader for Python programs
+ based on xarray/dask.
+ .
+ This package provides documentation for xradarsat2
+
+Package: python3-xradarsat2
+Description-md5: 117b3a2c23006932c178915446c23223
+Description-en: L1 SAR file reader for RadarSat2
+ Efficient RadarSat2 Level 1 SAR data reader for Python programs
+ based on xarray/dask.
 
 Package: python-xraydb-doc
 Description-md5: 998557a8c49113f0950e7ab6f6db6eb0
