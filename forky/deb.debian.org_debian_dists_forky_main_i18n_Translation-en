@@ -5303,6 +5303,17 @@ Description-en: Distributed tracing instrumentation for asyncio application with
  traces based on the application, length of trace, annotation, or
  timestamp.
 
+Package: python3-aiozmq
+Description-md5: 912101c056367d3d56269b4587269708
+Description-en: ZeroMQ integration with asyncio
+ ZeroMQ integration with asyncio (PEP 3156)
+ .
+ Features:
+  * Implements create_zmq_connection() coroutine for making 0MQ connections.
+  * Provides ZmqTransport and ZmqProtocol
+  * Provides RPC Request-Reply, Push-Pull and Publish-Subscribe patterns for
+    remote calls.
+
 Package: python3-aiozoneinfo
 Description-md5: d58e2b658c936d3d1365cdb30a2cea3d
 Description-en: Asynchronous tools for fetching timezone information in Python
@@ -47508,6 +47519,17 @@ Description-en: Practical and portable Scheme system - runtime
  This package contains the shared library needed to run programs using
  chicken.
 
+Package: libchicory-java
+Description-md5: f96c4783a128676812a34e4d2a68ba12
+Description-en: WebAssembly runtime and compiler for Java
+ Chicory is a WebAssembly runtime written in Java, with no native dependencies.
+ It provides a WebAssembly parser, interpreter, JVM bytecode compiler, WASI
+ support, annotation processing, and a build-time compiler Maven plugin.
+ .
+ This package contains the Java libraries, including the command-line entry
+ point libraries. The embedded WebAssembly tool wrappers and incubating SIMD
+ implementation are not included.
+
 Package: chip-seq
 Description-md5: 7a2689deb8d8a514746221aea79879eb
 Description-en: tools performing common ChIP-Seq data analysis tasks
@@ -53797,14 +53819,6 @@ Description-en: Fast NTLM authentication proxy with tunneling
  and much more. It has up to ten times faster responses than similar NTLM
  proxies, while using by orders or magnitude less RAM and CPU. Manual page
  contains detailed information.
-
-Package: cnvkit
-Description-md5: 0b8ab5ba6be9de3379277ab7a92a7b5d
-Description-en: Copy number variant detection from targeted DNA sequencing
- A command-line toolkit and Python library for detecting copy number variants
- and alterations genome-wide from targeted DNA sequencing. It is designed for
- use with hybrid capture, including both whole-exome and custom target panels,
- and short-read sequencing platforms such as Illumina and Ion Torrent.
 
 Package: cobertura
 Description-md5: 3e8a7c49ab65490c63936fce78ae0af7
@@ -68845,6 +68859,24 @@ Description-en: Dask theme for Sphinx
  sphinx_rtd_theme project, but adds custom styling and a navigation bar to
  additional Dask subprojects.
 
+Package: python-distributed-doc
+Description-md5: bd643336f74a0ef9cb0e726f099aea36
+Description-en: Dask Distributed computing documentation
+ Dask.distributed is a lightweight library for distributed computing in
+ Python. It extends both the concurrent.futures and dask APIs to
+ moderate sized clusters.
+ .
+ This contains the documentation
+
+Package: python3-distributed
+Description-md5: 0d4f20ab65ec461e8daf7c72aa3cfc85
+Description-en: Dask Distributed computing for Python 3
+ Dask.distributed is a lightweight library for distributed computing in
+ Python. It extends both the concurrent.futures and dask APIs to
+ moderate sized clusters.
+ .
+ This contains the Python 3 version
+
 Package: dasm
 Description-md5: 49f95b637722dbc73e1c0d66ff469683
 Description-en: Macro assembler with support for several 8-bit microprocessors
@@ -74149,68 +74181,6 @@ Description-en: generate a static manpage HTML repository out of a Debian archiv
  .
  speed: manpages should be quick to load, new manpages should be quickly
  ingested, the program should run quickly for pleasant development
-
-Package: deblur
-Description-md5: 4921fec74cbf30ee8bccd475c9017e08
-Description-en: deconvolution for Illumina amplicon sequencing
- Deblur is a greedy deconvolution algorithm for amplicon sequencing
- based on Illumina Miseq/Hiseq error profiles.  The authors recommend
- using Deblur via the QIIME2 plugin q2-deblur. Examples of its use can be
- found within the plugin itself. However, Deblur itself does not depend
- on QIIME2.
- .
- The input to Deblur workflow is a directory of FASTA or FASTQ files
- (1 per sample) or a single demultiplexed FASTA or FASTQ file. These
- files can be gzip'd. The output directory will contain three BIOM
- tables in which the observation IDs are the Deblurred sequences. The
- outputs are contingent on the reference databases used and a more
- focused discussion on them is in the subsequent README section titled
- "Positive and Negative Filtering." The output files are as follows:
- .
-  * reference-hit.biom : contains only Deblurred reads matching the
-    positive filtering database. By default, a reference composed of 16S
-    sequences is used, and this resulting table will contain only those
-    reads which recruit at a coarse level to it will be retained. Reads
-    are also filtered against the negative reference, which by default
-    will remove any read which appears to be PhiX or adapter.
- .
-  * reference-hit.seqs.fa : a fasta file containing all the sequences
-    in reference-hit.biom
- .
-  * reference-non-hit.biom : contains only Deblurred reads that did not
-    align to the positive filtering database. Negative filtering is also
-    appied to this table, so by default, PhiX and adapter are removed.
- .
-  * reference-non-hit.seqs.fa : a fasta file containing all the
-    sequences in reference-non-hit.biom
- .
-  * all.biom : contains all Deblurred reads. This file represents the
-    union of the "reference-hit.biom" and "reference-non-hit.biom" tables.
- .
-    * all.seqs.fa : a fasta file containing all the sequences in all.biom
- .
- Deblur uses two types of filtering on the sequences:
- .
-  * Negative mode - removes known artifact sequences (i.e. sequences
-    aligning to PhiX or Adapter with >=95% identity and coverage).
- .
-  * Positive mode - keeps only sequences similar to a reference database
-    (by default known 16S sequences). SortMeRNA is used, and any sequence
-    with an e-value <= 10 is retained. Deblur also outputs a BIOM table
-    without this positive filtering step (named all.biom).
- .
- The FASTA files for both of these filtering steps can be supplied via
- the --neg-ref-fp and --pos-ref-fp options. By default, the negative
- database is composed of PhiX and adapter sequence and the positive
- database of known 16S sequences.
- .
- Deblur uses negative mode filtering to remove known artifact (i.e. PhiX
- and Adapter sequences) prior to denoising. The output of Deblur contains
- three files: all.biom, which includes all sOTUs, reference-hit.biom,
- which contains the output of positive filtering of the sOTUs (default
- only sOTUs similar to 16S sequences), and reference-non-hit.biom,
- which contains only sOTUs failing the positive filtering (default only
- non-16S sOTUs).
 
 Package: debmake
 Description-md5: 550de7d58ffad3a8525f1ae19db5cc54
@@ -96501,8 +96471,8 @@ Description-en: library to interact with debuginfod (development files)
  This library is part of elfutils.
 
 Package: libdw-dev
-Description-md5: 59fe8bccde88346e41cfcfeb2b5375ce
-Description-en: libdw1t64 development libraries and header files
+Description-md5: e9823db90889622b8cbede38b58fa1a8
+Description-en: library to access DWARF debugging information (development files)
  libdw1t64 provides a library that provides access to DWARF debug information
  stored inside ELF files.
  .
@@ -96512,24 +96482,24 @@ Description-en: libdw1t64 development libraries and header files
  for special cases and when you don't need anything from the ebl backends.
 
 Package: libdw1t64
-Description-md5: 400b1d81b4127a4393ad2848aee6ecfa
-Description-en: library that provides access to the DWARF debug information
+Description-md5: d167635bf10107b480cbbeccd9403362
+Description-en: library to access DWARF debugging information (runtime)
  libdw1t64 provides a library that provides access to DWARF debug information
  stored inside ELF files.
  .
  This library is part of elfutils.
 
 Package: libelf-dev
-Description-md5: 4c9dac54c6d46d2f9b804d5ad6f1a06f
-Description-en: libelf1t64 development libraries and header files
+Description-md5: 9ed1c7c89cc57bacc6efd0f1ffbe4c9f
+Description-en: library to read and write ELF files (developement files)
  libelf1t64 provides a shared library which allows reading and writing of ELF
  files on a high level.
  .
  This package contains development libraries and header files for libelf1.
 
 Package: libelf1t64
-Description-md5: 0e9f703e8803a8baa9314c41c8b7ee96
-Description-en: library to read and write ELF files
+Description-md5: b4c14b60a8d28044e57a24326937ff9d
+Description-en: library to read and write ELF files (runtime)
  The libelf1t64 package provides a shared library which allows reading and
  writing ELF files on a high level.  Third party programs depend on
  this package to read internals of ELF files.  The programs of the
@@ -98780,38 +98750,6 @@ Description-en: Emacs MultiMedia System
  EMMS is the Emacs Multi-Media System. It tries to be a clean and
  small application to play multimedia files from Emacs using external
  players.
-
-Package: python3-emperor
-Description-md5: bc8684a696d0a82e86fe5a6704738fbd
-Description-en: visualizing high-throughput microbial community data
- Emperor is an interactive next generation tool for the analysis,
- visualization and understanding of high throughput microbial
- ecology datasets.
- .
- Due to its tailor-made graphical user interface, delving into a new
- dataset to elucidate the patterns hidden in the data, has never been
- easier. Emperor brings a rich set of customizations and modifications
- that can be integrated into any QIIME or scikit-bio compliant dataset;
- with lightweight data files and hardware accelerated graphics,
- constitutes itself as the state of the art for analyzing N-dimensional
- data using principal coordinates analysis.
-
-Package: python3-emperor-doc
-Description-md5: 3d68594c96408e425f33182651655b8e
-Description-en: visualizing high-throughput microbial community data (coc)
- Emperor is an interactive next generation tool for the analysis,
- visualization and understanding of high throughput microbial
- ecology datasets.
- .
- Due to its tailor-made graphical user interface, delving into a new
- dataset to elucidate the patterns hidden in the data, has never been
- easier. Emperor brings a rich set of customizations and modifications
- that can be integrated into any QIIME or scikit-bio compliant dataset;
- with lightweight data files and hardware accelerated graphics,
- constitutes itself as the state of the art for analyzing N-dimensional
- data using principal coordinates analysis.
- .
- This package provides the documentation for python3-emperor.
 
 Package: empire
 Description-md5: d205890baf87822e252a10ec1fdcc64c
@@ -104810,20 +104748,6 @@ Description-en: Java library port of Fortran numerical libraries
  The package provides the Java library (APIS)
  to numerical libraries originally
  written in Fortran (particularly BLAS and LAPACK).
-
-Package: f3
-Description-md5: cf32b7f354885dba4a32127ec3a59bdb
-Description-en: test real flash memory capacity
- F3 (Fight Flash Fraud or Fight Fake Flash) tests the full capacity of a
- flash card (flash drive, flash disk, pendrive).
- .
- F3 writes to the card and then checks if can read it. It will assure you
- have not been bought a card with a smaller capacity than stated. Note that
- the main goal of F3 is not to fix your removable media. However, there
- are resources to mark the invalid areas.
- .
- This package provides these executables: f3write, f3read, f3brew, f3fix
- and f3probe.
 
 Package: f3d
 Description-md5: e0ef1999c6e2dda2cdeef25299dd6dcf
@@ -281028,6 +280952,15 @@ Description-en: Internet Protocol bandwidth measuring tool (server)
  This package contains the server.
 
 Package: iperf3
+Description-md5: 57d92b41b61e45ca87d3da83ec174f88
+Description-en: Internet Protocol bandwidth measuring tool (transitional package)
+ Package to ease upgrading from older iperf3 package to the new iperf3-client
+ package.
+ .
+ This package can be purged at anytime once the iperf3-client package
+ has been installed.
+
+Package: iperf3-client
 Description-md5: c9e9cc3692cf272a4da8e9da53d8a098
 Description-en: Internet Protocol bandwidth measuring tool (client)
  iperf3 is a tool for measuring network throughput, latency and responsiveness
@@ -281039,6 +280972,19 @@ Description-en: Internet Protocol bandwidth measuring tool (client)
  on the use case.
  .
  This package contains the client.
+
+Package: iperf3-server
+Description-md5: e6d454906d668ca6e42ed7c66dfd82e4
+Description-en: Internet Protocol bandwidth measuring tool (server)
+ iperf3 is a tool for measuring network throughput, latency and responsiveness
+ over TCP and UDP.
+ .
+ iperf and iperf3 are separate programs and do not interoperate, use the same
+ one at both ends of a test. Note that iperf3 is not better than iperf, it's a
+ different implementation with different advantages and disadvantages depending
+ on the use case.
+ .
+ This package contains the server.
 
 Package: libiperf-dev
 Description-md5: 14fea8bf28c49f62d650837c80ccf456
@@ -294071,6 +294017,14 @@ Description-en: Vim-inspired, selection-oriented code editor
  characters; selections have an anchor and a cursor character.
  Most commands move both of them, except when extending selection where
  the anchor character stays fixed and the cursor one moves around.
+
+Package: kalamine
+Description-md5: d00265ef29412b357607d9f6e010ee7a
+Description-en: Text-based, cross-platform Keyboard Layout Maker
+ Kalamine is capable of generating *.xkb_symbols files (root) and
+ *.xkb_keymap files (user) from keyboard layouts stored in a text
+ format. The layouts can both be used in X.org and Wayland graphical
+ environments.
 
 Package: kalarm
 Description-md5: 147e1354e4cd2bf0a956054925c7204c
@@ -447936,6 +447890,50 @@ Description-md5: ea13b25a45b712c486915c194ac82d21
 Description-en: Mint-Y icon theme
  A flat, colorful, and modern theme based on Paper and Moka.
 
+Package: mintpy
+Description-md5: 2a5a613242430ea4d812979838e5b075
+Description-en: Miami INsar Time-series software in PYthon -- scripts
+ The Miami INsar Time-series software in PYthon (MintPy as /mInt paI/)
+ is an open-source package for Interferometric Synthetic Aperture Radar
+ (InSAR) time series analysis.
+ It reads the stack of interferograms (coregistered and unwrapped) in
+ ISCE, ARIA, FRInGE, HyP3, GMTSAR, SNAP, GAMMA or ROI_PAC format,
+ and produces three dimensional (2D in space and 1D in time)
+ ground surface displacement in line-of-sight direction.
+ It includes a routine time series analysis (`smallbaselineApp.py`) and
+ some independent toolbox.
+ .
+ This package contain executable programs provided by the MintPy Python
+ package.
+
+Package: python-mintpy-doc
+Description-md5: 565a64c85eb5eb06d27dbf3714a6a8a7
+Description-en: Miami INsar Time-series software in PYthon -- documentation
+ The Miami INsar Time-series software in PYthon (MintPy as /mInt paI/)
+ is an open-source package for Interferometric Synthetic Aperture Radar
+ (InSAR) time series analysis.
+ It reads the stack of interferograms (coregistered and unwrapped) in
+ ISCE, ARIA, FRInGE, HyP3, GMTSAR, SNAP, GAMMA or ROI_PAC format,
+ and produces three dimensional (2D in space and 1D in time)
+ ground surface displacement in line-of-sight direction.
+ It includes a routine time series analysis (`smallbaselineApp.py`) and
+ some independent toolbox.
+ .
+ This package contains the HTML documentation.
+
+Package: python3-mintpy
+Description-md5: 4bcf3ec714615f88ac7dc6755173bbb7
+Description-en: Miami INsar Time-series software in PYthon
+ The Miami INsar Time-series software in PYthon (MintPy as /mInt paI/)
+ is an open-source package for Interferometric Synthetic Aperture Radar
+ (InSAR) time series analysis.
+ It reads the stack of interferograms (coregistered and unwrapped) in
+ ISCE, ARIA, FRInGE, HyP3, GMTSAR, SNAP, GAMMA or ROI_PAC format,
+ and produces three dimensional (2D in space and 1D in time)
+ ground surface displacement in line-of-sight direction.
+ It includes a routine time series analysis (`smallbaselineApp.py`) and
+ some independent toolbox.
+
 Package: mintstick
 Description-md5: c8ddf1784b519ada2f13a2d516ac19d6
 Description-en: USB stick formatter and ISO image writer
@@ -461167,6 +461165,17 @@ Description-en: napari plugin engine, fork of pluggy
   - type annotations on everything
   - pytest fixtures for testing
   - a couple napari-specific convenience imports
+
+Package: python3-napari-resources
+Description-md5: 6ac8600d2ab0d1b9b8eda2146819ba5b
+Description-en: graphics resources for napari
+ napari is a fast, interactive, multi-dimensional image viewer for
+ Python.
+ .
+ This package provides the napari logos, in all their variants and
+ templates, and the fonts used to draw them, together with a small API
+ (logo_path(), logo_variants(), logo_templates()) to locate them, and
+ the tools used to generate the logo SVG files.
 
 Package: libaudio-dev
 Description-md5: 64f0a82f05b3c53e80a2a946147df4f5
@@ -474445,6 +474454,14 @@ Description-en: JavaScript library for polygon triangulation
  provided to flatten nested coordinate arrays and compare the area of the
  triangles with that of the input polygon.
 
+Package: node-easy-table
+Description-md5: 80055d3cbe4b741d096cec6bf824b29c
+Description-en: Node.js library for rendering plain-text tables
+ Easy Table formats arrays and objects as rows or as transposed tables. It
+ aligns columns containing ANSI-colored text and supports custom cell
+ formatting, sorting by one or more columns, and summary rows with totals
+ or averages.
+
 Package: node-ebnf-parser
 Description-md5: bf357e54dd7b8a480981c68c213e7f0a
 Description-en: parser for BNF and EBNF grammars used by jison
@@ -474461,6 +474478,24 @@ Description-en: ECC JS code based on JSBN
  but works in the browser too. It also uses point compression now.
  .
  Node.js is an event-based server-side JavaScript engine.
+
+Package: libjs-egjs-hammerjs
+Description-md5: 6a60ce7af44ae5759e8c98b06b4c4372
+Description-en: JavaScript library for recognising touch gestures - browser files
+ Hammer.js recognises gestures such as taps, presses, swipes and other
+ multi-touch interactions from touch, mouse and pointer events.
+ .
+ This package provides the browser UMD bundles for the egjs fork of Hammer.js.
+
+Package: node-egjs-hammerjs
+Description-md5: 1c60d285b6011a29365a2df7b048b22d
+Description-en: JavaScript library for recognising touch gestures
+ Hammer.js recognises gestures such as taps, presses, swipes and other
+ multi-touch interactions from touch, mouse and pointer events.
+ .
+ This package provides the egjs fork of Hammer.js, which adds fixes for
+ Node.js compatibility, ES module support, UMD loading, tree shaking and
+ shadow DOM use.
 
 Package: node-ejs
 Description-md5: 802f0e83733dbc6ab86d7f130954b564
@@ -480976,12 +481011,17 @@ Description-en: Minimalistic tools for JS crypto modules
  Node.js is an event-based server-side JavaScript engine.
 
 Package: node-minimatch
-Description-md5: 1eb4388b667ee4f8d0ff7553d0d0e6a1
-Description-en: Convert glob expressions into RegExp objects for Node.js
- A pure javascript, not strictly compatible, implementation of fnmatch/glob.
- Supports negation, comment, double-star, brace expansion.
+Description-md5: 9076216a8cdfbd5ad11dd4f569cf4f32
+Description-en: glob matcher for Node.js
+ minimatch is a pure JavaScript, not strictly compatible, implementation
+ of fnmatch/glob.  It supports negation, comments, double-star, brace
+ expansion and extended globbing.
  .
- Node.js is an event-based server-side javascript engine.
+ Since version 11, patterns are matched with a non-recursive matcher
+ instead of being compiled to regular expressions, which avoids
+ backtracking-based denial of service.
+ .
+ Node.js is an event-based server-side JavaScript engine.
 
 Package: node-minimist
 Description-md5: facf2aa518afc1cf63731009e7209673
@@ -487328,6 +487368,15 @@ Description-md5: 195e02cec90dceb9945aa3011a8462ac
 Description-en: Merge Tailwind CSS classes without style conflicts
  This package contains a Node.js utility to efficiently merge Tailwind
  CSS classes without style conflicts.
+
+Package: node-tanstack
+Description-md5: f3ef8df9d67632f16566e387d2573d9b
+Description-en: headless data table engine and React adapter for TanStack Table
+ TanStack Table provides framework-agnostic headless state management for
+ sorting, filtering, pagination, grouping, and row selection alongside a
+ React adapter for building data tables with declarative components.
+ .
+ This package provides the Node.js modules for Debian.
 
 Package: node-tap
 Description-md5: 839a0568ad87c02db44368f34e911544
@@ -509947,6 +509996,35 @@ Description-en: utilities for operations on SATA/SAS/NVMe/USB storage devices
  These allow things like upgrading the device firmware or changing to
  exported sector size of HDDs (i.e. that it also uses 4K logical sectors
  and not just 512e/4Kn).
+
+Package: openshot-qt
+Description-md5: d0035544cec02915d34bb77bba1b62d4
+Description-en: create and edit videos and movies
+ OpenShot Video Editor is a free, open-source, non-linear video editor. It
+ can create and edit videos and movies using many popular video, audio, and
+ image formats. Create videos for YouTube, Flickr, Vimeo, Metacafe, iPod,
+ Xbox, and many more common formats!
+ .
+ Features include:
+  * Multiple tracks (layers)
+  * Compositing, image overlays, and watermarks
+  * Support for image sequences (rotoscoping)
+  * Key-frame animation
+  * Video and audio effects (chroma-key)
+  * Transitions (lumas and masks)
+  * 3D animation (titles and physics simulations)
+  * Chroma key (green screen & blue screen)
+  * Transcode (convert video encodings)
+  * Upload videos (YouTube and Vimeo supported)
+
+Package: openshot-qt-doc
+Description-md5: b61b439d2cbb6c63efcbc386db269fb0
+Description-en: documentation for openshot-qt
+ This is the official help manual for OpenShot Video Editor, a free,
+ open-source, non-linear video editor. Learn how to edit videos, add
+ watermarks, apply effects such as chroma key, and transition between
+ videos. Also, learn how to become a developer, with step by step
+ instructions.
 
 Package: libopenslide-dev
 Description-md5: 5384e459dd9d8bbcce55dde2b3fbdc8b
@@ -539857,42 +539935,6 @@ Description-en: OMEMO plugin for Poezio
  It only supports OMEMO in the eu.siacs.conversations.axolotl
  namespace.
 
-Package: python-pointpats-doc
-Description-md5: 8bea4e2175beccd99f988a94fbb13ddb
-Description-en: statistical analysis of planar point patterns (common documentation)
- The main objective of this module is to provide methods and functions for
- analyzing spatial patterns in point data. This includes the detection and
- characterization of different types of patterns, such as clusters, scatters
- or random patterns.
- .
- The project is integrated with the PySAL library, which is a broader library
- for spatial analysis in Python. This means that PointPatterns can be used in
- conjunction with other tools available in the PySAL ecosystem.
- .
- One of the main features of the module is to provide methods to calculate
- descriptive statistics, detect spatial clusters, perform orbit analysis
- and even perform statistical tests to evaluate the significance of observed
- patterns.
- .
- This package installs the common documentation package.
-
-Package: python3-pointpats
-Description-md5: ca5b9f1a64b98195ae667e1ccedece17
-Description-en: statistical analysis of planar point patterns
- The main objective of this module is to provide methods and functions for
- analyzing spatial patterns in point data. This includes the detection and
- characterization of different types of patterns, such as clusters, scatters
- or random patterns.
- .
- The project is integrated with the PySAL library, which is a broader library
- for spatial analysis in Python. This means that PointPatterns can be used in
- conjunction with other tools available in the PySAL ecosystem.
- .
- One of the main features of the module is to provide methods to calculate
- descriptive statistics, detect spatial clusters, perform orbit analysis
- and even perform statistical tests to evaluate the significance of observed
- patterns.
-
 Package: elpa-poke
 Description-md5: 5c85f5affe62b3660bf46a4e8206a179
 Description-en: Extensible editor for structured binary data (Emacs mode)
@@ -549749,6 +549791,17 @@ Description-en: Puppet module for ISC bind
  Installs and manages an ISC BIND DNS server with basic zones, primarily for
  The Foreman.
 
+Package: puppet-module-trove
+Description-md5: 93fe5ff9004600d3c0af72113f9c5292
+Description-en: Puppet module for OpenStack Trove
+ Puppet lets you centrally manage every important aspect of your system using a
+ cross-platform specification language that manages all the separate elements
+ normally aggregated in different files, like users, cron jobs, and hosts,
+ along with obviously discrete elements like packages, services, and files.
+ .
+ This module manages both the installation and configuration of OpenStack
+ Trove.
+
 Package: puppet-module-vigie
 Description-md5: 8eba0a9e12c3d9cd4c4dc741a2ea70c9
 Description-en: Puppet module for OpenStack Vigie
@@ -552958,6 +553011,27 @@ Description-en: specialized XML reader reads the output from gccxml - python3 li
  .
  This package provides the Python 3 module that can be imported for uses.
 
+Package: python3-pygeofilter
+Description-md5: 1c7750fca9331c9b969093f1b4c71785
+Description-en: Pure Python parser implementation of OGC filtering  standards
+ pygeofilter is a pure Python parser implementation of OGC filtering
+ standards. It provides the following features:
+ .
+  * Parsing of several filter encoding standards
+     * CQL as defined in CSW 2.0
+     * CQL JSON as defined in OGC API - Features - Part 3: Filtering
+       and the Common Query Language (CQL)
+     * JSON Filter Expressions (JFE)
+     * Soon:
+        * CQL Text as defined in OGC API - Features - Part 3: Filtering
+          and the Common Query Language (CQL)
+        * FES
+  * Several backends included
+     * Django
+     * SQLAlchemy
+     * (Geo)Pandas
+     * Native Python objects
+
 Package: python3-pygeoif
 Description-md5: 603bf66915bf58efa30d5c48bcaafb7f
 Description-en: basic implementation of the __geo_interface__ (Python 3)
@@ -555045,20 +555119,6 @@ Description-en: Python bindings for LibNormaliz
  PyNormaliz provides an interface to Normaliz via libNormaliz. It
  offers the complete functionality of Normaliz, and can be used
  interactively from Python.
-
-Package: python3-pynpoint
-Description-md5: 0192b271bdb8c291e1df6cd310b7f866
-Description-en: Pipeline for processing and analysis of high-contrast imaging data
- This is a generic, end-to-end pipeline for the data reduction and analysis of
- high-contrast imaging data of planetary and substellar companions, as well as
- circumstellar disks in scattered light.
- .
- The pipeline has a modular architecture with a central data storage in which
- all results are stored by the processing modules. These modules have specific
- tasks such as the subtraction of the thermal background emission, frame
- selection, centering, PSF subtraction, and photometric and astrometric
- measurements. The tags from the central data storage can be written to FITS,
- HDF5, and text files with the available I/O modules.
 
 Package: python3-pynput
 Description-md5: e468f461164531d3a1ed1a58d989fad9
@@ -558610,6 +558670,12 @@ Description-en: PyTest plugin for aiohttp support
  The library provides useful fixtures for creation test aiohttp server and
  client.
 
+Package: python3-pytest-alembic
+Description-md5: 65475e6af036c86f7b838a9457fc43ae
+Description-en: pytest plugin for verifying alembic migrations - Python 3 module
+ A pytest plugin to test alembic migrations (with default tests) and
+ which enables you to write tests specific to your migrations.
+
 Package: python3-pytest-arraydiff
 Description-md5: 0c2e9c005a842d3dd2d905a3a80d78bc
 Description-en: Pytest plugin to generate and compare data arrays
@@ -559026,6 +559092,12 @@ Description-en: Thin wrapper around mock for easier use with pytest (Python 3 mo
  comparing calls.
  .
  This package provides the Python 3 module.
+
+Package: python3-pytest-mock-resources
+Description-md5: 3a3d6e8021cada5d62323fb7558fcc24
+Description-en: pytest plugin for instantiating reproducible mock resources
+ A pytest plugin to instantiate reproducible mock resources by managing
+ Docker containers (such as Postgres) inside automated tests.
 
 Package: python-pytest-mpi-doc
 Description-md5: 1ec61a0856024f00a56b9b6e5f8a4c86
@@ -571897,20 +571969,6 @@ Description-en: client for etcd3 grpc-gateway v3 API - Python 3.x
  .
  This package contains the Python 3.x module.
 
-Package: python3-ete3
-Description-md5: 62fa80cd1d7a708098c4e11beda86263
-Description-en: Python Environment for (phylogenetic) Tree Exploration - Python 3.X
- The Environment for Tree Exploration (ETE) is a Python programming
- toolkit that assists in the recontruction, manipulation, analysis and
- visualization of phylogenetic trees (although clustering trees or any
- other tree-like data structure are also supported).
- .
- ETE is currently developed as a tool for researchers working in
- phylogenetics and genomics. If you use ETE for a published work,
- please cite:
- .
- Visit http://etetoolkit.org for more info.
-
 Package: python3-etelemetry
 Description-md5: c6db375c741d936dfd4ee2bf7ab96e92
 Description-en: lightweight Python3 client to communicate with the etelemetry server
@@ -572079,6 +572137,17 @@ Description-en: Python interface to EWMH-compliant window managers (Python 3)
  .
  This package installs the library for Python 3.
 
+Package: python3-ewoks
+Description-md5: bbec3db55d5218a2b550b491e3e68da6
+Description-en: Extensible Workflow System
+ The purpose of ewoks (Extensible Workflow System) is to provide an
+ abstraction layer between graph representation and execution. This
+ allows using the same tasks and graphs in different workflow
+ management systems.
+ .
+ ewoks has been developed by the Software group of the European
+ Synchrotron.
+
 Package: python3-ewokscore
 Description-md5: 622cae0f98013d19bd4232e5724ac9a0
 Description-en: API for graphs and tasks in Ewoks
@@ -572091,6 +572160,20 @@ Description-en: API for graphs and tasks in Ewoks
  Synchrotron.
  .
  This package contains the Python API for graphs and tasks in Ewoks.
+
+Package: python3-ewoksdask
+Description-md5: e9108d19885c95996ee8fb82aaa21972
+Description-en: distributed task scheduling for Ewoks worflows
+ The purpose of ewoks (Extensible Workflow System) is to provide an
+ abstraction layer between graph representation and execution. This
+ allows using the same tasks and graphs in different workflow
+ management systems.
+ .
+ ewoks has been developed by the Software group of the European
+ Synchrotron.
+ .
+ This package uses dask to distribute and schedule tasks in a
+ workflow.
 
 Package: python3-ewoksdata
 Description-md5: a3d00137b0998b5aadf7256949d9d7a4
@@ -576167,12 +576250,6 @@ Description-en: Python SDK for the Ionos Cloud API
  interface (API). The client library supports both simple and complex requests.
  It is designed for developers who are building applications in Python.
 
-Package: python3-iow
-Description-md5: ca3ce21afa545ec432fdd7b203741438
-Description-en: balanced parentheses tree structure
- This Python3 module is an implementation of the balanced parentheses
- tree structure as described by Cordova and Navarro.
-
 Package: python3-iowait
 Description-md5: fc59bde767ae328033150148ba8a18de
 Description-en: Platform-independent module for I/O completion events
@@ -579749,22 +579826,6 @@ Description-en: utilities for PDBx/mmCIF storage model (Python 3)
  simple and pure Python interface to basic mmCIF functionality.
  .
  This package installs the library for Python 3.
-
-Package: python-mne-doc
-Description-md5: 57e8995bdce31702f2e1a628a545d4f0
-Description-en: Python modules for MEG and EEG data analysis (documentation)
- This package is designed for sensor- and source-space analysis of MEG
- and EEG data, including frequency-domain and time-frequency analyses
- and non-parametric statistics.
- .
- This package contains the documentation.
-
-Package: python3-mne
-Description-md5: 71529dec1903b376b2a8e21e9f88f8bf
-Description-en: Python modules for MEG and EEG data analysis
- This package is designed for sensor- and source-space analysis of MEG
- and EEG data, including frequency-domain and time-frequency analyses
- and non-parametric statistics.
 
 Package: python3-mnemonic
 Description-md5: f364d49965480901d75f5a082584d27d
@@ -587800,17 +587861,6 @@ Description-en: Scientific Graphics and GUI Library for Python 3
  .
  This is the Python 3 version of the package.
 
-Package: python3-pyqtl
-Description-md5: efb0b267f1a6cec565bddcca760cefdc
-Description-en: Utilities for analyzing and visualizing QTL data
- PyQTL provides a Python module for analyzing and visualizing
- quantitative trait loci (QTL) data.  It includes a GTF parser for
- gene annotations, operators for BED and GCT files, LocusZoom-style
- regional association plots, and genotype handling utilities.
- .
- This package provides the qtl Python module.  It is required as
- runtime dependency of the tensorqtl QTL mapper.
-
 Package: python3-pyqtlet2
 Description-md5: 0f3c295ebe9a3ff76ff52a0e37e0cbb3
 Description-en: Python Leaflet map wrapper for Qt bindings
@@ -591471,22 +591521,6 @@ Description-en: streaming-capable SipHash implementation - Python 3 module
  streaming-capable implementation and an interface compatible to the
  hash functions provided by the hashlib standard library module.
 
-Package: python-skbio-doc
-Description-md5: 0d2719e1e5874e7a73c3d5bcf116e25d
-Description-en: Data structures, algorithms, educational resources for bioinformatics (docs)
- Scikit-bio is a Python package providing data structures, algorithms, and
- educational resources for bioinformatics.
- .
- This is the HTML documentation for skbio.
-
-Package: python3-skbio
-Description-md5: 9caa43e0cee032d2bb48b12de52df499
-Description-en: Python3 data structures, algorithms, educational resources for bioinformatic
- Scikit-bio is a Python package providing data structures, algorithms, and
- educational resources for bioinformatics.
- .
- This is the package for Python3
-
 Package: python3-skytools
 Description-md5: 64f4a1f90937a89ae5d4802c73743b55
 Description-en: Skytools Python modules
@@ -592899,6 +592933,14 @@ Description-en: Timeout control decorator and context manager for Python3
   on timeout.
  .
  This is the Python 3 compatible package.
+
+Package: python3-streamz
+Description-md5: 444347d2336283e0a2eb6328cd487481
+Description-en: build pipelines to manage continuous streams of data
+ It is simple to use in simple cases, but also supports complex pipelines that
+ involve branching, joining, flow control, feedback, back pressure, and so on.
+ Optionally, Streamz can also work with both Pandas and cuDF dataframes,
+ to provide sensible streaming operations on continuous tabular data.
 
 Package: python3-strenum
 Description-md5: 95aaafc3b7220bd1522adc0af2993990
@@ -599826,186 +599868,6 @@ Description-en: performs SQL-like statements on tabular text data - Python 3.x
  provides full support for multiple encodings.
  .
  This package provides the Python 3 version.
-
-Package: q2-alignment
-Description-md5: 16319b0f0409648deaf558cab608af9a
-Description-en: QIIME 2 plugin for generating and manipulating alignments
- QIIME 2 is a powerful, extensible, and decentralized microbiome analysis
- package with a focus on data and analysis transparency. QIIME 2 enables
- researchers to start an analysis with raw DNA sequence data and finish with
- publication-quality figures and statistical results.
- Key features:
-  * Integrated and automatic tracking of data provenance
-  * Semantic type system
-  * Plugin system for extending microbiome analysis functionality
-  * Support for multiple types of user interfaces (e.g. API, command line,
- graphical)
- .
- QIIME 2 is a complete redesign and rewrite of the QIIME 1 microbiome analysis
- pipeline. QIIME 2 will address many of the limitations of QIIME 1, while
- retaining the features that makes QIIME 1 a powerful and widely-used analysis
- pipeline.
- .
- QIIME 2 currently supports an initial end-to-end microbiome analysis pipeline.
- New functionality will regularly become available through QIIME 2 plugins. You
- can view a list of plugins that are currently available on the QIIME 2 plugin
- availability page. The future plugins page lists plugins that are being
- developed.
-
-Package: q2-demux
-Description-md5: 05b91ceb8fd2ec60141762897fc7565d
-Description-en: QIIME 2 plugin for demultiplexing of sequence reads
- QIIME 2 is a powerful, extensible, and decentralized microbiome analysis
- package with a focus on data and analysis transparency. QIIME 2 enables
- researchers to start an analysis with raw DNA sequence data and finish with
- publication-quality figures and statistical results.
- Key features:
-  * Integrated and automatic tracking of data provenance
-  * Semantic type system
-  * Plugin system for extending microbiome analysis functionality
-  * Support for multiple types of user interfaces (e.g. API, command line,
-    graphical)
- .
- QIIME 2 is a complete redesign and rewrite of the QIIME 1 microbiome analysis
- pipeline. QIIME 2 will address many of the limitations of QIIME 1, while
- retaining the features that makes QIIME 1 a powerful and widely-used analysis
- pipeline.
- .
- QIIME 2 currently supports an initial end-to-end microbiome analysis pipeline.
- New functionality will regularly become available through QIIME 2 plugins. You
- can view a list of plugins that are currently available on the QIIME 2 plugin
- availability page. The future plugins page lists plugins that are being
- developed.
-
-Package: q2-emperor
-Description-md5: b9d1af22bcb8ca3de67af720e4f304b0
-Description-en: QIIME2 plugin for display of ordination plots
- QIIME 2 is a powerful, extensible, and decentralized microbiome analysis
- package with a focus on data and analysis transparency. QIIME 2 enables
- researchers to start an analysis with raw DNA sequence data and finish with
- publication-quality figures and statistical results.
- Key features:
-  * Integrated and automatic tracking of data provenance
-  * Semantic type system
-  * Plugin system for extending microbiome analysis functionality
-  * Support for multiple types of user interfaces (e.g. API, command line,
-    graphical)
- .
- QIIME 2 is a complete redesign and rewrite of the QIIME 1 microbiome analysis
- pipeline. QIIME 2 will address many of the limitations of QIIME 1, while
- retaining the features that makes QIIME 1 a powerful and widely-used analysis
- pipeline.
- .
- QIIME 2 currently supports an initial end-to-end microbiome analysis pipeline.
- New functionality will regularly become available through QIIME 2 plugins. You
- can view a list of plugins that are currently available on the QIIME 2 plugin
- availability page. The future plugins page lists plugins that are being
- developed.
-
-Package: q2-phylogeny
-Description-md5: 7b1649a94bd76814078c247c136b4f5e
-Description-en: QIIME 2 plugin for phylogeny
- QIIME 2 plugin for phylogenetic reconstruction, and operations on
- phylogenetic trees.
-
-Package: q2-quality-filter
-Description-md5: 4a31d7ab9f35f8ce66d24fef8642555b
-Description-en: QIIME2 plugin for PHRED-based filtering and trimming
- QIIME 2 is a powerful, extensible, and decentralized microbiome analysis
- package with a focus on data and analysis transparency. QIIME 2 enables
- researchers to start an analysis with raw DNA sequence data and finish with
- publication-quality figures and statistical results.
- Key features:
-  * Integrated and automatic tracking of data provenance
-  * Semantic type system
-  * Plugin system for extending microbiome analysis functionality
-  * Support for multiple types of user interfaces (e.g. API, command line,
-    graphical)
- .
- QIIME 2 is a complete redesign and rewrite of the QIIME 1 microbiome analysis
- pipeline. QIIME 2 will address many of the limitations of QIIME 1, while
- retaining the features that makes QIIME 1 a powerful and widely-used analysis
- pipeline.
- .
- QIIME 2 currently supports an initial end-to-end microbiome analysis pipeline.
- New functionality will regularly become available through QIIME 2 plugins. You
- can view a list of plugins that are currently available on the QIIME 2 plugin
- availability page. The future plugins page lists plugins that are being
- developed.
-
-Package: q2-taxa
-Description-md5: 175194ce17a327ce185389bacc5917dc
-Description-en: QIIME 2 plugin for working with feature taxonomy annotations
- QIIME 2 is a powerful, extensible, and decentralized microbiome analysis
- package with a focus on data and analysis transparency. QIIME 2 enables
- researchers to start an analysis with raw DNA sequence data and finish with
- publication-quality figures and statistical results.
- Key features:
-  * Integrated and automatic tracking of data provenance
-  * Semantic type system
-  * Plugin system for extending microbiome analysis functionality
-  * Support for multiple types of user interfaces (e.g. API, command line,
-    graphical)
- .
- QIIME 2 is a complete redesign and rewrite of the QIIME 1 microbiome analysis
- pipeline. QIIME 2 will address many of the limitations of QIIME 1, while
- retaining the features that makes QIIME 1 a powerful and widely-used analysis
- pipeline.
- .
- QIIME 2 currently supports an initial end-to-end microbiome analysis pipeline.
- New functionality will regularly become available through QIIME 2 plugins. You
- can view a list of plugins that are currently available on the QIIME 2 plugin
- availability page. The future plugins page lists plugins that are being
- developed.
-
-Package: q2-types
-Description-md5: 9e1c7ebcaea2dba02eee7928a88a617c
-Description-en: QIIME 2 plugin defining types for microbiome analysis
- QIIME 2 is a powerful, extensible, and decentralized microbiome analysis
- package with a focus on data and analysis transparency. QIIME 2 enables
- researchers to start an analysis with raw DNA sequence data and finish with
- publication-quality figures and statistical results.
- Key features:
-  * Integrated and automatic tracking of data provenance
-  * Semantic type system
-  * Plugin system for extending microbiome analysis functionality
-  * Support for multiple types of user interfaces (e.g. API, command line,
-    graphical)
- .
- QIIME 2 currently supports an initial end-to-end microbiome analysis pipeline.
- New functionality will regularly become available through QIIME 2 plugins. You
- can view a list of plugins that are currently available on the QIIME 2 plugin
- availability page. The future plugins page lists plugins that are being
- developed.
- .
- This plugin provides the core semantic types used by QIIME 2 plugins to
- exchange microbiome data such as feature tables and phylogenetic trees.
-
-Package: q2-types-examples
-Description-md5: 6be3dbb1ca21a4e9224a1a7053b250b1
-Description-en: QIIME 2 plugin defining types for microbiome analysis (example data)
- QIIME 2 is a powerful, extensible, and decentralized microbiome analysis
- package with a focus on data and analysis transparency. QIIME 2 enables
- researchers to start an analysis with raw DNA sequence data and finish with
- publication-quality figures and statistical results.
- Key features:
-  * Integrated and automatic tracking of data provenance
-  * Semantic type system
-  * Plugin system for extending microbiome analysis functionality
-  * Support for multiple types of user interfaces (e.g. API, command line,
-    graphical)
- .
- QIIME 2 currently supports an initial end-to-end microbiome analysis pipeline.
- New functionality will regularly become available through QIIME 2 plugins. You
- can view a list of plugins that are currently available on the QIIME 2 plugin
- availability page. The future plugins page lists plugins that are being
- developed.
- .
- This plugin provides the core semantic types used by QIIME 2 plugins to
- exchange microbiome data such as feature tables and phylogenetic trees.
- .
- This package contains the reference_db test data for q2-types, which is not
- needed for normal operation.
 
 Package: q2templates
 Description-md5: b5c65a8cc00ecdab8f4247b217e708ab
@@ -678052,6 +677914,12 @@ Description-en: Raster-to-vector conversion framework - Rust source code
  vtracer provides raster-to-vector conversion routines built on visioncortex for
  turning images into vector graphics.
 
+Package: vtracer
+Description-md5: d29b71081da0ee566dd025d50be2317d
+Description-en: Command-line front-end for the vtracer vectorization framework
+ VTracer converts raster images into SVG vector graphics. It supports color
+ and binary tracing, configurable curve fitting, palettes and seam-free cutout.
+
 Package: librust-vulcano-dev
 Description-md5: 7bbb35b570b1889f8dcccfa7562947f0
 Description-en: Numeric traits and types for handling numbers - Rust source code
@@ -684628,14 +684496,6 @@ Description-en: scheme mathematical library
  .
  This code was developed for educational and research use at the
  Massachusetts Institute of Technology.
-
-Package: scoary
-Description-md5: 7cc373b23ea67fb43af0b4321f3400cc
-Description-en: pangenome-wide association studies
- Scoary is designed to take the gene_presence_absence.csv file from
- Roary as well as a traits file created by the user and calculate the
- associations between all genes in the accessory genome and the traits. It
- reports a list of genes sorted by strength of association per trait.
 
 Package: scolasync
 Description-md5: 162ae820323856a7ee0d3803431fefce
@@ -703311,6 +703171,63 @@ Description-en: Spectrum Viewer
  manipulate experimental and simulated spectra (XY ASCII or OPUS formats) as
  well as stick spectra in various formats (including HITRAN format).
 
+Package: python3-spyder
+Description-md5: 12126f6073b8b6e9976d680bee69c980
+Description-en: Richly-featured Python IDE - Python modules
+ Spyder is a powerful interactive development environment for Python
+ providing many features and facilities, including advanced editing facilities
+ (including tooltips and completion facilities), issue highlighting,
+ interactive testing, debugging and introspection facilities, an embedded
+ console (IPython) supporting graphics and much more.
+ .
+ This package provides the Python 3 modules for Spyder.  For the
+ desktop application itself, you will need to install the "spyder"
+ package.
+
+Package: spyder
+Description-md5: d9b8d56da8a1ef64962311363e7f8b9e
+Description-en: Richly-featured Python IDE
+ Spyder is a powerful interactive development environment for Python
+ providing many features and facilities, including advanced editing facilities
+ (including tooltips and completion facilities), issue highlighting,
+ interactive testing, debugging and introspection facilities, an embedded
+ console (IPython) supporting graphics and much more.
+ .
+ This package provides the application.
+ .
+ There is one plugin currently available in Debian: spyder-unittest,
+ in the package python3-spyder-unittest.
+
+Package: spyder-common
+Description-md5: a575800d1707271e54793ae0016f6139
+Description-en: Common files for the Spyder Python IDE
+ Spyder is an open-source Python development environment providing
+ many features and facilities, including an embedded console, variable
+ exploration, tooltips, linting and much more.
+ .
+ This package provides the common files for Spyder.  For the
+ desktop application itself, you will need to install the "spyder"
+ package.
+
+Package: python3-spyder-kernels
+Description-md5: e79231e2aff1c874e45ffac6ce241052
+Description-en: Jupyter kernels for the Spyder console - Python 3
+ Jupyter Kernels for the Spyder console
+ .
+ This package provides the modules for Python 3.
+
+Package: python3-spyder-line-profiler
+Description-md5: 597d9b89bbf1ec9fffa605458f1b6222
+Description-en: line profiling plugin for the Spyder IDE
+ This is a plugin for the Spyder IDE that integrates the Python line profiler.
+ .
+ Add a `@profile` decorator to the functions that you wish to profile then
+ press Shift+F10 (line profiler default) to run the profiler on the current
+ script, or go to `Run > Run line profiler`.
+ .
+ The results will be shown in a dockwidget, grouped by function. Lines with a
+ stronger color take more time to run.
+
 Package: libspymemcached-java
 Description-md5: 8f5c709d5a4f839e815b7ed09be9e77b
 Description-en: simple, asynchronous, single-threaded memcached client
@@ -709039,38 +708956,6 @@ Description-en: tool to load and stress a computer
  has many additional features such as specifying the number of bogo operations
  to run, execution metrics, a stress verification on memory and compute
  operations and considerably more stress mechanisms.
-
-Package: stressant
-Description-md5: ce33d021cd49068f01666740769bdc28
-Description-en: simple stress testing and burn-in tool
- stressant is designed to run on new machines to make sure they will
- work reliably by testing various parts of the system (CPU, RAM, disk,
- network) by putting them under heavy load and try to detect failures.
- .
- As much as possible, stressant tries to reuse existing tools to
- perform the various tasks and aims to be run automatically.
-
-Package: stressant-doc
-Description-md5: 2ce49dcb214c4f08a1a4a26ee6cf5e13
-Description-en: simple stress testing and burn-in tool (documentation)
- stressant is designed to run on new machines to make sure they will
- work reliably by testing various parts of the system (CPU, RAM, disk,
- network) by putting them under heavy load and try to detect failures.
- .
- As much as possible, stressant tries to reuse existing tools to
- perform the various tasks and aims to be run automatically.
- .
- This package ships the Sphinx documentation builtin to Stressant.
-
-Package: stressant-meta
-Description-md5: 3552f38af4a9a87643a8d5df34b0a6af
-Description-en: stress-testing, benchmarking and recovery tools (meta-package)
- Meta-pacakge for the utilities documented in the stressant project.
- .
- Packages documented in the stressant manpage are direct dependencies
- here, while the Suggested packages are general-purpose rescue,
- diagnostic, forensics or testing tools that were found in other
- rescue images.
 
 Package: stressapptest
 Description-md5: 3a5991dda26033dc90a2faefa3a91f7f
@@ -725251,6 +725136,22 @@ Description-en: scalable PostScript and OpenType fonts based on URW Fonts
  .
  See the description for fonts-texgyre package for more information.
 
+Package: tex2page
+Description-md5: 7ced2ec36ba0193636b31e8b2538bec2
+Description-en: convert TeX and LaTeX documents to HTML
+ TeX2page translates documents written in plain TeX, LaTeX or Eplain
+ into HTML.  It processes TeX macros itself, so documents can define
+ their own commands, and output can be customized further with
+ TeX2page-specific macros and CSS.  Constructs it cannot render
+ directly, such as some mathematics and pictures, are typeset with TeX
+ and included as images.
+ .
+ It also has special support for documents about Lisp and Scheme,
+ including syntax-highlighted code listings.
+ .
+ This package runs the Common Lisp version of TeX2page, by default with
+ ECL; set the environment variable LISP to sbcl to use SBCL instead.
+
 Package: python3-texext
 Description-md5: 04c8eec58be5fbc6da0b674e371bf733
 Description-en: sphinx extensions for working with LaTeX math - Python
@@ -740686,25 +740587,6 @@ Description-en: enhanced ftp client
     * TIS Firewall Toolkit gate ftp proxy support (c.f: `gate')
     * transfer-rate throttling (c.f: `-T', `rate')
 
-Package: tnseq-transit
-Description-md5: ed6ccc42fdb3924f7848894e28b09ade
-Description-en: statistical calculations of essentiality of genes or genomic regions
- This is a software that can be used to analyze Tn-Seq datasets. It
- includes various statistical calculations of essentiality of genes or
- genomic regions (including conditional essentiality between 2
- conditions). These methods were developed and tested as a collaboration
- between the Sassetti lab (UMass) and the Ioerger lab (Texas A&M)
- .
- TRANSIT is capable of analyzing TnSeq libraries constructed with Himar1
- or Tn5 datasets.
- .
- TRANSIT assumes you have already done pre-processing of raw sequencing
- files (.fastq) and extracted read counts into a .wig formatted file.
- The .wig file should contain the counts at all sites where an insertion
- could take place (including sites with no reads). For Himar1 datasets
- this is all TA sites in the genome. For Tn5 datasets this would be all
- nucleotides in the genome.
-
 Package: postgresql-19-toastinfo
 Description-md5: 900f06e1c1c7111843f86a6dc281c76e
 Description-en: Show storage structure of varlena datatypes in PostgreSQL
@@ -740917,6 +740799,20 @@ Description-en: modern Mastodon client
  using the Kirigami technology.
  .
  Tokodon allows you to interact with the Fediverse community.
+
+Package: elpa-tokyo-night
+Description-md5: 1259383b1b9994047ce2f6818a38d75e
+Description-en: Tokyo Night color themes for Emacs
+ A faithful Emacs port of folke's Tokyo Night color theme.
+ .
+ All four variants are included:
+  - tokyo-night: The darkest variant (default)
+  - tokyo-night-storm: Medium dark
+  - tokyo-night-moon: Blue-tinted dark, unique accents
+  - tokyo-night-day: Light variant
+ .
+ Based on folke's Tokyo Night for Neovim:
+ https://github.com/folke/tokyonight.nvim
 
 Package: libtokyocabinet-dev
 Description-md5: 6d8c45df4abc2e249faf0e6e1731897c
@@ -755838,21 +755734,6 @@ Description-en: PCF (bitmap) version of GNU Unifont
  that version is scalable to any point size and has proper combining
  character support.
 
-Package: python3-unifrac
-Description-md5: d968493756bc6c4b0655277bddba48f3
-Description-en: high-performance phylogenetic diversity calculations
- The de facto repository for high-performance phylogenetic diversity
- calculations. The methods in this repository are based on an
- implementation of the Strided State UniFrac algorithm which is faster,
- and uses less memory than Fast UniFrac. Strided State UniFrac supports
- Unweighted UniFrac, Weighted UniFrac, Generalized UniFrac, Variance
- Adjusted UniFrac and meta UniFrac. This repository also includes Stacked
- Faith (manuscript in preparation), a method for calculating Faith's PD
- that is faster and uses less memory than the Fast UniFrac-based
- reference implementation.
- .
- This package contains the Python3 module.
-
 Package: libssu-dev
 Description-md5: 2d14aa5ce7b46f9304f353b887c48258
 Description-en: high-performance phylogenetic diversity calculations (dev)
@@ -768329,16 +768210,6 @@ Description-en: simple web server providing an HTTP interface to Redis
   * File upload with PUT.
   * With the JSON output, the return value of INFO is parsed and transformed
     into an object.
-
-Package: webfs
-Description-md5: 199ba99a895de05226c23ad6c18bf7c9
-Description-en: lightweight HTTP server for static content
- This package provides a simple web server for mostly static content,
- with limited CGI support (GET requests only).
- .
- Example uses include giving HTTP access to the contents of an FTP
- site, or exporting some files by quickly starting a web server
- without any need to edit configuration files first.
 
 Package: webhook
 Description-md5: 9d758bbff9a3152bfecbb17464d6fcf0
@@ -784209,6 +784080,28 @@ Description-md5: 5e3b8edff031cce008326c0cae27e485
 Description-en: External Sampling Profiler for R
  xrprof (formerly rtrace) is an external sampling profiler for R on
  Linux and Windows.
+
+Package: python3-xsar
+Description-md5: da8f95ade78167fb1286ff659f29ee64
+Description-en: Python xarray reader to use Level-1 GRD Synthetic Aperture Radar products
+ XSAR is a distributed Level 1 Synthetic Aperture Radar (SAR) file reader
+ designed to write efficient distributed processing algorithms with xarray
+ and dask.
+ .
+ It currently handles Level-1 Sentinel-1 and Radarsat-2 data in SAFE format,
+ as found on scihub or PEPS.
+ .
+ XSAR rely on `xarray.open_rasterio`, rasterio and GDAL to read digital_number
+ from SAFE product to return an `xarray.Dataset` object with dask chunks.
+ LUTs are decoded from XML files and applied to digital_number, following
+ official ESA thermal de-noising document and ESA Sentinel-1 Product
+ Specification.
+ .
+ End user can directly use for example sigma0 variable, or the de-noised
+ sigma0 computed from digital_number and by applying relevant LUTs.
+ .
+ Since XSAR rely on dask, it have a small memory footprint: variables are
+ read from file and computed only if needed.
 
 Package: xscavenger
 Description-md5: febdea9497bd56d1d26718a25e4481c6
