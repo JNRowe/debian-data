@@ -668,6 +668,87 @@ Filename: pool/updates/main/d/dnsmasq/dnsmasq-utils_2.90-4~deb12u2_amd64.deb
 Size: 59528
 SHA256: 52de8a259324c6d6117c1ff16159ff98c618b1cb47b622502da47743a89ad334
 
+Package: dropbear
+Version: 2022.83-1+deb12u4
+Installed-Size: 75
+Maintainer: Guilhem Moulin <guilhem@debian.org>
+Architecture: all
+Replaces: dropbear-run (<< 2019.78-1~)
+Depends: dropbear-bin (>= 2022.83-1+deb12u4), lsb-base (>= 3.0-6)
+Suggests: dropbear-initramfs, runit
+Breaks: dropbear-run (<< 2019.78-1~)
+Description: lightweight SSH2 server and client - startup scripts
+Homepage: https://matt.ucc.asn.au/dropbear/dropbear.html
+Description-md5: 6a91040e311efe0718dcff44139d8213
+Multi-Arch: foreign
+Pre-Depends: init-system-helpers (>= 1.54~)
+net
+Priority: optional
+Filename: pool/updates/main/d/dropbear/dropbear_2022.83-1+deb12u4_all.deb
+Size: 41300
+SHA256: 193f5e339d7cb19cf637d378ee4f7ae5d03722ac48ae5cc0e23057119afdae1c
+
+Package: dropbear-bin
+Source: dropbear
+Version: 2022.83-1+deb12u4
+Installed-Size: 571
+Maintainer: Guilhem Moulin <guilhem@debian.org>
+Architecture: amd64
+Replaces: dropbear (<< 2015.68-1)
+Provides: ssh-server
+Depends: libc6 (>= 2.34), libcrypt1 (>= 1:4.1.0), libtomcrypt1 (>= 1.18.2), libtommath1 (>= 1.2.0), zlib1g (>= 1:1.1.4)
+Suggests: openssh-client
+Breaks: dropbear (<< 2015.68-1)
+Description: lightweight SSH2 server and client - command line tools
+Homepage: https://matt.ucc.asn.au/dropbear/dropbear.html
+Description-md5: fd6d59a6fb8335f77ba5a60987d1c735
+Multi-Arch: foreign
+net
+Priority: optional
+Filename: pool/updates/main/d/dropbear/dropbear-bin_2022.83-1+deb12u4_amd64.deb
+Size: 155628
+SHA256: b3396d700426fad7c5eee348126c3b90b029878ceb076238b690b9c63558d7c5
+
+Package: dropbear-initramfs
+Source: dropbear
+Version: 2022.83-1+deb12u4
+Installed-Size: 76
+Maintainer: Guilhem Moulin <guilhem@debian.org>
+Architecture: all
+Replaces: dropbear (<< 2015.68-1)
+Depends: busybox | busybox-static, dropbear-bin (>= 2022.83-1+deb12u4), initramfs-tools (>= 0.94), udev
+Breaks: dropbear (<< 2015.68-1)
+Description: lightweight SSH2 server and client - initramfs integration
+Homepage: https://matt.ucc.asn.au/dropbear/dropbear.html
+Description-md5: 5dd10490aa9e4ec06e1152daf8823742
+Multi-Arch: foreign
+Recommends: cryptsetup-initramfs
+net
+Priority: optional
+Filename: pool/updates/main/d/dropbear/dropbear-initramfs_2022.83-1+deb12u4_all.deb
+Size: 41960
+SHA256: d081e303bdd81520fcac2f47a8384c885d562d35f6ee947dc46cf90838501003
+
+Package: dropbear-run
+Source: dropbear
+Version: 2022.83-1+deb12u4
+Installed-Size: 44
+Maintainer: Guilhem Moulin <guilhem@debian.org>
+Architecture: all
+Depends: dropbear (>= 2019.78-1~)
+Breaks: dropbear (<< 2019.78-1~)
+Description: transitional dummy package for dropbear
+Homepage: https://matt.ucc.asn.au/dropbear/dropbear.html
+Description-md5: aa233599466f91006e93414accaf4d92
+Multi-Arch: foreign
+Pre-Depends: dpkg (>= 1.17.14)
+Recommends: dropbear-initramfs (>= 2019.78-1~)
+net
+Priority: optional
+Filename: pool/updates/main/d/dropbear/dropbear-run_2022.83-1+deb12u4_all.deb
+Size: 35164
+SHA256: b817b0cb5676c4af6c2c21a4d451a02cec19746a4a330dc0430bbcdf79748ede
+
 Package: fastdds-tools
 Source: fastdds
 Version: 2.9.1+ds-1+deb12u2

@@ -34763,7 +34763,7 @@ Description-en: Bio++ Phylogenetic Viewer
  to visualize, edit, print and output phylogenetic trees and associated data.
 
 Package: bppsuite
-Description-md5: c3067d02a34fe171809be665cdf8e234
+Description-md5: c2a3bf5a04e33e4ebdac02e7770a53ce
 Description-en: Bio++ program suite
  The Bio++ Program Suite is a package of programs using the Bio++
  libraries and dedicated to Phylogenetics and Molecular Evolution.  All
@@ -34786,7 +34786,8 @@ Description-en: Bio++ program suite
   - BppAlnScore for comparing alignments and computing alignment scores.
   - BppMixedLikelihoods for computing site per site likelihoods of
     components of mixture models.
-  - BppPopGen for population genetics analyses.
+  - BppBranchLik for branch likelihood analysis.
+  - BppPopStats for population genetics analyses.
 
 Package: bppsuite-examples
 Description-md5: 90cae4e3e809500100af5fa2cef0bcb6
@@ -82170,6 +82171,16 @@ Description-en: library for working with nested data structures (Python3 version
  applications, such as machine learning models.
  .
  This package contains the Python 3 version of the library.
+
+Package: dm-writeboost-dkms
+Description-md5: f31e3a9e5e9bd1dcfc6fc960a5d44843
+Description-en: log-structured caching for Linux
+ dm-writeboost is an OS-level IO controller that builds logs from in-coming
+ writes (data and metadata) and then writes the logs sequentially similar
+ to log-structured filesystem. As a further extension, dm-writeboost
+ supports read-caching which also writes data sequentially.
+ .
+ This package provides DKMS kernel module for Linux Kernel 3.10+.
 
 Package: dm-zoned-tools
 Description-md5: 82835fb5d17ea1762ab44ca087aba237
@@ -200552,6 +200563,13 @@ Description-en: Go library and generator for test doubles (development files)
  `counterfeiter` binary package.
 
 Package: golang-github-maxmind-geoipupdate-dev
+Description-md5: ded96c81788f26e14c0a4df5f9ce5c44
+Description-en: GeoIP update client code (transitional dummy package)
+ This is a transitional dummy package to ease upgrades to
+ golang-github-maxmind-geoipupdate-v6-dev. It can safely be removed
+ once no packages depend on it.
+
+Package: golang-github-maxmind-geoipupdate-v6-dev
 Description-md5: 10dbd5ec71eee4cbf6d3a3cd95909533
 Description-en: GeoIP update client code (library)
  The GeoIP Update program performs automatic updates of GeoIP2 and
@@ -204626,6 +204644,30 @@ Package: golang-github-remyoudompheng-go-liblzma-dev
 Description-md5: 653bab6ba401d69055454083b5bb565b
 Description-en: Go bindings for XZ Utils/liblzma
  Provides Go bindings for XZ Utils/liblzma
+
+Package: golang-github-renekroon-ttlcache-dev
+Description-md5: 53771f748a0ba8b11e3c284cc4655913
+Description-en: In-memory string-interface{} map with expiration for Golang
+ TTLCache is a simple key/value cache in golang with the following functions:
+ .
+   - Thread-safe
+   - Individual expiring time or global expiring time, you can choose
+   - Auto-Extending expiration on Get
+   - DNS style TTL, see SkipTtlExtensionOnHit(bool)
+   - Fast and memory efficient
+   - Can trigger callback on key expiration
+ .
+ Project TTLCache was forked from wunderlist/ttlcache to add extra functions
+ not available in the original scope. The main differences are:
+ .
+   - An item can store any kind of object, previously, only strings could be
+     saved
+   - Optionally, you can add callbacks to: check if a value should expire, be
+     notified if a value expires, and be notified when new values are added
+     to the cache
+   - The expiration can be either global or per item
+   - Can exist items without expiration time
+   - Expirations and callbacks are realtime
 
 Package: golang-github-restic-chunker-dev
 Description-md5: d8bfa9fcf8073c667f72e9dd528fbe02
@@ -269483,6 +269525,119 @@ Description-en: HP SOCKS server
  others) as well as version 4 support, originally written at
  Hewlett-Packard Company.
 
+Package: hrx-tools
+Description-md5: 37155e4482ab43ca5811db0dc3718078
+Description-en: HRX device inspection tools
+ LibHRX is a C API for graph-based heterogeneous compute on CPUs, AMD GPUs,
+ and AMD XDNA NPUs, built on libamdf for native access to AMD devices
+ without a ROCm installation.
+ .
+ This package contains hrx-info, which reports the devices and
+ capabilities visible to the HRX runtime, and amdf-info, which enumerates
+ the AMD GPUs and NPUs that libamdf can drive and reports their
+ properties, memory pools, and native capabilities.
+
+Package: libamdf-dev
+Description-md5: a7c1cf65adfd82d58fb7411065916af1
+Description-en: native AMD GPU and NPU device library - development files
+ libamdf provides native access to AMD GPUs and XDNA NPUs: device
+ capabilities, memory backing, queues, and operating system integration.
+ It talks to the amdgpu, KFD, and amdxdna kernel drivers directly and does
+ not require a ROCm SDK or ROCr installation.
+ .
+ This package contains the headers, the static and development libraries,
+ and the CMake package configuration exporting the amdf:: targets.
+
+Package: libamdf20
+Description-md5: 775c94919c0fc50f91d5832c287e2bd9
+Description-en: native AMD GPU and NPU device library - shared library
+ libamdf provides native access to AMD GPUs and XDNA NPUs: device
+ capabilities, memory backing, queues, and operating system integration.
+ It talks to the amdgpu, KFD, and amdxdna kernel drivers directly and does
+ not require a ROCm SDK or ROCr installation.
+ .
+ This package contains the shared library.
+
+Package: libhrx-dev
+Description-md5: 67981f72f34420dffc6fb784e4a5dffa
+Description-en: HRX heterogeneous compute C API - development files
+ LibHRX is a C API for graph-based heterogeneous compute on CPUs, AMD GPUs,
+ and AMD XDNA NPUs. It is a client of the shared HRX runtime and talks to
+ AMD devices natively through libamdf and the kernel drivers without
+ requiring a ROCm installation.
+ .
+ This package contains the headers, the development symlink, and the CMake
+ package configuration exporting the hrx::hrx target.
+
+Package: libhrx-hip7
+Description-md5: 340b7ea2680410adbbdbd23a8a0830d8
+Description-en: HRX HIP runtime compatibility library
+ LibHRX is a C API for graph-based heterogeneous compute on CPUs, AMD GPUs,
+ and AMD XDNA NPUs.
+ .
+ This package contains the HIP compatibility binding, a libamdhip64 drop-in
+ implemented on top of libhrx. The shared library is installed in a private
+ directory and registered with update-alternatives so that it can be installed
+ side by side with a ROCm HIP runtime and selected system-wide. See
+ README.Debian for details.
+
+Package: libhrx0
+Description-md5: 894faf57f2ca02a340657242c0c5fb6a
+Description-en: HRX heterogeneous compute C API - shared library
+ LibHRX is a C API for graph-based heterogeneous compute on CPUs, AMD GPUs,
+ and AMD XDNA NPUs. It is a client of the shared HRX runtime and talks to
+ AMD devices natively through libamdf and the kernel drivers without
+ requiring a ROCm installation.
+ .
+ This package contains the shared library.
+
+Package: libloomc-dev
+Description-md5: 761fa8ed4fdfeab43cc9d5cb3a73f6ad
+Description-en: Loom compiler C API - development files
+ Loom is a language and compiler for native programs on CPUs, GPUs, and
+ NPUs. The Loom C API (loomc) lets an application compile, link, and
+ specialize Loom programs at runtime, in microseconds to milliseconds, and
+ run the results through the shared runtime.
+ .
+ This package contains the headers, the development symlink, and the CMake
+ package configuration exporting the loomc::loomc target.
+
+Package: libloomc0
+Description-md5: 8aa5cbf341ad1d8a8972e9646e0dee20
+Description-en: Loom compiler C API - shared library
+ Loom is a language and compiler for native programs on CPUs, GPUs, and
+ NPUs. The Loom C API (loomc) lets an application compile, link, and
+ specialize Loom programs at runtime, in microseconds to milliseconds, and
+ run the results through the shared runtime.
+ .
+ This package contains the shared library.
+
+Package: loom-serve
+Description-md5: 5c2fd3f5ee9ff40a6fb668b367bbca17
+Description-en: Loom inference server
+ Loom is a language and compiler for native programs on CPUs, GPUs, and
+ NPUs. Model packages bundle source or bytecode, weights, and a JSON
+ descriptor; Loom services provide execution, batching, residency, and
+ scheduling.
+ .
+ This package contains loom-serve, an inference engine that hosts multiple
+ models and modalities together behind HTTP endpoints and a built-in web
+ dashboard, and loom-serve-sandbox, a bubblewrap launcher that runs the
+ server without host networking or implicit host file access.
+
+Package: loom-tools
+Description-md5: 0276d012c62178f9e1db6ec81eb0b988
+Description-en: Loom compiler and runtime command-line tools
+ Loom is a language and compiler for native programs on CPUs, GPUs, and
+ NPUs. Its microsecond-scale JIT and runtime fit in a megabyte-scale SDK
+ with no LLVM or ROCm dependency. Programs are written in a subset of C++
+ or directly in Loom IR and compiled to ELF, HSACO, SPIR-V, and other
+ artifacts for the CPU, AMD GPU, AMD XDNA NPU, and Vulkan execution paths.
+ .
+ This package contains the command-line tools: loom-compile, loom-opt,
+ loom-link, loom-format, loom-run, loom-check, loom-test, and
+ loom-benchmark.
+
 Package: hscolour
 Description-md5: 45d6d1dc45a175d8e2f981a6655db978
 Description-en: Haskell program to colourise Haskell code
@@ -322416,17 +322571,6 @@ Description-en: Bio++ Core library development files
  .
  This package contains the header files of the Bio++ core classes.
 
-Package: libbpp-core4t64
-Description-md5: 41283ea0cba5f10d17a7daaeff42ea9f
-Description-en: Bio++ Core library
- Bio++ is a set of C++ libraries for Bioinformatics, including sequence
- analysis, phylogenetics, molecular evolution and population genetics.
- Bio++ is Object Oriented and is designed to be both easy to use and
- computer efficient. Bio++ intends to help programmers to write computer
- expensive programs, by providing them a set of re-usable tools.
- .
- This package contains the dynamic library of the Bio++ core classes.
-
 Package: libbpp-core6
 Description-md5: 41283ea0cba5f10d17a7daaeff42ea9f
 Description-en: Bio++ Core library
@@ -322449,17 +322593,6 @@ Description-en: Bio++ Phylogenetic library development files
  .
  This package contains the header files of the Bio++ classes for
  phylogenetics.
-
-Package: libbpp-phyl12t64
-Description-md5: 4eabb420215b44163df63e483364dbad
-Description-en: Bio++ Phylogenetic library
- Bio++ is a set of C++ libraries for Bioinformatics, including sequence
- analysis, phylogenetics, molecular evolution and population genetics.
- Bio++ is Object Oriented and is designed to be both easy to use and
- computer efficient. Bio++ intends to help programmers to write computer
- expensive programs, by providing them a set of re-usable tools.
- .
- This package contains the Bio++ classes for phylogenetics.
 
 Package: libbpp-phyl13
 Description-md5: 4eabb420215b44163df63e483364dbad
@@ -322507,18 +322640,6 @@ Description-en: Bio++ Population Genetics library development files
  .
  This package contains the static library and the header files of the
  Bio++ Population Genetics classes.
-
-Package: libbpp-popgen8t64
-Description-md5: 82689ca0214decec392f833586dd1e21
-Description-en: Bio++ Population Genetics library
- Bio++ is a set of C++ libraries for Bioinformatics, including sequence
- analysis, phylogenetics, molecular evolution and population genetics.
- Bio++ is Object Oriented and is designed to be both easy to use and
- computer efficient. Bio++ intends to help programmers to write computer
- expensive programs, by providing them a set of re-usable tools.
- .
- This package contains the dynamic library of the Bio++ Population
- Genetics classes.
 
 Package: libbpp-popgen9
 Description-md5: 82689ca0214decec392f833586dd1e21
@@ -322584,17 +322705,6 @@ Description-en: Bio++ Sequence library development files
  .
  This package contains the header files of Bio++ classes for sequence
  analysis classes.
-
-Package: libbpp-seq12t64
-Description-md5: cf118c42cb51cd6712d33e4c5537ce2f
-Description-en: Bio++ Sequence library
- Bio++ is a set of C++ libraries for Bioinformatics, including sequence
- analysis, phylogenetics, molecular evolution and population genetics.
- Bio++ is Object Oriented and is designed to be both easy to use and
- computer efficient. Bio++ intends to help programmers to write computer
- expensive programs, by providing them a set of re-usable tools.
- .
- This package contains the Bio++ classes for sequence analysis.
 
 Package: libbpp-seq14
 Description-md5: cf118c42cb51cd6712d33e4c5537ce2f
@@ -420111,6 +420221,13 @@ Description-en: lightweight HTML rendering engine with CSS2/CSS3 support (develo
  .
  This package contains the header files and static lib.
 
+Package: elpa-literate-calc-mode
+Description-md5: 8fe8256b5b447d471b4a1c718ccc639e
+Description-en: Literate calculations in Emacs
+ Literate programming for the Emacs calc mode. Displays inline results for
+ calculations, supports variables and updates as you type. Also works as a
+ minor mode, for example in combination with Org mode.
+
 Package: python3-litestar
 Description-md5: bea66a4e08d5e8024082737b9a86c43a
 Description-en: Powerful, flexible, highly performant, opinionated ASGI framework
@@ -425255,6 +425372,14 @@ Description-en: Simple flashcard app for Lomiri
  Flashcards is a simple learning app for Ubuntu Touch's shell, Lomiri.
  You can work with multiple stacks of cards and learn with a
  multiple-choice mode.
+
+Package: lomiri-fretboardtrainer-app
+Description-md5: d2520dce7bed2f78e497739d33286acd
+Description-en: App for learning notes on a guitar - ***Lomiri***
+ This app helps users learn notes on a guitar
+ (or other string instrument) fretboard.
+ .
+ This package provides Lomiri's Fretboardtrainer App.
 
 Package: lomiri-gallery-app
 Description-md5: dd40a960d37c11bd29346fc1053734d1
@@ -532546,6 +532671,15 @@ Description-en: Library that helps with managing the version number of Git-hoste
  PHPUnit is a unit testing suite for the PHP language, modelled on the xUnit
  testing framework.
 
+Package: phpunit-version-requirement
+Description-md5: cb9b21ccd5066a1fd028b93f24a13c38
+Description-en: Library for working with version requirements
+ Library for checking whether a version satisfies a version requirement such
+ as ^8.4 or >= 8.4.0, extracted from phpunit/phpunit.
+ .
+ PHPUnit is a unit testing suite for the PHP language, modelled on the xUnit
+ testing framework.
+
 Package: phpwebcounter
 Description-md5: f96bbec04ce6bc54ee71c99b8be086d2
 Description-en: simple and light web hit counter
@@ -548096,6 +548230,14 @@ Description-en: GTK+ graphical user interface for managing tasks
  taskwarrior, a well-known and robust command line tasks manager.  Unlike
  taskwarrior, it is possible to associate a note (long description) to each
  task.
+
+Package: libpthash-dev
+Description-md5: 3bce2a5d5a809a52fbda665960a3e0b3
+Description-en: library for fast and compact minimal perfect hash functions
+ PTHash is a C++ library implementing fast and compact minimal perfect hash
+ functions.
+ .
+ This package contains the header-only library and a pkg-config file.
 
 Package: libpthreadpool-dev
 Description-md5: a3741cc8a315ec15b9c38d4645a0e2ee
@@ -573118,6 +573260,17 @@ Description-en: validation and form generation Python 3 package
  .
  This package contains the Python 3 version of FormEncode.
 
+Package: python3-fortiosapi
+Description-md5: a7e382cdfdb52bb58edb31da28071eff
+Description-en: Python interface to the FortiOS REST API
+ This library reads and changes configuration on Fortinet FortiGate firewalls
+ and queries device status. It can work with global settings or individual
+ virtual domains (VDOMs) and supports authentication with a username and
+ password or an API token.
+ .
+ It can apply configuration changes across multiple API endpoints, upload
+ files such as certificates, and download configuration backups and logs.
+
 Package: python3-foscam
 Description-md5: d120977977eb12b2c50a6db118c88398
 Description-en: Library to interact with Foscam IP Cameras
@@ -588187,6 +588340,13 @@ Description-en: Python library for editing subtitle files
  It’s based on SubStation Alpha, the native format of Aegisub;
  it also supports SubRip (SRT), MicroDVD, MPL2,
  TMP and WebVTT formats and OpenAI Whisper captions.
+
+Package: python3-pytabix
+Description-md5: fa1e1a0eaefd356a6e8a699e65efebd0
+Description-en: Python3 interface for tabix
+ Pytabix provides random access to files compressed with bgzip and
+ indexed with tabix from Python3.  It is a small C extension module
+ using the tabix library.
 
 Package: python3-pytest-asyncio
 Description-md5: 742eddc371ba1e81bc235a1523e7720f
@@ -631976,7 +632136,7 @@ Description-en: Datacenter flavor of a GPU system-management API headers
  .
  This package contains the development headers.
 
-Package: liboam1
+Package: liboam7
 Description-md5: 9228e2fe2c2bbf4cb5c819a156e4659d
 Description-en: Datacenter flavor of a GPU system-management API
  OCP Accelerator Module (OAM), is an Open Compute Project (OCP) hardware
@@ -631994,6 +632154,14 @@ Description-en: ROCm System Management Interface (ROCm SMI) library headers
  This package contains the development headers.
 
 Package: librocm-smi64-1
+Description-md5: 026433d45cc38b5e7f9eed95abe3536f
+Description-en: ROCm System Management Interface (ROCm SMI) library
+ The ROCm System Management Interface Library, or ROCm SMI library,
+ is part of the ROCm software stack. It is a C library for Linux
+ that provides a user space interface for applications to monitor
+ and control GPU applications.
+
+Package: librocm-smi64-7
 Description-md5: 026433d45cc38b5e7f9eed95abe3536f
 Description-en: ROCm System Management Interface (ROCm SMI) library
  The ROCm System Management Interface Library, or ROCm SMI library,
@@ -639232,6 +639400,12 @@ Description-en: Ruby module for abstract types for logic programming
  This package provides a Ruby module that allows one to define types with
  optional constraints for use within axiom and other libraries. It can
  be used for logic programming.
+
+Package: ruby-az-identity
+Description-md5: b9f224f0a49a06957cb203430e7331d5
+Description-en: Azure identity and authentication library for Ruby
+ Credential acquisition for Azure services using workload identity or managed
+ identity
 
 Package: ruby-azure-storage-blob
 Description-md5: 982a7d640bc2f36d43b084c1338480a5
@@ -654880,6 +655054,11 @@ Package: librust-cli-log-dev
 Description-md5: 964148b9c04a852d56de9770c3907a9b
 Description-en: Simple logging and timing facility configured with an env variable - Rust source code
  Source code for Debianized Rust crate "cli-log"
+
+Package: librust-cliclack-dev
+Description-md5: 588f6f315662cbd1526c874f3c7f0c82
+Description-en: Beautiful, minimal, opinionated CLI prompts inspired by the Clack NPM package - Rust source code
+ Source code for Debianized Rust crate "cliclack"
 
 Package: librust-client-ip-dev
 Description-md5: a0e8635e9de93d9f76866e47c13970f5
@@ -685666,6 +685845,33 @@ Description-en: Software-defined Debian (metapackage)
  configuration, and data.
  .
  This package provides the metapackages.
+
+Package: sd-debian-main-role-less
+Description-md5: 34d7981b0ddba2ff0593db7f59ca86ff
+Description-en: Software-defined Debian (main bundle less role)
+ Software-defined Debian (sd-debian) is a next-generation declarative framework
+ to deterministically define a Debian system with all its packages,
+ configuration, and data.
+ .
+ This package contains the less ansible role of the main bundle.
+
+Package: sd-debian-main-roles-all
+Description-md5: 44a5d068405c968373559c4cbb97162a
+Description-en: Software-defined Debian (main bundle all roles)
+ Software-defined Debian (sd-debian) is a next-generation declarative framework
+ to deterministically define a Debian system with all its packages,
+ configuration, and data.
+ .
+ This package depends on all ansible roles of the main bundle.
+
+Package: sd-debian-main-roles-common
+Description-md5: 45b3280f353a9295e15a2967f89bc709
+Description-en: Software-defined Debian (main bundle common files)
+ Software-defined Debian (sd-debian) is a next-generation declarative framework
+ to deterministically define a Debian system with all its packages,
+ configuration, and data.
+ .
+ This package contains common files for the main bundle of ansible roles.
 
 Package: sd-mux-ctrl
 Description-md5: 23b94eded833a472c8d339b0906d5d1d
@@ -718002,7 +718208,7 @@ Description-en: Multi-protocol packet injector tool
   - High performance.
   - Can hit about 1.000.000 packets per second.
 
-Package: libta-lib0
+Package: libta-lib1
 Description-md5: 72ba3c0d23d2e475362318b6ce1c2ec1
 Description-en: library for the technical analysis of financial market data - runtime library
  TA-Lib is a set of libraries providing common functions for the technical
@@ -720776,6 +720982,21 @@ Description-en: Simple, no-fuss userspace IPv6-IPv4 translator - core
  between IPv4-only and/or IPv6-only hosts.
  .
  This package contains TAYGA's files and binaries - no system service.
+
+Package: webext-tb-goodies
+Description-md5: e5134295f46dc64542efb92b8a6aa3f7
+Description-en: Useful Add-Ons for Thunderbird
+ It includes Add-Ons which helps to organize everyday work
+ in the office.
+ .
+ This package will install the following Add-Ons:
+   * View selective HTML-Mail (webext-allow-html-temp)
+   * Reminder for emails (webext-mailmindr)
+   * Create and use templates for autotext (webext-quicktext)
+   * Persistent sticky notes for Thunderbird (webext-xnotepp)
+ .
+ Thunderbird/Lightning Add-On to support MS Exchange Calendar etc.
+ (webext-tbsync) is only suggested.
 
 Package: libtbox-dev
 Description-md5: 40e3fadf9d4f9efabe8fae27db52e199
@@ -745421,17 +745642,18 @@ Description-en: macroexpand-all function which calls implementation-specific equ
  `cmucl`, `corman`, `lispworks`, `mkcl`, `sbcl`, `ecl` & `scl`.
 
 Package: trizbort-qt
-Description-md5: f1a18d3d15838e49cd3d83bdd4282b7d
+Description-md5: 72490c03902f8995f32ab11dd17b50ce
 Description-en: mapper for interactive fiction
  Trizbort-qt is a cross-platform port of Trizbort, a mapper for interactive
  fiction. It draws rooms and the connections between them, annotates them with
  descriptions and objects, and exports the map as source code for many
- interactive fiction systems (ZIL, Inform 6 and 7, Alan and Quest) or as a
- PDF or image.
+ interactive fiction systems (ZIL, Inform 6 and 7, Alan, Quest and
+ TextAdventure.js), as a YAML description, or as a PDF or image.
  .
  It can also build a map automatically from a play-session transcript,
- following the player's movements, and it reads and writes the .trizbort file
- format used by the original Trizbort.
+ following the player's movements. It reads and writes the .trizbort file
+ format used by the original Trizbort and opens the JSON maps saved by
+ Trizbort.io.
 
 Package: python3-trml2pdf
 Description-md5: 415235112211714a27e5f0b7d34a681c
@@ -754602,6 +754824,15 @@ Description-en: Reading usage data from the Landys & Gyr Ultraheat heat meter un
  machine running the script. The utility of this library extends to obtaining
  data in multiple energy and volume units and handling electric consumption for
  heat metering analytics and diagnostics.
+
+Package: ultramaster-kr106
+Description-md5: f68e46b0dfae6589b54d13621f98bbb1
+Description-en: virtual analog synthesizer inspired by Roland Juno polysynths
+ This is a 6-voice polyphonic with dual-mode DSP (Juno-60 analog / Juno-106
+ firmware), per-voice analog variance, TPT ladder filter with OTA saturation,
+ ngspice-verified BBD chorus, arpeggiator with DAW sync, portamento, and 240
+ factory presets (112 Juno-60 + 128 Juno-106). Parameter curves calibrated
+ from hardware measurements, circuit simulation, and firmware analysis.
 
 Package: ultrastardx
 Description-md5: 1f3c07027195dc4dfabbc865eb5b3a05
@@ -773169,6 +773400,16 @@ Description-en: common data files for libwreport
  This package contains common wreport data files, such as variable metadata and
  BUFR and CREX decoding tables.
 
+Package: writeboost
+Description-md5: c9363feb50bcc8ebba1a44d80fa7001e
+Description-en: utility to manage mappings of dm-writeboost devices
+ Writeboost is a utility to activate dm-writeboost device mappings.
+ .
+ dm-writeboost is an OS-level IO controller that builds logs from in-coming
+ writes (data and metadata) and then writes the logs sequentially similar
+ to log-structured filesystem. As a further extension, dm-writeboost
+ supports read-caching which also writes data sequentially.
+
 Package: elpa-writegood-mode
 Description-md5: 5affbc79da4d8f65b50bcab3c3ead18c
 Description-en: Emacs minor mode that provides hints for common English writing problems
@@ -782881,6 +783122,13 @@ Description-en: High-efficiency floating-point neural network inference operator
  and MediaPipe.
  .
  This package contains the shared library.
+
+Package: webext-xnotepp
+Description-md5: c7a3d9b09203278c023f9c42bb23ec23
+Description-en: Persistent sticky notes for Thunderbird
+ You can define the note position in the settings. If you have a
+ large screen, you can even display the notes outside of TB's main window,
+ so it won't hide anything.
 
 Package: xob
 Description-md5: 4ae3ec3405d7c69887bc9624f357ea22
