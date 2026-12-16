@@ -88148,19 +88148,6 @@ Description-en: Property extractor for Android apps
  It is free software but not currently in Debian, and must be
  separately downloaded into ~/.local/share/droidlysis.
 
-Package: python3-dromedary
-Description-md5: 3b0bc490846aa6375f2f6fb58b4e5624
-Description-en: transport abstraction layer for version control systems
- Dromedary is a transport layer abstraction.
- .
- It provides a uniform interface for accessing files and directories across
- different protocols and storage backends. Supported transports include:
-  - Local filesystem access
-  - HTTP/HTTPS for web-based repositories
-  - SFTP for secure remote access
-  - Memory-based transport for testing
-  - Various transport decorators for additional functionality
-
 Package: drool
 Description-md5: b0f5bb710ec053387e2b0bee49e00a9a
 Description-en: DNS Replay Tool
@@ -96263,6 +96250,23 @@ Description-md5: 76841bb258f2b0c44eb578fc76ba097d
 Description-en: GnuPG keys of the elbe archive
  The elbe project digitally signs its Release files. This package
  contains the archive keys used for that.
+
+Package: eld
+Description-md5: 41fe0f48c859369a6182b76ac5ad51f1
+Description-en: ELF linker for embedded systems
+ ELD is an LLVM-based ELF linker designed for embedded software projects.
+ It aims to be a drop-in replacement for the GNU linker, accepting most of
+ its command-line options and linker script syntax.
+ .
+ ELD supports the Hexagon, ARM, AArch64, RISC-V and x86-64 targets, static,
+ dynamic and partial linking, link-time optimization of LLVM bitcode,
+ detailed text and YAML map files, reproducer archives and a plugin API to
+ customize the link.
+ .
+ The linker is installed as ld.eld and does not replace the default
+ linker; use it with clang -fuse-ld=eld or by running ld.eld directly.
+ Per-target drivers, the plugin API headers and library, and the
+ YAMLMapParser map file tool are available under /usr/lib/eld.
 
 Package: eldav
 Description-md5: 6c17b623035632c5d9568e8a0ed27167
@@ -108514,6 +108518,43 @@ Description-en: Flexible Input Method Framework v5 - Yawerty table
  API.
  .
  This package provides Yawerty table used by the Fcitx5 table engine.
+
+Package: fcitx5-telebit
+Description-md5: 24109e455d817cadb5ea2a3bbf8500ef
+Description-en: Vietnamese Telex/VNI input method for Fcitx 5
+ Telebit types Vietnamese with the Telex and VNI layouts on top of Fcitx 5, so
+ it works in GTK, Qt, Electron and terminal applications alike, and inside
+ Flatpak and Snap sandboxes.
+ .
+ Mixed English and Vietnamese typing needs no mode switch. After applying
+ Telex, the engine checks the result against the Vietnamese onset and rime
+ tables and restores the literal keystrokes when it is not a valid Vietnamese
+ syllable, so "person", "cheese" and "toolbox" type as themselves while
+ "tieengs" still becomes "tiếng" — with no EN/VI toggle key and no separate key
+ to strip diacritics. The check is structural rather than a word list, so an
+ English word that happens to spell a valid Vietnamese syllable still converts;
+ doubling the Telex modifier key escapes it.
+ .
+ It is also deliberately small: the engine runs in-process with no candidate
+ window, no helper daemon and no runtime dictionary file, because the syllable
+ tables are compiled in. The addon links no GUI toolkit; the GTK 4 dependency
+ belongs to the separate telebit-setup window.
+ .
+ That window and the `telebit doctor` command are two front ends of the same
+ diagnostics. Both report whether the input method actually reaches
+ applications — the environment the graphical session handed out, which
+ compositor is running, and what each sandbox can see — which is the part
+ fcitx5-diagnose cannot inspect.
+ .
+ Features:
+  * Telex and VNI, with tone placement following modern Vietnamese orthography
+  * automatic English/Vietnamese detection from syllable structure
+  * user-defined macros
+  * per-application preedit behaviour, discovered as applications are used
+ .
+ This is a third Vietnamese engine for Fcitx 5, next to fcitx5-unikey and
+ fcitx5-bamboo. What it adds over those is the bilingual detection above, the
+ sandbox diagnostics, the macro expansion, and the modern tone-placement style.
 
 Package: fcitx5-frontend-tmux
 Description-md5: e29d65bcdf0609243f1c29be90b84a4f
@@ -172838,15 +172879,6 @@ Description-md5: e5c1dcaa51467e37b6fe2916187bf3ee
 Description-en: tool to help setting up GitLab repository
  Compute and apply changes to the settings of the projects in a
  GitLab instance based on a set of YAML rules.
-
-Package: gitlabracadabra
-Description-md5: e289cad21c5a6ffc4e084b2db8cd345a
-Description-en: Configure GitLab from a YAML file
- GitLab'racadabra is a way to configure a GitLab instance
- from a YAML configuration, using the API.
- .
- It is able to create GitLab's groups, projects, users and application
- settings.
 
 Package: gitleaks
 Description-md5: a5e4b77523e0944823badb1f25377821
@@ -289415,36 +289447,6 @@ Description-en: In-memory file system implementing the java.nio.file APIs
  NOTE: SystemJimfsFileSystemProvider is not fully included in this
  package, because it requires a library that is not yet in Debian.
 
-Package: libjimfs-java-doc
-Description-md5: b0811e59d0d7b281c17a1431b734e2d5
-Description-en: Documentation for libjimfs-java
- Jimfs is an in-memory file system for Java 7 and above, implementing
- the java.nio.file abstract file system APIs. Jimfs supports almost
- all the APIs under java.nio.file. It supports:
- .
-  * Creating, deleting, moving and copying files and directories.
-  * Reading and writing files with FileChannel or SeekableByteChannel,
-    InputStream, OutputStream, etc.  Symbolic links.
-  * Hard links to regular files.
-  * SecureDirectoryStream, for operations relative to an open directory.
-  * Glob and regex path filtering with PathMatcher.
-  * Watching for changes to a directory with a WatchService.
-  * File attributes. Built-in attribute views that can be supported
-    include "basic", "owner", "posix", "unix", "dos", "acl" and "user".
-    Do note, however, that not all attribute views provide useful
-     attributes.
- .
- For example, while setting and reading POSIX file permissions is
- possible with the "posix" view, those permissions will not actually
- affect the behavior of the file system.
- .
- Jimfs also supports creating file systems that, for example, use
- Windows-style paths and (to an extent) behavior. In general, however,
- file system behavior is modeled after UNIX and may not exactly match
- any particular real file system or platform.
- .
- This package contains the generated API documentation.
-
 Package: jimsh
 Description-md5: 6b5a1520e0b66f6d1f9c036b86aab837
 Description-en: small-footprint implementation of Tcl named Jim
@@ -315198,6 +315200,16 @@ Description-en: Automation tool and dependency manager for Clojure projects
  Clojure. Leiningen handles fetching dependencies, running tests, packaging
  your projects and can be easily extended with a number of plugins.
 
+Package: lektor
+Description-md5: 9819038839a5e87794c4cdc22477e23e
+Description-en: Python-based static website generator
+ Lektor is a static website generator. A lektor project is a collection of
+ static files that can be built into many individual HTML pages. Lektor can also
+ be used like a CMS providing a browser-based admin interface to edit the
+ website's contents and create new pages.
+ .
+ This package only provides the website compilation components.
+
 Package: lem
 Description-md5: 4a8b2d70d294b2732bb418668a18ef48
 Description-en: Tool merging math and logic for executable definitions (tool)
@@ -323825,14 +323837,23 @@ Description-en: complex camera support library (IPA modules)
  .
  This package contains the libcamera IPA (Image Processing Algorithms) modules.
 
+Package: libcamera-qcam
+Description-md5: e68aa7d0aef53867e86e99337e31ed68
+Description-en: complex camera support library (qcam)
+ libcamera is a complex camera support library which handles low-level
+ control of the camera devices, providing a unified higher-level
+ programming interface to the applications.
+ .
+ This package provides qcam.
+
 Package: libcamera-tools
-Description-md5: e8e03cab07c692583c964458600aaea2
+Description-md5: 614d2b6bd80b19d1413583b7e6c2aa7c
 Description-en: complex camera support library (tools)
  libcamera is a complex camera support library which handles low-level
  control of the camera devices, providing a unified higher-level
  programming interface to the applications.
  .
- This package provides cam and qcam, libcamera "Swiss army knife" tools.
+ This package provides cam, libcamera "Swiss army knife" tools.
 
 Package: libcamera-v4l2
 Description-md5: 589aec948becdf65f485779e3046c667
@@ -323843,7 +323864,7 @@ Description-en: complex camera support library (V4L2 module)
  .
  This package contains the libcamera V4L2 module.
 
-Package: libcamera0.7
+Package: libcamera0.8
 Description-md5: 63804dcb07379b2f103d0ab8e8e0c2c5
 Description-en: complex camera support library
  libcamera is a complex camera support library which handles low-level
@@ -356940,22 +356961,6 @@ Description-en: Java bindings for OpenGL API
  custom windowing toolkits using the NativeWindow API. It is part of a
  suite of open-source technologies initiated by the Game Technology Group at
  Sun Microsystems.
-
-Package: libjogl2-java-doc
-Description-md5: 299ce5fdfe533107685eafdf527f9ab3
-Description-en: Documentation for the Java bindings for OpenGL
- The JOGL project hosts the development version of the Java Bindings for
- OpenGL (JSR-231), and is designed to provide hardware-supported 3D graphics
- to applications written in Java. JOGL is not the official reference
- implementation of the JSR, but an evolving workspace; snapshots are taken
- from this workspace which become the official reference implementations of
- the JSR.
- .
- JOGL provides full access to the APIs in the OpenGL 2.0 specification as
- well as nearly all vendor extensions, and integrates with the AWT and Swing
- widget sets.
- .
- This package includes the API documentation for JOGL package.
 
 Package: libjogl2-jni
 Description-md5: ee4b69f3d84b67ee42501cc037d2c420
@@ -432813,8 +432818,8 @@ Description-en: multilingual text processing library - database
  This package contains the database files used by m17n-lib.
 
 Package: m17n-docs
-Description-md5: 2aa19f0d832c1b3f78e7dcd0cf69f17f
-Description-en: multilingual text processing library - documents
+Description-md5: 20159b16124a2852626f86639e633293
+Description-en: multilingual text processing library - documentation
  The m17n library is a multilingual text processing library for the C
  language.  This library has following features:
   - The m17n library is an open source software.
@@ -437029,13 +437034,13 @@ Description-en: MariaDB database client binaries
  innotop and mariadb-report (mysqlreport).
 
 Package: mariadb-client-compat
-Description-md5: a168376616960ef60e18403a59f6511b
+Description-md5: 0e938a3dc83d68263a08f3d7686f1abb
 Description-en: MySQL compatibility links to mariadb-client binaries/scripts
  The package contains links and binaries that are needed by MySQL centric
- tools which also works with MariaDB.
+ tools which also work with MariaDB.
  .
- This package is also useful for users who are switcing from MySQL to
- MariaDB and want to use continue using the legacy 'mysql*' command-line
+ This package is also useful for users who are switching from MySQL to
+ MariaDB and want to continue using the legacy 'mysql*' command-line
  tools instead of the new 'mariadb-*' equivalents.
 
 Package: mariadb-client-core
@@ -437209,13 +437214,13 @@ Description-en: MariaDB database server binaries
  This package includes the server binaries.
 
 Package: mariadb-server-compat
-Description-md5: 01a8bb31540a18f6fe176766bc645efe
+Description-md5: 7c88a1de22844ddf3ec4951a5d1f3236
 Description-en: MySQL compatibility links to mariadb-server binaries/scripts
  The package contains links and binaries that are needed by MySQL centric
  tools which also work with MariaDB.
  .
- This package is also useful for users who are switcing from MySQL to
- MariaDB and want to use continue using the legacy 'mysqld' and other
+ This package is also useful for users who are switching from MySQL to
+ MariaDB and want to continue using the legacy 'mysqld' and other
  binary names instead of the new 'mariadbd' and alike.
 
 Package: mariadb-server-core
@@ -442638,6 +442643,16 @@ Description-en: BSD manpage compiler toolset
  of the toolset is the mandoc utility program, based on the libmandoc
  validating compiler, to format output for UNIX terminals (with support for
  wide-character locales), XHTML, HTML, PostScript, and PDF.
+
+Package: python3-mdp
+Description-md5: 1d1a8383495e0c98318017ef535d0552
+Description-en: Modular toolkit for Data Processing
+ Python data processing framework for building complex data processing software
+ by combining widely used machine learning algorithms into pipelines and
+ networks. Implemented algorithms include: Principal Component Analysis (PCA),
+ Independent Component Analysis (ICA), Slow Feature Analysis (SFA), Independent
+ Slow Feature Analysis (ISFA), Growing Neural Gas (GNG), Factor Analysis,
+ Fisher Discriminant Analysis (FDA), and Gaussian Classifiers.
 
 Package: mdp
 Description-md5: d83b8e5d0cceb12266844d45e963e700
@@ -526076,6 +526091,20 @@ Description-en: Show query plans of currently running PostgreSQL statements
  statements. Plan output format can be plain text (default), JSON, YAML, or
  XML.
 
+Package: postgresql-19-similarity
+Description-md5: 016915125f3f037a27ce1e3311d2fc9c
+Description-en: PostgreSQL similarity functions extension
+ pg_similarity is an extension to support similarity queries on PostgreSQL.
+ The extension consists of:
+ .
+  * Functions implementing similarity algorithms available in the literature.
+    These functions can be used as UDFs and are the base for implementing
+    the similarity operators;
+  * Operators defined on top of the similarity functions. They use similarity
+    functions to obtain the similarity threshold and compare its value to a
+    user-defined threshold to decide if it is a match or not;
+  * Session variables storing similarity function parameters.
+
 Package: postgresql-19-snakeoil
 Description-md5: 8cd2fd1a5fb69b47b2ec6bc17f7dcd91
 Description-en: PostgreSQL anti-virus scanner based on ClamAV
@@ -564828,6 +564857,44 @@ Description-en: wrapper library over Bond Local API
  .
  This package is a dependency of Home Assistant.
 
+Package: python3-bonsai
+Description-md5: 99879a29c8e68c29538996395ba631ce
+Description-en: Asyncio/gevent/tornado-compatible LDAP library
+ Bonsai is library for handling LDAP operations in Python. LDAP entries are
+ mapped to a special Python case-insensitive dictionary, tracking the changes
+ of the dictionary to modify the entry on the server easily.
+ .
+ Supports only Python 3.10 or newer, and LDAPv3.
+ .
+ Uses LDAP libraries written in C for faster processing.
+ .
+ Simple pythonic design.
+ .
+ Implements an own dictionary-like object for mapping LDAP entries that makes
+ easier to add and modify them.
+ .
+ Works with various asynchronous libraries (like asyncio, gevent).
+
+Package: python3-bonsai-doc
+Description-md5: 3d19128bb8d2325201d90a1053b23908
+Description-en: Asyncio/gevent/tornado-compatible LDAP library (documentation)
+ Bonsai is library for handling LDAP operations in Python. LDAP entries are
+ mapped to a special Python case-insensitive dictionary, tracking the changes
+ of the dictionary to modify the entry on the server easily.
+ .
+ Supports only Python 3.10 or newer, and LDAPv3.
+ .
+ Uses LDAP libraries written in C for faster processing.
+ .
+ Simple pythonic design.
+ .
+ Implements an own dictionary-like object for mapping LDAP entries that makes
+ easier to add and modify them.
+ .
+ Works with various asynchronous libraries (like asyncio, gevent).
+ .
+ This package contains the HTML documentation.
+
 Package: python3-boolean
 Description-md5: 97e49ac648b68ee489e817c097a8ce04
 Description-en: small library implementing a boolean algebra
@@ -567272,6 +567339,18 @@ Description-en: interface and server for GE Concord 4 alarm panels via RS-232 au
  want to issue commands or request status. This makes it suitable for setups
  where one system maintains the serial link to the alarm panel while other
  software connects to that service to retrieve status or send control requests.
+
+Package: python3-conda-inject
+Description-md5: 991751b0918f2292e980246a057b6a47
+Description-en: inject a conda environment into the running Python interpreter
+ conda-inject provides helper functions that create a conda environment
+ from a list of packages or an environment file and make it available to
+ the current Python process by extending sys.path and PATH, without
+ activating or modifying the running environment.
+ .
+ Snakemake uses it to provide the software needed by its plugins. Creating
+ environments requires conda, mamba or micromamba, which are not part of
+ this package.
 
 Package: python3-condense-json
 Description-md5: 9cd6e8c9dfa09b8d65f9023fd4de69bb
@@ -571315,6 +571394,37 @@ Description-en: High-quality 2D mesh generator based on distmesh
    - rotation, translation, scaling
   * Local refinement
 
+Package: dnachisel
+Description-md5: 46933796ee82192d0c2faf5385e8112a
+Description-en: optimize DNA sequences under constraints (command-line tools)
+ DNA Chisel optimizes DNA sequences subject to constraints and optimization
+ objectives, including codon usage, GC content, translation preservation,
+ and avoidance of unwanted sequence patterns and homologies.
+ .
+ This package provides the dnachisel command-line program, which reads
+ constraints and optimization objectives from annotated GenBank records.
+
+Package: python-dnachisel-doc
+Description-md5: 7074f33d065cee2c82078f02fdda3ab1
+Description-en: optimize DNA sequences under constraints (documentation)
+ DNA Chisel optimizes DNA sequences subject to constraints and optimization
+ objectives, including codon usage, GC content, translation preservation,
+ and avoidance of unwanted sequence patterns and homologies.
+ .
+ This package provides the HTML documentation and example scripts.
+
+Package: python3-dnachisel
+Description-md5: b1420394cf45b3f69cbe3767bf07c0c7
+Description-en: optimize DNA sequences under constraints (Python 3)
+ DNA Chisel optimizes DNA sequences subject to constraints and optimization
+ objectives. Its sequence specifications can be combined to optimize codon
+ usage, tune GC content, preserve translations, avoid unwanted patterns and
+ homologies, and meet DNA synthesis requirements. Custom specifications can
+ be defined in Python or applied through annotated GenBank records.
+ .
+ This package provides the Python 3 library. Report generation and some
+ specifications require optional tools.
+
 Package: python3-dnaio
 Description-md5: 3ccc6baa42c30d039ef447bec8c16308
 Description-en: Python 3 library for fast parsing of FASTQ and FASTA files
@@ -573553,6 +573663,26 @@ Description-en: Plugin for pytest that automatically reruns flaky tests
  Ideally, tests reliably pass or fail, but sometimes test fixtures must rely on
  components that aren't 100% reliable. With flaky, instead of removing those
  tests or marking them to @skip, they can be automatically retried.
+
+Package: python-flametree-doc
+Description-md5: 3b43163a7870be042df2075652f3223f
+Description-en: simple interface to files, directories and ZIP archives (documentation)
+ Flametree provides a common interface for reading and writing files in disk
+ directories, ZIP archives and in-memory ZIP archives. Files and subdirectories
+ can be accessed as attributes or dictionary items, with methods for creating,
+ copying, moving and deleting entries and traversing directory trees.
+ .
+ This package provides the HTML API reference and usage documentation.
+
+Package: python3-flametree
+Description-md5: 14b2c8c4ed4b412fee6e3ac79532b803
+Description-en: simple interface to files, directories and ZIP archives
+ Flametree provides a common interface for reading and writing files in disk
+ directories, ZIP archives and in-memory ZIP archives. Files and subdirectories
+ can be accessed as attributes or dictionary items, with methods for creating,
+ copying, moving and deleting entries and traversing directory trees.
+ .
+ This package provides the Python 3 module.
 
 Package: python3-flanker
 Description-md5: 5a88e84b8ffc5476fd0ba3be9ffc79d2
@@ -576610,6 +576740,21 @@ Description-en: immutable wrapper around dictionaries (fork of frozendict)
  The only difference is that the copy() method of immutable takes variable
  keyword arguments, which will be present as key/value pairs in the new,
  immutable copy.
+
+Package: python3-immutables
+Description-md5: e8a9c7a4470a82402b5bcb792adad66b
+Description-en: Immutable mapping type for Python
+ The underlying datastructure is a Hash Array Mapped Trie (HAMT) used in
+ Clojure, Scala, Haskell, and other functional languages.
+ .
+ This implementation is used in CPython 3.7 in the contextvars module
+ (see PEP 550 and PEP 567 for more details).
+ .
+ Immutable mappings based on HAMT have O(log N) performance for both set()
+ and get() operations, which is essentially O(1) for relatively small
+ mappings.
+ .
+ This package installs the library for Python 3.
 
 Package: python3-imutils
 Description-md5: 45f44df5c246d86e4ce56d498c41399d
@@ -589430,6 +589575,13 @@ Description-en: Build GUI for your Python program with JavaScript, HTML, and CSS
  Windows, Cocoa on macOS and QT or GTK+ on Linux. If you choose to freeze your
  application, pywebview does not bundle a heavy GUI toolkit or web renderer
  with it keeping the executable size small.
+
+Package: python3-pywfa
+Description-md5: 4089edf1b05d67e0d2f1279e7c53f925
+Description-en: Python3 wrapper for wavefront alignment using WFA2-lib
+ Pywfa exposes the wavefront alignment algorithm of WFA2-lib to Python3.
+ It aligns nucleotide sequences and returns the resulting CIGAR string
+ and alignment score.
 
 Package: python-pyxattr-doc
 Description-md5: abff40f6c2a0977b35829e4048891af4
@@ -620580,6 +620732,13 @@ Description-en: Efficient Manipulation of 'Rd' Files and Help Topics
  parsed 'Rd' ('R' documentation) objects. Per-package indexes are built once
  and cached, making repeated retrieval cheap enough to call in a tight loop.
 
+Package: r-cran-reactable
+Description-md5: 46c532427dcccfec825f563608109e49
+Description-en: Interactive Data Tables for R
+ Interactive data tables for R, based on the 'React Table'
+ JavaScript library. Provides an HTML widget that can be used in 'R Markdown'
+ or 'Quarto' documents, 'Shiny' applications, or viewed from an R console.
+
 Package: r-cran-reactr
 Description-md5: f7a8f2a2dd9d10508e085f07f5d2fc91
 Description-en: React Helpers
@@ -632475,7 +632634,25 @@ Description-en: ROCm library for basic linear algebra - library
  .
  This package provides the AMD ROCm rocBLAS library.
 
-Package: librocblas4-bench
+Package: librocblas5
+Description-md5: 8386b8f0471962605b35672fb65c1336
+Description-en: ROCm library for basic linear algebra - library
+ rocBLAS is a library for performing basic linear algebra routines
+ on AMD GPUs. It provides implementations of BLAS operations such as
+ dot product (DOT), general matrix multiplication (GEMM), triangular
+ matrix multiplication (TRMM), and many others. It is built on the
+ AMD ROCm platform and optimized for discrete AMD GPUs. The rocBLAS
+ library is implemented in the HIP programming language and is
+ supplemented by tuned assembly kernels.
+ .
+ rocBLAS provides a C99 interface and supports operations on matrices
+ of half-, single- or double-precision floating point numbers. The
+ library provides variants for its routines that efficiently operate
+ on batches of matrices and that support a variety of data layouts.
+ .
+ This package provides the AMD ROCm rocBLAS library.
+
+Package: librocblas5-bench
 Description-md5: c729e09fa6ace4fdc550e766f28e2b9f
 Description-en: ROCm library for basic linear algebra - benchmarks
  rocBLAS is a library for performing basic linear algebra routines
@@ -632494,7 +632671,7 @@ Description-en: ROCm library for basic linear algebra - benchmarks
  This package provides the AMD ROCm rocBLAS benchmark client used for
  gathering performance data about library functions.
 
-Package: librocblas4-tests
+Package: librocblas5-tests
 Description-md5: bfcbe8432621857b8e72a76268eb4b61
 Description-en: ROCm library for basic linear algebra - tests
  rocBLAS is a library for performing basic linear algebra routines
@@ -632515,7 +632692,7 @@ Description-en: ROCm library for basic linear algebra - tests
  check whether rocBLAS works correctly on a given GPU, so generally speaking,
  users probably don't need this package.
 
-Package: librocblas4-tests-data
+Package: librocblas5-tests-data
 Description-md5: b53f40c6ae9414685b2b5c5becda24d0
 Description-en: ROCm library for basic linear algebra - test data
  rocBLAS is a library for performing basic linear algebra routines
@@ -632884,14 +633061,6 @@ Description-en: ROCm System Management Interface (ROCm SMI) library headers
  control GPU applications.
  .
  This package contains the development headers.
-
-Package: librocm-smi64-1
-Description-md5: 026433d45cc38b5e7f9eed95abe3536f
-Description-en: ROCm System Management Interface (ROCm SMI) library
- The ROCm System Management Interface Library, or ROCm SMI library,
- is part of the ROCm software stack. It is a C library for Linux
- that provides a user space interface for applications to monitor
- and control GPU applications.
 
 Package: librocm-smi64-7
 Description-md5: 026433d45cc38b5e7f9eed95abe3536f
@@ -638377,9 +638546,10 @@ Description-en: MongoDB output plugin for rsyslog
  scalable, high-performance, open source NoSQL database.
 
 Package: rsyslog-mysql
-Description-md5: 1064e0dfc0c34b526d124b98f2516384
+Description-md5: 6876a9cbdcf447f5b9884588a3a6bc3e
 Description-en: MySQL/MariaDB output plugin for rsyslog
- This plugin allows rsyslog to write syslog messages into a MySQL/MariaDB database.
+ This plugin allows rsyslog to write syslog messages into a MySQL/MariaDB
+ database.
 
 Package: rsyslog-openssl
 Description-md5: 186528ecfdf570f70116b0f446605249
@@ -658273,11 +658443,6 @@ Description-en: Firmware extractor for Android devices running Linux
  successfully, ensuring the device will then run with all the
  needed firmware being available to Linux.
 
-Package: librust-dromedary-dev
-Description-md5: 603209d5fd8cad7031b894f2e1a93837
-Description-en: Transport layer for Breezy - Rust source code
- Source code for Debianized Rust crate "dromedary"
-
 Package: librust-drop-bomb-dev
 Description-md5: 356bc0340459ed12a434856f769a6c55
 Description-en: Runtime guard for implementing linear types - Rust source code
@@ -662507,16 +662672,6 @@ Description-md5: 2b6364f508c99c167f76ca81f690edbf
 Description-en: Format Hurl files - Rust source code
  Source code for Debianized Rust crate "hurlfmt"
 
-Package: hussh
-Description-md5: 5a9fb8bdcdbdc72621b7c2c907cb21a1
-Description-en: Memory-safe SSH daemon for restricted TCP forwarding
- A minimal SSH server that only implements TCP forwarding ("direct-tcpip"). It
- is intended for use as a restricted SSH tunnel, proxy or jump host where
- interactive login sessions and remote command execution are not required or
- desired. Only public-key authentication is supported, password logins are never
- accepted. An optional low-interaction honeypot mode can log or report
- unsolicited password authentication attempts.
-
 Package: librust-hussh-rustcrypto-ssh-key-dev
 Description-md5: 31b2778c7fc50bd9d0ebcee9402cb3a4
 Description-en: Fork of ssh-key compatible with latest RustCrypto ecosystem - Rust source code
@@ -665771,15 +665926,6 @@ Description-md5: 42ce855fe7b329391d3159679794a68e
 Description-en: Fast and robust e-mail parsing library for Rust - Rust source code
  Source code for Debianized Rust crate "mail-parser"
 
-Package: librust-mail-send-dev
-Description-md5: 68da7afc230d5f6eda709a2f06fd18d9
-Description-en: e-mail delivery library - Rust source code
- mail-send is a Rust library
- to build, sign and send e-mail messages via SMTP.
- .
- This package contains the source for the Rust crate mail-send,
- packaged for use with cargo.
-
 Package: librust-mailparse-dev
 Description-md5: 57d145353ed510bbcfa0fdc22324c364
 Description-en: Simple parser for MIME e-mail messages - Rust source code
@@ -666217,8 +666363,8 @@ Description-en: For when you really just want to serve some files over HTTP righ
  networking, while maintaining secure defaults and ease of use.
 
 Package: librust-minisign-dev
-Description-md5: bde7a3cf115eb0faf0927b0539e67302
-Description-en: Sign files and verify signatures - Rust source code
+Description-md5: 2b1a26ebc2468920d72736a7aeaaafb0
+Description-en: Minisign file signing and signature verification in pure Rust, with post-quantum SLH-DSA and Ed25519 signatures and password-protected secret keys - Rust source code
  Source code for Debianized Rust crate "minisign"
 
 Package: librust-miniz-oxide-dev
@@ -672080,11 +672226,6 @@ Description-md5: be1a418ea2b3b6ec7ed882197f788df9
 Description-en: Simple schema migration library for rusqlite
  Source code for Debianized Rust crate "rusqlite_migration"
 
-Package: librust-russh-dev
-Description-md5: 5e1589c3698875df62d02d93087ca268
-Description-en: Client and server SSH library - Rust source code
- Source code for Debianized Rust crate "russh"
-
 Package: librust-russh-cryptovec-dev
 Description-md5: f80b268483f0be6b5fe875037a6d47bf
 Description-en: Vector which zeroes its memory on clears and reallocations - Rust source code
@@ -673835,11 +673976,6 @@ Description-en: tools for writing S-Expressions from Rust data - Rust source cod
  .
  This package contains the source for the Rust crate sexpr-out,
  for use with cargo.
-
-Package: librust-sftp-dev
-Description-md5: 63ee3ff3ff390e51cdc508612028b2b8
-Description-en: SFTP Client Implementation - Rust source code
- Source code for Debianized Rust crate "sftp"
 
 Package: librust-sha-crypt-dev
 Description-md5: 912f9f85218e8f5f702da4845bc2904f
@@ -690401,13 +690537,6 @@ Description-en: Fixed-point MP3 encoding library - frontend binary
  .
  This package contains a frontend binary capable of encoding WAVE files
  using Shine.
-
-Package: libshiro-java
-Description-md5: 62642f43d7bbb47f76cecf9c433ab3bd
-Description-en: Apache Shiro - Java Security Framework
- Apache Shiro is a powerful and flexible open-source security framework
- that cleanly handles authentication, authorization, enterprise session
- management, single sign-on and cryptography services.
 
 Package: libpam-shishi
 Description-md5: 79fe735f0d428949cb8ad6159aecf321
@@ -737537,6 +737666,16 @@ Description-en: The Hacker Choice's IPv6 Attack Toolkit
  .
  toobig6: mtu decreaser with the same intelligence as redir6.
 
+Package: thefuck
+Description-md5: 4ab7c88569831274fa9c0e7040f3004d
+Description-en: spelling corrector of console commands
+ The Fuck attempts to fix user's command line mistakes, by
+ composing new commands applying a series of matching rules.
+ It supports various shells, such as bash, fish, tcsh, and
+ zsh.
+ .
+ The 'sudo' matching rule has been disabled for users' safety.
+
 Package: python3-thefuzz
 Description-md5: 347b04037cadff5a9926bcbad86a723e
 Description-en: Fuzzy string matching in Python
@@ -746316,6 +746455,18 @@ Description-en: String parser/formatter for PyTroll packages
  parsing and filtering satellite granule file names.
  These modules are useful and necessary for writing higher level
  applications and api’s for satellite batch processing.
+
+Package: python3-trololio
+Description-md5: 66b45b2ea9173cc1208f49757cea9fbb
+Description-en: Trollius and asyncio compatibility library (Python 3)
+ Trololio provides a compatibility layer for Trollius and asyncio (aka
+ Tulip). It addresses the differences listed in Trollius and Tulip:
+ .
+  * Allows the use of Trollius' syntax with asyncio.
+  * Provides missing objects and aliases for the others.
+  * Synchronizes debug environnement variables.
+ .
+ This package installs the library for Python 3.
 
 Package: libtrompeloeil-cpp-dev
 Description-md5: 3749f85723b77079ca6f51a0c5568dac
@@ -784977,6 +785128,158 @@ Description-md5: 5e3b8edff031cce008326c0cae27e485
 Description-en: External Sampling Profiler for R
  xrprof (formerly rtrace) is an external sampling profiler for R on
  Linux and Windows.
+
+Package: libxrt-alveo2
+Description-md5: 189f4864d8ed035e8df8ef3cc2faeb74
+Description-en: Xilinx Runtime (XRT) ALVEO - runtime libraries
+ Xilinx Runtime library (XRT) is an open-source easy to
+ use software stack that facilitates management and usage of
+ field-programmable gate array (FPGA) / Adaptive Compute Acceleration
+ Platform (ACAP) devices. Users use familiar programming languages
+ like C/C++ or Python to write host code which uses XRT to interact
+ with FPGA/ACAP device. XRT exports well defined set of software APIs
+ that work across PCIe based datacenter platforms and ZYNQ UltraScale+
+ MPSoC/Versal ACAP based embedded platforms. XRT is a combination of
+ userspace and kernel driver components.
+ .
+ This package provides the runtime environment for XRT Alveo.
+
+Package: libxrt-dev
+Description-md5: 24499a11e7a87cd50954046e244f8c39
+Description-en: Xilinx Runtime (XRT) - development files
+ Xilinx Runtime library (XRT) is an open-source easy to
+ use software stack that facilitates management and usage of
+ field-programmable gate array (FPGA) / Adaptive Compute Acceleration
+ Platform (ACAP) devices. Users use familiar programming languages
+ like C/C++ or Python to write host code which uses XRT to interact
+ with FPGA/ACAP device. XRT exports well defined set of software APIs
+ that work across PCIe based datacenter platforms and ZYNQ UltraScale+
+ MPSoC/Versal ACAP based embedded platforms. XRT is a combination of
+ userspace and kernel driver components.
+ .
+ This package provides the development environment for xrt.
+
+Package: libxrt-npu2
+Description-md5: ca0cecc3b069a1c1d34c259496a970a7
+Description-en: Xilinx Runtime (XRT) NPU - runtime libraries
+ Xilinx Runtime library (XRT) is an open-source easy to
+ use software stack that facilitates management and usage of
+ field-programmable gate array (FPGA) / Adaptive Compute Acceleration
+ Platform (ACAP) devices. Users use familiar programming languages
+ like C/C++ or Python to write host code which uses XRT to interact
+ with FPGA/ACAP device. XRT exports well defined set of software APIs
+ that work across PCIe based datacenter platforms and ZYNQ UltraScale+
+ MPSoC/Versal ACAP based embedded platforms. XRT is a combination of
+ userspace and kernel driver components.
+ .
+ This package provides the runtime environment for XRT NPU.
+
+Package: libxrt-utils
+Description-md5: 39bc11fde49141bd9c1668a0a7db3562
+Description-en: Xilinx Runtime (XRT) - runtime -- utilities
+ Xilinx Runtime library (XRT) is an open-source easy to
+ use software stack that facilitates management and usage of
+ field-programmable gate array (FPGA) / Adaptive Compute Acceleration
+ Platform (ACAP) devices. Users use familiar programming languages
+ like C/C++ or Python to write host code which uses XRT to interact
+ with FPGA/ACAP device. XRT exports well defined set of software APIs
+ that work across PCIe based datacenter platforms and ZYNQ UltraScale+
+ MPSoC/Versal ACAP based embedded platforms. XRT is a combination of
+ userspace and kernel driver components.
+ .
+ This package contains utilities from the xrt project.
+
+Package: libxrt-utils-alveo
+Description-md5: 564a46e01683500415c5c6e69aa8bc3b
+Description-en: Xilinx Runtime (XRT) ALVEO - runtime -- utilities
+ Xilinx Runtime library (XRT) is an open-source easy to
+ use software stack that facilitates management and usage of
+ field-programmable gate array (FPGA) / Adaptive Compute Acceleration
+ Platform (ACAP) devices. Users use familiar programming languages
+ like C/C++ or Python to write host code which uses XRT to interact
+ with FPGA/ACAP device. XRT exports well defined set of software APIs
+ that work across PCIe based datacenter platforms and ZYNQ UltraScale+
+ MPSoC/Versal ACAP based embedded platforms. XRT is a combination of
+ userspace and kernel driver components.
+ .
+ This package contains a utilities from the XRT Alveo project.
+
+Package: libxrt-utils-npu
+Description-md5: c3e21ab31684e661384314f44df17c59
+Description-en: Xilinx Runtime (XRT) NPU - runtime -- utilities
+ Xilinx Runtime library (XRT) is an open-source easy to
+ use software stack that facilitates management and usage of
+ field-programmable gate array (FPGA) / Adaptive Compute Acceleration
+ Platform (ACAP) devices. Users use familiar programming languages
+ like C/C++ or Python to write host code which uses XRT to interact
+ with FPGA/ACAP device. XRT exports well defined set of software APIs
+ that work across PCIe based datacenter platforms and ZYNQ UltraScale+
+ MPSoC/Versal ACAP based embedded platforms. XRT is a combination of
+ userspace and kernel driver components.
+ .
+ This package contains a utilities from the XRT NPU project.
+
+Package: libxrt2
+Description-md5: dee765945b9faa2de7093435b95d55a6
+Description-en: Xilinx Runtime (XRT) - runtime libraries
+ Xilinx Runtime library (XRT) is an open-source easy to
+ use software stack that facilitates management and usage of
+ field-programmable gate array (FPGA) / Adaptive Compute Acceleration
+ Platform (ACAP) devices. Users use familiar programming languages
+ like C/C++ or Python to write host code which uses XRT to interact
+ with FPGA/ACAP device. XRT exports well defined set of software APIs
+ that work across PCIe based datacenter platforms and ZYNQ UltraScale+
+ MPSoC/Versal ACAP based embedded platforms. XRT is a combination of
+ userspace and kernel driver components.
+ .
+ This package provides the runtime environment for xrt.
+
+Package: python3-xrt
+Description-md5: c60680271716ae88b80d2c4d1178539e
+Description-en: Xilinx Runtime (XRT) - Python bindings
+ Xilinx Runtime library (XRT) is an open-source easy to
+ use software stack that facilitates management and usage of
+ field-programmable gate array (FPGA) / Adaptive Compute Acceleration
+ Platform (ACAP) devices. Users use familiar programming languages
+ like C/C++ or Python to write host code which uses XRT to interact
+ with FPGA/ACAP device. XRT exports well defined set of software APIs
+ that work across PCIe based datacenter platforms and ZYNQ UltraScale+
+ MPSoC/Versal ACAP based embedded platforms. XRT is a combination of
+ userspace and kernel driver components.
+ .
+ This package provides Python bindings for XRT.
+
+Package: xrt-opencl-icd
+Description-md5: 49a5a6f2cba7b2a2390531d29dcf32ef
+Description-en: Xilinx Runtime (XRT) - OpenCL ICD loader interface
+ Xilinx Runtime library (XRT) is an open-source easy to
+ use software stack that facilitates management and usage of
+ field-programmable gate array (FPGA) / Adaptive Compute Acceleration
+ Platform (ACAP) devices. Users use familiar programming languages
+ like C/C++ or Python to write host code which uses XRT to interact
+ with FPGA/ACAP device. XRT exports well defined set of software APIs
+ that work across PCIe based datacenter platforms and ZYNQ UltraScale+
+ MPSoC/Versal ACAP based embedded platforms. XRT is a combination of
+ userspace and kernel driver components.
+ .
+ This package provides the OpenCL ICD runtime and vendor ICD file for
+ XRT devices. It provides the  library required by the OpenCL ICD
+ loader to dispatch OpenCL calls to Xilinx hardware.
+
+Package: xrt-xocl-dkms
+Description-md5: de490f112116032d458aeafa06eac589
+Description-en: Xilinx Runtime (XRT) - runtime -- XOCL kernel driver
+ Xilinx Runtime library (XRT) is an open-source easy to
+ use software stack that facilitates management and usage of
+ field-programmable gate array (FPGA) / Adaptive Compute Acceleration
+ Platform (ACAP) devices. Users use familiar programming languages
+ like C/C++ or Python to write host code which uses XRT to interact
+ with FPGA/ACAP device. XRT exports well defined set of software APIs
+ that work across PCIe based datacenter platforms and ZYNQ UltraScale+
+ MPSoC/Versal ACAP based embedded platforms. XRT is a combination of
+ userspace and kernel driver components.
+ .
+ This package contains the XOCL DKMS kernel drivers.
 
 Package: python3-xsar
 Description-md5: da8f95ade78167fb1286ff659f29ee64
