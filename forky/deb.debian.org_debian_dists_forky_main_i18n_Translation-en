@@ -8208,24 +8208,6 @@ Description-en: full Python tool to play with Android files
   * Disassemble DEX/ODEX bytecodes
   * Decompiler for DEX/ODEX files
 
-Package: cuttlefish-base
-Description-md5: 21e194842f23e9d6e8ec30877b564daf
-Description-en: Cuttlefish Android Virtual Device companion package
- Contains set of tools and binaries required to boot up and manage
- Cuttlefish Android Virtual Device that are used in all deployments.
-
-Package: cuttlefish-common
-Description-md5: bef82bbac8c049d1772f87f9bee3a2ae
-Description-en: Cuttlefish Android Virtual Device companion package (meta-package)
- Metapackage ensuring all packages needed to run and interact with
- Cuttlefish device are installed.
-
-Package: cuttlefish-integration
-Description-md5: 03c3d67b92958002dda172267e50b71b
-Description-en: Utilities for Android cuttlefish devices in the cloud
- Configuration and utilities for Android cuttlefish devices running on
- Google Compute Engine. Not intended for use on developer machines.
-
 Package: android-file-transfer
 Description-md5: 58a1524e1344d1c366ef7b4c9c6d197f
 Description-en: reliable MTP client with minimalistic UI
@@ -55144,6 +55126,239 @@ Description-en: lemmatisation of latin text
  .
  This package provides a documentation in HTML format.
 
+Package: collectd
+Description-md5: 4cab05e1aaeb16dba768fed7b2d14922
+Description-en: statistics collection and monitoring daemon
+ collectd is a small daemon which collects system information periodically and
+ provides mechanisms to monitor and store the values in a variety of ways.
+ Since the daemon doesn't need to startup every time it wants to update the
+ values it's very fast and easy on the system. Also, the statistics are very
+ fine grained since the files are updated every 10 seconds by default.
+ .
+ The collected information can be used to find current performance bottlenecks
+ (performance analysis) and predict future system load (capacity planning).
+ .
+ This package provides a full installation of the daemon, including the
+ configuration. For the core system, see the "collectd-core" package, which
+ allows sites to, e.g., provide customizations (like a custom default
+ configuration) on top of it without having to modify the "collectd" package.
+
+Package: collectd-core
+Description-md5: 365080c2dbfcf4026549d90e6eea6185
+Description-en: statistics collection and monitoring daemon (core system)
+ collectd is a small daemon which collects system information periodically and
+ provides mechanisms to monitor and store the values in a variety of ways.
+ Since the daemon doesn't need to startup every time it wants to update the
+ values it's very fast and easy on the system. Also, the statistics are very
+ fine grained since the files are updated every 10 seconds by default.
+ .
+ The collected information can be used to find current performance bottlenecks
+ (performance analysis) and predict future system load (capacity planning).
+ .
+ This package contains the main program file and the plugins listed below (some
+ of those plugins require additional libraries - for more details see
+ /usr/share/doc/collectd-core/README.Debian.plugins) but no configuration. For
+ a full installation (including configuration), see the "collectd" package.
+ This package allows sites to, e.g., provide customizations (like a custom
+ default configuration) on top of it without having to modify the "collectd"
+ package.
+ .
+   * AMQP output plugin: amqp
+   * AMQP 1.0 output plugin: amqp1
+   * Apache and lighttpd statistics provided by mod_status: apache
+   * APC UPS's charge, load, input/output/battery voltage, etc.: apcups
+   * Ascent server statistics: ascent
+   * Bosch and Freescale barometers: barometer
+   * battery status: battery
+   * bind9 name-server and zone statistics: bind
+   * Ceph distributed storage system statitics: ceph
+   * CGroups resource usage: cgroups
+   * Chrony daemon statistics: Local clock drift, offset to peers: chrony
+   * connection tracking table size: conntrack
+   * number of context switches done by the operating system: contextswitch
+   * CPU utilization: cpu
+   * CPU frequency: cpufreq
+   * CPU sleep: Time spent in suspend : cpusleep
+   * output to comma separated values (CSV) files: csv
+   * parse statistics from websites: curl
+   * parse JSON files: curl_json
+   * parse XML data: curl_xml
+   * query data from a relational database: dbi
+   * disk space usage: df
+   * disk and partition throughput: disk
+   * DNS traffic information: dns
+   * DPDK link status and keep alive events: dpdkevents
+   * DPDK interface statistics: dpdkstat
+   * Distributed Replicated Block Device status: drbd
+   * E-Mail statistics (count, traffic, spam scores and checks): email
+   * amount of available entropy: entropy
+   * EPICS Channel Access process variables: epics
+   * execution of external programs: exec
+   * count the number of open file handles: fhcount
+   * count the number of files in directories: filecount
+   * Linux file-system based caching framework statistics: fscache
+   * Monitor gps related data through gpsd: gps
+   * Send or receive values over the network using the gRPC framework: grpc
+   * query data from Java processes using JMX: GenericJMX (Java based plugin)
+   * Report the number of used and free hugepages: hugepages
+   * Intel Resource Director Technology statistics: intel_rdt
+   * network traffic: interface
+   * IPC statistics: ipc
+   * IPMI sensors information: ipmi
+   * iptables statistics: iptables
+   * IPVS connection statistics: ipvs
+   * IRQ counters: irq
+   * embedded Java Virtual Machine: java
+   * system load averages: load
+   * logging to files, STDOUT and STDERR: logfile
+   * logging in logstash's JSON event format: log_logstash
+   * embedded Lua interpreter: lua
+   * Machine Check Exceptions notifications: mcelog
+   * Atheros wireless LAN chipset statistics: madwifi
+   * motherboard monitor: mbmon
+   * query and parse data from a memcache daemon: memcachec
+   * statistics of the memcached distributed caching system: memcached
+   * memory usage: memory
+   * MMC/eMMC device health statistics: mmc
+   * read values from Modbus/TCP enabled devices: modbus
+   * statistics from mon.itor.us: Monitorus (Perl based plugin)
+   * Publishes and subscribes to MQTT topics: mqtt
+   * multimeter statistics: multimeter
+   * MySQL statistics provided by MySQL's "show status" command: mysql
+   * detailed Linux network interface and routing statistics: netlink
+   * IO via the network: network
+   * NFS utilization: nfs
+   * Nginx (a HTTP and E-Mail server/proxy) statistics: nginx
+   * send desktop notifications to a notification daemon: notify_desktop
+   * send notification E-mails: notify_email
+   * send notifications to nagios: notify_nagios
+   * NTP daemon's local clock drift, offset to peers, etc.: ntpd
+   * Optimized Link State Routing daemon statistics: olsrd
+   * OpenLDAP's cn=Monitor statistics: openldap
+   * OpenVPN traffic and compression statistics: openvpn
+   * OpenVZ statistics: OpenVZ (Perl based plugin)
+   * Open vSwitch link state events: ovs_events
+   * Open vSwitch bridge / interface statistics: ovs_stats
+   * embedded Perl interpreter: perl
+   * timing values from Pinba: pinba
+   * network latency statistics: ping
+   * PostgreSQL database statistics: postgresql
+   * PowerDNS name server statistics: powerdns
+   * number of processes: processes
+   * information about network protocols: protocols
+   * embedded Python interpreter: python
+   * hardware errors reported by the RAS daemon (rasdaemon): ras
+   * Redis server statistics: redis
+   * write data via the RRD accelerator daemon: rrdcached
+   * output to RRD files: rrdtool
+   * lm_sensors information (e.g. CPU temperature, fan speeds): sensors
+   * serial port traffic: serial
+   * values from SNMP enabled network devices: snmp
+   * receive and handle queries from SNMP master agent: snmp_agent
+   * aggregate values received with the StatsD protocol: statsd
+   * SMART statistics: smart
+   * swap usage: swap
+   * Linux synproxy statistics: synproxy
+   * logging to syslog: syslog
+   * parse table-like structured files: table
+   * incremental parsing of logfiles: tail
+   * incremental parsing of CSV files: tail_csv
+   * number of TCP connections to specific ports: tcpconns
+   * TeamSpeak2 server statistics: teamspeak2
+   * power consumption measurements from "The Energy Detective" (TED): ted
+   * Linux ACPI thermal zone information: thermal
+   * check thresholds and for missing values: threshold
+   * statistics from Intel turbo-capable processors: turbostat
+   * external runtime interface: unixsock
+   * system uptime: uptime
+   * number of users logged into the system: users
+   * set the hostname to an unique identifier: uuid
+   * CPU, disk, network statistics of guest systems: virt
+   * detailed virtual memory statistics: vmem
+   * system resources used by Linux-VServers: vserver
+   * wireless network stats: wireless
+   * send collected values to a graphite server: write_graphite
+   * publish collected values to Home Assistant via MQTT: write_homeassistant
+   * send collected values to a web-server: write_http
+   * send collected values to an Apache Kafka message broker: write_kafka
+   * send collected values to the logging subsystem: write_log
+   * send collected values to MongoDB, a NoSQL database: write_mongodb
+   * publish collected values as a Prometheus exporter: write_prometheus
+   * send collected values to a Redis server: write_redis
+   * send collected values to a Riemann server: write_riemann
+   * send collected values to a Sensu client: write_sensu
+   * send collected values to Google Stackdriver: write_stackdriver
+   * send collected values to an OpenTSDB server: write_tsdb
+   * XEN Hypervisor CPU stats: xencpu
+   * ZFS's Adaptive Replacement Cache statistics: zfs_arc
+   * data from Zookeeper's MNTR command: zookeeper
+
+Package: collectd-dev
+Description-md5: f3446ffaf6495cfe6eeded886300ad69
+Description-en: statistics collection and monitoring daemon (development files)
+ collectd is a small daemon which collects system information periodically and
+ provides mechanisms to monitor and store the values in a variety of ways.
+ Since the daemon doesn't need to startup every time it wants to update the
+ values it's very fast and easy on the system. Also, the statistics are very
+ fine grained since the files are updated every 10 seconds by default.
+ .
+ This package contains the development files needed to create your own
+ plugins.
+
+Package: collectd-utils
+Description-md5: 9e642f2a954c69592f11d4db8ecd29e0
+Description-en: statistics collection and monitoring daemon (utilities)
+ collectd is a small daemon which collects system information periodically and
+ provides mechanisms to monitor and store the values in a variety of ways.
+ Since the daemon doesn't need to startup every time it wants to update the
+ values it's very fast and easy on the system. Also, the statistics are very
+ fine grained since the files are updated every 10 seconds by default.
+ .
+ This package contains the following utility:
+ .
+   * collectdctl: Control interface for collectd
+   * collectd-nagios: Nagios plugin for querying collectd
+
+Package: libcollectdclient-dev
+Description-md5: 5eba888b6605935b1a82616529af3277
+Description-en: client library for collectd's control interface (development files)
+ libcollectdclient provides an API to access the control interface provided by
+ the unixsock plugin of collectd, a statistics collection and monitoring
+ daemon. It can be used to access values collected by collectd or dispatch new
+ values and notifications to the daemon. This allows for integration with
+ other applications such as monitoring solutions.
+ .
+ This package contains the header files.
+
+Package: libcollectdclient1t64
+Description-md5: d7728be60ea0a78c5c3ec23914fc235c
+Description-en: client library for collectd's control interface
+ libcollectdclient provides an API to access the control interface provided by
+ the unixsock plugin of collectd, a statistics collection and monitoring
+ daemon. It can be used to access values collected by collectd or dispatch new
+ values and notifications to the daemon. This allows for integration with
+ other applications such as monitoring solutions.
+ .
+ This package contains the shared library.
+
+Package: collectd-web
+Description-md5: d42110ed519cfebae430d188e571ac84
+Description-en: web-based front-end for RRD data collected by collectd
+ Collectd-web is a web-based front-end for RRD data collected by
+ collectd.  It is based on contrib/collection.cgi, a demo CGI script
+ included in collectd.
+ .
+ The main objective of this is to develop an easy to use and
+ customizable web interface for Collectd (Resource monitoring
+ software).  Two days of research where enough to realize that
+ collectd didn't have a real frontend and the one bundled with the
+ backend was really made for testing purposes, so much of the
+ usability and strength of statistics was left aside.
+ .
+ With strong emphasis on the usage of JQuery and JQueryUI,
+ Collectd-Web manages to give sysadmins a nice yet functional
+ interface for web and mobile UI too!
+
 Package: collectl
 Description-md5: c95864ec9cb258d015d37c941fe80ca9
 Description-en: Utility to collect Linux performance data
@@ -77002,6 +77217,18 @@ Description-en: Architecture gatekeeper for R packages in Debian
  .
  o For the broader Linux ecosystem: prioritises upstream fixes, benefiting
    other distributions as well.
+
+Package: dh-r-data
+Description-md5: 41d56f88cdfebe3f017ce67ae125e12e
+Description-en: snapshot of the R packages in Debian for dh-r
+ This package contains the list of r-cran-*, r-bioc-* and r-other-*
+ binary packages in Debian together with their versions.
+ .
+ dh-r uses this list to generate reproducible Depends, Recommends and
+ Suggests fields without querying the apt cache at build time.  The list
+ is included in the source package and refreshed before an upload, so
+ building the package is independent of the network and produces
+ bit-identical results on rebuilds.
 
 Package: dh-raku
 Description-md5: e4fceb8e2aa8f37f0f54d1760efde1fb
@@ -117773,15 +118000,6 @@ Description-en: fast type-safe C++ formatting library -- documentation
  than boost::format, boost::lexical_cast and even sprintf itself.
  .
  This package contains the documentation files.
-
-Package: libfmt11
-Description-md5: bf00d7b126b81746ed9bbb189e83fcc1
-Description-en: fast type-safe C++ formatting library -- library
- This library provides fast, type-safe, small, C++11-aware replacement of
- (s)printf and related machinery. In some cases it's noticeably faster
- than boost::format, boost::lexical_cast and even sprintf itself.
- .
- This package contains the shared library.
 
 Package: libfmt12
 Description-md5: bf00d7b126b81746ed9bbb189e83fcc1
@@ -202177,6 +202395,13 @@ Description-en: Go package for atomic file writing (library)
  moveFileEx, we can ensure that the move is atomic, and we can be safe in
  knowing that either the move succeeds entirely, or neither file will be
  modified.
+
+Package: golang-github-nationallibraryofnorway-whatwg-url-dev
+Description-md5: edf198cfa17b9208db78b0b04662d835
+Description-en: WHATWG conformant URL parser for the Go language (library)
+ whatwg-url is a Go implementation of the WHATWG URL Standard. It provides
+ URL parsing, relative-reference resolution, component setters, and form
+ query parameters, with experimental canonicalization and SURT packages.
 
 Package: golang-github-nats-io-go-nats-dev
 Description-md5: b8135a8199d75d6f0a90f0d2f4000e13
@@ -303993,40 +304218,6 @@ Description-md5: 56dd0a7f1c5524076d3c3caaf807d804
 Description-en: utility library for Puppet Labs clojure projects
  kitchensink is a library of utility functions that are common to several
  Puppet Labs Clojure projects.
-
-Package: libkf5itemmodels-dev
-Description-md5: c6837722d91b91a0c667384da2af03fb
-Description-en: additional item/view models for Qt Itemview
- A library which provides additional item/view models for Qt Itemview.
- .
- This package is part of KDE Frameworks 5.
- .
- This package contains the development files.
-
-Package: libkf5itemmodels-doc
-Description-md5: f25fda49298e9252075a501a31f3ef65
-Description-en: additional item/view models for Qt Itemview (documentation)
- A library which provides additional item/view models for Qt Itemview.
- .
- This package is part of KDE Frameworks 5.
- .
- This package contains the qch documentation files.
-
-Package: libkf5itemmodels5
-Description-md5: 0aa6ea38dcf6549c6b4b8543d064a30b
-Description-en: additional item/view models for Qt Itemview
- A library which provides additional item/view models for Qt Itemview.
- .
- This package is part of KDE Frameworks 5.
-
-Package: qml-module-org-kde-kitemmodels
-Description-md5: 460f46f330bc603cd0784ec583e45e28
-Description-en: additional item/view models for Qt Itemview (QML Bindings)
- A library which provides additional item/view models for Qt Itemview.
- .
- This package is part of KDE Frameworks 5.
- .
- This package contains the QML Bindings.
 
 Package: libkf5itemviews-data
 Description-md5: 002bced3f9580e417fe31e674c48f98a
@@ -418081,101 +418272,101 @@ Description-en: CPU frequency and voltage scaling tools for Linux (libraries)
  .
  This package contains the shared library.
 
-Package: linux-base-7.3.8+deb14-amd64
-Description-md5: 9d9e4552fa5ee1a4cace08f6ef4bd99e
-Description-en: Linux 7.3.8 for 64-bit PCs (base files)
- This package contains files for Linux 7.3.8 on PCs with AMD64, Intel 64 or
+Package: linux-base-7.3.9+deb14-amd64
+Description-md5: b89aa805ce9d2ecb59720703b580bce5
+Description-en: Linux 7.3.9 for 64-bit PCs (base files)
+ This package contains files for Linux 7.3.9 on PCs with AMD64, Intel 64 or
  VIA Nano processors that are used for both installing the kernel and
  building additional modules.
 
-Package: linux-base-7.3.8+deb14-arm64
-Description-md5: 478dbba6f207a3499f0901cc3ebee1bc
-Description-en: Linux 7.3.8 for 64-bit ARMv8 machines (base files)
- This package contains files for Linux 7.3.8 on 64-bit ARMv8 machines that
+Package: linux-base-7.3.9+deb14-arm64
+Description-md5: d08d6a7ee3253296b5924e5ec384fd26
+Description-en: Linux 7.3.9 for 64-bit ARMv8 machines (base files)
+ This package contains files for Linux 7.3.9 on 64-bit ARMv8 machines that
  are used for both installing the kernel and building additional modules.
 
-Package: linux-base-7.3.8+deb14-arm64-16k
-Description-md5: 268ed2216d733a89a53dffd6ee110b9c
-Description-en: Linux 7.3.8 for 64-bit ARMv8 machines with 16k pages (base files)
- This package contains files for Linux 7.3.8 on 64-bit ARMv8 machines with
+Package: linux-base-7.3.9+deb14-arm64-16k
+Description-md5: f2eb7822a16e1b9c0599c45c070ec65e
+Description-en: Linux 7.3.9 for 64-bit ARMv8 machines with 16k pages (base files)
+ This package contains files for Linux 7.3.9 on 64-bit ARMv8 machines with
  16k pages that are used for both installing the kernel and building
  additional modules.
 
-Package: linux-base-7.3.8+deb14-armmp
-Description-md5: 15688c86789e2ff6a773639623173c59
-Description-en: Linux 7.3.8 for ARMv7 multiplatform compatible SoCs (base files)
- This package contains files for Linux 7.3.8 on ARMv7 multiplatform kernel.
+Package: linux-base-7.3.9+deb14-armmp
+Description-md5: 4474ca70f3bf0a1b865614ca8de54a38
+Description-en: Linux 7.3.9 for ARMv7 multiplatform compatible SoCs (base files)
+ This package contains files for Linux 7.3.9 on ARMv7 multiplatform kernel.
  See https://wiki.debian.org/DebianKernel/ARMMP for details of supported
  platforms that are used for both installing the kernel and building
  additional modules.
 
-Package: linux-base-7.3.8+deb14-armmp-lpae
-Description-md5: 12aa487b77d444657921db2306eeb430
-Description-en: Linux 7.3.8 for ARMv7 multiplatform compatible SoCs supporting LPAE (base files)
- This package contains files for Linux 7.3.8 on ARMv7 multiplatform kernel
+Package: linux-base-7.3.9+deb14-armmp-lpae
+Description-md5: 06449bc39490be3dbeeab23935ee33a2
+Description-en: Linux 7.3.9 for ARMv7 multiplatform compatible SoCs supporting LPAE (base files)
+ This package contains files for Linux 7.3.9 on ARMv7 multiplatform kernel
  supporting LPAE. See https://wiki.debian.org/DebianKernel/ARMMP for
  details of supported platforms.  that are used for both installing the
  kernel and building additional modules.
 
-Package: linux-base-7.3.8+deb14-cloud-amd64
-Description-md5: ae51a2bd64410942a172c08cf0e13100
-Description-en: Linux 7.3.8 for x86-64 cloud (base files)
- This package contains files for Linux 7.3.8 on cloud platforms including
+Package: linux-base-7.3.9+deb14-cloud-amd64
+Description-md5: b9bf67fa87895bbb1c8fa8f80b6d8244
+Description-en: Linux 7.3.9 for x86-64 cloud (base files)
+ This package contains files for Linux 7.3.9 on cloud platforms including
  Amazon EC2, Microsoft Azure, and Google Compute Engine that are used for
  both installing the kernel and building additional modules.
 
-Package: linux-base-7.3.8+deb14-cloud-arm64
-Description-md5: 506905f4678b9190cdf84e9babf25f3b
-Description-en: Linux 7.3.8 for arm64 cloud (base files)
- This package contains files for Linux 7.3.8 on cloud platforms supporting
+Package: linux-base-7.3.9+deb14-cloud-arm64
+Description-md5: e8599d1e503e50cb3432b0ccaafefa6e
+Description-en: Linux 7.3.9 for arm64 cloud (base files)
+ This package contains files for Linux 7.3.9 on cloud platforms supporting
  arm64 virtual machines that are used for both installing the kernel and
  building additional modules.
 
-Package: linux-base-7.3.8+deb14-loong64
-Description-md5: 8551c12be40cc4561e9f9482306ecd9b
-Description-en: Linux 7.3.8 for 64-bit LoongArch platforms (base files)
- This package contains files for Linux 7.3.8 on 64-bit LoongArch platforms
+Package: linux-base-7.3.9+deb14-loong64
+Description-md5: 2824bb51bcf5c3145be066f5460f7ff2
+Description-en: Linux 7.3.9 for 64-bit LoongArch platforms (base files)
+ This package contains files for Linux 7.3.9 on 64-bit LoongArch platforms
  that are used for both installing the kernel and building additional
  modules.
 
-Package: linux-base-7.3.8+deb14-powerpc64le
-Description-md5: e2754361d5b8c84880cde2a38636937b
-Description-en: Linux 7.3.8 for Little-endian 64-bit PowerPC with 4k pages (base files)
- This package contains files for Linux 7.3.8 on Little-endian 64-bit
+Package: linux-base-7.3.9+deb14-powerpc64le
+Description-md5: b2ef570f6dc442a4c724e810587449e1
+Description-en: Linux 7.3.9 for Little-endian 64-bit PowerPC with 4k pages (base files)
+ This package contains files for Linux 7.3.9 on Little-endian 64-bit
  PowerPC with 4k pages that are used for both installing the kernel and
  building additional modules.
 
-Package: linux-base-7.3.8+deb14-powerpc64le-64k
-Description-md5: f4ac6f820b46689b6a898c0725d6b621
-Description-en: Linux 7.3.8 for Little-endian 64-bit PowerPC with 64k pages (base files)
- This package contains files for Linux 7.3.8 on Little-endian 64-bit
+Package: linux-base-7.3.9+deb14-powerpc64le-64k
+Description-md5: bba39bba39a81539679988acb3526d01
+Description-en: Linux 7.3.9 for Little-endian 64-bit PowerPC with 64k pages (base files)
+ This package contains files for Linux 7.3.9 on Little-endian 64-bit
  PowerPC with 64k pages that are used for both installing the kernel and
  building additional modules.
 
-Package: linux-base-7.3.8+deb14-riscv64
-Description-md5: 849072ad59d0f12a419c304fc44bf5f3
-Description-en: Linux 7.3.8 for 64-bit RISC-V platforms (base files)
- This package contains files for Linux 7.3.8 on 64-bit RISC-V platforms
+Package: linux-base-7.3.9+deb14-riscv64
+Description-md5: a911c2af2c26161b5d72f71c8c9e55e8
+Description-en: Linux 7.3.9 for 64-bit RISC-V platforms (base files)
+ This package contains files for Linux 7.3.9 on 64-bit RISC-V platforms
  that are used for both installing the kernel and building additional
  modules.
 
-Package: linux-base-7.3.8+deb14-rt-amd64
-Description-md5: 9d9e4552fa5ee1a4cace08f6ef4bd99e
-Description-en: Linux 7.3.8 for 64-bit PCs (base files)
- This package contains files for Linux 7.3.8 on PCs with AMD64, Intel 64 or
+Package: linux-base-7.3.9+deb14-rt-amd64
+Description-md5: b89aa805ce9d2ecb59720703b580bce5
+Description-en: Linux 7.3.9 for 64-bit PCs (base files)
+ This package contains files for Linux 7.3.9 on PCs with AMD64, Intel 64 or
  VIA Nano processors that are used for both installing the kernel and
  building additional modules.
 
-Package: linux-base-7.3.8+deb14-rt-arm64
-Description-md5: 478dbba6f207a3499f0901cc3ebee1bc
-Description-en: Linux 7.3.8 for 64-bit ARMv8 machines (base files)
- This package contains files for Linux 7.3.8 on 64-bit ARMv8 machines that
+Package: linux-base-7.3.9+deb14-rt-arm64
+Description-md5: d08d6a7ee3253296b5924e5ec384fd26
+Description-en: Linux 7.3.9 for 64-bit ARMv8 machines (base files)
+ This package contains files for Linux 7.3.9 on 64-bit ARMv8 machines that
  are used for both installing the kernel and building additional modules.
 
-Package: linux-base-7.3.8+deb14-s390x
-Description-md5: 27e269782094e997cb8b27d64f9c473f
-Description-en: Linux 7.3.8 for IBM zSeries (base files)
- This package contains files for Linux 7.3.8 on IBM zSeries that are used
+Package: linux-base-7.3.9+deb14-s390x
+Description-md5: d656fe704392d0ba339b740bdf355d54
+Description-en: Linux 7.3.9 for IBM zSeries (base files)
+ This package contains files for Linux 7.3.9 on IBM zSeries that are used
  for both installing the kernel and building additional modules.
 
 Package: linux-base-armmp
@@ -418227,134 +418418,134 @@ Description-en: Linux for IBM zSeries (dummy package)
  This empty package is used to keep the installed versions of
  linux-headers-IBM zSeries and linux-image-IBM zSeries synchronised.
 
-Package: linux-binary-7.3.8+deb14-armmp
-Description-md5: 1dde2215eb6cfa8ced20bbd7737fa1cc
-Description-en: Linux 7.3.8 for ARMv7 multiplatform compatible SoCs (kernel image)
- This package contains the kernel image for Linux 7.3.8 on ARMv7
+Package: linux-binary-7.3.9+deb14-armmp
+Description-md5: dce856266fdb18eac97fb9cf2b1cb1b3
+Description-en: Linux 7.3.9 for ARMv7 multiplatform compatible SoCs (kernel image)
+ This package contains the kernel image for Linux 7.3.9 on ARMv7
  multiplatform kernel.  See https://wiki.debian.org/DebianKernel/ARMMP for
  details of supported platforms.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-armmp.
+ install linux-image-7.3.9+deb14-armmp.
 
-Package: linux-binary-7.3.8+deb14-armmp-lpae
-Description-md5: 99d617fa34b87d061200413aa27d344d
-Description-en: Linux 7.3.8 for ARMv7 multiplatform compatible SoCs supporting LPAE (kernel image)
- This package contains the kernel image for Linux 7.3.8 on ARMv7
+Package: linux-binary-7.3.9+deb14-armmp-lpae
+Description-md5: fdb3232cf06a05ca7c3e1aa633b3d5e7
+Description-en: Linux 7.3.9 for ARMv7 multiplatform compatible SoCs supporting LPAE (kernel image)
+ This package contains the kernel image for Linux 7.3.9 on ARMv7
  multiplatform kernel supporting LPAE. See
  https://wiki.debian.org/DebianKernel/ARMMP for details of supported
  platforms..
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-armmp-lpae.
+ install linux-image-7.3.9+deb14-armmp-lpae.
 
-Package: linux-binary-7.3.8+deb14-loong64
-Description-md5: a3b130d74e40f9ff151a376d1306d7dc
-Description-en: Linux 7.3.8 for 64-bit LoongArch platforms (kernel image)
- This package contains the kernel image for Linux 7.3.8 on 64-bit LoongArch
+Package: linux-binary-7.3.9+deb14-loong64
+Description-md5: 3268f31b874831986c57150b09988404
+Description-en: Linux 7.3.9 for 64-bit LoongArch platforms (kernel image)
+ This package contains the kernel image for Linux 7.3.9 on 64-bit LoongArch
  platforms.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-loong64.
+ install linux-image-7.3.9+deb14-loong64.
 
-Package: linux-binary-7.3.8+deb14-powerpc64le
-Description-md5: 38adc42d8257ee656c3383949fdd55b2
-Description-en: Linux 7.3.8 for Little-endian 64-bit PowerPC with 4k pages (kernel image)
- This package contains the kernel image for Linux 7.3.8 on Little-endian
+Package: linux-binary-7.3.9+deb14-powerpc64le
+Description-md5: 432aebf6345ea7a660b9c56afa6b6274
+Description-en: Linux 7.3.9 for Little-endian 64-bit PowerPC with 4k pages (kernel image)
+ This package contains the kernel image for Linux 7.3.9 on Little-endian
  64-bit PowerPC with 4k pages.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-powerpc64le.
+ install linux-image-7.3.9+deb14-powerpc64le.
 
-Package: linux-binary-7.3.8+deb14-powerpc64le-64k
-Description-md5: ccbfc755deea18499fbf430d3d1e9998
-Description-en: Linux 7.3.8 for Little-endian 64-bit PowerPC with 64k pages (kernel image)
- This package contains the kernel image for Linux 7.3.8 on Little-endian
+Package: linux-binary-7.3.9+deb14-powerpc64le-64k
+Description-md5: a2675982a9bc1201be611a69d7ae8af0
+Description-en: Linux 7.3.9 for Little-endian 64-bit PowerPC with 64k pages (kernel image)
+ This package contains the kernel image for Linux 7.3.9 on Little-endian
  64-bit PowerPC with 64k pages.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-powerpc64le-64k.
+ install linux-image-7.3.9+deb14-powerpc64le-64k.
 
-Package: linux-binary-7.3.8+deb14-riscv64
-Description-md5: 4ab8d119e379190fad361a6d6832e050
-Description-en: Linux 7.3.8 for 64-bit RISC-V platforms (kernel image)
- This package contains the kernel image for Linux 7.3.8 on 64-bit RISC-V
+Package: linux-binary-7.3.9+deb14-riscv64
+Description-md5: 146c05f4ef7d30c3d6e9cc1ffd1abb1f
+Description-en: Linux 7.3.9 for 64-bit RISC-V platforms (kernel image)
+ This package contains the kernel image for Linux 7.3.9 on 64-bit RISC-V
  platforms.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-riscv64.
+ install linux-image-7.3.9+deb14-riscv64.
 
-Package: linux-binary-7.3.8+deb14-s390x
-Description-md5: 3dd3c34831c941c61a05f4fae5d164ed
-Description-en: Linux 7.3.8 for IBM zSeries (kernel image)
- This package contains the kernel image for Linux 7.3.8 on IBM zSeries.
+Package: linux-binary-7.3.9+deb14-s390x
+Description-md5: 0914082e4f18f4ce829b02aaa79a19d3
+Description-en: Linux 7.3.9 for IBM zSeries (kernel image)
+ This package contains the kernel image for Linux 7.3.9 on IBM zSeries.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-s390x.
+ install linux-image-7.3.9+deb14-s390x.
 
-Package: linux-binary-unsigned-7.3.8+deb14-amd64
-Description-md5: 17e77db5a80ad3313dab4ec9e8e3cad7
-Description-en: Linux 7.3.8 for 64-bit PCs (unsigned kernel image)
- This package contains the unsigned kernel image for Linux 7.3.8 on PCs
+Package: linux-binary-unsigned-7.3.9+deb14-amd64
+Description-md5: 1260841a3b0262e40204c3b6afe66a67
+Description-en: Linux 7.3.9 for 64-bit PCs (unsigned kernel image)
+ This package contains the unsigned kernel image for Linux 7.3.9 on PCs
  with AMD64, Intel 64 or VIA Nano processors.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-amd64.
+ install linux-image-7.3.9+deb14-amd64.
 
-Package: linux-binary-unsigned-7.3.8+deb14-arm64
-Description-md5: 2e9a6891e18852ca6c48a9949aeb5463
-Description-en: Linux 7.3.8 for 64-bit ARMv8 machines (unsigned kernel image)
- This package contains the unsigned kernel image for Linux 7.3.8 on 64-bit
+Package: linux-binary-unsigned-7.3.9+deb14-arm64
+Description-md5: 32dfd007fff18ea58961ccff9bd7c65d
+Description-en: Linux 7.3.9 for 64-bit ARMv8 machines (unsigned kernel image)
+ This package contains the unsigned kernel image for Linux 7.3.9 on 64-bit
  ARMv8 machines.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-arm64.
+ install linux-image-7.3.9+deb14-arm64.
 
-Package: linux-binary-unsigned-7.3.8+deb14-arm64-16k
-Description-md5: a3da525e4d7abdf645adc1703899619d
-Description-en: Linux 7.3.8 for 64-bit ARMv8 machines with 16k pages (unsigned kernel image)
- This package contains the unsigned kernel image for Linux 7.3.8 on 64-bit
+Package: linux-binary-unsigned-7.3.9+deb14-arm64-16k
+Description-md5: ef0d79a88980484b839a7375380b1864
+Description-en: Linux 7.3.9 for 64-bit ARMv8 machines with 16k pages (unsigned kernel image)
+ This package contains the unsigned kernel image for Linux 7.3.9 on 64-bit
  ARMv8 machines with 16k pages.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-arm64-16k.
+ install linux-image-7.3.9+deb14-arm64-16k.
 
-Package: linux-binary-unsigned-7.3.8+deb14-cloud-amd64
-Description-md5: eaf6ec83208eaada51204f883d25038b
-Description-en: Linux 7.3.8 for x86-64 cloud (unsigned kernel image)
- This package contains the unsigned kernel image for Linux 7.3.8 on cloud
+Package: linux-binary-unsigned-7.3.9+deb14-cloud-amd64
+Description-md5: 42405b0bb1b5752acb757c2f1e1444b9
+Description-en: Linux 7.3.9 for x86-64 cloud (unsigned kernel image)
+ This package contains the unsigned kernel image for Linux 7.3.9 on cloud
  platforms including Amazon EC2, Microsoft Azure, and Google Compute
  Engine.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-cloud-amd64.
+ install linux-image-7.3.9+deb14-cloud-amd64.
 
-Package: linux-binary-unsigned-7.3.8+deb14-cloud-arm64
-Description-md5: 36829b913609d6f0004783e148570482
-Description-en: Linux 7.3.8 for arm64 cloud (unsigned kernel image)
- This package contains the unsigned kernel image for Linux 7.3.8 on cloud
+Package: linux-binary-unsigned-7.3.9+deb14-cloud-arm64
+Description-md5: 477cd5652631357c0e628c85dce74eae
+Description-en: Linux 7.3.9 for arm64 cloud (unsigned kernel image)
+ This package contains the unsigned kernel image for Linux 7.3.9 on cloud
  platforms supporting arm64 virtual machines.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-cloud-arm64.
+ install linux-image-7.3.9+deb14-cloud-arm64.
 
-Package: linux-binary-unsigned-7.3.8+deb14-rt-amd64
-Description-md5: 2928f50942d1e21e2d1add81af32878c
-Description-en: Linux 7.3.8 for 64-bit PCs (unsigned kernel image)
- This package contains the unsigned kernel image for Linux 7.3.8 on PCs
+Package: linux-binary-unsigned-7.3.9+deb14-rt-amd64
+Description-md5: d278acea56411c997502412da5bec860
+Description-en: Linux 7.3.9 for 64-bit PCs (unsigned kernel image)
+ This package contains the unsigned kernel image for Linux 7.3.9 on PCs
  with AMD64, Intel 64 or VIA Nano processors.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-rt-amd64.
+ install linux-image-7.3.9+deb14-rt-amd64.
 
-Package: linux-binary-unsigned-7.3.8+deb14-rt-arm64
-Description-md5: 34aed9a0b2e131d308ca629cf5635253
-Description-en: Linux 7.3.8 for 64-bit ARMv8 machines (unsigned kernel image)
- This package contains the unsigned kernel image for Linux 7.3.8 on 64-bit
+Package: linux-binary-unsigned-7.3.9+deb14-rt-arm64
+Description-md5: c93de7c4b222142ed07e9160f73540bc
+Description-en: Linux 7.3.9 for 64-bit ARMv8 machines (unsigned kernel image)
+ This package contains the unsigned kernel image for Linux 7.3.9 on 64-bit
  ARMv8 machines.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-rt-arm64.
+ install linux-image-7.3.9+deb14-rt-arm64.
 
 Package: linux-bpf-dev
 Description-md5: ef487f2f846252f409f3ebb8ece1c714
@@ -418412,157 +418603,157 @@ Description-en: Linux kernel specific documentation for version 7.3
  notes and the like.  An index to the documentation is installed as
  /usr/share/doc/linux-doc-7.3/html/index.html.
 
-Package: linux-headers-7.3.8+deb14-amd64
-Description-md5: 53a1f0167f184300f4e6bf1aa295910c
-Description-en: Linux 7.3.8 for 64-bit PCs (module development)
+Package: linux-headers-7.3.9+deb14-amd64
+Description-md5: b70f736dd7cdf57f936435f3bb0eff98
+Description-en: Linux 7.3.9 for 64-bit PCs (module development)
  This package provides the architecture-specific kernel header files for
- Linux kernel 7.3.8+deb14-amd64, generally used for building out-of-tree
+ Linux kernel 7.3.9+deb14-amd64, generally used for building out-of-tree
  kernel modules.  These files are going to be installed into
- /usr/src/linux-headers-7.3.8+deb14-amd64, and can be used for building
+ /usr/src/linux-headers-7.3.9+deb14-amd64, and can be used for building
  modules that load into the kernel provided by the
- linux-image-7.3.8+deb14-amd64 package.
+ linux-image-7.3.9+deb14-amd64 package.
 
-Package: linux-headers-7.3.8+deb14-arm64
-Description-md5: 9b7f964f538d68d6b56bc5087df97448
-Description-en: Linux 7.3.8 for 64-bit ARMv8 machines (module development)
+Package: linux-headers-7.3.9+deb14-arm64
+Description-md5: 0cbbfe180b13bca074275f5c408dfd87
+Description-en: Linux 7.3.9 for 64-bit ARMv8 machines (module development)
  This package provides the architecture-specific kernel header files for
- Linux kernel 7.3.8+deb14-arm64, generally used for building out-of-tree
+ Linux kernel 7.3.9+deb14-arm64, generally used for building out-of-tree
  kernel modules.  These files are going to be installed into
- /usr/src/linux-headers-7.3.8+deb14-arm64, and can be used for building
+ /usr/src/linux-headers-7.3.9+deb14-arm64, and can be used for building
  modules that load into the kernel provided by the
- linux-image-7.3.8+deb14-arm64 package.
+ linux-image-7.3.9+deb14-arm64 package.
 
-Package: linux-headers-7.3.8+deb14-arm64-16k
-Description-md5: fb9ecfa1d4f715439175e99d00f3648e
-Description-en: Linux 7.3.8 for 64-bit ARMv8 machines with 16k pages (module development)
+Package: linux-headers-7.3.9+deb14-arm64-16k
+Description-md5: 70d13ce12456f26a3d623695899f887f
+Description-en: Linux 7.3.9 for 64-bit ARMv8 machines with 16k pages (module development)
  This package provides the architecture-specific kernel header files for
- Linux kernel 7.3.8+deb14-arm64-16k, generally used for building
+ Linux kernel 7.3.9+deb14-arm64-16k, generally used for building
  out-of-tree kernel modules.  These files are going to be installed into
- /usr/src/linux-headers-7.3.8+deb14-arm64-16k, and can be used for building
+ /usr/src/linux-headers-7.3.9+deb14-arm64-16k, and can be used for building
  modules that load into the kernel provided by the
- linux-image-7.3.8+deb14-arm64-16k package.
+ linux-image-7.3.9+deb14-arm64-16k package.
 
-Package: linux-headers-7.3.8+deb14-armmp
-Description-md5: aa1090e9f752288c6022586a450aca8b
-Description-en: Linux 7.3.8 for ARMv7 multiplatform compatible SoCs (module development)
+Package: linux-headers-7.3.9+deb14-armmp
+Description-md5: 559b6e29844641b504414e016c90c0e0
+Description-en: Linux 7.3.9 for ARMv7 multiplatform compatible SoCs (module development)
  This package provides the architecture-specific kernel header files for
- Linux kernel 7.3.8+deb14-armmp, generally used for building out-of-tree
+ Linux kernel 7.3.9+deb14-armmp, generally used for building out-of-tree
  kernel modules.  These files are going to be installed into
- /usr/src/linux-headers-7.3.8+deb14-armmp, and can be used for building
+ /usr/src/linux-headers-7.3.9+deb14-armmp, and can be used for building
  modules that load into the kernel provided by the
- linux-image-7.3.8+deb14-armmp package.
+ linux-image-7.3.9+deb14-armmp package.
 
-Package: linux-headers-7.3.8+deb14-armmp-lpae
-Description-md5: b08d8df810545467b2806367b102421e
-Description-en: Linux 7.3.8 for ARMv7 multiplatform compatible SoCs supporting LPAE (module development)
+Package: linux-headers-7.3.9+deb14-armmp-lpae
+Description-md5: 3dd3f1c77465d8bb818dd74e5fedc904
+Description-en: Linux 7.3.9 for ARMv7 multiplatform compatible SoCs supporting LPAE (module development)
  This package provides the architecture-specific kernel header files for
- Linux kernel 7.3.8+deb14-armmp-lpae, generally used for building
+ Linux kernel 7.3.9+deb14-armmp-lpae, generally used for building
  out-of-tree kernel modules.  These files are going to be installed into
- /usr/src/linux-headers-7.3.8+deb14-armmp-lpae, and can be used for
+ /usr/src/linux-headers-7.3.9+deb14-armmp-lpae, and can be used for
  building modules that load into the kernel provided by the
- linux-image-7.3.8+deb14-armmp-lpae package.
+ linux-image-7.3.9+deb14-armmp-lpae package.
 
-Package: linux-headers-7.3.8+deb14-cloud-amd64
-Description-md5: 74cf0c0aa4ccd371eb53416a8eefbbc9
-Description-en: Linux 7.3.8 for x86-64 cloud (module development)
+Package: linux-headers-7.3.9+deb14-cloud-amd64
+Description-md5: fd2203140c41314f174611d876b1f377
+Description-en: Linux 7.3.9 for x86-64 cloud (module development)
  This package provides the architecture-specific kernel header files for
- Linux kernel 7.3.8+deb14-cloud-amd64, generally used for building
+ Linux kernel 7.3.9+deb14-cloud-amd64, generally used for building
  out-of-tree kernel modules.  These files are going to be installed into
- /usr/src/linux-headers-7.3.8+deb14-cloud-amd64, and can be used for
+ /usr/src/linux-headers-7.3.9+deb14-cloud-amd64, and can be used for
  building modules that load into the kernel provided by the
- linux-image-7.3.8+deb14-cloud-amd64 package.
+ linux-image-7.3.9+deb14-cloud-amd64 package.
 
-Package: linux-headers-7.3.8+deb14-cloud-arm64
-Description-md5: 36b6817f0c49439623ef02142f993d5f
-Description-en: Linux 7.3.8 for arm64 cloud (module development)
+Package: linux-headers-7.3.9+deb14-cloud-arm64
+Description-md5: 349d6b48ec49539598ad01dde4437dc5
+Description-en: Linux 7.3.9 for arm64 cloud (module development)
  This package provides the architecture-specific kernel header files for
- Linux kernel 7.3.8+deb14-cloud-arm64, generally used for building
+ Linux kernel 7.3.9+deb14-cloud-arm64, generally used for building
  out-of-tree kernel modules.  These files are going to be installed into
- /usr/src/linux-headers-7.3.8+deb14-cloud-arm64, and can be used for
+ /usr/src/linux-headers-7.3.9+deb14-cloud-arm64, and can be used for
  building modules that load into the kernel provided by the
- linux-image-7.3.8+deb14-cloud-arm64 package.
+ linux-image-7.3.9+deb14-cloud-arm64 package.
 
-Package: linux-headers-7.3.8+deb14-common
-Description-md5: 110639208fc117553c65845412bbe440
-Description-en: Common header files for Linux 7.3.8+deb14
+Package: linux-headers-7.3.9+deb14-common
+Description-md5: 706dcfacf4ca762630a320d30c88e5f5
+Description-en: Common header files for Linux 7.3.9+deb14
  This package provides the common kernel header files for Linux kernel
- version 7.3.8+deb14, generally used for building out-of-tree kernel
+ version 7.3.9+deb14, generally used for building out-of-tree kernel
  modules.  These files are going to be installed into
- /usr/src/linux-headers-7.3.8+deb14-common.
+ /usr/src/linux-headers-7.3.9+deb14-common.
  .
  To obtain a complete set of headers you also need to install the
- linux-headers-7.3.8+deb14-(flavour) package, matching the flavour of the
+ linux-headers-7.3.9+deb14-(flavour) package, matching the flavour of the
  kernel you intend the build for.
 
-Package: linux-headers-7.3.8+deb14-loong64
-Description-md5: 6ef087ef32967e1dbdd506fe48fc9ebe
-Description-en: Linux 7.3.8 for 64-bit LoongArch platforms (module development)
+Package: linux-headers-7.3.9+deb14-loong64
+Description-md5: 5c15a076ca768e2c264f77bb75fe7d46
+Description-en: Linux 7.3.9 for 64-bit LoongArch platforms (module development)
  This package provides the architecture-specific kernel header files for
- Linux kernel 7.3.8+deb14-loong64, generally used for building out-of-tree
+ Linux kernel 7.3.9+deb14-loong64, generally used for building out-of-tree
  kernel modules.  These files are going to be installed into
- /usr/src/linux-headers-7.3.8+deb14-loong64, and can be used for building
+ /usr/src/linux-headers-7.3.9+deb14-loong64, and can be used for building
  modules that load into the kernel provided by the
- linux-image-7.3.8+deb14-loong64 package.
+ linux-image-7.3.9+deb14-loong64 package.
 
-Package: linux-headers-7.3.8+deb14-powerpc64le
-Description-md5: dc5a7460242d2500e4de2c6a0d98e27f
-Description-en: Linux 7.3.8 for Little-endian 64-bit PowerPC with 4k pages (module development)
+Package: linux-headers-7.3.9+deb14-powerpc64le
+Description-md5: fa42149743af0e1f58616ee5a36bd221
+Description-en: Linux 7.3.9 for Little-endian 64-bit PowerPC with 4k pages (module development)
  This package provides the architecture-specific kernel header files for
- Linux kernel 7.3.8+deb14-powerpc64le, generally used for building
+ Linux kernel 7.3.9+deb14-powerpc64le, generally used for building
  out-of-tree kernel modules.  These files are going to be installed into
- /usr/src/linux-headers-7.3.8+deb14-powerpc64le, and can be used for
+ /usr/src/linux-headers-7.3.9+deb14-powerpc64le, and can be used for
  building modules that load into the kernel provided by the
- linux-image-7.3.8+deb14-powerpc64le package.
+ linux-image-7.3.9+deb14-powerpc64le package.
 
-Package: linux-headers-7.3.8+deb14-powerpc64le-64k
-Description-md5: 09da2b8e648ec250f3b663930caa8f2b
-Description-en: Linux 7.3.8 for Little-endian 64-bit PowerPC with 64k pages (module development)
+Package: linux-headers-7.3.9+deb14-powerpc64le-64k
+Description-md5: 1c09e56796676d0aa3550efe263bedc0
+Description-en: Linux 7.3.9 for Little-endian 64-bit PowerPC with 64k pages (module development)
  This package provides the architecture-specific kernel header files for
- Linux kernel 7.3.8+deb14-powerpc64le-64k, generally used for building
+ Linux kernel 7.3.9+deb14-powerpc64le-64k, generally used for building
  out-of-tree kernel modules.  These files are going to be installed into
- /usr/src/linux-headers-7.3.8+deb14-powerpc64le-64k, and can be used for
+ /usr/src/linux-headers-7.3.9+deb14-powerpc64le-64k, and can be used for
  building modules that load into the kernel provided by the
- linux-image-7.3.8+deb14-powerpc64le-64k package.
+ linux-image-7.3.9+deb14-powerpc64le-64k package.
 
-Package: linux-headers-7.3.8+deb14-riscv64
-Description-md5: b99542f52c1229f2ab1c8f7546c9b28b
-Description-en: Linux 7.3.8 for 64-bit RISC-V platforms (module development)
+Package: linux-headers-7.3.9+deb14-riscv64
+Description-md5: 34f283cc6befdfd24a5f2ae64c2e7ed5
+Description-en: Linux 7.3.9 for 64-bit RISC-V platforms (module development)
  This package provides the architecture-specific kernel header files for
- Linux kernel 7.3.8+deb14-riscv64, generally used for building out-of-tree
+ Linux kernel 7.3.9+deb14-riscv64, generally used for building out-of-tree
  kernel modules.  These files are going to be installed into
- /usr/src/linux-headers-7.3.8+deb14-riscv64, and can be used for building
+ /usr/src/linux-headers-7.3.9+deb14-riscv64, and can be used for building
  modules that load into the kernel provided by the
- linux-image-7.3.8+deb14-riscv64 package.
+ linux-image-7.3.9+deb14-riscv64 package.
 
-Package: linux-headers-7.3.8+deb14-rt-amd64
-Description-md5: dee764941886cce5208f026cb44d43ca
-Description-en: Linux 7.3.8 for 64-bit PCs (module development)
+Package: linux-headers-7.3.9+deb14-rt-amd64
+Description-md5: 90d646cc32db29547a5e7df727957de6
+Description-en: Linux 7.3.9 for 64-bit PCs (module development)
  This package provides the architecture-specific kernel header files for
- Linux kernel 7.3.8+deb14-rt-amd64, generally used for building out-of-tree
+ Linux kernel 7.3.9+deb14-rt-amd64, generally used for building out-of-tree
  kernel modules.  These files are going to be installed into
- /usr/src/linux-headers-7.3.8+deb14-rt-amd64, and can be used for building
+ /usr/src/linux-headers-7.3.9+deb14-rt-amd64, and can be used for building
  modules that load into the kernel provided by the
- linux-image-7.3.8+deb14-rt-amd64 package.
+ linux-image-7.3.9+deb14-rt-amd64 package.
 
-Package: linux-headers-7.3.8+deb14-rt-arm64
-Description-md5: a77f132effee5249acf418e1ae9a2dbd
-Description-en: Linux 7.3.8 for 64-bit ARMv8 machines (module development)
+Package: linux-headers-7.3.9+deb14-rt-arm64
+Description-md5: 189a6ebd53c3346950bce02047c86d3d
+Description-en: Linux 7.3.9 for 64-bit ARMv8 machines (module development)
  This package provides the architecture-specific kernel header files for
- Linux kernel 7.3.8+deb14-rt-arm64, generally used for building out-of-tree
+ Linux kernel 7.3.9+deb14-rt-arm64, generally used for building out-of-tree
  kernel modules.  These files are going to be installed into
- /usr/src/linux-headers-7.3.8+deb14-rt-arm64, and can be used for building
+ /usr/src/linux-headers-7.3.9+deb14-rt-arm64, and can be used for building
  modules that load into the kernel provided by the
- linux-image-7.3.8+deb14-rt-arm64 package.
+ linux-image-7.3.9+deb14-rt-arm64 package.
 
-Package: linux-headers-7.3.8+deb14-s390x
-Description-md5: 77ef6060364742843da786879916db9c
-Description-en: Linux 7.3.8 for IBM zSeries (module development)
+Package: linux-headers-7.3.9+deb14-s390x
+Description-md5: 8c5f11dd4421a36bc7204995233f07d2
+Description-en: Linux 7.3.9 for IBM zSeries (module development)
  This package provides the architecture-specific kernel header files for
- Linux kernel 7.3.8+deb14-s390x, generally used for building out-of-tree
+ Linux kernel 7.3.9+deb14-s390x, generally used for building out-of-tree
  kernel modules.  These files are going to be installed into
- /usr/src/linux-headers-7.3.8+deb14-s390x, and can be used for building
+ /usr/src/linux-headers-7.3.9+deb14-s390x, and can be used for building
  modules that load into the kernel provided by the
- linux-image-7.3.8+deb14-s390x package.
+ linux-image-7.3.9+deb14-s390x package.
 
 Package: linux-headers-armmp
 Description-md5: 8a845be4b24bac682bd58c219e9df427
@@ -418606,130 +418797,130 @@ Description-en: Linux for IBM zSeries (module development meta-package)
  This package depends on the architecture-specific header files for the
  latest Linux kernel s390x configuration.
 
-Package: linux-image-7.3.8+deb14-amd64-dbg
-Description-md5: 381a704e04fce8c98fcdb62834df38e8
-Description-en: Linux 7.3.8 for 64-bit PCs (debug symbols)
+Package: linux-image-7.3.9+deb14-amd64-dbg
+Description-md5: f32ef27cfdeb7fb1f41bb240db0b3dc0
+Description-en: Linux 7.3.9 for 64-bit PCs (debug symbols)
  This package provides the detached debug symbols for the Linux kernel and
- modules in linux-image-7.3.8+deb14-amd64.
+ modules in linux-image-7.3.9+deb14-amd64.
 
-Package: linux-image-7.3.8+deb14-arm64-16k-dbg
-Description-md5: 4024576dd4444b66f0829daccaff41f7
-Description-en: Linux 7.3.8 for 64-bit ARMv8 machines with 16k pages (debug symbols)
+Package: linux-image-7.3.9+deb14-arm64-16k-dbg
+Description-md5: ae7b68d0e81ab00e79fffa58b770b201
+Description-en: Linux 7.3.9 for 64-bit ARMv8 machines with 16k pages (debug symbols)
  This package provides the detached debug symbols for the Linux kernel and
- modules in linux-image-7.3.8+deb14-arm64-16k.
+ modules in linux-image-7.3.9+deb14-arm64-16k.
 
-Package: linux-image-7.3.8+deb14-arm64-dbg
-Description-md5: a324d5c50592a6f94ebe973e959ffc2d
-Description-en: Linux 7.3.8 for 64-bit ARMv8 machines (debug symbols)
+Package: linux-image-7.3.9+deb14-arm64-dbg
+Description-md5: 0ea557efdb3304125b2178f107e9789e
+Description-en: Linux 7.3.9 for 64-bit ARMv8 machines (debug symbols)
  This package provides the detached debug symbols for the Linux kernel and
- modules in linux-image-7.3.8+deb14-arm64.
+ modules in linux-image-7.3.9+deb14-arm64.
 
-Package: linux-image-7.3.8+deb14-armmp
-Description-md5: 643c7bc2df838e9d4ee0e3ceb3d2ebea
-Description-en: Linux 7.3.8 for ARMv7 multiplatform compatible SoCs
- The Linux kernel 7.3.8 and modules for use on ARMv7 multiplatform kernel.
+Package: linux-image-7.3.9+deb14-armmp
+Description-md5: 18d8d7f858a51f9ccf46a8c9c3d3babe
+Description-en: Linux 7.3.9 for ARMv7 multiplatform compatible SoCs
+ The Linux kernel 7.3.9 and modules for use on ARMv7 multiplatform kernel.
  See https://wiki.debian.org/DebianKernel/ARMMP for details of supported
  platforms.
 
-Package: linux-image-7.3.8+deb14-armmp-dbg
-Description-md5: bf48dfee0f4d8487ec932e4bf54f3f3b
-Description-en: Linux 7.3.8 for ARMv7 multiplatform compatible SoCs (debug symbols)
+Package: linux-image-7.3.9+deb14-armmp-dbg
+Description-md5: d57a124a0b7ac450904c6cd07091333c
+Description-en: Linux 7.3.9 for ARMv7 multiplatform compatible SoCs (debug symbols)
  This package provides the detached debug symbols for the Linux kernel and
- modules in linux-image-7.3.8+deb14-armmp.
+ modules in linux-image-7.3.9+deb14-armmp.
 
-Package: linux-image-7.3.8+deb14-armmp-lpae
-Description-md5: 85f4a0cf974eefe3c10b13429f177c27
-Description-en: Linux 7.3.8 for ARMv7 multiplatform compatible SoCs supporting LPAE
- The Linux kernel 7.3.8 and modules for use on ARMv7 multiplatform kernel
+Package: linux-image-7.3.9+deb14-armmp-lpae
+Description-md5: 925e4cd31472f4227c3bb2d49f1316f7
+Description-en: Linux 7.3.9 for ARMv7 multiplatform compatible SoCs supporting LPAE
+ The Linux kernel 7.3.9 and modules for use on ARMv7 multiplatform kernel
  supporting LPAE. See https://wiki.debian.org/DebianKernel/ARMMP for
  details of supported platforms..
 
-Package: linux-image-7.3.8+deb14-armmp-lpae-dbg
-Description-md5: 253626fe1f29de3662b140b037c25fed
-Description-en: Linux 7.3.8 for ARMv7 multiplatform compatible SoCs supporting LPAE (debug symbols)
+Package: linux-image-7.3.9+deb14-armmp-lpae-dbg
+Description-md5: ae1e05afd2f250ec40707a9b851c1177
+Description-en: Linux 7.3.9 for ARMv7 multiplatform compatible SoCs supporting LPAE (debug symbols)
  This package provides the detached debug symbols for the Linux kernel and
- modules in linux-image-7.3.8+deb14-armmp-lpae.
+ modules in linux-image-7.3.9+deb14-armmp-lpae.
 
-Package: linux-image-7.3.8+deb14-cloud-amd64-dbg
-Description-md5: 5317a12764dcf0ce04ac1a9b1e1d645d
-Description-en: Linux 7.3.8 for x86-64 cloud (debug symbols)
+Package: linux-image-7.3.9+deb14-cloud-amd64-dbg
+Description-md5: 9486b16d09fe1b48c3f2a03b75f9c976
+Description-en: Linux 7.3.9 for x86-64 cloud (debug symbols)
  This package provides the detached debug symbols for the Linux kernel and
- modules in linux-image-7.3.8+deb14-cloud-amd64.
+ modules in linux-image-7.3.9+deb14-cloud-amd64.
 
-Package: linux-image-7.3.8+deb14-cloud-arm64-dbg
-Description-md5: 91d8ce9176fe51a7754182ed9f637949
-Description-en: Linux 7.3.8 for arm64 cloud (debug symbols)
+Package: linux-image-7.3.9+deb14-cloud-arm64-dbg
+Description-md5: 59ca916cbe4bc55f7a0f6785995d07d8
+Description-en: Linux 7.3.9 for arm64 cloud (debug symbols)
  This package provides the detached debug symbols for the Linux kernel and
- modules in linux-image-7.3.8+deb14-cloud-arm64.
+ modules in linux-image-7.3.9+deb14-cloud-arm64.
 
-Package: linux-image-7.3.8+deb14-loong64
-Description-md5: c377f723a6ac75b3f9062476762c232e
-Description-en: Linux 7.3.8 for 64-bit LoongArch platforms
- The Linux kernel 7.3.8 and modules for use on 64-bit LoongArch platforms.
+Package: linux-image-7.3.9+deb14-loong64
+Description-md5: cf51ebf7e05b48016be586f004f96d5b
+Description-en: Linux 7.3.9 for 64-bit LoongArch platforms
+ The Linux kernel 7.3.9 and modules for use on 64-bit LoongArch platforms.
 
-Package: linux-image-7.3.8+deb14-loong64-dbg
-Description-md5: 8ae018f4436695df648b94f8b585e4f5
-Description-en: Linux 7.3.8 for 64-bit LoongArch platforms (debug symbols)
+Package: linux-image-7.3.9+deb14-loong64-dbg
+Description-md5: 0e14a061cc38c85031d5e410135962c6
+Description-en: Linux 7.3.9 for 64-bit LoongArch platforms (debug symbols)
  This package provides the detached debug symbols for the Linux kernel and
- modules in linux-image-7.3.8+deb14-loong64.
+ modules in linux-image-7.3.9+deb14-loong64.
 
-Package: linux-image-7.3.8+deb14-powerpc64le
-Description-md5: 430845b2549509901e71edd9f1d3a0b9
-Description-en: Linux 7.3.8 for Little-endian 64-bit PowerPC with 4k pages
- The Linux kernel 7.3.8 and modules for use on Little-endian 64-bit PowerPC
+Package: linux-image-7.3.9+deb14-powerpc64le
+Description-md5: 775946175da8332d2f94805d9fdb61d4
+Description-en: Linux 7.3.9 for Little-endian 64-bit PowerPC with 4k pages
+ The Linux kernel 7.3.9 and modules for use on Little-endian 64-bit PowerPC
  with 4k pages.
 
-Package: linux-image-7.3.8+deb14-powerpc64le-64k
-Description-md5: 44dbd30fafee0ff704bc8aff5d2957c1
-Description-en: Linux 7.3.8 for Little-endian 64-bit PowerPC with 64k pages
- The Linux kernel 7.3.8 and modules for use on Little-endian 64-bit PowerPC
+Package: linux-image-7.3.9+deb14-powerpc64le-64k
+Description-md5: d7b5dfe8b35dad305e9847e829792165
+Description-en: Linux 7.3.9 for Little-endian 64-bit PowerPC with 64k pages
+ The Linux kernel 7.3.9 and modules for use on Little-endian 64-bit PowerPC
  with 64k pages.
 
-Package: linux-image-7.3.8+deb14-powerpc64le-64k-dbg
-Description-md5: 61fe2c4c7ee5e4961f8c7b65823a151c
-Description-en: Linux 7.3.8 for Little-endian 64-bit PowerPC with 64k pages (debug symbols)
+Package: linux-image-7.3.9+deb14-powerpc64le-64k-dbg
+Description-md5: c3c21579f768d71144171d81bccfb70b
+Description-en: Linux 7.3.9 for Little-endian 64-bit PowerPC with 64k pages (debug symbols)
  This package provides the detached debug symbols for the Linux kernel and
- modules in linux-image-7.3.8+deb14-powerpc64le-64k.
+ modules in linux-image-7.3.9+deb14-powerpc64le-64k.
 
-Package: linux-image-7.3.8+deb14-powerpc64le-dbg
-Description-md5: b8339ff8c966e041a64041dcd7f2a1ba
-Description-en: Linux 7.3.8 for Little-endian 64-bit PowerPC with 4k pages (debug symbols)
+Package: linux-image-7.3.9+deb14-powerpc64le-dbg
+Description-md5: 9f46577d4d6df9b6d3f76f648d71a5aa
+Description-en: Linux 7.3.9 for Little-endian 64-bit PowerPC with 4k pages (debug symbols)
  This package provides the detached debug symbols for the Linux kernel and
- modules in linux-image-7.3.8+deb14-powerpc64le.
+ modules in linux-image-7.3.9+deb14-powerpc64le.
 
-Package: linux-image-7.3.8+deb14-riscv64
-Description-md5: da3194fb67081da8a3be757ff4f44309
-Description-en: Linux 7.3.8 for 64-bit RISC-V platforms
- The Linux kernel 7.3.8 and modules for use on 64-bit RISC-V platforms.
+Package: linux-image-7.3.9+deb14-riscv64
+Description-md5: cd0889254f9bc119a9cbc7b2dd66de26
+Description-en: Linux 7.3.9 for 64-bit RISC-V platforms
+ The Linux kernel 7.3.9 and modules for use on 64-bit RISC-V platforms.
 
-Package: linux-image-7.3.8+deb14-riscv64-dbg
-Description-md5: 626567e325694bc077ebf5bbaf7c2aaf
-Description-en: Linux 7.3.8 for 64-bit RISC-V platforms (debug symbols)
+Package: linux-image-7.3.9+deb14-riscv64-dbg
+Description-md5: 36743073ecdb6a8171cd74f18a5e7638
+Description-en: Linux 7.3.9 for 64-bit RISC-V platforms (debug symbols)
  This package provides the detached debug symbols for the Linux kernel and
- modules in linux-image-7.3.8+deb14-riscv64.
+ modules in linux-image-7.3.9+deb14-riscv64.
 
-Package: linux-image-7.3.8+deb14-rt-amd64-dbg
-Description-md5: 608333492286544d694731818fa86dd2
-Description-en: Linux 7.3.8 for 64-bit PCs (debug symbols)
+Package: linux-image-7.3.9+deb14-rt-amd64-dbg
+Description-md5: 0868602a304c9a49f6bd804b51288828
+Description-en: Linux 7.3.9 for 64-bit PCs (debug symbols)
  This package provides the detached debug symbols for the Linux kernel and
- modules in linux-image-7.3.8+deb14-rt-amd64.
+ modules in linux-image-7.3.9+deb14-rt-amd64.
 
-Package: linux-image-7.3.8+deb14-rt-arm64-dbg
-Description-md5: 312f77daf0055c53bb11ce7472db6004
-Description-en: Linux 7.3.8 for 64-bit ARMv8 machines (debug symbols)
+Package: linux-image-7.3.9+deb14-rt-arm64-dbg
+Description-md5: 2e7a401bc4a8373b10f0cb2855a4dca4
+Description-en: Linux 7.3.9 for 64-bit ARMv8 machines (debug symbols)
  This package provides the detached debug symbols for the Linux kernel and
- modules in linux-image-7.3.8+deb14-rt-arm64.
+ modules in linux-image-7.3.9+deb14-rt-arm64.
 
-Package: linux-image-7.3.8+deb14-s390x
-Description-md5: 8916e4c30eef860b6a46455ebc88c9e1
-Description-en: Linux 7.3.8 for IBM zSeries
- The Linux kernel 7.3.8 and modules for use on IBM zSeries.
+Package: linux-image-7.3.9+deb14-s390x
+Description-md5: 82733e30faf5aa0536d90c37f317c485
+Description-en: Linux 7.3.9 for IBM zSeries
+ The Linux kernel 7.3.9 and modules for use on IBM zSeries.
 
-Package: linux-image-7.3.8+deb14-s390x-dbg
-Description-md5: a9b1b635ded461c8c1dfec237098f9bd
-Description-en: Linux 7.3.8 for IBM zSeries (debug symbols)
+Package: linux-image-7.3.9+deb14-s390x-dbg
+Description-md5: 1b4c11505258e6b65f88918721e5b9be
+Description-en: Linux 7.3.9 for IBM zSeries (debug symbols)
  This package provides the detached debug symbols for the Linux kernel and
- modules in linux-image-7.3.8+deb14-s390x.
+ modules in linux-image-7.3.9+deb14-s390x.
 
 Package: linux-image-armmp
 Description-md5: 6e23c7da79075220d673bf3c62982c44
@@ -418819,9 +419010,9 @@ Description-en: Linux for IBM zSeries (debug symbols meta-package)
  This package depends on the detached debugging symbols for the latest
  Linux kernel s390x configuration.
 
-Package: linux-kbuild-7.3.8+deb14
-Description-md5: e6cac53cad64d795c6d1aeef7684af56
-Description-en: Kbuild infrastructure for Linux 7.3.8+deb14
+Package: linux-kbuild-7.3.9+deb14
+Description-md5: 7357b13523bcacdb66553c6869b60439
+Description-en: Kbuild infrastructure for Linux 7.3.9+deb14
  This package provides the kbuild infrastructure for the headers packages
  for Linux kernel version 7.3.
 
@@ -419052,130 +419243,130 @@ Description-en: miscellaneous tools from the Linux source tree
  Create profile of thermal zones * tmon: Monitor and test thermal
  management
 
-Package: linux-modules-7.3.8+deb14-amd64
-Description-md5: 798f982571c632e2384fea2d2a6c2f0d
-Description-en: Linux 7.3.8 for 64-bit PCs (modules)
- This contains the kernel modules for Linux 7.3.8 on PCs with AMD64, Intel
+Package: linux-modules-7.3.9+deb14-amd64
+Description-md5: 7cb3e0ad811dc7d49af82f602588051b
+Description-en: Linux 7.3.9 for 64-bit PCs (modules)
+ This contains the kernel modules for Linux 7.3.9 on PCs with AMD64, Intel
  64 or VIA Nano processors.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-amd64.
+ install linux-image-7.3.9+deb14-amd64.
 
-Package: linux-modules-7.3.8+deb14-arm64
-Description-md5: dc37edc423da2f6e686c50ae7fb0974c
-Description-en: Linux 7.3.8 for 64-bit ARMv8 machines (modules)
- This contains the kernel modules for Linux 7.3.8 on 64-bit ARMv8 machines.
+Package: linux-modules-7.3.9+deb14-arm64
+Description-md5: 9ff10c9df3300806516768014f1e1d73
+Description-en: Linux 7.3.9 for 64-bit ARMv8 machines (modules)
+ This contains the kernel modules for Linux 7.3.9 on 64-bit ARMv8 machines.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-arm64.
+ install linux-image-7.3.9+deb14-arm64.
 
-Package: linux-modules-7.3.8+deb14-arm64-16k
-Description-md5: cf5111efa5b29c370528859fa81285d7
-Description-en: Linux 7.3.8 for 64-bit ARMv8 machines with 16k pages (modules)
- This contains the kernel modules for Linux 7.3.8 on 64-bit ARMv8 machines
+Package: linux-modules-7.3.9+deb14-arm64-16k
+Description-md5: da53593f12965dcee513fa0179e5969a
+Description-en: Linux 7.3.9 for 64-bit ARMv8 machines with 16k pages (modules)
+ This contains the kernel modules for Linux 7.3.9 on 64-bit ARMv8 machines
  with 16k pages.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-arm64-16k.
+ install linux-image-7.3.9+deb14-arm64-16k.
 
-Package: linux-modules-7.3.8+deb14-armmp
-Description-md5: 439128a42ada39f28abcd86270bea17b
-Description-en: Linux 7.3.8 for ARMv7 multiplatform compatible SoCs (modules)
- This contains the kernel modules for Linux 7.3.8 on ARMv7 multiplatform
+Package: linux-modules-7.3.9+deb14-armmp
+Description-md5: 1c299c80d94ad91f65e204e6e58d31df
+Description-en: Linux 7.3.9 for ARMv7 multiplatform compatible SoCs (modules)
+ This contains the kernel modules for Linux 7.3.9 on ARMv7 multiplatform
  kernel.  See https://wiki.debian.org/DebianKernel/ARMMP for details of
  supported platforms.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-armmp.
+ install linux-image-7.3.9+deb14-armmp.
 
-Package: linux-modules-7.3.8+deb14-armmp-lpae
-Description-md5: 5443721622c7ec71e98f215b61d896d7
-Description-en: Linux 7.3.8 for ARMv7 multiplatform compatible SoCs supporting LPAE (modules)
- This contains the kernel modules for Linux 7.3.8 on ARMv7 multiplatform
+Package: linux-modules-7.3.9+deb14-armmp-lpae
+Description-md5: 258e9da66f57e6f5f639d6c1bee8c4fb
+Description-en: Linux 7.3.9 for ARMv7 multiplatform compatible SoCs supporting LPAE (modules)
+ This contains the kernel modules for Linux 7.3.9 on ARMv7 multiplatform
  kernel supporting LPAE. See https://wiki.debian.org/DebianKernel/ARMMP for
  details of supported platforms..
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-armmp-lpae.
+ install linux-image-7.3.9+deb14-armmp-lpae.
 
-Package: linux-modules-7.3.8+deb14-cloud-amd64
-Description-md5: 4caa8727fdef3c4ec04350f002109978
-Description-en: Linux 7.3.8 for x86-64 cloud (modules)
- This contains the kernel modules for Linux 7.3.8 on cloud platforms
+Package: linux-modules-7.3.9+deb14-cloud-amd64
+Description-md5: 2b6d0425877cbc42f6b27d8872c74aef
+Description-en: Linux 7.3.9 for x86-64 cloud (modules)
+ This contains the kernel modules for Linux 7.3.9 on cloud platforms
  including Amazon EC2, Microsoft Azure, and Google Compute Engine.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-cloud-amd64.
+ install linux-image-7.3.9+deb14-cloud-amd64.
 
-Package: linux-modules-7.3.8+deb14-cloud-arm64
-Description-md5: 23db91437e6df91b4e3c2da2bf8a3bc6
-Description-en: Linux 7.3.8 for arm64 cloud (modules)
- This contains the kernel modules for Linux 7.3.8 on cloud platforms
+Package: linux-modules-7.3.9+deb14-cloud-arm64
+Description-md5: 9960ee055cf67648647b8974d151d8a6
+Description-en: Linux 7.3.9 for arm64 cloud (modules)
+ This contains the kernel modules for Linux 7.3.9 on cloud platforms
  supporting arm64 virtual machines.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-cloud-arm64.
+ install linux-image-7.3.9+deb14-cloud-arm64.
 
-Package: linux-modules-7.3.8+deb14-loong64
-Description-md5: fd2faed0ea0262b6e8eda28140402bb4
-Description-en: Linux 7.3.8 for 64-bit LoongArch platforms (modules)
- This contains the kernel modules for Linux 7.3.8 on 64-bit LoongArch
+Package: linux-modules-7.3.9+deb14-loong64
+Description-md5: d3a2d2d3f7c1fc7a43bce189af25d8ca
+Description-en: Linux 7.3.9 for 64-bit LoongArch platforms (modules)
+ This contains the kernel modules for Linux 7.3.9 on 64-bit LoongArch
  platforms.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-loong64.
+ install linux-image-7.3.9+deb14-loong64.
 
-Package: linux-modules-7.3.8+deb14-powerpc64le
-Description-md5: 2883929d1ab4f8f19e29b33768c21053
-Description-en: Linux 7.3.8 for Little-endian 64-bit PowerPC with 4k pages (modules)
- This contains the kernel modules for Linux 7.3.8 on Little-endian 64-bit
+Package: linux-modules-7.3.9+deb14-powerpc64le
+Description-md5: c491432af30ec19cef5bbeb55269b5ff
+Description-en: Linux 7.3.9 for Little-endian 64-bit PowerPC with 4k pages (modules)
+ This contains the kernel modules for Linux 7.3.9 on Little-endian 64-bit
  PowerPC with 4k pages.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-powerpc64le.
+ install linux-image-7.3.9+deb14-powerpc64le.
 
-Package: linux-modules-7.3.8+deb14-powerpc64le-64k
-Description-md5: f1db365f4a5f6bed4d8cbcc8ec94002b
-Description-en: Linux 7.3.8 for Little-endian 64-bit PowerPC with 64k pages (modules)
- This contains the kernel modules for Linux 7.3.8 on Little-endian 64-bit
+Package: linux-modules-7.3.9+deb14-powerpc64le-64k
+Description-md5: 6859eeba10645017c56390c4e303c6ed
+Description-en: Linux 7.3.9 for Little-endian 64-bit PowerPC with 64k pages (modules)
+ This contains the kernel modules for Linux 7.3.9 on Little-endian 64-bit
  PowerPC with 64k pages.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-powerpc64le-64k.
+ install linux-image-7.3.9+deb14-powerpc64le-64k.
 
-Package: linux-modules-7.3.8+deb14-riscv64
-Description-md5: b0b4e5ff81eab63d11789a41e252dbc0
-Description-en: Linux 7.3.8 for 64-bit RISC-V platforms (modules)
- This contains the kernel modules for Linux 7.3.8 on 64-bit RISC-V
+Package: linux-modules-7.3.9+deb14-riscv64
+Description-md5: f77d2a6bd2da959d2af4b12b1c799dfe
+Description-en: Linux 7.3.9 for 64-bit RISC-V platforms (modules)
+ This contains the kernel modules for Linux 7.3.9 on 64-bit RISC-V
  platforms.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-riscv64.
+ install linux-image-7.3.9+deb14-riscv64.
 
-Package: linux-modules-7.3.8+deb14-rt-amd64
-Description-md5: 84da60e458212bd978bb336f4437f8db
-Description-en: Linux 7.3.8 for 64-bit PCs (modules)
- This contains the kernel modules for Linux 7.3.8 on PCs with AMD64, Intel
+Package: linux-modules-7.3.9+deb14-rt-amd64
+Description-md5: 811a881b1838b6cbcb3e679b45c60644
+Description-en: Linux 7.3.9 for 64-bit PCs (modules)
+ This contains the kernel modules for Linux 7.3.9 on PCs with AMD64, Intel
  64 or VIA Nano processors.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-rt-amd64.
+ install linux-image-7.3.9+deb14-rt-amd64.
 
-Package: linux-modules-7.3.8+deb14-rt-arm64
-Description-md5: 23d31820ad5985e1d1f1c8db861a5f20
-Description-en: Linux 7.3.8 for 64-bit ARMv8 machines (modules)
- This contains the kernel modules for Linux 7.3.8 on 64-bit ARMv8 machines.
+Package: linux-modules-7.3.9+deb14-rt-arm64
+Description-md5: 218db1968b2c0c44d0f70ef50e512a3e
+Description-en: Linux 7.3.9 for 64-bit ARMv8 machines (modules)
+ This contains the kernel modules for Linux 7.3.9 on 64-bit ARMv8 machines.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-rt-arm64.
+ install linux-image-7.3.9+deb14-rt-arm64.
 
-Package: linux-modules-7.3.8+deb14-s390x
-Description-md5: 0bb7eb22054d85f97c53618f081fe171
-Description-en: Linux 7.3.8 for IBM zSeries (modules)
- This contains the kernel modules for Linux 7.3.8 on IBM zSeries.
+Package: linux-modules-7.3.9+deb14-s390x
+Description-md5: 8c3cc07514ac95484b1b4b1ff1fa3a37
+Description-en: Linux 7.3.9 for IBM zSeries (modules)
+ This contains the kernel modules for Linux 7.3.9 on IBM zSeries.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-s390x.
+ install linux-image-7.3.9+deb14-s390x.
 
 Package: linux-modules-armmp
 Description-md5: ef752b262ae2448cbd086c175fde3111
@@ -419453,32 +419644,32 @@ Description-en: Linux for 64-bit PCs (dummy package)
  This empty package is used to keep the installed versions of
  linux-headers-64-bit PCs and linux-image-64-bit PCs synchronised.
 
-Package: linux-binary-7.3.8+deb14-amd64
-Description-md5: 8d317376a4377156eea100f37ee18ccc
-Description-en: Linux 7.3.8 for 64-bit PCs (kernel image)
- This package contains the kernel image for Linux 7.3.8 on PCs with AMD64,
+Package: linux-binary-7.3.9+deb14-amd64
+Description-md5: 68b23aee6d66914c35e2dd178adbaf9c
+Description-en: Linux 7.3.9 for 64-bit PCs (kernel image)
+ This package contains the kernel image for Linux 7.3.9 on PCs with AMD64,
  Intel 64 or VIA Nano processors.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-amd64.
+ install linux-image-7.3.9+deb14-amd64.
 
-Package: linux-binary-7.3.8+deb14-cloud-amd64
-Description-md5: 35b38e86a1089c94cc662081867d15de
-Description-en: Linux 7.3.8 for x86-64 cloud (kernel image)
- This package contains the kernel image for Linux 7.3.8 on cloud platforms
+Package: linux-binary-7.3.9+deb14-cloud-amd64
+Description-md5: 10da2de6a85a74f164c4dee3f60bfcc7
+Description-en: Linux 7.3.9 for x86-64 cloud (kernel image)
+ This package contains the kernel image for Linux 7.3.9 on cloud platforms
  including Amazon EC2, Microsoft Azure, and Google Compute Engine.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-cloud-amd64.
+ install linux-image-7.3.9+deb14-cloud-amd64.
 
-Package: linux-binary-7.3.8+deb14-rt-amd64
-Description-md5: 4d537b277070bcadbe014a81a6d2b043
-Description-en: Linux 7.3.8 for 64-bit PCs (kernel image)
- This package contains the kernel image for Linux 7.3.8 on PCs with AMD64,
+Package: linux-binary-7.3.9+deb14-rt-amd64
+Description-md5: eb712e02b1ff76c32de43a3020d145df
+Description-en: Linux 7.3.9 for 64-bit PCs (kernel image)
+ This package contains the kernel image for Linux 7.3.9 on PCs with AMD64,
  Intel 64 or VIA Nano processors.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-rt-amd64.
+ install linux-image-7.3.9+deb14-rt-amd64.
 
 Package: linux-headers-amd64
 Description-md5: e6cd01c3f051de3860a1b10938a309d7
@@ -419498,22 +419689,22 @@ Description-en: Linux for 64-bit PCs (module development meta-package)
  This package depends on the architecture-specific header files for the
  latest Linux kernel rt-amd64 configuration.
 
-Package: linux-image-7.3.8+deb14-amd64
-Description-md5: 1bb7031916ba51a7cce4fe6cd33bd7c8
-Description-en: Linux 7.3.8 for 64-bit PCs
- The Linux kernel 7.3.8 and modules for use on PCs with AMD64, Intel 64 or
+Package: linux-image-7.3.9+deb14-amd64
+Description-md5: be1baaf6d4571915da843d8c8a31bd8a
+Description-en: Linux 7.3.9 for 64-bit PCs
+ The Linux kernel 7.3.9 and modules for use on PCs with AMD64, Intel 64 or
  VIA Nano processors.
 
-Package: linux-image-7.3.8+deb14-cloud-amd64
-Description-md5: 9e0de93f32c42aa78ed83b3bee0948c3
-Description-en: Linux 7.3.8 for x86-64 cloud
- The Linux kernel 7.3.8 and modules for use on cloud platforms including
+Package: linux-image-7.3.9+deb14-cloud-amd64
+Description-md5: be943edbacb003061648e044896cc5a2
+Description-en: Linux 7.3.9 for x86-64 cloud
+ The Linux kernel 7.3.9 and modules for use on cloud platforms including
  Amazon EC2, Microsoft Azure, and Google Compute Engine.
 
-Package: linux-image-7.3.8+deb14-rt-amd64
-Description-md5: 86c11ef937ffeb6e639d62378d1d9d92
-Description-en: Linux 7.3.8 for 64-bit PCs, PREEMPT_RT
- The Linux kernel 7.3.8 and modules for use on PCs with AMD64, Intel 64 or
+Package: linux-image-7.3.9+deb14-rt-amd64
+Description-md5: c6d222da258210b53f2804bc2d44feb5
+Description-en: Linux 7.3.9 for 64-bit PCs, PREEMPT_RT
+ The Linux kernel 7.3.9 and modules for use on PCs with AMD64, Intel 64 or
  VIA Nano processors.
  .
  This kernel is configured with PREEMPT_RT real time support.
@@ -419601,41 +419792,41 @@ Description-en: Linux for 64-bit ARMv8 machines (dummy package)
  linux-headers-64-bit ARMv8 machines and linux-image-64-bit ARMv8 machines
  synchronised.
 
-Package: linux-binary-7.3.8+deb14-arm64
-Description-md5: 004d93df34ab2e03c6359384df694cd0
-Description-en: Linux 7.3.8 for 64-bit ARMv8 machines (kernel image)
- This package contains the kernel image for Linux 7.3.8 on 64-bit ARMv8
+Package: linux-binary-7.3.9+deb14-arm64
+Description-md5: e40fde711299272422a1aa4bb104a694
+Description-en: Linux 7.3.9 for 64-bit ARMv8 machines (kernel image)
+ This package contains the kernel image for Linux 7.3.9 on 64-bit ARMv8
  machines.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-arm64.
+ install linux-image-7.3.9+deb14-arm64.
 
-Package: linux-binary-7.3.8+deb14-arm64-16k
-Description-md5: 6722adbe4ef8136ce2630e39b7e63106
-Description-en: Linux 7.3.8 for 64-bit ARMv8 machines with 16k pages (kernel image)
- This package contains the kernel image for Linux 7.3.8 on 64-bit ARMv8
+Package: linux-binary-7.3.9+deb14-arm64-16k
+Description-md5: 1c75a5a0a2e26942a3413881372cc98f
+Description-en: Linux 7.3.9 for 64-bit ARMv8 machines with 16k pages (kernel image)
+ This package contains the kernel image for Linux 7.3.9 on 64-bit ARMv8
  machines with 16k pages.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-arm64-16k.
+ install linux-image-7.3.9+deb14-arm64-16k.
 
-Package: linux-binary-7.3.8+deb14-cloud-arm64
-Description-md5: 0c3cfe9c4207d498916846220fd5abd8
-Description-en: Linux 7.3.8 for arm64 cloud (kernel image)
- This package contains the kernel image for Linux 7.3.8 on cloud platforms
+Package: linux-binary-7.3.9+deb14-cloud-arm64
+Description-md5: 6d123df9432c507e93831485df82dec3
+Description-en: Linux 7.3.9 for arm64 cloud (kernel image)
+ This package contains the kernel image for Linux 7.3.9 on cloud platforms
  supporting arm64 virtual machines.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-cloud-arm64.
+ install linux-image-7.3.9+deb14-cloud-arm64.
 
-Package: linux-binary-7.3.8+deb14-rt-arm64
-Description-md5: 86fecaa1fafa026c9a069b2091edd175
-Description-en: Linux 7.3.8 for 64-bit ARMv8 machines (kernel image)
- This package contains the kernel image for Linux 7.3.8 on 64-bit ARMv8
+Package: linux-binary-7.3.9+deb14-rt-arm64
+Description-md5: a76349e6152bdb6f5d2f52b0c56bbd37
+Description-en: Linux 7.3.9 for 64-bit ARMv8 machines (kernel image)
+ This package contains the kernel image for Linux 7.3.9 on 64-bit ARMv8
  machines.
  .
  This does not provide a complete kernel installation.  You should normally
- install linux-image-7.3.8+deb14-rt-arm64.
+ install linux-image-7.3.9+deb14-rt-arm64.
 
 Package: linux-headers-arm64
 Description-md5: 231f90302db24abcd69d22b4af8a1008
@@ -419661,27 +419852,27 @@ Description-en: Linux for 64-bit ARMv8 machines (module development meta-package
  This package depends on the architecture-specific header files for the
  latest Linux kernel rt-arm64 configuration.
 
-Package: linux-image-7.3.8+deb14-arm64
-Description-md5: a252c62386f33bf971c26a635f3c0bdb
-Description-en: Linux 7.3.8 for 64-bit ARMv8 machines
- The Linux kernel 7.3.8 and modules for use on 64-bit ARMv8 machines.
+Package: linux-image-7.3.9+deb14-arm64
+Description-md5: 18268e1043c6b005bd5a84b5d9121af7
+Description-en: Linux 7.3.9 for 64-bit ARMv8 machines
+ The Linux kernel 7.3.9 and modules for use on 64-bit ARMv8 machines.
 
-Package: linux-image-7.3.8+deb14-arm64-16k
-Description-md5: fc8396d44b53a4b1896c5a4534419b62
-Description-en: Linux 7.3.8 for 64-bit ARMv8 machines with 16k pages
- The Linux kernel 7.3.8 and modules for use on 64-bit ARMv8 machines with
+Package: linux-image-7.3.9+deb14-arm64-16k
+Description-md5: b1a667bbc0d171f09bb684c528f3e184
+Description-en: Linux 7.3.9 for 64-bit ARMv8 machines with 16k pages
+ The Linux kernel 7.3.9 and modules for use on 64-bit ARMv8 machines with
  16k pages.
 
-Package: linux-image-7.3.8+deb14-cloud-arm64
-Description-md5: d3a61599b1cc63f8782ae3aeb464e934
-Description-en: Linux 7.3.8 for arm64 cloud
- The Linux kernel 7.3.8 and modules for use on cloud platforms supporting
+Package: linux-image-7.3.9+deb14-cloud-arm64
+Description-md5: 1406e2c3d355eec4c120a534e80f2121
+Description-en: Linux 7.3.9 for arm64 cloud
+ The Linux kernel 7.3.9 and modules for use on cloud platforms supporting
  arm64 virtual machines.
 
-Package: linux-image-7.3.8+deb14-rt-arm64
-Description-md5: becd319962fa87244a060759a8a30cb8
-Description-en: Linux 7.3.8 for 64-bit ARMv8 machines, PREEMPT_RT
- The Linux kernel 7.3.8 and modules for use on 64-bit ARMv8 machines.
+Package: linux-image-7.3.9+deb14-rt-arm64
+Description-md5: 55d401c90660994610eb8136280223f0
+Description-en: Linux 7.3.9 for 64-bit ARMv8 machines, PREEMPT_RT
+ The Linux kernel 7.3.9 and modules for use on 64-bit ARMv8 machines.
  .
  This kernel is configured with PREEMPT_RT real time support.
 
@@ -469739,6 +469930,13 @@ Description-en: lightweight, unobtrusive customizable notification system
  An AngularJS module is also included; it's in the "ngAlertify.js" file.
  .
  Node.js is an event-based server-side JavaScript engine.
+
+Package: node-amaro
+Description-md5: a7cd29431e34dbf0a073ea064153434d
+Description-en: Wrapper around SWC WebAssembly TypeScript parser for Node.js
+ Amaro provides a stable API around the SWC TypeScript parser and
+ type stripper, compiled to WebAssembly, together with the loaders
+ used by Node.js for type stripping and type transformation.
 
 Package: node-amdefine
 Description-md5: 551fc16b262053be0d9d13d5dd82dcb6
@@ -523526,6 +523724,18 @@ Description-en: JPEG 2000 decoder for pdf.js, compiled to WebAssembly
  pure JavaScript build of the same sources is included as a fallback for
  engines without WebAssembly support.
 
+Package: pdfjs-qcms
+Description-md5: 08d1252c9bece1090965cc8e437f1519
+Description-en: ICC colour management for pdf.js, compiled to WebAssembly
+ This package contains the WebAssembly bindings that pdf.js uses for ICC
+ colour management: they convert images from the ICC colour profile they
+ embed into sRGB, which is what PDF files carrying CMYK or otherwise
+ profiled images need in order to be displayed with the right colours.
+ .
+ The bindings are written in Rust on top of the qcms library and compiled
+ to WebAssembly with wasm-bindgen, so that they can be loaded from
+ JavaScript.
+
 Package: pdfjs-quickjs
 Description-md5: 50c80a5bd39d9284863afca59b3ca102
 Description-en: QuickJS sandbox for pdf.js, compiled to WebAssembly
@@ -525073,15 +525283,6 @@ Description-en: common files for peruse
  so, peruse your comic books at your leisure!
  .
  This package contains architecture-independent peruse data files.
-
-Package: pescetti
-Description-md5: 6381c9678409d0d1be2c567f3b3c2b08
-Description-en: Bridge Pseudo-duplimate generator
- Generates random bridge hands or hands matching a certain specification with a
- given probability. Produces hand records and dealing sheets to allow
- duplication of the hands without a duplimate machine.
- .
- Provides conversion or import from dds-format and pbn files.
 
 Package: pesign
 Description-md5: 87991b05a983a426538311a4a0347cbd
@@ -615195,6 +615396,25 @@ Description-en: GNU R derivative-free optimization
  gradient information. More importantly, they can be used to solve non-
  smooth optimization problems.
 
+Package: r-cran-dharma
+Description-md5: 3d0b4f4cfffd8ed611ad675850b367c2
+Description-en: Residual Diagnostics for Hierarchical (Multi-Level / Mixed) Regression Models
+ Uses a simulation-based approach to create readily interpretable scaled
+ (quantile) residuals for fitted generalized linear (mixed) models. Currently
+ supported are linear and generalized linear (mixed) models from 'lme4'
+ (classes 'lmerMod', 'glmerMod'), 'glmmTMB', 'GLMMadaptive', 'spaMM',
+ and 'brms' (simple models); phylogenetic linear models from 'phylolm'
+ (classes 'phylolm' and 'phyloglm'); generalized additive models ('gam'
+ from 'mgcv'); 'glm' (including 'negbin' from 'MASS', but excluding
+ quasi-distributions) and 'lm' model classes. Moreover, externally created
+ simulations, e.g. posterior predictive simulations from Bayesian software
+ such as 'JAGS', 'STAN', or 'BUGS' can be processed as well. The resulting
+ residuals are standardized to values between 0 and 1 and can be interpreted as
+ intuitively as residuals from a linear regression. The package also provides a
+ number of plot and test functions for typical model misspecification problems,
+ such as over/underdispersion, zero-inflation, and residual spatial,
+ temporal and phylogenetic autocorrelation.
+
 Package: r-cran-diagnosismed
 Description-md5: a91d8edb16b5a4c4e239ba802513f4ba
 Description-en: medical diagnostic test accuracy analysis toolkit
@@ -616403,6 +616623,19 @@ Description-en: Generalized Additive Mixed Models using 'mgcv' and 'lme4'
  Estimate generalized additive mixed models via a version of function gamm()
  from 'mgcv', using 'lme4' for estimation.
 
+Package: r-cran-gap
+Description-md5: f5df979dd08d8ea5f912add2d4816e73
+Description-en: Genetic Analysis Package
+ As first reported [Zhao, J. H. 2007. "gap: Genetic Analysis Package".
+ J Stat Soft 23(8):1-18. <doi:10.18637/jss.v023.i08>], it is designed
+ as an integrated package for genetic data analysis of both population and
+ family data. Currently, it contains functions for sample size calculations
+ of both population-based and family-based designs, probability of familial
+ disease aggregation, kinship calculation, statistics in linkage analysis,
+ and association analysis involving genetic markers including haplotype
+ analysis with or without environmental covariates. Over years, the package has
+ been developed in-between many projects hence also in line with the name (gap).
+
 Package: r-cran-gap.datasets
 Description-md5: 9c029235d7e94dace56f12cc794d108a
 Description-en: Datasets for 'gap'
@@ -616618,6 +616851,12 @@ Description-md5: 973a10784b8e1f83db063756b1f02066
 Description-en: Parsing Command-Line Arguments
  This is a command-line argument parser which wraps the powerful Perl module
  Getopt::Long and with some adaptations for easier use in R.
+
+Package: r-cran-gfonts
+Description-md5: f26413acad942f0f0d28530068012435
+Description-en: Offline 'Google' Fonts for 'Markdown' and 'Shiny'
+ Download 'Google' fonts and generate 'CSS' to use in 'rmarkdown' documents
+ and 'shiny' applications. Some popular fonts are included and ready to use.
 
 Package: r-cran-ggalluvial
 Description-md5: cab3a637b5d047edf9dc692020b2b18f
@@ -617141,6 +617380,17 @@ Description-en: GNU R utilities for strings and function arguments
  and a version of transform that allows the RHS to refer to LHS used in
  the same transform.
 
+Package: r-cran-gt
+Description-md5: a490ddffdd98df6fb802926557002e38
+Description-en: Easily Create Presentation-Ready Display Tables
+ Build display tables from tabular data with an easy-to-use set of
+ functions. With its progressive approach, it is possible to construct
+ display tables with a cohesive set of table parts. Table values can be
+ formatted using any of the included formatting functions. Footnotes
+ and cell styles can be precisely added through a location targeting
+ system. The way in which 'gt' handles things for you means that you
+ don't often have to worry about the fine details.
+
 Package: r-cran-gtable
 Description-md5: ab4df13a56699608f5435faf54ee271b
 Description-en: Arrange grobs in tables
@@ -617211,6 +617461,27 @@ Description-en: Interface to the 'HDF5' Binary Data Format
  <https://support.hdfgroup.org/documentation/hdf5/latest/_r_m.html> using
  R6 classes. Additionally, functionality is added so that 'HDF5' objects behave
  very similar to their corresponding R counterparts.
+
+Package: r-cran-heatmaply
+Description-md5: 9012bff29d3b6fc41cee5dee042f11ff
+Description-en: GNU R interactive cluster heat maps using 'plotly'
+ Create interactive cluster 'heatmaps' that can be saved as a stand alone
+ HTML file, embedded in 'R Markdown' documents or in a 'Shiny' app, and
+ available in the 'RStudio' viewer pane. Hover the mouse pointer over a
+ cell to show details or drag a rectangle to zoom. A 'heatmap' is a
+ popular graphical method for visualizing high-dimensional data, in which
+ a table of numbers are encoded as a grid of colored cells. The rows and
+ columns of the matrix are ordered to highlight patterns and are often
+ accompanied by 'dendrograms'. 'Heatmaps' are used in many fields for
+ visualizing observations, correlations, missing values patterns, and
+ more. Interactive 'heatmaps' allow the inspection of specific value by
+ hovering the mouse over a cell, as well as zooming into a region of the
+ 'heatmap' by dragging a rectangle around the relevant area. This work is
+ based on the 'ggplot2' and 'plotly.js' engine. It produces similar
+ 'heatmaps' as 'heatmap.2' or 'd3heatmap', with the advantage of speed
+ ('plotly.js' is able to handle larger size matrix), the ability to zoom
+ from the 'dendrogram' panes, and the placing of factor variables in the
+ sides of the 'heatmap'.
 
 Package: r-cran-here
 Description-md5: ba4cda9f7b24255000251afe13bc6275
@@ -617593,6 +617864,16 @@ Description-en: GNU R multilevel joint modelling multiple imputation
  the option to use cluster-specific covariance matrices and to impute
  compatibly with the substantive model.
 
+Package: r-cran-jose
+Description-md5: 962e9dd48a7b57dfe1a13d40524ca36a
+Description-en: JavaScript Object Signing and Encryption
+ Read and write JSON Web Keys (JWK, rfc7517), generate and verify JSON
+ Web Signatures (JWS, rfc7515) and encode/decode JSON Web Tokens (JWT, rfc7519)
+ <https://datatracker.ietf.org/wg/jose/documents/>. These standards provide
+ modern signing and encryption formats that are natively supported by browsers
+ via the JavaScript WebCryptoAPI <https://www.w3.org/TR/webcrypto/#jose>,
+ and used by services like OAuth 2.0, LetsEncrypt, and Github Apps.
+
 Package: r-cran-jpeg
 Description-md5: 9e5b289501475eebcbc89f9d8183d811
 Description-en: Read and write JPEG images
@@ -617932,6 +618213,15 @@ Description-en: GNU R functions for learning bayesian inference
  posterior distributions defined by the user. It also contains functions
  for regression models, hierarchical models, Bayesian tests, and
  illustrations of Gibbs sampling.
+
+Package: r-cran-leiden
+Description-md5: e53cc84618e79dd9ffea8039546c92eb
+Description-en: GNU R implementation of Leiden clustering algorithm
+ Implements the 'Python leidenalg' module to be called in R. Enables
+ clustering using the leiden algorithm for partition a graph into
+ communities. See the 'Python' repository for more details:
+ <https://github.com/vtraag/leidenalg> Traag et al (2018) From Louvain to
+ Leiden: guaranteeing well-connected communities. <arXiv:1810.08473>.
 
 Package: r-cran-leidenbase
 Description-md5: 57a0eb1635cf2e9ff8419d5c71dd94ea
@@ -618403,9 +618693,13 @@ Description-en: Functions that Apply to Rows and Columns of Matrices (and to Vec
  e.g. binMeans(), madDiff() and weightedMedian().
 
 Package: r-cran-maxlik
-Description-md5: 4a4c8bdb46095e37ba2937e9fbdcf38d
-Description-en: GNU R maximum likelihood estimation
- This GNU R package provides tools for maximum likelihood estimation.
+Description-md5: 3de76a41c10148603e3e993cef91ad0c
+Description-en: Maximum Likelihood Estimation and Related Tools
+ Functions for Maximum Likelihood (ML) estimation, non-linear optimization,
+ and related tools. It includes a unified way to call different optimizers,
+ and classes and methods to handle the results from the Maximum Likelihood
+ viewpoint. It also includes a number of convenience tools for testing and
+ developing your own models.
 
 Package: r-cran-maxstat
 Description-md5: 52af3e46d7141221a9cdeaea6404d3a8
@@ -618497,6 +618791,14 @@ Description-md5: cac56ed20d8fbcdeba42c5255f2ed325
 Description-en: Memoise functions
  Cache the results of a function so that when you call it again with the same
  arguments it returns the pre-computed value.
+
+Package: r-cran-memuse
+Description-md5: 6ffe24c1f7d20d2ac61fe3001e9af9ef
+Description-en: Memory Estimation Utilities
+ How much ram do you need to store a 100,000 by 100,000 matrix?
+ How much ram is your current R session using? How much ram do you even have?
+ Learn the scintillating answer to these and many more such questions with
+ the 'memuse' package.
 
 Package: r-cran-mertools
 Description-md5: 54c794f807f35c59c64071f8fa60f959
@@ -618677,6 +618979,24 @@ Description-en: Sequential Quadratic Programming for Fast Maximum-Likelihood Est
  components is not too large. This implements the "mix-SQP" algorithm,
  with some improvements, described in Y. Kim, P. Carbonetto, M. Stephens &
  M. Anitescu (2020) <DOI:10.1080/10618600.2019.1689985>.
+
+Package: r-cran-mixtools
+Description-md5: a803fb10ec732a17bfdd9602058b8782
+Description-en: Tools for Analyzing Finite Mixture Models
+ Analyzes finite mixture models for various parametric and
+ semiparametric settings. This includes mixtures of parametric distributions
+ (normal, multivariate normal, multinomial, gamma), various Reliability
+ Mixture Models (RMMs), mixtures-of-regressions settings (linear regression,
+ logistic regression, Poisson regression, linear regression with changepoints,
+ predictor-dependent mixing proportions, random effects regressions,
+ hierarchical mixtures-of-experts), and tools for selecting the number
+ of components (bootstrapping the likelihood ratio test statistic,
+ mixturegrams, and model selection criteria). Bayesian estimation of
+ mixtures-of-linear-regressions models is available as well as a novel data
+ depth method for obtaining credible bands. This package is based upon work
+ supported by the National Science Foundation under Grant No. SES-0518772
+ and the Chan Zuckerberg Initiative: Essential Open Source Software
+ for Science (Grant No. 2020-255193).
 
 Package: r-cran-mixturefitting
 Description-md5: 5eb52873cc88e11d1692249f5f2dde51
@@ -619621,6 +619941,14 @@ Description-en: GNU R plotting multi-dimensional data
  Functions for viewing 2-D and 3-D data, including perspective plots,
  slice plots, surface plots, scatter plots, etc. Includes data sets from
  oceanography.
+
+Package: r-cran-plotly
+Description-md5: cecc3a721615181f4ae356efe531d6a0
+Description-en: create interactive web graphics via 'plotly.js' in GNU R
+ Easily translate 'ggplot2' graphs to an interactive web-based version
+ and/or create custom web-based visualizations directly from R. Once
+ uploaded to a 'plotly' account, 'plotly' graphs (and the data behind
+ them) can be viewed and modified in a web browser.
 
 Package: r-cran-plotmo
 Description-md5: 87395f81622b0b07708b36ad5e6b64d0
@@ -620936,6 +621264,14 @@ Package: r-cran-restfulr
 Description-md5: 8e8b699815b8e395ee3f636dc5c80bea
 Description-en: R Interface to RESTful Web Services
  Models a RESTful service as if it were a nested R list.
+
+Package: r-cran-reticulate
+Description-md5: d46c2a7fe91d2129b3013e0caefb2922
+Description-en: Interface to 'Python'
+ Interface to 'Python' modules, classes, and functions. When calling
+ into 'Python', R data types are automatically converted to their equivalent
+ 'Python' types. When values are returned from 'Python' to R they are converted
+ back to R types. Compatible with all versions of 'Python' >= 2.7.
 
 Package: r-cran-rex
 Description-md5: 82dcc678d01da2c65ac3db76450e7bbe
@@ -662700,11 +663036,6 @@ Description-md5: 2b6364f508c99c167f76ca81f690edbf
 Description-en: Format Hurl files - Rust source code
  Source code for Debianized Rust crate "hurlfmt"
 
-Package: librust-hussh-rustcrypto-ssh-key-dev
-Description-md5: 31b2778c7fc50bd9d0ebcee9402cb3a4
-Description-en: Fork of ssh-key compatible with latest RustCrypto ecosystem - Rust source code
- Source code for Debianized Rust crate "hussh-rustcrypto-ssh-key"
-
 Package: librust-hut-dev
 Description-md5: b547bb2bc2a1dce7f6e046f63c1bbb2b
 Description-en: HID Usage Tables - Rust source code
@@ -675094,14 +675425,6 @@ Description-md5: 383ddec0050e1d354ee76d38c8f208ac
 Description-en: Cross-platform information about the notebook batteries - Rust source code
  Source code for Debianized Rust crate "starship-battery"
 
-Package: librust-starship-module-config-derive-dev
-Description-md5: 8a9d57d8e8b4e87265ff94b79a6ebf34
-Description-en: Cross-shell prompt for astronauts - Rust source code
- ☄🌌️
- .
- This package contains the source for the Rust starship_module_config_derive
- crate, packaged by debcargo for use with cargo and dh-cargo.
-
 Package: librust-state-dev
 Description-md5: 71f40f1a2a3b0b00c799159d6b659efd
 Description-en: Safe and effortless global and thread-local state management - Rust source code
@@ -681711,24 +682034,6 @@ Description-en: Banking application to show transactions
  UK and US banks won't work.
  .
  The executable is named org.tabos.saldo.
-
-Package: gsalliere
-Description-md5: 5f0d63ff6ca07cbbdd6d6674f8eaf1ad
-Description-en: Bridge duplicate scorer (GUI frontend)
- Salliere is a scoring program for duplicate bridge.  It will take a file of
- pair numbers and contracts then score and match point them for duplicate
- bridge. It will then produce nicely tabulated overall results and
- board-by-board results.
- .
- This package contains the GUI frontend for salliere.
-
-Package: salliere
-Description-md5: 57b0f570369399e9657291fe0cb4678a
-Description-en: Bridge duplicate scorer
- Salliere is a scoring program for duplicate bridge.  It will take a file of
- pair numbers and contracts then score and match point them for duplicate
- bridge. It will then produce nicely tabulated overall results and
- board-by-board results.
 
 Package: salmid
 Description-md5: ff877bb6905958552392ed8ed5d56ecd
@@ -692382,29 +692687,6 @@ Description-en: Parsing gigabytes of JSON per second (development)
     Software: Practice and Experience.
  .
  This package ships development files.
-
-Package: libsimdjson33
-Description-md5: ea48a077baf83ded4e9398ff9b1c8cc0
-Description-en: Parsing gigabytes of JSON per second (shared object)
- JSON is everywhere on the Internet. Servers spend a *lot* of time parsing it.
- A fresh approach is needed. The simdjson library uses commonly available SIMD
- instructions and microparallel algorithms to parse JSON 4x faster than
- RapidJSON and 25x faster than JSON for Modern C++.
- .
-  * Fast: Over 4x faster than commonly used production-grade JSON parsers.
-  * Record Breaking Features: Minify JSON at 6 GB/s, validate UTF-8 at 13 GB/s,
-    NDJSON at 3.5 GB/s.
-  * Easy: First-class, easy to use and carefully documented APIs.
-  * Strict: Full JSON and UTF-8 validation, lossless parsing.
-    Performance with no compromises.
-  * Automatic: Selects a CPU-tailored parser at runtime.
-    No configuration needed.
-  * Reliable: From memory allocation to error handling, simdjson's design
-    avoids surprises.
-  * Peer Reviewed: The authors research appears in venues like VLDB Journal,
-    Software: Practice and Experience.
- .
- This package ships the shared object.
 
 Package: libsimdjson36
 Description-md5: ea48a077baf83ded4e9398ff9b1c8cc0
@@ -738035,43 +738317,6 @@ Description-en: command-line tools for ThorVG vector graphics conversions
  These tools are useful for batch conversion of vector graphics
  and animations to raster formats.
 
-Package: libkf5threadweaver-dev
-Description-md5: 69b77987a208fe929a19330620550661
-Description-en: ThreadWeaver library to help multithreaded programming in Qt
- ThreadWeaver is a helper for multithreaded programming. It uses a job-based
- interface to queue tasks and execute them in an efficient way.  You simply
- divide the workload into jobs, state the dependencies between the jobs and
- ThreadWeaver will work out the most efficient way of dividing the work between
- threads within a set of resource limits.
- .
- This package is part of KDE Frameworks 5.
- .
- This package contains the development files.
-
-Package: libkf5threadweaver-doc
-Description-md5: 9698415ca122adefbe2d535c36859387
-Description-en: ThreadWeaver library to help multithreaded programming in Qt
- ThreadWeaver is a helper for multithreaded programming. It uses a job-based
- interface to queue tasks and execute them in an efficient way.  You simply
- divide the workload into jobs, state the dependencies between the jobs and
- ThreadWeaver will work out the most efficient way of dividing the work between
- threads within a set of resource limits.
- .
- This package is part of KDE Frameworks 5.
- .
- This package contains the qch documentation files.
-
-Package: libkf5threadweaver5
-Description-md5: def0469e6be949a7ce8e281b377e2ae6
-Description-en: ThreadWeaver library to help multithreaded programming in Qt
- ThreadWeaver is a helper for multithreaded programming. It uses a job-based
- interface to queue tasks and execute them in an efficient way.  You simply
- divide the workload into jobs, state the dependencies between the jobs and
- ThreadWeaver will work out the most efficient way of dividing the work between
- threads within a set of resource limits.
- .
- This package is part of KDE Frameworks 5.
-
 Package: python3-three-merge
 Description-md5: 1da5ae1c0bece5848d708bab427861f0
 Description-en: Perform a 3-way merge between strings at a character level
@@ -746801,6 +747046,15 @@ Description-en: QSL log signing for the Logbook of the World (LoTW)
  data about contacts between amateur stations (QSOs). This package
  provides the 'tqsl' program for maintaining your digital certificates
  for LoTW and signing and uploading QSO log files.
+
+Package: truvari
+Description-md5: f7e74ed2e990136efaca07b3c6d4647d
+Description-en: structural variant comparison tool for VCFs
+ Truvari is a toolkit for benchmarking, merging, and annotating structural
+ variant calls in VCF files.  It compares a call set against a truth set
+ and reports recall, precision and F-measure, and provides commands to
+ collapse redundant calls, annotate variants and convert VCFs to tabular
+ data.
 
 Package: trydiffoscope
 Description-md5: 610a61c6e8eaa468ad8136ae406e693f
@@ -768094,6 +768348,18 @@ Description-en: high-level interactions between Wasm modules and JavaScript - CL
  .
  This package provides the command-line tool wasm-bindgen.
 
+Package: wasm-pack
+Description-md5: 94ab831f85be9aa6855c34b3cadb0f90
+Description-en: post-processor for rust-generated WebAssembly
+ wasm-pack seeks to be a one-stop shop
+ for building and working with rust-generated WebAssembly
+ that you would like to interop with JavaScript,
+ in the browser or with Node.js.
+ wasm-pack helps you build rust-generated WebAssembly packages
+ that you could publish to the npm registry,
+ or otherwise use alongside any javascript packages
+ in workflows that you already use, such as webpack.
+
 Package: librust-wasm-tools-dev
 Description-md5: fb62c8dd9b264f86da25a084fcab3dc6
 Description-en: low-level manipulation of WebAssembly modules - Rust source code
@@ -789094,7 +789360,7 @@ Description-en: Framework for analyzing and visualizing simulation data (Python 
  This package contains the Python 3 version of the package.
 
 Package: yt-dlp
-Description-md5: ff49d951a7c5211215fcb1b7d4f9547d
+Description-md5: 57d1a003998a6afd346132dfa831e0bf
 Description-en: downloader of videos from YouTube and other sites
  yt-dlp is a youtube-dl fork based on the now inactive youtube-dlc.
  The main focus of this project is adding new features and patches
@@ -789231,7 +789497,7 @@ Description-en: downloader of videos from YouTube and other sites
  Nitter, njoy, NobelPrize, NoicePodcast, NonkTube, NoodleMagazine,
  NOSNLArticle, Nova, NovaEmbed, NovaPlay, NowCanal, nowness, Noz, npo,
  Npr, NRK, NRKPlaylist, NRKRadioPodkast, NRKSkole, NRKTV, NRKTVDirekte,
- NRKTVEpisode, NRKTVEpisodes, NRKTVSeason, NRKTVSeries, NRLTV, nts.live,
+ NRKTVEpisode, NRKTVEpisodes, NRKTVSeason, NRKTVSeries, nrlwatch, nts.live,
  ntv.ru, NubilesPorn, Nuvid, NYTimes, NYTimesArticle, NYTimesCookingGuide,
  NYTimesCookingRecipe, nzherald, NZOnScreen, NZZ, ocw.mit.edu,
  Odnoklassniki, OfTV, OfTVPlaylist, OktoberfestTV, OlympicsReplay, Omnyfm,
@@ -789282,8 +789548,8 @@ Description-en: downloader of videos from YouTube and other sites
  southparkstudios.co.uk, southparkstudios.com.br, southparkstudios.nu,
  SovietsCloset, SovietsClosetPlaylist, SpankBang, SpankBangPlaylist,
  Spiegel, Sport5, SportBox, sporteurope, Spreaker, SpreakerShow,
- SproutVideo, SRGSSR, SRGSSRPlay, StacommuLive, StacommuVOD,
- StagePlusVODConcert, startrek, startv, Steam, SteamCommunity,
+ SproutVideo, SPWN, SPWNCrew, SRGSSR, SRGSSRPlay, StacommuLive,
+ StacommuVOD, StagePlusVODConcert, startrek, startv, Steam, SteamCommunity,
  SteamCommunityBroadcast, StoryFire, StoryFireSeries, StoryFireUser,
  Streaks, Streamable, StreamCZ, StreetVoice, Stripchat, Studyflix, stvr,
  Subsplash, Substack, SunPorno, Syfy, SztvHu, t-online.de, Tagesschau,
