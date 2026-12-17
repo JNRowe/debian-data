@@ -1733,26 +1733,6 @@ Description-en: Pure unix shell script implementing ACME client protocol
   - issue then renew and deploy automatically
   - does not require privileged user
 
-Package: acmetool
-Description-md5: 3e5e145ae880b97f3b6e825daf35ce32
-Description-en: automatic certificate acquisition tool for Let's Encrypt
- acmetool is an easy-to-use command line tool for automatically
- acquiring TLS certificates from ACME (Automated Certificate Management
- Environment) servers such as Let's Encrypt, designed to flexibly
- integrate into your webserver setup to enable automatic verification.
- .
- acmetool is designed to work like make: you specify what certificates
- you want, and acmetool obtains certificates as necessary to satisfy
- those requirements. If the requirements are already satisfied,
- acmetool doesn't do anything when invoked. Thus, acmetool is
- ideally suited for use on a cron job; it will do nothing until
- certificates are near expiry, and then obtain new ones.
- .
- acmetool is designed to minimise the use of state and be transparent
- in the state that it does use. All state, including certificates, is
- stored in a single directory, by default /var/lib/acme. The schema
- for this directory is simple, comprehensible and documented.
-
 Package: aconnectgui
 Description-md5: 93ad27be9e68d0aed9952419652ee486
 Description-en: graphical ALSA sequencer connection manager
@@ -18856,16 +18836,6 @@ Description-en: AUDio MEasurement System
  Multi-platfrom system for audio measurement through sound card in the
  PC. Incorporates Generator, Oscilloscope, FFT, Sweep frequency
  characteristic. Useful for measuring stereo and speaker performance.
-
-Package: audtty
-Description-md5: 0b769a01c8b16c333d01d52d0ef1bcaa
-Description-en: ncurses based frontend to audacious
- Audtty is an ncurses based terminal frontend to the Audacious
- Media Player. It is a fork of xmms-curses and is designed to be
- lightweight and intuitive to use.
- .
- Audtty makes it easy to control the Audacious Media Player from
- the command line whether locally or remotely.
 
 Package: augeas-doc
 Description-md5: df6d79b56cf65fba9d747321e87a4f25
@@ -48527,6 +48497,13 @@ Description-en: OpenStack Integration Test Suite - Cinder plugin
  .
  This package contains the Cinder plugin.
 
+Package: cine
+Description-md5: 627be808f1460301175994d2f498925e
+Description-en: GTK4 video player based on libmpv
+ Cine is a GTK4/libadwaita video player built on mpv. It provides
+ playlists, audio and subtitle track selection, video adjustments,
+ screenshots, watch history and MPRIS integration.
+
 Package: cinnamon
 Description-md5: 85a575fee9af55bc8d39cbd88a551b9d
 Description-en: Innovative and comfortable desktop
@@ -71228,54 +71205,6 @@ Description-en: modules used by the active Debian BTS
  system, some of which may be suitable for custom scripts which
  interact with local debbugs mirrors.
 
-Package: debci
-Description-md5: 8a0d373a3345132e5d56ea807bd19f4d
-Description-en: continuous integration system for Debian
- debci will scan the Debian archive for packages that contain DEP-8 compliant
- test suites, and run those test suites whenever a new version of the package,
- or of any package in its dependency chain (modulo the base system), is
- available.
- .
- The requests are distributed to worker machines through AMQP queues. You need
- rabbitmq-server for this; but it is also possible to run RabbitMQ on a
- different server than debci, in which case you do not need to install that
- recommendation.
- .
- This package contains the debci core.
-
-Package: debci-collector
-Description-md5: 8c3977a7b69680497852f25220104f1f
-Description-en: continuous integration system for Debian (collector daemon)
- debci will scan the Debian archive for packages that contain DEP-8 compliant
- test suites, and run those test suites whenever a new version of the package,
- or of any package in its dependency chain (modulo the base system), is
- available.
- .
- The requests are distributed to worker machines through AMQP queues. You need
- rabbitmq-server for this; but it is also possible to run RabbitMQ on a
- different server than debci, in which case you do not need to install that
- recommendation.
- .
- This package provides the collector daemon, which will receive test results
- published by debci worker hosts, store them centrally, and generate the static
- HTML files for the debci user interface.
-
-Package: debci-worker
-Description-md5: 6ea2307dc1e2980b7e8904c22f5f015d
-Description-en: continuous integration system for Debian (worker daemon)
- debci will scan the Debian archive for packages that contain DEP-8 compliant
- test suites, and run those test suites whenever a new version of the package,
- or of any package in its dependency chain (modulo the base system), is
- available.
- .
- The requests are distributed to worker machines through AMQP queues. You need
- rabbitmq-server for this; but it is also possible to run RabbitMQ on a
- different server than debci, in which case you do not need to install that
- recommendation.
- .
- This package provides cron and init integration for running debci worker
- daemons that will listen to AMQP queues and run test jobs.
-
 Package: debconf
 Description-md5: 85b82bf406dfc9a635114f44ab7fb66d
 Description-en: Debian configuration management system
@@ -82775,6 +82704,20 @@ Description-en: trace DNS queries to the source
  dnstracer determines where a given Domain Name Server (DNS) gets its
  information from for a given hostname, and follows the chain of DNS
  servers back to the authoritative answer.
+
+Package: dnstraf
+Description-md5: a8e9f713e9c3de1e01f849df5c077832
+Description-en: live DNS traffic monitor in the style of iptraf-ng
+ dnstraf shows DNS traffic on a full-screen terminal display in the style of
+ iptraf-ng: a live list of queries and responses, query types by protocol
+ (UDP and TCP over IPv4 and IPv6), response codes, response times, bandwidth
+ overall and per query type, the busiest clients, names and zones, and signs
+ of abuse such as amplification, query floods and random-subdomain attacks.
+ Any page can be saved to a text file with one key.
+ .
+ It captures with a raw packet socket and an in-kernel BPF filter, and can
+ also replay pcap files or print packets as text or JSON. It is a single
+ Python 3 script with no dependencies beyond the standard library.
 
 Package: dnstwist
 Description-md5: 62090ea942de756028d7ac0c86499fb3
@@ -181679,57 +181622,39 @@ Description-en: GNU version of the Mach microkernel
  These are the header files for the Utah Mach microkernel used by the Hurd.
 
 Package: gnumach-image-1-486
-Description-md5: b3d9fa868f2b2e1275fa98de67d83fd5
-Description-en: GNU version of the Mach microkernel
- This package depends on the latest GNU Mach kernel for use on PCs
- with a 486, Pentium or compatible processor.
+Description-md5: d022b4cd65360a59d321e029d730c59e
+Description-en: transitional dummy package
+ This package is a dummy transitional package. It can be safely removed.
 
 Package: gnumach-image-1-486-pae
-Description-md5: a1cdf819ad8174a2beecc6aca251959f
-Description-en: GNU version of the Mach microkernel with PAE
- This package depends on the latest GNU Mach kernel for use on PCs
- with a 486, Pentium or compatible processor.
- .
- This kernel is for use with PAE support for more than 4G physical
- addressing space access.
+Description-md5: d022b4cd65360a59d321e029d730c59e
+Description-en: transitional dummy package
+ This package is a dummy transitional package. It can be safely removed.
 
 Package: gnumach-image-1-486-smp
-Description-md5: 34c3867ae4cafbd88db7d28419f20ca7
-Description-en: GNU version of the Mach microkernel with SMP
- This package depends on the latest GNU Mach kernel for use on PCs
- with a 486, Pentium or compatible processor.
- .
- This kernel is for use with multiprocessor support.
+Description-md5: d022b4cd65360a59d321e029d730c59e
+Description-en: transitional dummy package
+ This package is a dummy transitional package. It can be safely removed.
 
 Package: gnumach-image-1-amd64
-Description-md5: 9e5738507afdf29390a9ae8d8e91e3bd
-Description-en: GNU version of the Mach microkernel
- This package depends on the latest GNU Mach kernel for use on PCs
- with an AMD 64 or Intel 64 compatible processor.
+Description-md5: d022b4cd65360a59d321e029d730c59e
+Description-en: transitional dummy package
+ This package is a dummy transitional package. It can be safely removed.
 
 Package: gnumach-image-1-amd64-smp
-Description-md5: d19eaeb17ce32c659650b303da83b8b3
-Description-en: GNU version of the Mach microkernel with SMP
- This package depends on the latest GNU Mach kernel for use on PCs
- with an AMD 64 or Intel 64 compatible processor.
- .
- This kernel is for use with multiprocessor support.
+Description-md5: d022b4cd65360a59d321e029d730c59e
+Description-en: transitional dummy package
+ This package is a dummy transitional package. It can be safely removed.
 
 Package: gnumach-image-1-xen-486
-Description-md5: fb993beb41c2d4a1976998eb9f001c2e
-Description-en: GNU version of the Mach microkernel for Xen
- This package depends on the latest GNU Mach kernel for use on PCs
- with a 486, Pentium or compatible processor.
- .
- This kernel is for use in unprivileged (domU) Xen domains.
+Description-md5: d022b4cd65360a59d321e029d730c59e
+Description-en: transitional dummy package
+ This package is a dummy transitional package. It can be safely removed.
 
 Package: gnumach-image-1-xen-amd64
-Description-md5: 2458490852cdfcc5681524bba4ad1f76
-Description-en: GNU version of the Mach microkernel for Xen
- This package depends on the latest GNU Mach kernel for use on PCs
- with an AMD 64 or Intel 64 compatible processor.
- .
- This kernel is for use in unprivileged (domU) Xen domains.
+Description-md5: d022b4cd65360a59d321e029d730c59e
+Description-en: transitional dummy package
+ This package is a dummy transitional package. It can be safely removed.
 
 Package: gnumach-image-1.8-486-pae
 Description-md5: 11c5fd44b6f793943f2a70f9ad0103ba
@@ -181857,6 +181782,59 @@ Description-en: GNU version of the Mach microkernel for Xen for debugging
  The version in this package is identical to the version found in the
  gnumach-xen package, except that it is not stripped and has the
  kernel-level debugger compiled in.
+
+Package: gnumach-image-486
+Description-md5: b3d9fa868f2b2e1275fa98de67d83fd5
+Description-en: GNU version of the Mach microkernel
+ This package depends on the latest GNU Mach kernel for use on PCs
+ with a 486, Pentium or compatible processor.
+
+Package: gnumach-image-486-pae
+Description-md5: a1cdf819ad8174a2beecc6aca251959f
+Description-en: GNU version of the Mach microkernel with PAE
+ This package depends on the latest GNU Mach kernel for use on PCs
+ with a 486, Pentium or compatible processor.
+ .
+ This kernel is for use with PAE support for more than 4G physical
+ addressing space access.
+
+Package: gnumach-image-486-smp
+Description-md5: 34c3867ae4cafbd88db7d28419f20ca7
+Description-en: GNU version of the Mach microkernel with SMP
+ This package depends on the latest GNU Mach kernel for use on PCs
+ with a 486, Pentium or compatible processor.
+ .
+ This kernel is for use with multiprocessor support.
+
+Package: gnumach-image-amd64
+Description-md5: 9e5738507afdf29390a9ae8d8e91e3bd
+Description-en: GNU version of the Mach microkernel
+ This package depends on the latest GNU Mach kernel for use on PCs
+ with an AMD 64 or Intel 64 compatible processor.
+
+Package: gnumach-image-amd64-smp
+Description-md5: d19eaeb17ce32c659650b303da83b8b3
+Description-en: GNU version of the Mach microkernel with SMP
+ This package depends on the latest GNU Mach kernel for use on PCs
+ with an AMD 64 or Intel 64 compatible processor.
+ .
+ This kernel is for use with multiprocessor support.
+
+Package: gnumach-image-xen-486
+Description-md5: fb993beb41c2d4a1976998eb9f001c2e
+Description-en: GNU version of the Mach microkernel for Xen
+ This package depends on the latest GNU Mach kernel for use on PCs
+ with a 486, Pentium or compatible processor.
+ .
+ This kernel is for use in unprivileged (domU) Xen domains.
+
+Package: gnumach-image-xen-amd64
+Description-md5: 2458490852cdfcc5681524bba4ad1f76
+Description-en: GNU version of the Mach microkernel for Xen
+ This package depends on the latest GNU Mach kernel for use on PCs
+ with an AMD 64 or Intel 64 compatible processor.
+ .
+ This kernel is for use in unprivileged (domU) Xen domains.
 
 Package: gnumail.app
 Description-md5: b02b0fa90b84bd5f9108283971f9716c
@@ -190757,13 +190735,6 @@ Description-en: Go's encoding/json library plus Node struct support (library)
  case of arrays and objects. In those case it will be unmarshalled to a
  []Node or map[string]Node instead []interface{} or map[string]interface{}
  for arrays and objects, respectively.
-
-Package: golang-github-coreos-go-oidc-dev
-Description-md5: db729008c1a4742852bf2a85a568e797
-Description-en: Go libraries for implementing OIDC clients and servers
- This package provides a comprehensive collection of golang libraries
- for other projects to implement OpenID Connect (OIDC) server and
- client components.
 
 Package: golang-github-coreos-go-oidc-v3-dev
 Description-md5: a72eceae5ecabfe6fd89318e5e7c7e8f
@@ -210743,13 +210714,6 @@ Description-en: HTTP traffic mocking and testing made easy in Go
  Heavily inspired by nock (https://github.com/node-nock/nock).  There is
  also its Python port, pook (https://github.com/h2non/pook).
 
-Package: golang-gopkg-hlandau-acmeapi.v2-dev
-Description-md5: 9c798564718336b98b83498c6fbea1f3
-Description-en: ACME v2 (RFC 8555) client library for Go
- This library implements the final version of the ACME specification.
- .
- https://tools.ietf.org/html/rfc8555
-
 Package: golang-gopkg-hlandau-configurable.v1-dev
 Description-md5: 683ece18770fd21312ec7afa77895746
 Description-en: Go package for managing program configuration
@@ -210939,13 +210903,6 @@ Description-en: Javascript Object Signing and Encryption (JOSE) for Go
  the JSON Web Encryption standard (RFC 7516) and JSON Web Signature
  standard (RFC 7515). The package supports both the compact and full
  serialization formats, and optionally supports multiple recipients.
-
-Package: golang-gopkg-square-go-jose.v2-dev
-Description-md5: 46e7f2a1df1f7f82f26bd5d4aa5c866b
-Description-en: implementation of JOSE standards (JWE, JWS, JWT) in Go
- Package jose aims to provide an implementation of the Javascript Object
- Signing and Encryption set of standards. This includes support for JSON
- Web Encryption, JSON Web Signature, and JSON Web Token standards.
 
 Package: golang-gopkg-telebot.v3-dev
 Description-md5: 58908ce01e4563423cf1b39680935521
@@ -446717,6 +446674,15 @@ Description-en: GNU Mach Interface Generator for i386 GNU/Hurd
  This package provides the generator targetting GNU arch
  i686-gnu for the i386 GNU/Hurd Debian port.
 
+Package: mig-loongarch64-gnu
+Description-md5: 3786bce46fbebf7ed23f3019e2082e69
+Description-en: GNU Mach Interface Generator for loong64 GNU/Hurd
+ This is the GNU distribution of the MIG, which is needed to compile
+ the GNU C library, the GNU Hurd and GNU Mach.
+ .
+ This package provides the generator targetting GNU arch
+ loongarch64-gnu for the loong64 GNU/Hurd Debian port.
+
 Package: mig-x86-64-gnu
 Description-md5: 90677c744daa3d8386198b830d46fbc1
 Description-en: GNU Mach Interface Generator for amd64 GNU/Hurd
@@ -477143,6 +477109,16 @@ Description-en: remove or replace relative path for files
  .
  Node.js is an event-based server-side JavaScript engine.
 
+Package: node-gulp-json-transform
+Description-md5: 37136a64ff09ff13aa18fd5e3a15c964
+Description-en: Gulp plugin for transforming JSON files
+ The plugin parses each input file and passes the resulting JSON data and
+ file path information to a user-supplied function. The function can return
+ a result directly or through a Promise.
+ .
+ The plugin writes string results verbatim and serializes other results as
+ JSON with optional indentation.
+
 Package: node-gulp-load-plugins
 Description-md5: 1cf0b62e477a9c41e89feb8384c9d7fc
 Description-en: Automatically load any gulp plugins in your package.json
@@ -478142,6 +478118,13 @@ Description-en: base64 encoded source mappings for a generated file
  generated file.
  .
  Node.js is an event-based server-side JavaScript engine.
+
+Package: node-input-otp
+Description-md5: dba5637df6bd1ddaf7e58d957fe2e41e
+Description-en: One-time password input component for React.
+ input-otp provides an accessible, unstyled one-time password (OTP)
+ input component for React with slot rendering, paste and keyboard
+ navigation support, and TypeScript type definitions.
 
 Package: node-inquirer
 Description-md5: e4778dd83904db47aff98a5ab47b26d2
@@ -485038,6 +485021,17 @@ Description-en: Pretty printer and syntax tree transformer for JavaScript
  automatic source map generator
  .
  Node.js is an event-based server-side JavaScript engine.
+
+Package: node-recharts
+Description-md5: 472e54ecd1a742dd65b3801348e11f80
+Description-en: Redefined chart library built with React and D3
+ Recharts is a charting library for React applications built with declarative,
+ composable components and D3 submodules, rendering charts as SVG elements.
+ It separates charts into independent components such as chart containers,
+ axes, grids, tooltips, legends, and shapes without hardcoding locale or
+ formatting strings.
+ .
+ This package provides the Node.js module for Debian.
 
 Package: node-rechoir
 Description-md5: bdae06c2b01d818e42dc1e32bc166526
@@ -560763,6 +560757,18 @@ Description-en: async client for WattWächter smart meter devices
  and starts, MQTT certificate and status endpoints, Modbus TCP status, and
  cloud pairing or unpairing endpoints.
 
+Package: python3-aioabrp
+Description-md5: c07e06df3e7a881299aa6b1aa37e5fbe
+Description-en: asynchronous client for A Better Routeplanner (ABRP)
+ This library uses Iternio's telemetry API to list owned and shared electric
+ vehicles in an ABRP account. It also retrieves the vehicle catalog and
+ model details.
+ .
+ It can fetch a vehicle's current telemetry, submit telemetry readings, and
+ subscribe to live updates for selected vehicles via server-sent events.
+ Updates can include battery state of charge, charging status, and location.
+ The library reconnects automatically after transient connection failures.
+
 Package: python3-aioairq
 Description-md5: 3c1524f6bafc775c144518a5ad298bc4
 Description-en: asynchronous library to retrieve data from air-Q devices
@@ -560847,6 +560853,15 @@ Description-en: Python module to talk to Husqvarna Automower API
  the Husqvarna Developers Portal at https://developer.husqvarnagroup.cloud/,
  and connect your account to the "Authentication API" and the "Automower
  Connect API".
+
+Package: python3-aioaxlevpp
+Description-md5: 57c8693e3f7eb52a90a049827c468ad1
+Description-en: asynchronous client for Axle Energy grid events
+ This read-only library authenticates to Axle Energy's Home Assistant API
+ using a token. When an event is available, it reports the start and end
+ times, the last update time, and whether the event calls for importing
+ electricity from the grid or exporting it to the grid. It also reports
+ the opt-out flag when the API supplies one.
 
 Package: python3-aioazuredevops
 Description-md5: b0b89fd0cfa353a04cd9bbbdbfe35bdc
@@ -585458,6 +585473,19 @@ Description-en: easy PEM file parsing in Python
  .
  Additionally to the vanilla parsing code, pem also contains helpers
  for Twisted that save a lot of boilerplate code.
+
+Package: python3-pepdata
+Description-md5: 4459e2e9f3a1f98dc142bc035267b28f
+Description-en: immunological peptide datasets and amino acid properties
+ pepdata provides amino acid property tables, residue substitution matrices
+ including BLOSUM and PMBEC, and residue contact energies for analysing
+ peptide sequences. It also converts peptides into n-gram feature vectors
+ for use in statistical and machine learning methods.
+ .
+ The library can download and filter major histocompatibility complex
+ (MHC) binding and T-cell assay tables from the Immune Epitope Database
+ (IEDB). Downloads are cached with datacache. The bundled property tables
+ and matrices are available offline; IEDB datasets are fetched on demand.
 
 Package: python3-pepsickle
 Description-md5: 3ecfafafc688b207cfdd23d826f0929a
@@ -643983,13 +644011,12 @@ Description-en: HTML/XML tree library for Ruby
   * converter to REXML document
 
 Package: ruby-http
-Description-md5: db6280d1bf67dfab5844b55174bed239
+Description-md5: 7f2a67086a7a7c013e1f86200b38e063
 Description-en: easy-to-use client library for making http requests from Ruby
  It uses a simple method chaining system for building requests, similar
  to Python's Requests
  .
- Under the hood, The HTTP Gem uses http_parser.rb, a fast HTTP parsing
- native extension based on the Node.js parser and a Java port thereof.
+ Under the hood, the HTTP gem parses messages with llhttp.
 
 Package: ruby-http-2
 Description-md5: 7ff3deb0c1feae33e5f3e328c7c93200
@@ -650454,13 +650481,9 @@ Description-en: TOML Parser library for Ruby
  This package provides TOML parser for Ruby.
 
 Package: ruby-toml-rb
-Description-md5: d1fb76a29a3274a5853a0045d014147c
+Description-md5: 6834c033d57c0e6dafe90bc4918172e1
 Description-en: Toml parser in ruby, for ruby
- A Toml parser using Citrus parsing library.
- .
- Citrus is a compact and powerful parsing library for Ruby that combines the
- elegance and expressiveness of the language with the simplicity and power of
- parsing expressions.
+ A pure Ruby TOML 1.1 parser and dumper with no runtime dependencies.
 
 Package: ruby-tomlrb
 Description-md5: f1831ad778cfedd606057f3725e7fe0c
@@ -661451,6 +661474,11 @@ Description-md5: fac5f83e411ab708c17c32728cadeaee
 Description-en: core types of gpu-alloc Rust library - Rust source code
  Source code for Debianized Rust crate "gpu-alloc-types"
 
+Package: librust-gpu-allocator-dev
+Description-md5: 146bc5cf9e5cece22c83f793f4775894
+Description-en: memory allocator for GPU memory in Vulkan - Rust source code
+ Source code for Debianized Rust crate "gpu-allocator"
+
 Package: librust-gpu-descriptor-dev
 Description-md5: c381e65d6d9be3c6bc0fbc5d08e760a9
 Description-en: Implementation agnostic descriptor allocator for Vulkan like APIs - Rust source code
@@ -663084,8 +663112,8 @@ Description-en: Procedural macro used by include_dir - Rust source code
  packaged by debcargo for use with cargo and dh-cargo.
 
 Package: librust-indefinite-dev
-Description-md5: 0999c0d25e98b8f029c9f50d964cfabe
-Description-en: Prefix a noun with an indefinite article - a or an - based on whether it begins with a vowel - Rust source code
+Description-md5: 78c05ef6e2f77d9518be1f641a6e6351
+Description-en: Prefix a noun with a or an - Rust source code
  Source code for Debianized Rust crate "indefinite"
 
 Package: librust-indent-dev
@@ -666427,6 +666455,11 @@ Description-md5: 898316e3b63b2e98efbebc754f766d5a
 Description-en: Procedural macros for the mlua crate - Rust source code
  Source code for Debianized Rust crate "mlua_derive"
 
+Package: librust-mlua-sys-dev
+Description-md5: 0fe514de8bf80713e99dae38e3347ec3
+Description-en: Low level (FFI) bindings to Lua 5.5/5.4/5.3/5.2/5.1 (including LuaJIT) and Luau - Rust source code
+ Source code for Debianized Rust crate "mlua-sys"
+
 Package: librust-mmap-io-dev
 Description-md5: 65147f85c77dbb73c243a637d8ef4e4d
 Description-en: Zero-copy memory-mapped file I/O for Rust - Rust source code
@@ -668319,6 +668352,11 @@ Package: librust-parlance-dev
 Description-md5: aa12430b07526bb17cdcbe44e7091463
 Description-en: Fundamental text property types - Rust source code
  Source code for Debianized Rust crate "parlance"
+
+Package: librust-parley-emoji-dev
+Description-md5: a56b66aa691b9840eb24f767c800d5b4
+Description-en: Emoji presentation resolution for text layout in Parley - Rust source code
+ Source code for Debianized Rust crate "parley_emoji"
 
 Package: librust-parse-arg-dev
 Description-md5: 0db706899c2245cb12f0713f8bc3c0a4
@@ -672764,8 +672802,8 @@ Description-en: Fast floating point to string conversion, ECMAScript compliant -
  Source code for Debianized Rust crate "ryu-js"
 
 Package: librust-saa-dev
-Description-md5: 1f9b4f236fc738d208005ebce7cfd7a8
-Description-en: Word-sized low-level synchronization primitives providing both asynchronous and synchronous interfaces - Rust source code
+Description-md5: c9af51787086eaa339200daf85565e01
+Description-en: Low-level synchronization primitives - Rust source code
  Source code for Debianized Rust crate "saa"
 
 Package: librust-safe-arch-dev
@@ -672938,8 +672976,8 @@ Description-en: Simple lexical scanner for parsing text into tokens - Rust sourc
  Source code for Debianized Rust crate "scanlex"
 
 Package: librust-scc-dev
-Description-md5: 42e0bcf337478ada3f3d3dec939d685a
-Description-en: Collection of high-performance asynchronous/concurrent containers with both asynchronous and synchronous interfaces - Rust source code
+Description-md5: 60ad3c44f82d1f1c429c6aea60ed39ee
+Description-en: High-performance concurrent containers - Rust source code
  Source code for Debianized Rust crate "scc"
 
 Package: librust-scheduled-thread-pool-dev
@@ -679300,6 +679338,11 @@ Package: librust-wezterm-input-types-dev
 Description-md5: 48fc7d4cf008c4146c5885bb8f27dd5a
 Description-en: config serialization for wezterm via dynamic json-like data values
  Source code for Debianized Rust crate "wezterm-input-types"
+
+Package: librust-wgpu-hal-dev
+Description-md5: 3b7300222c3b923d2db02593cdd3cf4a
+Description-en: hardware abstraction layer for wgpu - Rust source code
+ Source code for Debianized Rust crate "wgpu-hal"
 
 Package: librust-wgpu-naga-bridge-dev
 Description-md5: d5a89d95dddd5fe5177ef8af7e6814f0
@@ -752316,39 +752359,6 @@ Description-en: Source code for the Ubertooth firmware
  .
  The firmware source may be found in /usr/src/ubertooth-firmware-source.tar.gz
  after installing this package.
-
-Package: ublock-origin-doc
-Description-md5: a9c5ad635c46d786c0d8c8053fb4e7d4
-Description-en: lightweight and efficient ads, malware, trackers blocker (docs)
- uBlock is a small footprint blocker for against web ads, malware, trackers,
- analytics and similar invasive items.
- .
- Compared to other blockers like AdBlock and Ghostery, µBlock is focused on
- having a smaller memory and CPU footprint.
- .
- This package contains larger files that are part of µBlock's documentation.
-
-Package: webext-ublock-origin-chromium
-Description-md5: 832fdbfb305987bc32f554a89278b5ff
-Description-en: lightweight and efficient ads, malware, trackers blocker (Chromium)
- uBlock is a small footprint blocker for against web ads, malware, trackers,
- analytics and similar invasive items.
- .
- Compared to other blockers like AdBlock and Ghostery, µBlock is focused on
- having a smaller memory and CPU footprint.
- .
- This package provides the Chromium version of the addon.
-
-Package: webext-ublock-origin-firefox
-Description-md5: 865e976575d85ba16dde0bd66214f109
-Description-en: lightweight and efficient ads, malware, trackers blocker (Firefox)
- uBlock is a small footprint blocker for against web ads, malware, trackers,
- analytics and similar invasive items.
- .
- Compared to other blockers like AdBlock and Ghostery, µBlock is focused on
- having a smaller memory and CPU footprint.
- .
- This package provides the Firefox version of the addon.
 
 Package: python3-ubuntutools
 Description-md5: 7e13f84ccece24b357aee792b7904beb

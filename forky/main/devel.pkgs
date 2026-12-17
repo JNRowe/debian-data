@@ -1599,11 +1599,11 @@ MD5sum: 9a20597db4f49398798fd85799187b3f
 SHA256: 06045171f581ef2e31967b7ea1aa0400545ed60960043df881f384f0d991447a
 
 Package: autopkgtest
-Version: 6.6
-Installed-Size: 738
+Version: 6.7
+Installed-Size: 745
 Maintainer: Debian CI team <team+ci@tracker.debian.org>
 Architecture: all
-Depends: apt-utils, mawk (>= 1.3.4), procps, python3, python3-debian (>= 0.1.48), python3-distro-info, retry
+Depends: apt-utils, procps, python3, python3-debian (>= 0.1.48), python3-distro-info, retry
 Recommends: autodep8, fakeroot
 Suggests: docker-cli | docker.io (<< 26.1.4+dfsg1-7~), docker.io, fakemachine, genisoimage, incus, lxc (>= 1:4.0.2-1~), lxd, mmdebstrap, ovmf, ovmf-ia32, podman, qemu-efi-aarch64, qemu-efi-arm, qemu-efi-riscv64, qemu-system, qemu-utils, schroot, uidmap, util-linux (>= 2.38), vmdb2 (>= 0.25-1~), zerofree
 Breaks: debci (<< 1.7~)
@@ -1614,10 +1614,10 @@ Tag: devel::debian, devel::testing-qa, implemented-in::python,
  use::checking, works-with::software:package
 devel
 Priority: optional
-Filename: pool/main/a/autopkgtest/autopkgtest_6.6_all.deb
-Size: 204392
-MD5sum: e6ce3f8a85785592cd928e77119e4702
-SHA256: bea01a306eb802fbd3227a3e24b1cd200a8703a9af28cb4ae9d51a0a5983b132
+Filename: pool/main/a/autopkgtest/autopkgtest_6.7_all.deb
+Size: 206580
+MD5sum: 41f3cef218573f545a16fd89ecebaf75
+SHA256: 7684afc50ceea0c19511598cfcb0683d64411802880867570567aaa964f6b922
 
 Package: autopkgtest-helper
 Version: 0.2
@@ -6860,62 +6860,6 @@ Filename: pool/main/d/debaux/debaux-debconf_0.1.12-1.2_all.deb
 Size: 4704
 MD5sum: 54c0794c755acf04e8db06d900f14534
 SHA256: 9c179d771a8dabad923a353e5536fe004b484cbbb8c2f15c8b9ab2e8ded273a3
-
-Package: debci
-Version: 4.5
-Installed-Size: 2603
-Maintainer: Debian CI team <team+ci@tracker.debian.org>
-Architecture: all
-Depends: ruby-pg, sudo, debootstrap, amqp-tools, curl, dctrl-tools, debian-archive-keyring, distro-info, fonts-fork-awesome (>= 1.2.0), inotify-tools, jq, libjs-bootstrap5, libjs-jquery, libjs-jquery-flot, moreutils, patchutils, retry, rsync, ruby, ruby-activerecord (>= 2:7.2.2.2), ruby-ansi, ruby-bunny, ruby-erubi, ruby-omniauth-gitlab, ruby-sinatra, ruby-sinatra-contrib, ruby-kaminari-activerecord, ruby-sqlite3, ruby-table-print, ruby-thor, systemd | systemd-standalone-sysusers | systemd-sysusers
-Recommends: systemd-timesyncd | time-daemon
-Suggests: apt-cacher-ng, auto-apt-proxy
-Description: continuous integration system for Debian
-Homepage: http://ci.debian.net/
-Description-md5: 8a0d373a3345132e5d56ea807bd19f4d
-devel
-Priority: optional
-Filename: pool/main/d/debci/debci_4.5_all.deb
-Size: 197812
-MD5sum: ea38731f1e6f9f5b4f0d0de93c4e34c9
-SHA256: 81b9bc8a9f4f44e09e21db9b7066456ee469eff11265f770d921540d977d14ba
-
-Package: debci-collector
-Source: debci
-Version: 4.5
-Installed-Size: 67
-Maintainer: Debian CI team <team+ci@tracker.debian.org>
-Architecture: all
-Replaces: debci (<< 2.6~)
-Depends: debci (= 4.5)
-Recommends: rabbitmq-server
-Breaks: debci (<< 2.6~)
-Description: continuous integration system for Debian (collector daemon)
-Homepage: http://ci.debian.net/
-Description-md5: 8c3977a7b69680497852f25220104f1f
-devel
-Priority: optional
-Filename: pool/main/d/debci/debci-collector_4.5_all.deb
-Size: 18060
-MD5sum: adeb3afe83bd87865a782ea5905bd3cd
-SHA256: 0ecda0ea61e0c6b471e4004b2a7cc7c669f571c3e3065eeddfcd913c68c84664
-
-Package: debci-worker
-Source: debci
-Version: 4.5
-Installed-Size: 32
-Maintainer: Debian CI team <team+ci@tracker.debian.org>
-Architecture: all
-Depends: debci (= 4.5), debootstrap, mmdebstrap, inotify-tools, autodep8 (>= 0.2~), autopkgtest (>= 5.29~), time-daemon
-Recommends: lxc | incus | lxd, distro-info
-Description: continuous integration system for Debian (worker daemon)
-Homepage: http://ci.debian.net/
-Description-md5: 6ea2307dc1e2980b7e8904c22f5f015d
-devel
-Priority: optional
-Filename: pool/main/d/debci/debci-worker_4.5_all.deb
-Size: 11768
-MD5sum: 7c6a8a487e4bbc12bfbfcfdaf9313cc6
-SHA256: 51fe9adb8bec896b38e01a748d64acfd26ee475e658172278680949302334fa6
 
 Package: debconf-utils
 Source: debconf
@@ -58874,8 +58818,8 @@ SHA256: 1eca28e24540b0fc3c823486f7ce688519f51798783a2642373820fcff2b2ea7
 
 Package: gnumach-common
 Source: gnumach
-Version: 2:1.8+git20261028-2
-Installed-Size: 385
+Version: 2:1.8+git20261209-3
+Installed-Size: 389
 Maintainer: GNU Hurd Maintainers <debian-hurd@lists.debian.org>
 Architecture: amd64
 Replaces: gnumach (<< 2:1.3.99.dfsg.git20110227-1)
@@ -58886,15 +58830,15 @@ Homepage: https://www.gnu.org/software/hurd/microkernel/mach/gnumach.html
 Description-md5: 4a47f52045032ac29f48d83c1bc4865f
 devel
 Priority: optional
-Filename: pool/main/g/gnumach/gnumach-common_1.8+git20261028-2_amd64.deb
-Size: 373284
-MD5sum: be99f8865e0ef056755b41218c8dfb41
-SHA256: b0e0a71c23360a5873d9d94616df99178389fb50417f7347ec5fa520c0a04ce1
+Filename: pool/main/g/gnumach/gnumach-common_1.8+git20261209-3_amd64.deb
+Size: 377448
+MD5sum: e300248031557cfc12e5802c391221b7
+SHA256: 5b5e962ff26f6345cef28a22cebfa7858889075e7982043e77395359c8df5460
 
 Package: gnumach-dev
 Source: gnumach
-Version: 2:1.8+git20261028-2
-Installed-Size: 705
+Version: 2:1.8+git20261209-3
+Installed-Size: 686
 Maintainer: GNU Hurd Maintainers <debian-hurd@lists.debian.org>
 Architecture: amd64
 Description: GNU version of the Mach microkernel
@@ -58903,10 +58847,10 @@ Homepage: https://www.gnu.org/software/hurd/microkernel/mach/gnumach.html
 Description-md5: bd9e72e334b5595b5ba2b3e478b0b6b2
 devel
 Priority: optional
-Filename: pool/main/g/gnumach/gnumach-dev_1.8+git20261028-2_amd64.deb
-Size: 345240
-MD5sum: 002d93831ceacefcfac1056caaa8c323
-SHA256: 5fe137e13323aa251bfc91c654aa9b1f0b3537e1fd6470779dc185a65a8bf51f
+Filename: pool/main/g/gnumach/gnumach-dev_1.8+git20261209-3_amd64.deb
+Size: 346488
+MD5sum: d1ff4a29071e28b8e5668be4f2fac74e
+SHA256: fae56f790f632018fe2ff9022404ff92edb4b30a3fd7dbfe2bc709b225c7d1c8
 
 Package: go-jsonschema
 Version: 0.24.1-1
@@ -60965,11 +60909,11 @@ SHA256: a692f8af7ffef80663ccaa38d5fdb8652514c0c939a51769d5958a1f30cd7944
 
 Package: golang-opentelemetry-contrib-dev
 Source: golang-opentelemetry-contrib
-Version: 1.46.0-1
-Installed-Size: 4451
+Version: 1.46.0-4
+Installed-Size: 4429
 Maintainer: Debian Go Packaging Team <team+pkg-go@tracker.debian.org>
 Architecture: all
-Depends: golang-github-emicklei-go-restful-dev, golang-github-felixge-httpsnoop-dev, golang-github-gogo-protobuf-dev, golang-github-google-go-cmp-dev, golang-github-gorilla-mux-dev, golang-github-labstack-echo-dev, golang-github-prometheus-client-golang-dev, golang-github-prometheus-otlptranslator-dev, golang-github-sirupsen-logrus-dev, golang-github-stretchr-testify-dev, golang-go.uber-zap-dev, golang-google-grpc-dev, golang-google-protobuf-dev, golang-mongodb-mongo-driver-dev, golang-opentelemetry-otel-dev (>= 1.46.0~)
+Depends: golang-github-aws-aws-sdk-go-v2-dev, golang-github-brunoscheufler-aws-ecs-metadata-go-dev, golang-github-containerd-errdefs-dev, golang-github-emicklei-go-restful-dev, golang-github-felixge-httpsnoop-dev, golang-github-gogo-protobuf-dev, golang-github-google-go-cmp-dev, golang-github-googlecloudplatform-opentelemetry-operations-go-dev, golang-github-gorilla-mux-dev, golang-github-labstack-echo-dev, golang-github-moby-moby-client-dev, golang-github-prometheus-client-golang-dev, golang-github-prometheus-otlptranslator-dev, golang-github-sirupsen-logrus-dev, golang-github-stretchr-testify-dev, golang-go.uber-zap-dev, golang-google-cloud-compute-metadata-dev, golang-google-grpc-dev, golang-google-protobuf-dev, golang-k8s-apimachinery-dev, golang-k8s-client-go-dev, golang-mongodb-mongo-driver-dev, golang-opentelemetry-otel-dev (>= 1.46.0~)
 Breaks: golang-github-prometheus-alertmanager-dev (<< 0.33.1-5~), golang-github-prometheus-prometheus-dev (<< 3.5.3+ds1-6~), golang-opentelemetry-otel-dev (<< 1.46.0)
 Description: Collection of 3rd-party packages for OpenTelemetry-Go
 Multi-Arch: foreign
@@ -60977,10 +60921,10 @@ Homepage: https://pkg.go.dev/go.opentelemetry.io/contrib
 Description-md5: a1fcac81871cf695f80f08d5dac1c9ce
 devel
 Priority: optional
-Filename: pool/main/g/golang-opentelemetry-contrib/golang-opentelemetry-contrib-dev_1.46.0-1_all.deb
-Size: 450764
-MD5sum: 57f2b44eb667e6795f7dd5e538e9747a
-SHA256: 96774124e3cb8cc72eb85cafc0332e2f881c5b3c1cb103f18454607dca5d6e52
+Filename: pool/main/g/golang-opentelemetry-contrib/golang-opentelemetry-contrib-dev_1.46.0-4_all.deb
+Size: 450332
+MD5sum: fc9b3187d33c052bfcc4a3892a159e02
+SHA256: 568992be2f182d74cdda8dc74bfdd3bbfb58f47136146bc8a92d0fa0e58e2496
 
 Package: ykls
 Source: golang-pault-go-ykpiv (1.5.0-1)
@@ -64995,7 +64939,7 @@ SHA256: d05ef8ff973f8ba18c3e0ce74fb5230b6aea0d3c819f1b1e24a22fd3fda382d0
 
 Package: gpgrt-tools
 Source: libgpg-error
-Version: 1.61-5
+Version: 1.62-2
 Installed-Size: 122
 Maintainer: Debian GnuPG Maintainers <pkg-gnupg-maint@lists.alioth.debian.org>
 Architecture: amd64
@@ -65006,10 +64950,10 @@ Homepage: https://www.gnupg.org/related_software/libgpg-error/
 Description-md5: b8de17dc3264cf31937947e699507cdc
 devel
 Priority: optional
-Filename: pool/main/libg/libgpg-error/gpgrt-tools_1.61-5_amd64.deb
-Size: 48372
-MD5sum: 4456d59fcb1d6f5576a993ecfd2843d2
-SHA256: b829ca5b1dad3b8d33f1d5df6e118676f0d24bcd066ea7b7333804b2b96219b6
+Filename: pool/main/libg/libgpg-error/gpgrt-tools_1.62-2_amd64.deb
+Size: 48660
+MD5sum: f3af5877dddd21c814c7cace50eb2524
+SHA256: 830ea8ad840200dd62aaf1b5a5e6eb88b53cce831b46cc1f8b174c01f773bcb6
 
 Package: libgtkada-bin
 Source: libgtkada (24.0.0-5)
@@ -65124,7 +65068,7 @@ SHA256: f0c792dac24556f911279eed0819147caf9db72fc32fed44b7013bf8145c79b3
 
 Package: doxygen2man
 Source: libqb
-Version: 2.0.10-3
+Version: 2.0.10-4
 Installed-Size: 152
 Maintainer: Debian HA Maintainers <debian-ha-maintainers@alioth-lists.debian.net>
 Architecture: amd64
@@ -65136,14 +65080,14 @@ Commands: doxygen2man
 Description-md5: 462507a8aa141cfaf770e5ed70398b2b
 devel
 Priority: optional
-Filename: pool/main/libq/libqb/doxygen2man_2.0.10-3_amd64.deb
-Size: 116836
-MD5sum: 33dcb7f8a0710170d90507ab62885f66
-SHA256: fa4b69de410aa319b782fbb48d539226881b08839aa1202f5ce6d7c067f110e1
+Filename: pool/main/libq/libqb/doxygen2man_2.0.10-4_amd64.deb
+Size: 116924
+MD5sum: 897d8840b43805c4037cca26d60a9a59
+SHA256: b3bb8180f68f40fda73ec607a0c328aa42a310b464fe2cc0d1fec248d5c254ff
 
 Package: libqb-tools
 Source: libqb
-Version: 2.0.10-3
+Version: 2.0.10-4
 Installed-Size: 128
 Maintainer: Debian HA Maintainers <debian-ha-maintainers@alioth-lists.debian.net>
 Architecture: amd64
@@ -65154,10 +65098,10 @@ Commands: qb-blackbox
 Description-md5: 6ef6c5f75e85a3ece0324aa38e045f98
 devel
 Priority: optional
-Filename: pool/main/libq/libqb/libqb-tools_2.0.10-3_amd64.deb
-Size: 105364
-MD5sum: 807668bf2322638ff23737f3f1637f5b
-SHA256: 7314656ce0465eacbc06c78a2b38d8ced6d1a2c16a0dccd2433cc2c61c9681dd
+Filename: pool/main/libq/libqb/libqb-tools_2.0.10-4_amd64.deb
+Size: 105440
+MD5sum: c12c549b6305b1433fa92176ab4d08a6
+SHA256: ed025f6c92628a19b7ef5af87e7b0db6d7e0e252433aec02ffb87f833215cf98
 
 Package: qtdbustest-common
 Source: libqtdbustest
@@ -68235,7 +68179,7 @@ SHA256: 9e6254d19d5a83b2d5fed409cc42cb7e53e3d8b70a2a481beec2cf186d38e4f5
 
 Package: mig-for-host
 Source: mig
-Version: 1.8+git20231217-11
+Version: 1.8+git20231217-12
 Installed-Size: 31
 Maintainer: GNU Hurd Maintainers <debian-hurd@lists.debian.org>
 Architecture: amd64
@@ -68246,14 +68190,14 @@ Homepage: http://www.gnu.org/software/hurd/microkernel/mach/mig/gnu_mig.html
 Description-md5: df9bfd0c99c2adfe17294b1276ae6293
 devel
 Priority: optional
-Filename: pool/main/m/mig/mig-for-host_1.8+git20231217-11_amd64.deb
-Size: 22812
-MD5sum: 5f4021cac885a3d825a28ac293d3beaf
-SHA256: 67c35fc2f365dcf3eb1af0a54d698bc5bdff2355c90f262d1eb5d191ceebabb4
+Filename: pool/main/m/mig/mig-for-host_1.8+git20231217-12_amd64.deb
+Size: 22828
+MD5sum: 762f354fc5ddc523514c74a80985dbc3
+SHA256: 9cfbc82a73b8546def814ab36b6c0b4de7e8d0b7af3ebb473af208daa539b91b
 
 Package: mig-x86-64-gnu
 Source: mig
-Version: 1.8+git20231217-11
+Version: 1.8+git20231217-12
 Installed-Size: 158
 Maintainer: GNU Hurd Maintainers <debian-hurd@lists.debian.org>
 Architecture: amd64
@@ -68266,10 +68210,10 @@ Homepage: http://www.gnu.org/software/hurd/microkernel/mach/mig/gnu_mig.html
 Description-md5: 90677c744daa3d8386198b830d46fbc1
 devel
 Priority: optional
-Filename: pool/main/m/mig/mig-x86-64-gnu_1.8+git20231217-11_amd64.deb
-Size: 67172
-MD5sum: e037f461d5e1ea4edc637e9d64a2bcd1
-SHA256: d56880fc714f1ab219f4713b3787538903d8ffa081cc25c1a8274e419815719d
+Filename: pool/main/m/mig/mig-x86-64-gnu_1.8+git20231217-12_amd64.deb
+Size: 67608
+MD5sum: fae9ddc4297bfca17a250a0ba3adda8c
+SHA256: 13b72bb03e6ea17247fd8aa9e92a25066c8297b5e327f3cee534b0c9da59ccdb
 
 Package: mingw-w64
 Version: 14.0.0-1
@@ -77055,8 +76999,8 @@ MD5sum: 131c11468ebaef478fd8b52e51b88e2d
 SHA256: 4d17067aa377e82f0bccfc0c4f3f98a31c6ac5fe5523b02a31a474953de56ee6
 
 Package: stress-ng
-Version: 0.22.02-1
-Installed-Size: 19244
+Version: 0.22.03-1
+Installed-Size: 19057
 Maintainer: Colin Ian King <colin.i.king@gmail.com>
 Architecture: amd64
 Depends: libacl1 (>= 2.2.23), libapparmor1 (>= 2.10), libbsd0 (>= 0.6.0), libc6 (>= 2.43), libcrypt1 (>= 1:4.1.0), libegl1, libgbm1 (>= 8.1~0), libgcc-s1 (>= 13), libgles2, libgmp10 (>= 2:6.3.0+dfsg), libjpeg62-turbo (>= 1.3.1), libjudydebian1 (>= 1.0.5), libkmod2 (>= 5~), liblzma5 (>= 5.1.1alpha+20120614), libmpfr6 (>= 4.1), libsctp1 (>= 1.0.10+dfsg), libstdc++6 (>= 4.1.1), libxxhash0 (>= 0.6.5), zlib1g (>= 1:1.1.4)
@@ -77065,10 +77009,10 @@ Homepage: https://github.com/ColinIanKing/stress-ng
 Description-md5: e4b37767e71cce0d013c8e30c3be093b
 devel
 Priority: optional
-Filename: pool/main/s/stress-ng/stress-ng_0.22.02-1_amd64.deb
-Size: 3563152
-MD5sum: d32d355068445c582d6d43ca108bde3f
-SHA256: c2e5e425c46298d64c2482099637b8fa8ddbb794d207768f5c863813e74e4611
+Filename: pool/main/s/stress-ng/stress-ng_0.22.03-1_amd64.deb
+Size: 3538688
+MD5sum: 8ff07b3c613f229d237ab399313f91e7
+SHA256: f0e36dec9e186b3f1d34cdee3555db515a50ebca9360be64af7c34a594dc2015
 
 Package: subunit
 Version: 1.4.6-2
