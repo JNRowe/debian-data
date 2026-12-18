@@ -2151,14 +2151,6 @@ Description-en: WHATWG-compliant and fast URL parser - documentation
  .
  This package provides the library documentation.
 
-Package: libada-url0-3
-Description-md5: 7d4f443fca7700ffcfaffac1c4b0deb7
-Description-en: WHATWG-compliant and fast URL parser
- A fast and spec-compliant URL parser written in C++. The Ada library passes
- the full range of tests from the specification, across a wide range of
- platforms (e.g., Windows, Linux, macOS). It fully supports the relevant
- Unicode Technical Standard.
-
 Package: libada-url0-4
 Description-md5: 7d4f443fca7700ffcfaffac1c4b0deb7
 Description-en: WHATWG-compliant and fast URL parser
@@ -9108,6 +9100,18 @@ Description-md5: 863a83c824f4506cbf3847563f15e996
 Description-en: udev rules for Android tools
  This package provides udev rules enabling the Android SDK tools adb and
  fastboot to work without root access to the host machine.
+
+Package: android-wmediumd
+Description-md5: b553ff0350fd146dd3449ff591c56234
+Description-en: wireless medium simulation daemon for mac80211_hwsim
+ wmediumd simulates a wireless medium for the Linux mac80211_hwsim radio
+ driver, supporting configurable packet loss probability, signal-to-noise ratio,
+ and path-loss propagation models.
+ .
+ This package provides the Android Open Source Project (AOSP) fork of wmediumd,
+ which adds vhost-user mac80211_hwsim transport support and a gRPC control
+ service over Unix domain sockets, together with the wmediumd_gen_config
+ configuration file generator used by Cuttlefish virtual devices.
 
 Package: libanet-dev
 Description-md5: 65411c893c2c78e6f5cd08645e82ca96
@@ -18974,6 +18978,19 @@ Description-en: AUSAXS scattering calculator library
  high-resolution models to SAXS curves, with options for the handling of
  both the excluded volume and hydration shell.
 
+Package: austin
+Description-md5: 620d7f4a5e6cd66265e4f28583d49cb8
+Description-en: Frame stack sampler for CPython
+ Austin is a Python frame stack sampler for CPython written in pure C. It
+ samples the stack traces of a Python application so that they can be visualised
+ and analysed. As such, it serves the basis for building powerful profilers for
+ Python.
+ .
+ The most interesting use of Austin is probably in conjunction with FlameGraph
+ to profile Python applications while they are running, without the need of
+ instrumentation. This means that Austin can be used on production code with
+ little or even no impact on performance.
+
 Package: python3-austin
 Description-md5: f4773f871529a790e742844d7e344a0c
 Description-en: Python wrapper for Austin, the CPython frame stack sampler
@@ -25906,20 +25923,24 @@ Description-en: filters BibTeX files and translates them to HTML
     navigation.
 
 Package: bibtexconv
-Description-md5: 092a3f17fb8d6d21e6036136aa61c730
+Description-md5: f7cd5f30938bd3769d401b485646f263
 Description-en: BibTeX Converter
- BibTeXConv is a BibTeX file converter which allows one to export
- BibTeX entries to other formats, including customly defined
- text output. Furthermore, it provides the possibility to
- check URLs (including MD5, size and MIME type computations)
- and to verify ISBN and ISSN numbers.
+ BibTeXConv is a BibTeX file converter that exports BibTeX entries to
+ other formats, including IETF XML references and custom template-based
+ text output (such as XHTML, Markdown, YAML, OpenDocument Text XML, or
+ plain text). Furthermore, it can check URLs (computing size, MIME type,
+ MD5 checksum, and PDF metadata) and verify ISBN and ISSN checksums.
+ .
+ This package also includes bibtexconv-odt for exporting BibTeX entries
+ directly to an OpenDocument Text (.odt) file using an ODT template
+ document.
 
 Package: ietf2bibtex
-Description-md5: 12910e5788e2a7ac99f53c401e42bbdc
-Description-en: Create BibTeX entry for IETF document (RFC or Internet Draft)
- ietf2bibtex creates a BibTeX entry for an IETF document (i.e. RFC or Internet
- Draft). The necessary information is automatically obtained from online XML
- references and the actual document.
+Description-md5: 213b98838141c4174e30c62e8f1ab105
+Description-en: Create BibTeX entries for IETF documents (RFCs and Internet-Drafts)
+ ietf2bibtex creates BibTeX entries for IETF documents (RFCs and
+ Internet-Drafts). The necessary metadata is automatically obtained from
+ online XML references and the actual documents.
 
 Package: python-bibtexparser-doc
 Description-md5: 03c36f0ecb2ef5db1918d9f6450f7706
@@ -43690,6 +43711,19 @@ Description-en: generates front cards and tray cards for CDs and DVDs
  does not actually print anything--it just spits out
  postscript, which you can then do with as you please.
 
+Package: python3-cdlclient
+Description-md5: 7a26147ae8b76c9dafcfceb337c5191a
+Description-en: Simple client for DataLab
+ DataLab is a generic signal and image processing software based on
+ Python scientific libraries (such as NumPy, SciPy or scikit-image)
+ and Qt graphical user interfaces (thanks to the powerful PlotPyStack
+ - mostly the guidata and PlotPy libraries).
+ .
+ DataLab Simple Client is a Python library that can be used to
+ interact with a DataLab application (server). This allows to control
+ DataLab application from a remote computer, or/and from a third-party
+ application.
+
 Package: cdo
 Description-md5: a3706a835a1fd31e6223c556a174dc28
 Description-en: Climate Data Operators
@@ -52084,6 +52118,32 @@ Description-en: statistics utility to count lines of code
  in many programming languages. It is written entirely in Perl, using
  only modules from the standard distribution.
 
+Package: clockenstein-calendar
+Description-md5: b831c7461d10eebacccb91290028901b
+Description-en: Calendar application with local, Google and CalDAV support
+ Clockenstein Calendar lets you manage multiple calendars. It supports local
+ calendars, Google Calendars and CalDAV (Nextcloud, Memotoo etc.).
+
+Package: clockenstein-clocks
+Description-md5: 61119a48b66af97ebfac53a8ef18ed00
+Description-en: Alarm clock application
+ Clockenstein Alarms lets you create one-off and repeating alarms, each
+ with its own label and sound. Alarms ring even when the application is
+ closed, since they are handled by the Clockenstein background service.
+
+Package: clockenstein-daemon
+Description-md5: 90a21545a85f7ffc3b668904ac525da1
+Description-en: Background service for Clockenstein
+ Clockenstein Daemon syncs online calendars, schedules event reminders and
+ alarms, and provides the D-Bus service used by desktop clients.
+ It also includes clockenstein-cli to inspect the local databases.
+
+Package: clockenstein-notification-agent
+Description-md5: 610bbeff82befe9f0623d6c8b051583b
+Description-en: Desktop notification agent for Clockenstein
+ The Clockenstein notification agent displays event reminders and alarms
+ from the daemon, plays their sounds, and provides snooze and mute controls.
+
 Package: clog
 Description-md5: 12db889be3714d63dad6c845dcfe239d
 Description-en: colorizing log tail utility
@@ -55374,6 +55434,14 @@ Description-en: Utility to collect Linux performance data
  supermon or in another format called list-expressions. This output can be
  written to a file or sent over a socket. You can even create files in
  space-separated format for plotting with external packages like gnuplot.
+
+Package: colmap
+Description-md5: c33d96e1bd101c2e0247461ec235b8cf
+Description-en: Structure-from-Motion and Multi-View Stereo
+ This is a general-purpose Structure-from-Motion (SfM) and Multi-View
+ Stereo (MVS) pipeline with a graphical and command-line interface. It
+ offers a wide range of features for reconstruction of ordered and
+ unordered image collections.
 
 Package: colobot
 Description-md5: c9db1c7ed68e79a4a808b29a1b6d9261
@@ -60162,6 +60230,106 @@ Description-en: Audiobook player for Desktop and Mobile
  Organizes audiobooks in various formats from multiple locations.
  It allows searching the library, remembers playback positions and customize
  playback speed.
+
+Package: cp2k
+Description-md5: 37c89754b1cfba92136be3fd32ced61d
+Description-en: Ab Initio Molecular Dynamics
+ CP2K is a program to perform simulations of solid state, liquid, molecular and
+ biological systems. It is especially aimed at massively parallel and linear
+ scaling electronic structure methods and state-of-the-art ab-initio molecular
+ dynamics (AIMD) simulations.
+ .
+ CP2K is optimized for the mixed Gaussian and Plane-Waves (GPW) method based on
+ pseudopotentials, but is able to run all-electron or pure plane-wave/Gaussian
+ calculations as well. Features include:
+ .
+ Ab-initio Electronic Structure Theory Methods using the QUICKSTEP module:
+ .
+  * Density-Functional Theory (DFT) energies and forces
+  * Hartree-Fock (HF) energies and forces
+  * Moeller-Plesset 2nd order perturbation theory (MP2) energies and forces
+  * Random Phase Approximation (RPA) energies
+  * Gas phase or Periodic boundary conditions (PBC)
+  * Basis sets include various standard Gaussian-Type Orbitals (GTOs), Pseudo-
+    potential plane-waves (PW), and a mixed Gaussian and (augmented) plane wave
+    approach (GPW/GAPW)
+  * Norm-conserving, seperable Goedecker-Teter-Hutter (GTH) and non-linear core
+    corrected (NLCC) pseudopotentials, or all-electron calculations
+  * Local Density Approximation (LDA) XC functionals including SVWN3, SVWN5,
+    PW92 and PADE
+  * Gradient-corrected (GGA) XC functionals including BLYP, BP86, PW91, PBE and
+    HCTH120 as well as the meta-GGA XC functional TPSS
+  * Hybrid XC functionals with exact Hartree-Fock Exchange (HFX) including
+    B3LYP, PBE0 and MCY3
+  * Double-hybrid XC functionals including B2PLYP and B2GPPLYP
+  * Additional XC functionals via LibXC
+  * Dispersion corrections via DFT-D2 and DFT-D3 pair-potential models
+  * Non-local van der Waals corrections for XC functionals including B88-vdW,
+    PBE-vdW and B97X-D
+  * DFT+U (Hubbard) correction
+  * Density-Fitting for DFT via Bloechl or Density Derived Atomic Point Charges
+    (DDAPC) charges, for HFX via Auxiliary Density Matrix Methods (ADMM) and
+    for MP2/RPA via Resolution-of-identity (RI)
+  * Sparse matrix and prescreening techniques for linear-scaling Kohn-Sham (KS)
+    matrix computation
+  * Orbital Transformation (OT) or Direct Inversion of the iterative subspace
+    (DIIS) self-consistent field (SCF) minimizer
+  * Local Resolution-of-Identity Projector Augmented Wave method (LRIGPW)
+  * Absolutely Localized Molecular Orbitals SCF (ALMO-SCF) energies for linear
+    scaling of molecular systems
+  * Excited states via time-dependent density-functional perturbation theory
+    (TDDFPT)
+ .
+ Ab-initio Molecular Dynamics:
+ .
+  * Born-Oppenheimer Molecular Dynamics (BOMD)
+  * Ehrenfest Molecular Dynamics (EMD)
+  * PS extrapolation of initial wavefunction
+  * Time-reversible Always Stable Predictor-Corrector (ASPC) integrator
+  * Approximate Car-Parrinello like Langevin Born-Oppenheimer Molecular Dynamics
+    (Second-Generation Car-Parrinello Molecular Dynamics (SGCP))
+ .
+ Mixed quantum-classical (QM/MM) simulations:
+ .
+  * Real-space multigrid approach for the evaluation of the Coulomb
+    interactions between the QM and the MM part
+  * Linear-scaling electrostatic coupling treating of periodic boundary
+    conditions
+  * Adaptive QM/MM
+ .
+ Further Features include:
+ .
+  * Single-point energies, geometry optimizations and frequency calculations
+  * Several nudged-elastic band (NEB) algorithms (B-NEB, IT-NEB, CI-NEB, D-NEB)
+    for minimum energy path (MEP) calculations
+  * Global optimization of geometries
+  * Solvation via the Self-Consistent Continuum Solvation (SCCS) model
+  * Semi-Empirical calculations including the AM1, RM1, PM3, MNDO, MNDO-d, PNNL
+    and PM6 parametrizations, density-functional tight-binding (DFTB) and
+    self-consistent-polarization tight-binding (SCP-TB), with or without
+    periodic boundary conditions
+  * Classical Molecular Dynamics (MD) simulations in microcanonical ensemble
+    (NVE) or canonical ensmble (NVT) with Nose-Hover and canonical sampling
+    through velocity rescaling (CSVR) thermostats
+  * Metadynamics including well-tempered Metadynamics for Free Energy
+    calculations
+  * Classical Force-Field (MM) simulations
+  * Monte-Carlo (MC) KS-DFT simulations
+  * Static (e.g. spectra) and dynamical (e.g. diffusion) properties
+  * ATOM code for pseudopotential generation
+  * Integrated molecular basis set optimization
+ .
+ CP2K does not implement conventional Car-Parrinello Molecular Dynamics (CPMD).
+
+Package: cp2k-data
+Description-md5: 110ad593344d732add92445afe270fbb
+Description-en: Ab Initio Molecular Dynamics (data files)
+ CP2K is a program to perform simulations of solid state, liquid, molecular and
+ biological systems. It is especially aimed at massively parallel and linear
+ scaling electronic structure methods and state-of-the-art ab-inito molecular
+ dynamics (AIMD) simulations.
+ .
+ This package contains basis sets, pseudopotentials and force-field parameters.
 
 Package: cpan-listchanges
 Description-md5: 5af5afc20f23c4d43b9cb0f44f21885b
@@ -65654,14 +65822,6 @@ Description-en: Export an RCS or CVS history as a fast-import stream
  Also included is a tool called cvsstrip that strips content out of
  trees of RCS/CVS masters, leaving only metadata structure in place.
 
-Package: cvs-mailcommit
-Description-md5: fa14c6bd9547d070cf2fdbc89ca2118a
-Description-en: Send CVS commitments via mail
- The cvs-mailcommit program is hooked into the CVS system via the
- loginfo file and helps people keep track of CVS repositories by
- distributing changes in a repository via mail.  This package is
- written in Perl.
-
 Package: cvsd
 Description-md5: e7db47439c785f41c3ae167bc30095e8
 Description-en: chroot wrapper to run 'cvs pserver' more securely
@@ -66059,6 +66219,42 @@ Description-en: Generates LaTeX and HTML documentation for C programs
  This package provides an emacs mode facilitating the use of cxref,
  and enabling the display of a hierarchical flow graph of cxref
  commented source files.
+
+Package: python-cxroots-doc
+Description-md5: 885f5552a15c238173383e5ee36c3181
+Description-en: find all roots of a function in the complex plane (doc)
+ cxroots is a Python package for finding all the roots of a function,
+ f(z), of a single complex variable within a given contour, C, in the
+ complex plane. It requires only that both:
+ .
+      f(z) has no roots or poles on C
+      f(z) is analytic in the interior of C
+ .
+ The implementation is primarily based on [KB] and evaluates contour
+ integrals involving f(z) and its derivative f'(z) to determine the
+ roots. If f'(z) is not provided then it is approximated using a
+ finite difference method. The roots are further refined using
+ Newton-Raphson if f'(z) is given or Muller's method if not.
+ .
+ This is the documentation package.
+
+Package: python3-cxroots
+Description-md5: 337b0642fc7681a88546cfd1dbe1b85b
+Description-en: find all roots of a function in the complex plane (Python 3)
+ cxroots is a Python package for finding all the roots of a function,
+ f(z), of a single complex variable within a given contour, C, in the
+ complex plane. It requires only that both:
+ .
+      f(z) has no roots or poles on C
+      f(z) is analytic in the interior of C
+ .
+ The implementation is primarily based on [KB] and evaluates contour
+ integrals involving f(z) and its derivative f'(z) to determine the
+ roots. If f'(z) is not provided then it is approximated using a
+ finite difference method. The roots are further refined using
+ Newton-Raphson if f'(z) is given or Muller's method if not.
+ .
+ This package installs the library for Python 3.
 
 Package: cxx-rust-cssparser-parse
 Description-md5: 8e032eac979ce55843c9402e43b13cd2
@@ -69136,6 +69332,16 @@ Description-en: Library for handling dataclass serialization and deserialization
  managing unknown keys, and providing catch-all fields for unexpected data. This
  library integrates well with dataclass annotations to create and manipulate
  serialised representations while respecting data types and schema definitions.
+
+Package: python3-datalab
+Description-md5: a57a7ece4c6373f2a13eed7803d19341
+Description-en: data processing and analysis software for scientific and industrial applications
+ DataLab is an open-source platform for scientific and technical data
+ processing and visualization with unique features designed to meet
+ industrial requirements. Leveraging the richness of the scientific
+ Python ecosystem and the Qt graphical user interfaces, DataLab is a
+ versatile tool, extendable with plugins and working seamlessly with
+ your IDE or your Jupyter notebooks.
 
 Package: datalad
 Description-md5: 3a3b123475ff1a5c0b217f7537e770c8
@@ -91698,13 +91904,6 @@ Description-en: git for mere mortals
        make sure the modifications to its subcommands are easily
        discoverable and error-avoiding for existing git users as
        well!)
-
-Package: easyh10
-Description-md5: ab4db705b7683de09df9d5c3ecc5de92
-Description-en: Utility to manage the iRiver H10 music player
- Easyh10 is a command-line utility to generate a media database
- and playlist for an iRiver H10 digital audio player. Actually
- transferring the music files must be done manually.
 
 Package: libeasymock-java
 Description-md5: b0b68622b79ad7db0856797be855ce25
@@ -127991,6 +128190,33 @@ Description-en: Set of files to help learn/test forensics tools and techniques (
  .
  This package provides an image of a FAT32 with virtual table filesystem.
 
+Package: forge-doc
+Description-md5: 17195d16b46135c49762e8b49b625412
+Description-en: documentation for forge
+ A prototype of the OpenGL interop library that can be used with ArrayFire. The
+ goal of Forge is to provide high performance OpenGL visualizations for C/C++
+ applications that use CUDA/OpenCL.
+ .
+ This package provides the documentation.
+
+Package: libforge-dev
+Description-md5: b659e0105266543402b63eb5e1a5c88b
+Description-en: development files for forge
+ A prototype of the OpenGL interop library that can be used with ArrayFire. The
+ goal of Forge is to provide high performance OpenGL visualizations for C/C++
+ applications that use CUDA/OpenCL.
+ .
+ This package provides the development files.
+
+Package: libforge1t64
+Description-md5: bf017dbafa38a81ef8661a6689a9fda3
+Description-en: high-performance OpenGL visualization
+ A prototype of the OpenGL interop library that can be used with ArrayFire. The
+ goal of Forge is to provide high performance OpenGL visualizations for C/C++
+ applications that use CUDA/OpenCL.
+ .
+ This package provides the shared libraries.
+
 Package: forkstat
 Description-md5: 26dd1065d1b9e5766071fe93d73e1084
 Description-en: process fork/exec/exit monitoring tool
@@ -129713,6 +129939,85 @@ Description-en: Fast, advanced fractal generator
  Both tools are entirely multi-threaded and implement advanced algorithms and
  heuristics that make computation very fast compared to most existing free
  fractal generators.
+
+Package: clifractgen
+Description-md5: db399310d8b994956a270c536efc42a0
+Description-en: Fractal images calculation application (command-line version)
+ FractGen is a simple Qt-based fractal generator program for Mandelbrot
+ fractals. The image size is only limited by virtual memory. It is possible
+ to zoom into images. Image parameters are saved in and loaded from
+ XML-encoded FractGen Settings Files (FSF). Calculated images can be
+ exported as graphics files.
+ .
+ The intention of this program is to generate graphics to be post-processed
+ by other image tools, e.g. in order to generate nice screen backgrounds or
+ book covers.
+ .
+ This is the command-line version of FractGen.
+
+Package: fractgen
+Description-md5: 29015eab3752fdbcae166a473b78d398
+Description-en: Fractal images calculation application (Qt version)
+ FractGen is a simple Qt-based fractal generator program for Mandelbrot
+ fractals. The image size is only limited by virtual memory. It is possible
+ to zoom into images. Image parameters are saved in and loaded from
+ XML-encoded FractGen Settings Files (FSF). Calculated images can be
+ exported as graphics files.
+ .
+ The intention of this program is to generate graphics to be post-processed
+ by other image tools, e.g. in order to generate nice screen backgrounds or
+ book covers.
+ .
+ This is the Qt version of FractGen.
+
+Package: fractgen-common
+Description-md5: 0579c885edf6e3c9fa57c18bd238c39a
+Description-en: Common files for FractGen
+ FractGen is a simple Qt-based fractal generator program for Mandelbrot
+ fractals. The image size is only limited by virtual memory. It is possible
+ to zoom into images. Image parameters are saved in and loaded from
+ XML-encoded FractGen Settings Files (FSF). Calculated images can be
+ exported as graphics files.
+ .
+ The intention of this program is to generate graphics to be post-processed
+ by other image tools, e.g. in order to generate nice screen backgrounds or
+ book covers.
+ .
+ This package contains common files for the Qt, KDE and command-line
+ versions of FractGen.
+
+Package: fractgen-examples
+Description-md5: f30991624359a31aefbb203935b73227
+Description-en: Example files for FractGen
+ FractGen is a simple Qt-based fractal generator program for Mandelbrot
+ fractals. The image size is only limited by virtual memory. It is possible
+ to zoom into images. Image parameters are saved in and loaded from
+ XML-encoded FractGen Settings Files (FSF). Calculated images can be
+ exported as graphics files.
+ .
+ The intention of this program is to generate graphics to be post-processed
+ by other image tools, e.g. in order to generate nice screen backgrounds or
+ book covers.
+ .
+ This package contains some example input files for the fractal generator
+ program FractGen. The example files contain the parameters for the
+ fractal calculations. FractGen can perform the computations and display
+ the resulting images.
+
+Package: kfractgen
+Description-md5: 37b64ed277e6518501f591c3360307c4
+Description-en: Fractal images calculation application (KDE version)
+ FractGen is a simple Qt-based fractal generator program for Mandelbrot
+ fractals. The image size is only limited by virtual memory. It is possible
+ to zoom into images. Image parameters are saved in and loaded from
+ XML-encoded FractGen Settings Files (FSF). Calculated images can be
+ exported as graphics files.
+ .
+ The intention of this program is to generate graphics to be post-processed
+ by other image tools, e.g. in order to generate nice screen backgrounds or
+ book covers.
+ .
+ This is the KDE version of FractGen.
 
 Package: fragmaster
 Description-md5: b499eccbd789f3de4151f15f8b83865b
@@ -133217,6 +133522,48 @@ Description-en: FreeHEP XML Library
  configuration with XML.
  .
  FreeHEP is a collection of Java libraries used in High Energy Physics.
+
+Package: libfreeimage-dev
+Description-md5: 95b44b32663f81ffbd85dbc2ef700fae
+Description-en: Support library for graphics image formats (development files)
+ FreeImageRe is a maintained fork of FreeImage, an Open Source C/C++
+ library project for developers who would like to support popular graphics
+ image formats like PNG, BMP, JPEG, TIFF, WebP, HEIF and others as needed
+ by today's multimedia applications.
+ .
+ This package contains the headers and static libraries needed to develop
+ programs using FreeImage.
+
+Package: libfreeimage4
+Description-md5: 94c77b85a72c040c277bf175dc09d8ad
+Description-en: Support library for graphics image formats (library)
+ FreeImageRe is a maintained fork of FreeImage, an Open Source C/C++
+ library project for developers who would like to support popular graphics
+ image formats like PNG, BMP, JPEG, TIFF, WebP, HEIF and others as needed
+ by today's multimedia applications.
+ .
+ This package contains the FreeImage library.
+
+Package: libfreeimageplus-dev
+Description-md5: 05f0860b7146b318ab1c5d4ab71310f4
+Description-en: C++ wrappers for FreeImage (development files)
+ FreeImageRe is a maintained fork of FreeImage, an Open Source C/C++
+ library project for developers who would like to support popular graphics
+ image formats like PNG, BMP, JPEG, TIFF, WebP, HEIF and others as needed
+ by today's multimedia applications.
+ .
+ This package contains the headers and static libraries needed to develop
+ programs using FreeImagePlus.
+
+Package: libfreeimageplus4
+Description-md5: b9b14e944134894e28d47605fbbd6a68
+Description-en: C++ wrappers for freeimage (library)
+ FreeImageRe is a maintained fork of FreeImage, an Open Source C/C++
+ library project for developers who would like to support popular graphics
+ image formats like PNG, BMP, JPEG, TIFF, WebP, HEIF and others as needed
+ by today's multimedia applications.
+ .
+ This package contains the FreeImagePlus library.
 
 Package: freeipa-client
 Description-md5: 1aa0c0a3f974364e79585d72db619762
@@ -139704,21 +140051,6 @@ Description-en: Automatic generation of proofs of arithmetic properties
  Tool to help verify and prove properties on numerical
  programs dealing with either fixed-point or floating-point
  arithmetic.
-
-Package: garagemq
-Description-md5: d4950b53964cb8946902a8db08b77684
-Description-en: AMQP message broker implemented with golang
- GarageMQ is a message broker that implement the Advanced Message Queuing
- Protocol (AMQP). Compatible with any AMQP or RabbitMQ clients (tested
- streadway/amqp and php-amqp lib)
- .
- The GarageMQ project is also knowns an KubeMQ (https://kubemq.io).
- .
- This package does not contain the admin-frontend/build files
- since debian packaging npm modules is "complicated". You can,
- after installing this package, download the files from github and
- `cp -a $SRCDIR/admin-frontend/build /var/lib/garagemq/admin-frontend/`
- to be able to use the admin frontend as intended.
 
 Package: gir1.2-garcon-1.0
 Description-md5: 9e68bf6e334fd15da89f853771e09c4e
@@ -187675,22 +188007,6 @@ Description-en: Smithy code generators for Go (library)
  and work with any kind of transport or serialization format. It is extended
  through traits. Its models are defined by resources and operations.
 
-Package: golang-github-awslabs-soci-snapshotter-dev
-Description-md5: 924f6d6576aa2df8cbefd0307b889e3d
-Description-en: Containerd snapshotter plugin to lazy-load OCI images (library)
- SOCI Snapshotter is a containerd snapshotter plugin. It enables standard OCI
- images to be lazily loaded without requiring a build-time conversion step.
- .
- This package provides golang code for use when compiling other packages.
-
-Package: soci-snapshotter
-Description-md5: d22f5408b638035ce59e01c871b0d03c
-Description-en: Containerd snapshotter plugin to lazy-load OCI images (program)
- SOCI Snapshotter is a containerd snapshotter plugin. It enables standard OCI
- images to be lazily loaded without requiring a build-time conversion step.
- .
- This package provides command-line utilities.
-
 Package: golang-github-axgle-mahonia-dev
 Description-md5: 2c7ddf21be9f63619c5cadf3a2ab475e
 Description-en: Character-set conversion library implemented in Go. (library)
@@ -222150,6 +222466,24 @@ Description-en: small, efficient C++ GUI library
  Guichan for your own needs. It is even very easy to implement new graphics
  objects making Guichan as portable as ansi C++ is.
 
+Package: python-guidata-doc
+Description-md5: b304f19da569847e83f5dd3ea067475b
+Description-en: dataset manipulation GUI generator - Documentation
+ Based on the Qt Python binding module QtPy, guidata is a Python
+ library generating graphical user interfaces for easy dataset editing
+ and display.
+ .
+ This is the common documentation package.
+
+Package: python3-guidata
+Description-md5: 62978c2c654b148ca32ae5fae906de8c
+Description-en: dataset manipulation GUI generator - Python 3
+ Based on the Qt Python binding module QtPy, guidata is a Python
+ library generating graphical user interfaces for easy dataset editing
+ and display.
+ .
+ This is the Python 3 version of the package.
+
 Package: guider
 Description-md5: 139734c6b2ed8d772ce10571000d6147
 Description-en: runtime performance analyzer tool
@@ -222441,6 +222775,28 @@ Description-en: quilt for git; similar to Mercurial queues
  All the information is stored as plain text - a series file and the
  patches (one per file). This easily lends itself to versioning the patches
  using any number of SCMs.
+
+Package: python-guiqwt-doc
+Description-md5: aa5754705bbe64bb715ecfb148b42068
+Description-en: efficient 2D data-plotting library - Documentation
+ The guiqwt Python library provides efficient 2D data-plotting
+ features (curve/image visualization and related tools) for
+ signal/image processing application development and interactive
+ computing. It's based on the scientific modules NumPy and SciPy, and
+ the PyQwt plotting widgets for PyQt5/PyQt6 graphical user interfaces.
+ .
+ This is the documentation of the package.
+
+Package: python3-guiqwt
+Description-md5: 8d76b95f4056dd78e8f63782e18312a8
+Description-en: efficient 2D data-plotting library - Python 3
+ The guiqwt Python library provides efficient 2D data-plotting
+ features (curve/image visualization and related tools) for
+ signal/image processing application development and interactive
+ computing. It's based on the scientific modules NumPy and SciPy, and
+ the PyQwt plotting widgets for PyQt5/PyQt6 graphical user interfaces.
+ .
+ This is the Python 3 version of the package.
 
 Package: guitarix
 Description-md5: db3411c1b61a293bc51be95385d787aa
@@ -259883,6 +260239,52 @@ Description-en: Compatibility with old-time for the time package; profiling libr
  This package provides a library for the Haskell programming language, compiled
  for profiling.  See http://www.haskell.org/ for more information on Haskell.
 
+Package: libghc-time-hourglass-dev
+Description-md5: 3652ded89dd56800c26a5313e9cbcc08
+Description-en: simple and efficient time library
+ A simple and efficient time library.
+ .
+ A key part of the library is the `Timeable` and `Time` type
+ classes.
+ .
+ Types representing time values that are instances of the
+ classes allow easy conversion between values of one time
+ type and another.
+ .
+ This package provides a library for the Haskell programming language.
+ See http://www.haskell.org/ for more information on Haskell.
+
+Package: libghc-time-hourglass-doc
+Description-md5: 08d08fc9039b1e679d358935492aa334
+Description-en: simple and efficient time library; documentation
+ A simple and efficient time library.
+ .
+ A key part of the library is the `Timeable` and `Time` type
+ classes.
+ .
+ Types representing time values that are instances of the
+ classes allow easy conversion between values of one time
+ type and another.
+ .
+ This package provides the documentation for a library for the Haskell
+ programming language.
+ See http://www.haskell.org/ for more information on Haskell.
+
+Package: libghc-time-hourglass-prof
+Description-md5: 61bd4a17203eae51567b730c95bd493d
+Description-en: simple and efficient time library; profiling libraries
+ A simple and efficient time library.
+ .
+ A key part of the library is the `Timeable` and `Time` type
+ classes.
+ .
+ Types representing time values that are instances of the
+ classes allow easy conversion between values of one time
+ type and another.
+ .
+ This package provides a library for the Haskell programming language, compiled
+ for profiling.  See http://www.haskell.org/ for more information on Haskell.
+
 Package: libghc-time-locale-compat-dev
 Description-md5: 15cd3f68dd2738664685fbd1696cda8f
 Description-en: compatibility of TimeLocale between old-locale and time-1.5
@@ -269512,6 +269914,21 @@ Description-en: C++ fast hash map and hash set using hopscotch hashing
  Nonetheless if you don't have specific requirements (risk of hash DoS attacks),
  `tsl::hopscotch_map` and `tsl::hopscotch_set` should be sufficient in most
  cases and should be your default pick as they perform better in general.
+
+Package: horae
+Description-md5: 05d8479ad180769d9adf3591fc732120
+Description-en: interactive graphical processing and analysis of EXAFS data
+ ATHENA is an interactive graphical utility for processing EXAFS data. It
+ handles most of the common data handling chores of interest, including
+ deglitching, aligning, merging, background removal, and Fourier transforms.
+ .
+ ARTEMIS is an interactive graphical utility for fitting EXAFS data using
+ theoretical standards from FEFF and sophisticated data modelling along with
+ flexible data visualization and statistical analysis.
+ .
+ HEPHAESTUS is a souped up periodic table for the x-ray absorption
+ spectroscopist. It provides a number of utilities involving tables of
+ absorption coefficients and other chemical data.
 
 Package: horgand
 Description-md5: 97bcaeaa561f78ccef916c0ad9f97de1
@@ -298281,6 +298698,17 @@ Description-en: universal currency converter and calculator - data package
  This is a data package containing some files needed by the keurocalc
  binary package.
 
+Package: kew
+Description-md5: 582fa923a72503aee369afad0fa90a47
+Description-en: play music from the commandline
+ kew is a commandline music player. It supports gapless playback,
+ displaying album covers as ASCII art or as a normal image,
+ and 24-bit audio. Saving a current selection of songs as m3u is
+ also supported.
+ .
+ Note: For proper cover display a terminal with sixel support is needed,
+ such as Konsole or foot.
+
 Package: kexec-tools
 Description-md5: 8d39a422632d6a4c4a9ed06e009b2673
 Description-en: tools to support fast kexec reboots
@@ -314011,21 +314439,6 @@ Description-en: transparent wrapper around Clojure's map types
  dissoc'd before it is accessed the code necessary to generate the value is not
  executed at all.
 
-Package: lbcd
-Description-md5: 8ba9cd55d91a5e832c03b1e3b1e1bcf3
-Description-en: Return system load via UDP for remote load balancers
- lbcd is a daemon that answers UDP queries for system load information and
- returns such information as uptime, load, number of logged-in users,
- percentage free of /tmp and /var/tmp, and whether there is a user on the
- console.  It is intended for use with a load balancing system, and is
- particularly useful for such things as UNIX clusters for remote login
- where a traditional hardware load balancing solution doesn't work as well.
- .
- No load balancing system is included in this package, only the client
- daemon and a simple Perl script to query it.  No security or access
- control is done by the daemon, so access control must be done via
- iptables, a firewall, or an equivalent system.
-
 Package: elpa-lbdb
 Description-md5: c13e47ac6d806bb155a7b77d17830059
 Description-en: Little Brother's DataBase Emacs extensions
@@ -315558,63 +315971,6 @@ Description-en: Lemonldap::NG SSOaaS client for Apache
  Lemonldap::NG is a complete Web-SSO system that provides a SSO-as-a-Service
  system, natively usable with Nginx. Lemonldap::NG::SSOaaS::Apache::Client
  permits one to enroll an Apache server into Lemonldap::NG's SSOaaS service.
-
-Package: legiond
-Description-md5: 7ee10ccfd19b5180997fa5a110b82ab0
-Description-en: daemon for Lenovo Legion laptops
- Lenovo Legion Linux Daemon for setting fan curve on resume, or through a
- socket. It takes advantage of the legion_laptop kernel module provided by
- the lenovolegionlinux-dkms package, and perform on-resume operations.
-
-Package: lenovolegionlinux-dkms
-Description-md5: dd0ca3b14324b54b5e430c5a4fca689b
-Description-en: DKMS kernel module for Lenovo Legion laptops
- This package provides DKMS kernel modules for Lenovo Legion laptops.
- .
- This driver exports the files /sys/kernel/debug/legion/fancurve (ro): the fan
- curve stored in the firmware in the form of a human readable table.
- /sys/module/legion_laptop/drivers/platform\:legion/PNP0C09\:00/powermode (rw)
-  - 0: balanced mode (white)
-  - 1: performance mode (red)
-  - 2: quiet mode (blue)
-  - ?: custom mode (pink)
- .
- It implements the usual hwmon interface to monitor fan speed and temmperature
- and allows one to set the fan curve inside the firware.
- .
- - /sys/class/hwmon/X/fan1_input or /sys/class/hwmon/X/fan2_input (ro)
-   Current fan speed of fan1/fan2.
- - /sys/class/hwmon/X/temp{1,2,3}_input (ro): temperature (Celsius) of CPU,
- GPU, and IC used for fan control.
- - /sys/class/hwmon/X/pwmY_auto_pointZ_pwm (rw) PWM (0-255) of the fan at the
- Y-level in the fan curve.
- - /sys/class/hwmon/X/pwmY_auto_pointZ_temp (rw) upper temperature of tempZ
- (CPU, GPU, or IC) at the Y-level in the fan curve.
- - /sys/class/hwmon/X/pwmY_auto_pointZ_temp_hyst (rw) hysteris (CPU, GPU, or
- IC) at the Y-level in the fan curve. The lower temperatue of the level is the
- upper temperature minus the hysteris.
-
-Package: lenovolegionlinux-sound
-Description-md5: fbc57ccaef91b6830df837f88c9c8222
-Description-en: script to initialize TI speaker at boot
- This package provides a script to initialize TI (Texas Instrument) speakers
- firmware of some Legion Lenovo laptops. For it to work, one needs to first
- download TI's firmware and install it as /lib/firmware/TAS2XXX38*.bin, as the
- kernel module needs it. Also, in Debian systems, only Linux kernel >= 6.10
- contain the necessary kernel module for these speakers.
- .
- Note that I wrote this script for my own laptop, a Legion 7 Pro 82WS. The
- initialization script may differ if using a different model.
-
-Package: python3-legion-linux
-Description-md5: bc0d8d2a004945948dbfc363ce19a039
-Description-en: CLI and GUI for Lenovo Legion laptops fan and power control
- This package provides a command line interface and a graphical user interface
- for controlling many power and fan behavior for Lenovo Legion Laptops. It is
- implemented in Python.
- .
- This package also sets fan curve on startup for Lenovo Legion laptops, and
- apply different profiles if the battery charge is plugged or not.
 
 Package: liblensfun-bin
 Description-md5: 3ca00ceacd10be96cddbffc0d04630d6
@@ -344072,6 +344428,21 @@ Description-en: build high-performing platform-independent programs (development
  This package contains the development files for the library.
 
 Package: libfilezilla59
+Description-md5: 1fdecc8e602cd137efabe2d0a8469850
+Description-en: build high-performing platform-independent programs (runtime lib)
+ Free, open source C++ library, offering some basic functionality to build
+ high-performing, platform-independent programs. Some of the highlights include:
+ .
+  - A typesafe, multi-threaded event system that's very simple to use yet
+    extremely efficient
+  - Timers for periodic events
+  - A datetime class that not only tracks timestamp but also their accuracy,
+    which simplifies dealing with timestamps originating from different sources
+  - Simple process handling for spawning child processes with redirected I/O
+ .
+ This package contains the shared library.
+
+Package: libfilezilla61
 Description-md5: 1fdecc8e602cd137efabe2d0a8469850
 Description-en: build high-performing platform-independent programs (runtime lib)
  Free, open source C++ library, offering some basic functionality to build
@@ -406955,44 +407326,6 @@ Description-en: Client library to handle usbmux connections with iOS devices (to
  .
  This package contains the iproxy tool that enables TCP access to iOS devices.
 
-Package: libuser
-Description-md5: 6f131ac55b2e56087bf8f36a7e8e16ab
-Description-en: user and group account administration library - utilities
- The libuser library implements a standardized interface for manipulating
- and administering user and group accounts.  The library uses pluggable
- back-ends to interface to its data sources.
- .
- Sample applications modeled after those included with the shadow password
- suite are included: lchsh, lchfn, lid, lnewusers, lgroupadd, luseradd,
- lgroupdel, luserdel, lusermod, lgroupmod, lchage and lpasswd.
-
-Package: libuser1
-Description-md5: d113d9e8ec5fd9669c971f54184757ab
-Description-en: user and group account administration library - shared libraries
- The libuser library implements a standardized interface for manipulating
- and administering user and group accounts.  The library uses pluggable
- back-ends to interface to its data sources.
- .
- This package contains the shared library itself.
-
-Package: libuser1-dev
-Description-md5: 5961270f0edb19099f7c4bf39e70d0f5
-Description-en: user and group account administration library - development files
- The libuser library implements a standardized interface for manipulating
- and administering user and group accounts.  The library uses pluggable
- back-ends to interface to its data sources.
- .
- This package contains the development headers and data.
-
-Package: python3-libuser
-Description-md5: aa95d205d8dae7b8c055724fdb434188
-Description-en: user and group account administration library - python3 bindings
- The libuser library implements a standardized interface for manipulating
- and administering user and group accounts.  The library uses pluggable
- back-ends to interface to its data sources.
- .
- This package contains the Python 3 bindings of the library.
-
 Package: libuser-identity-perl
 Description-md5: 5ff46ab82fc3e14d269077a711a266e3
 Description-en: module to manage a person's identities/roles
@@ -463213,6 +463546,36 @@ Description-en: Utility for managing the nvdimm subsystem
  This package contains a utility for managing the nvdimm (non-volatile memory
  device) subsystem in the Linux kernel.
 
+Package: python3-ndcube
+Description-md5: e549e2111e6304c303a2dceb75b56606
+Description-en: Package for multi-dimensional coordinate-aware arrays (Python 3)
+ ndcube is a SunPy affiliated package for manipulating, inspecting and
+ visualizing multi-dimensional contiguous and non-contiguous coordinate-aware
+ data arrays. It combines data, uncertainties, units, metadata, masking, and
+ coordinate transformations into classes with unified slicing and generic
+ coordinate transformations and plotting/animation capabilities. It is
+ designed to handle data of any number of dimensions and axis types (e.g.
+ spatial, temporal, spectral, etc.) whose relationship between the array
+ elements and the real world can be described by World Coordinate System (WCS)
+ translations.
+ .
+ This is the Python 3 version of the package.
+
+Package: python3-ndcube-doc
+Description-md5: 853e4123a3e61b6ad59f208b8ebe30db
+Description-en: Package for multi-dimensional coordinate-aware arrays (documentation)
+ ndcube is a SunPy affiliated package for manipulating, inspecting and
+ visualizing multi-dimensional contiguous and non-contiguous coordinate-aware
+ data arrays. It combines data, uncertainties, units, metadata, masking, and
+ coordinate transformations into classes with unified slicing and generic
+ coordinate transformations and plotting/animation capabilities. It is
+ designed to handle data of any number of dimensions and axis types (e.g.
+ spatial, temporal, spectral, etc.) whose relationship between the array
+ elements and the real world can be described by World Coordinate System (WCS)
+ translations.
+ .
+ This is the common documentation package.
+
 Package: python3-ndg-httpsclient
 Description-md5: 6e6217087398480eff7018ee5c92e27b
 Description-en: enhanced HTTPS support for httplib and urllib2 using PyOpenSSL for Python3
@@ -480411,6 +480774,15 @@ Description-en: node core libs for in browser usage
  .
  Node.js is an event-based server-side JavaScript engine.
 
+Package: node-license-checker-rseidelsohn
+Description-md5: 4f417160b0718910fadcacc97bcadd4f
+Description-en: license reporting tool for npm dependency trees
+ The command-line tool and Node.js library inspect installed packages and
+ identify licenses from package metadata and files such as LICENSE and README.
+ Reports can be filtered by package, license, or dependency depth and exported
+ as JSON, CSV, or Markdown. The command can also copy license files and return
+ an error when it finds a license outside an allowed list.
+
 Package: node-license-webpack-plugin
 Description-md5: 320700d03ec1338f669a53676476713f
 Description-en: node-webpack plugin to manage third-party license
@@ -488087,6 +488459,15 @@ Description-en: borderless text tables with alignment
  Generate borderless text table strings suitable for printing to stdout.
  .
  Node.js is an event-based server-side JavaScript engine.
+
+Package: node-textmate-grammars-themes
+Description-md5: e93d5cf8548717bb8154463f88a39652
+Description-en: textmate grammars and themes for shiki
+ This package provides the tm-grammars and tm-themes modules from
+ shikijs/textmate-grammars-themes.
+ .
+ These grammar and theme collections are used by syntax highlighters
+ such as shiki and by Node.js tools that process TextMate definitions.
 
 Package: node-react-display-name
 Description-md5: 02dc7d9e9d6dff8f609880b90c81653d
@@ -538313,6 +538694,15 @@ Description-en: local networking configuration diagram plotter
  of network interfaces, and understands the specifics of VLANs,
  bridges, veth pairs and Open vSwitch.
 
+Package: python3-plotpy
+Description-md5: 0fda7c9cd5b0fe2c3c91575b1babd6f0
+Description-en: Curve and image plotting tools for Python/Qt applications
+ plotpy is a Python library providing efficient 2D data-plotting
+ features for interactive computing and signal/image processing
+ application development.  It is part of the PlotPyStack project,
+ aiming at providing a unified framework for creating scientific GUIs
+ with Python and Qt.
+
 Package: plots
 Description-md5: e970a91ba8a822d6310d5e496695e76f
 Description-en: Graph plotting app for GNOME
@@ -552681,18 +553071,6 @@ Description-en: Asynchronous library for Control4 system interaction
  interaction with the Control4 controller, obtaining device information, state
  updates, and performing actions such as adjusting light levels.
 
-Package: python3-pycoolmasternet-async
-Description-md5: ab584126bf4dc28b6f9fd8062a47c569
-Description-en: Library to control CoolMasterNet HVAC bridges via asyncio
- This library provides an interface to interact with CoolMasterNet devices,
- allowing for control and monitoring of connected HVAC systems. Users can
- retrieve information such as general device info, unit status, temperature
- settings, and various operational modes. It supports operations such as
- setting thermostat values, changing fan speeds, and selecting operation modes
- (e.g., cooling or heating). The library integrates with Wi-Fi-enabled HVAC
- systems via CoolMasterNet bridges, allowing for seamless control over network
- connections.
-
 Package: pycoqc
 Description-md5: 311c31394d7f1c34ec5bf3baa30e71f3
 Description-en: computes metrics and generates Interactive QC plots
@@ -561071,6 +561449,18 @@ Description-en: get data from the Azure DevOps API
  .
  This package is a dependency for Home Assistant.
 
+Package: python3-aiobambulab
+Description-md5: 082b46f6e95c21dc2fb2b9a03b7a049a
+Description-en: asynchronous client for Bambu Lab 3D printers
+ This library discovers printers on the local network and communicates with
+ them over MQTT using the printer's LAN access code. It receives updates on
+ print progress, temperatures, errors, and filament in the Automatic Material
+ System (AMS).
+ .
+ It can pause, resume, or stop a print and adjust temperatures, fan speeds,
+ and the chamber light. Depending on the printer model, it can retrieve JPEG
+ images or provide the URL of the camera's RTSPS stream.
+
 Package: python3-aiobotocore
 Description-md5: 6d1ddeae63733b44b79531a51eb0a351
 Description-en: async client for aws services using botocore and aiohttp
@@ -561829,6 +562219,16 @@ Description-en: client for Honeywell's US-based cloud devices
  for the US model and website. Be aware that EU models are different!
  .
  This package is a dependency of Home Assistant.
+
+Package: python3-aiospinel
+Description-md5: 64282b2fd62ff313727dc782e8d170eb
+Description-en: asynchronous Spinel protocol library for OpenThread
+ This library lets a host communicate with OpenThread radio coprocessors
+ over a serial connection. It sends commands, matches responses to requests,
+ and supports reading, writing, and monitoring Spinel properties.
+ .
+ It can also query the firmware version, reset the coprocessor, and request
+ entry into its bootloader.
 
 Package: python-aiosqlite-doc
 Description-md5: cbdc9beef8d52e8cb3299e5e9acfaedb
@@ -564496,11 +564896,10 @@ Description-en: CloudMan and Galaxy API library (common documentation)
  This is the common documentation package.
 
 Package: python3-bioblend
-Description-md5: 2b8e4241593d91ca0d4f69e7ae858004
+Description-md5: ad427af9fde0f72d44a071c493077313
 Description-en: CloudMan and Galaxy API library (Python 3)
  BioBlend is a Python library for interacting with CloudMan and Galaxy's API.
  BioBlend is supported and tested on:
-  · Python 2.6, 2.7, 3.3 and 3.4
   · Galaxy release_14.02 and later.
  Conceptually, it makes it possible to script and automate  the  process
  of cloud infrastructure provisioning and scaling via CloudMan, and run‐
@@ -564516,8 +564915,6 @@ Description-en: CloudMan and Galaxy API library (Python 3)
  irrespective of the other. For example,  you  can  use  it  to  just
  manipulate  CloudMan  clusters or to script the interactions with an
  instance of Galaxy running on your laptop.
- .
- This package installs the library for Python 3.
 
 Package: python3-bioframe
 Description-md5: 3e657dbe0378c57427c8b72ce98ec207
@@ -573837,6 +574234,15 @@ Description-en: Python 3 library to read from and write to FITS files
  making efficient SQL-like queries of tables (single tables only
  though–no joins or anything like that).
 
+Package: python3-fixerio
+Description-md5: e2e8d25bec53bc5a2810e200d71c6832
+Description-en: Python client for the Fixer.io exchange rate API
+ This library queries the original Fixer.io API at api.fixer.io for the
+ latest foreign exchange reference rates or rates for a specified date.
+ Requests can specify a base currency and limit the results to selected
+ currencies. The client supports HTTP and HTTPS and returns the decoded
+ JSON response.
+
 Package: python3-fixtures
 Description-md5: abcb44fae2fd23e9f3cc40ed4100f616
 Description-en: PyUnit extension for defining test fixtures outside of test cases - Python 3.x
@@ -582638,6 +583044,15 @@ Description-en: OpenStack Observability Client - Python 3.x
  .
  This package contains the Python 3.x module.
 
+Package: python3-ocp
+Description-md5: 911ab2f53969155c0ee466a9a50b3ab3
+Description-en: Python wrapper for OCCT generated using pywrap
+ Goals:
+  * Provide thin bindings to OCCT.
+  * Wrap all OCCT modules (if practical).
+  * React quickly to new OCCT releases.
+  * Cater primarily for the CadQuery project.
+
 Package: python3-ocpp
 Description-md5: d9766939ebc5f6f07b5592b573e521f6
 Description-en: Python implementation of the Open Charge Point Protocol (OCPP).
@@ -583100,6 +583515,12 @@ Description-en: Validates OpenAPI Specs against 2.0, 3.0 and 3.1 standards (Pyth
  .
  This package installs the library for Python 3 and a command line validation
  tool.
+
+Package: python3-opencascade-pywrap
+Description-md5: 94cfd0bb38d22ae8a71fb8e6b6051a47
+Description-en: Headers for Opencascade Python wrappers
+ This package builds headers for Opencascade Python wrappers from the
+ Opencascade headers themselves. It is not really useful by itself.
 
 Package: python3-opendata-transport
 Description-md5: a3974402276f2f3b4f49b2e6ecb9359b
@@ -592526,6 +592947,23 @@ Description-en: Client-side Sieve and Managesieve library (Python3 version)
  LOGIN.
  .
  This package contains the Python 3 version of the library.
+
+Package: python3-sigima
+Description-md5: 8ce70bbba8d7f16e599828e9c47fcd44
+Description-en: Python library for scientific image and signal processing
+ Sigima is an open-source Python library for scientific image and
+ signal processing, designed as a modular and testable foundation for
+ building advanced analysis pipelines.
+ .
+ Highlights:
+ - Unified processing model for 1D signals and 2D images
+ - Works with object-oriented wrappers (SignalObj, ImageObj)
+ extending NumPy arrays
+ - Includes common processing tasks: filtering, smoothing, binning,
+ thresholding, labeling, etc.
+ - Structured for testability, modularity, and headless usage
+ - 100% independent of GUI frameworks (no Qt/PlotPyStack
+ dependencies)
 
 Package: python3-sigmavirus24-urltemplate
 Description-md5: 15ba4e1c1c4803c5effaf948f8868c09
@@ -617265,6 +617703,25 @@ Description-en: Gradient Projection Factor Rotation
  Supports multiple random starts. For details see Bernaards and Jennrich (2005)
  <doi:10.1177/0013164404272507>.
 
+Package: r-cran-gprofiler2
+Description-md5: 6735d237fa3785d2187678fbcbcac7ed
+Description-en: Interface to the 'g:Profiler' Toolset
+ A toolset for functional enrichment analysis and visualization,
+ gene/protein/SNP identifier conversion and mapping orthologous genes
+ across species via 'g:Profiler' (<https://biit.cs.ut.ee/gprofiler>). The
+ main tools are:
+ (1) 'g:GOSt' - functional enrichment analysis and visualization of
+     gene lists;
+ (2) 'g:Convert' - gene/protein/transcript identifier conversion across
+     various namespaces;
+ (3) 'g:Orth' - orthology search across species;
+ (4) 'g:SNPense' - mapping SNP rs identifiers to chromosome positions,
+     genes and variant effects This package is an R interface
+     corresponding to the 2019 update of 'g:Profiler' and provides access
+     to 'g:Profiler' for versions 'e94_eg41_p11' and higher. See the
+     package 'gProfileR' for accessing older versions from the
+     'g:Profiler' toolset.
+
 Package: r-cran-graphlayouts
 Description-md5: 0ae2bf15a02764b5a774a9ddf509777c
 Description-en: Additional Layout Algorithms for Network Visualizations
@@ -620292,6 +620749,16 @@ Description-en: Propensity Clustering and Decomposition
  other hand as a generalization of random multigraph models and conformity-
  based decompositions.
 
+Package: r-cran-prophet
+Description-md5: 30cab53fa58c2349e8055d2692970045
+Description-en: Automatic Forecasting Procedure
+ Implements a procedure for forecasting time series data based on an
+ additive model where non-linear trends are fit with yearly, weekly,
+ and daily seasonality, plus holiday effects. It works best with time series
+ that have strong seasonal effects and several seasons of historical data.
+ Prophet is robust to missing data and shifts in the trend, and typically
+ handles outliers well.
+
 Package: r-cran-proto
 Description-md5: 16fccdb1519cc34798e4668c0d4bfb56
 Description-en: Prototype Object-Based Programming
@@ -621305,6 +621772,13 @@ Description-en: control the number of threads on 'BLAS' in GNU R
  threads in 'OpenMP'. Get a number of logical cores and physical cores
  if feasible.
 
+Package: r-cran-rhub
+Description-md5: 190f5ab36007f28b7c9b443ae4ec6195
+Description-en: Tools for R Package Developers
+ R-hub v2 uses GitHub Actions to run 'R CMD check' and
+ similar package checks. The 'rhub' package helps you set up
+ R-hub v2 for your R package, and start running checks.
+
 Package: r-cran-rinside
 Description-md5: 65830fcc8af65e2f4db0fcb8fea1ea04
 Description-en: GNU R package to embed R in C++ application
@@ -621809,6 +622283,14 @@ Description-en: R Interface to Stan
  via optimization. In all three cases, automatic differentiation is used
  to quickly and accurately evaluate gradients without burdening the user with
  the need to derive the partial derivatives.
+
+Package: r-cran-rstanarm
+Description-md5: 9dc9b8ff1b5b4a00a6d0eec18e2efa56
+Description-en: GNU R bayesian applied regression modeling via stan
+ Estimates previously compiled regression models using the 'rstan'
+ package, which provides the R interface to the Stan C++ library for Bayesian
+ estimation. Users specify models via the customary R syntax with a formula and
+ data.frame plus some additional arguments for priors.
 
 Package: r-cran-rstantools
 Description-md5: f10a4e60017a0b09e27e21753a5fe56c
@@ -622794,7 +623276,7 @@ Description-en: Datasets for Spatial Analysis
  for example, is designed to illustrate point pattern analysis techniques.
 
 Package: r-cran-spdep
-Description-md5: 76b8493fb653919ffe36db20706c974a
+Description-md5: 59584f6331233787d50ed2ef84d0735b
 Description-en: Spatial Dependence: Weighting Schemes, Statistics
  A collection of functions to create spatial weights matrix objects from
  polygon 'contiguities', from point patterns by distance and tessellations,
@@ -622822,19 +623304,15 @@ Description-en: Spatial Dependence: Weighting Schemes, Statistics
  ('Anselin et al'. 1996) <doi:10.1016/0166-0462(95)02111-6>, as are 'Rao'
  score tests for hypothesised spatial 'Durbin' models based on linear models
  ('Koley' and 'Bera' 2023) <doi:10.1080/17421772.2023.2256810>. Additions
- in 2024 include Local Indicators for Categorical Data based on 'Carrer
+ in 2024 included Local Indicators for Categorical Data based on 'Carrer
  et al.' (2021) <doi:10.1016/j.jas.2020.105306> and 'Bivand et al.'
  (2017) <doi:10.1016/j.spasta.2017.03.003>; also Weighted Multivariate
  Spatial Autocorrelation Measures ('Bavaud' 2024) <doi:10.1111/gean.12390>.
- <doi:10.1080/17421772.2023.2256810>. A local indicators for
- categorical data (LICD) implementation based on 'Carrer et al.'
- (2021) <doi:10.1016/j.jas.2020.105306> and 'Bivand et al.'
- (2017) <doi:10.1016/j.spasta.2017.03.003> was added in 1.3-7.
- Multivariate 'spatialdelta' ('Bavaud' 2024) <doi:10.1111/gean.12390> was added
- in 1.3-13 ('Bivand' 2025 <doi:10.26034/la.cdclsl.2025.8343>). From 'spdep'
- and 'spatialreg' versions >= 1.2-1, the model fitting functions previously
- present in this package are defunct in 'spdep' and may be found in
- 'spatialreg'.
+ <doi:10.1080/17421772.2023.2256810>. 'Moran' scatterplot enhancements were
+ contributed by 'René' 'Westerholt' in 1.4-3 <doi:10.5281/zenodo.10897792>.
+ From 'spdep' and 'spatialreg' versions >= 1.2-1, the model fitting functions
+ previously present in this package are defunct in 'spdep' and may be
+ found in 'spatialreg'.
 
 Package: r-cran-spdl
 Description-md5: 1a4bb88a8f41755656936eeb35aca385
@@ -663336,6 +663814,11 @@ Description-md5: 100f5c68835cc787d79538b3af4096be
 Description-en: WebP encoding and decoding in pure Rust - Rust source code
  Source code for Debianized Rust crate "image-webp"
 
+Package: librust-imageproc-dev
+Description-md5: 9f565774651f37769468b0ee46535da0
+Description-en: Image processing operations - Rust source code
+ Source code for Debianized Rust crate "imageproc"
+
 Package: librust-imagesize-dev
 Description-md5: 4f8b67e128e5a5b0635559a174767e7d
 Description-en: Quick probing of image dimensions without loading the entire file - Rust source code
@@ -663789,15 +664272,6 @@ Description-md5: 3ecd5abd54c617cadb896cfb58efcf1e
 Description-en: File/socket handle/descriptor utilities - Rust source code
  Source code for Debianized Rust crate "io-extras"
 
-Package: librust-io-keyring-dev
-Description-md5: fad5485c99eae9a33e18b3c3db766788
-Description-en: I/O-free keyring management - Rust source code
- I/O Keyring provides  a set of I/O-free Rust coroutines and runtimes
- to manage keyring entries.
- .
- This package contains the source for the Rust crate io-keyring,
- for use with cargo.
-
 Package: librust-io-lifetimes-dev
 Description-md5: 3b000047b6837d247401b9e118cab6f2
 Description-en: Low-level I/O ownership and borrowing library - Rust source code
@@ -663809,85 +664283,10 @@ Description-en: Provides common I/O operations - Rust source code
  This package contains the source for the Rust io_operations crate, packaged by
  debcargo for use with cargo and dh-cargo.
 
-Package: librust-io-process-dev
-Description-md5: a6e9bee5979ff76d0a16e03ffa1b1f39
-Description-en: I/O-free process management - Rust source code
- I/O Process provides a set of I/O-free Rust coroutines and runtimes
- to manage processes.
- .
- The library allows you to manage processes
- using an I/O-agnostic approach, based on 3 concepts:
-  * Coroutine
-    A coroutine is an I/O-free, resumable and composable state machine
-    that emits I/O requests.
-    A coroutine is considered terminated
-    when it does not emit I/O requests anymore.
-  * Runtime
-    A runtime contains all the I/O logic,
-    and is responsible for processing I/O requests
-    emitted by coroutines.
-  * Loop
-    The loop is the glue between coroutines and runtimes.
-    It makes the coroutine progress
-    while allowing runtime to process I/O.
- .
- This package contains the source for the Rust crate io-process,
- for use with cargo.
-
-Package: librust-io-stream-dev
-Description-md5: 8023566229c139027224fb014913f581
-Description-en: I/O-free stream management - Rust source code
- I/O Stream provides a set of I/O-free Rust coroutines and runtimes
- to manage streams.
- .
- The library allows you to manage streams
- using an I/O-agnostic approach, based on 3 concepts:
-  * Coroutine
-    A coroutine is an I/O-free, resumable and composable state machine
-    that emits I/O requests.
-    A coroutine is considered terminated
-    when it does not emit I/O requests anymore.
-  * Runtime
-    A runtime contains all the I/O logic,
-    and is responsible for processing I/O requests
-    emitted by coroutines.
-  * Loop
-    The loop is the glue between coroutines and runtimes.
-    It makes the coroutine progress
-    while allowing runtime to process I/O.
- .
- This package contains the source for the Rust crate io-stream,
- for use with cargo.
-
 Package: librust-io-tee-dev
 Description-md5: 4dae7f5cc2f376752295b4603a36f902
 Description-en: Tee Read, BufRead, and Seek instances to a writer - Rust source code
  Source code for Debianized Rust crate "io_tee"
-
-Package: librust-io-timer-dev
-Description-md5: 3637b98db1a3425ef4301d3e7ade4e18
-Description-en: I/O-free timer management - Rust source code
- I/O Timer provides a set of I/O-free Rust coroutines and runtimes
- to manage timers.
- .
- The library allows you to manage timers
- using an I/O-agnostic approach, based on 3 concepts:
-  * Coroutine
-    A coroutine is an I/O-free, resumable and composable state machine
-    that emits I/O requests.
-    A coroutine is considered terminated
-    when it does not emit I/O requests anymore.
-  * Runtime
-    A runtime contains all the I/O logic,
-    and is responsible for processing I/O requests
-    emitted by coroutines.
-  * Loop
-    The loop is the glue between coroutines and runtimes.
-    It makes the coroutine progress
-    while allowing runtime to process I/O.
- .
- This package contains the source for the Rust crate io-timer,
- for use with cargo.
 
 Package: librust-io-uring-dev
 Description-md5: 3e87331b93d65080d88688dd83cc93d8
@@ -664795,6 +665194,26 @@ Description-en: This is the lambertw function - Rust source code
  .
  Source code for Debianized Rust crate "lambert_w"
 
+Package: lamboot-capcheck
+Description-md5: a54c2a4145982417ed0850324ce04577
+Description-en: audit what a machine's firmware supports for booting
+ lamboot-capcheck probes what a machine's firmware and platform claim to
+ support (Secure Boot, shim and MOK, TPM 2.0, ACPI, UEFI runtime services, boot
+ mode, storage), verifies which claims hold, and matches the result against a
+ database of known firmware quirks. It reports for people or as JSON, Markdown,
+ JUnit XML, SARIF or CSV, and can save a baseline and report drift from it.
+ .
+ It is useful before installing a bootloader, in distribution install tooling
+ and for hardware checks in CI. lamboot-tools uses it when it is installed.
+
+Package: librust-lamboot-capcheck-dev
+Description-md5: a4a84defeaf5ee296224b3f43b159106
+Description-en: Firmware and platform capability auditor for Linux hosts
+ lamboot-capcheck probes what a machine's firmware and platform claim to
+ support (Secure Boot, shim and MOK, TPM 2.0, ACPI, UEFI runtime services, boot
+ mode, storage), verifies which claims hold, and matches the result against a
+ database of known firmware quirks.
+
 Package: lamboot-reader
 Description-md5: 0107e7faa90ffefc8896788255608f10
 Description-en: show which entry GRUB would boot, and with what command line
@@ -665242,6 +665661,11 @@ Package: librust-libdrm-amdgpu-sys-dev
 Description-md5: 0e1e16ea85de9a11d54106f353375913
 Description-en: Libdrm_amdgpu bindings for Rust, and some methods ported from Mesa3D - Rust source code
  Source code for Debianized Rust crate "libdrm_amdgpu_sys"
+
+Package: librust-libffi-dev
+Description-md5: 810a7fd6c2ed109835814c8e7e9ca1b7
+Description-en: Rust bindings for libffi - Rust source code
+ Source code for Debianized Rust crate "libffi"
 
 Package: librust-libffi-sys-dev
 Description-md5: 7654412bac696fd54719883102936f29
@@ -672328,6 +672752,11 @@ Description-md5: a7d77efdb4f8d49db640667e50a022a4
 Description-en: Generic lossless syntax trees - Rust source code
  Source code for Debianized Rust crate "rowan"
 
+Package: librust-rowan-0.16-dev
+Description-md5: a7d77efdb4f8d49db640667e50a022a4
+Description-en: Generic lossless syntax trees - Rust source code
+ Source code for Debianized Rust crate "rowan"
+
 Package: librust-roxmltree-dev
 Description-md5: 27599b40ff1889254fde551ddcf266ee
 Description-en: Represent an XML as a read-only tree - Rust source code
@@ -675229,6 +675658,11 @@ Package: librust-sqlformat-dev
 Description-md5: 72cdc921180d91ac39e6dc2bad413f38
 Description-en: Formats whitespace in a SQL string to make it easier to read - Rust source code
  Source code for Debianized Rust crate "sqlformat"
+
+Package: librust-sqlparser-dev
+Description-md5: 60024e57140b2864b18f977221a3700a
+Description-en: Extensible SQL Lexer and Parser with support for ANSI SQL:2011 - Rust source code
+ Source code for Debianized Rust crate "sqlparser"
 
 Package: librust-sqlparser-derive-dev
 Description-md5: bc557bab6c06a5dcc5be3dfbe9845fc8
@@ -678767,6 +679201,11 @@ Package: librust-uuid-simd-dev
 Description-md5: dd400d07c25a4f26bdc067f6421ca938
 Description-en: SIMD-accelerated UUID operations - Rust source code
  Source code for Debianized Rust crate "uuid-simd"
+
+Package: librust-uutests-procs-dev
+Description-md5: 84417efbe0dd8f43a4257610a9142222
+Description-en: Uutils ~ 'uutests' proc-macros - Rust source code
+ Source code for Debianized Rust crate "uutests_procs"
 
 Package: librust-uutils-term-grid-dev
 Description-md5: 7b09f17f6b7f5f27edec6c8558d718eb
@@ -683931,9 +684370,9 @@ Description-en: Text-based spreadsheet with VI-like keybindings
  easy to use once you've put a little effort into learning it.
 
 Package: sc-controller
-Description-md5: 0eabbc45594b91f23915d105a1614cbf
-Description-en: User-mode driver, mapper and GTK3 GUI for game controllers
- User-mode driver, mapper and GTK3 based GUI for Steam Controller, DS4
+Description-md5: 6ffdbc5cc51e98405656bca5880595d3
+Description-en: User-mode driver, mapper and GTK4 GUI for game controllers
+ User-mode driver, mapper and GTK4 based GUI for Steam Controller, DS4
  and many other controllers. Allows setup, configuration and use of
  these controllers without ever launching Steam.
  .
@@ -701539,6 +701978,18 @@ Description-en: library to describe the structure of data and functions
  data, explain invalid data, generate examples that conform to the specs,
  and automatically use generative testing to test functions.
 
+Package: python3-specreduce
+Description-md5: 87cb29745c943ce56cdbe889f682e7bc
+Description-en: Astropy package to reduce and calibrate astronomical spectra
+ The specreduce package aims to provide a data reduction toolkit for
+ optical and infrared spectroscopy, on which applications such as
+ pipeline processes for specific instruments can be built.
+ .
+ The scope of its functionality is limited to basic spectroscopic
+ reduction, with basic image processing steps (such as bias
+ subtraction) instead covered by ccdproc and other packages, data
+ analysis by specutils and visualization by specviz or cubeviz.
+
 Package: libspecter-clojure
 Description-md5: e2f3023c123e77e02ca6c65400a60724
 Description-en: data structure transformation library for Clojure
@@ -701605,6 +702056,14 @@ Description-en: dynamic tiling window manager
  .
  It is written by hackers for hackers and it strives to be small, compact
  and fast.
+
+Package: python3-specutils
+Description-md5: 4031e14aacb2a54a1f098d8a72727ded
+Description-en: Base classes and utilities for astronomical spectra in Python
+ The specutils package implements base classes and utilities for
+ interacting with astronomical spectra in Python and the Astropy
+ project. It is intended for eventual merger with the astropy package,
+ but for now is being developed independently.
 
 Package: cl-speech-dispatcher
 Description-md5: 7b4b0a144c4870eab899a44ed1bbb38d
@@ -766120,6 +766579,12 @@ Description-en: puzzle game, you must lead the water to the storage tank
  house at the top of the screen to the storage tank at the bottom. It has
  joystick/joypad support.
 
+Package: python3-vodozemac
+Description-md5: 8b66886797fab14efd8d9123d5b72e7d
+Description-en: Python bindings for vodozemac
+ vodozemac-python provides Python bindings for vodozemac, a Rust library
+ that implements the Olm and Megolm cryptographic ratchets for Matrix.
+
 Package: voikko-fi
 Description-md5: 0f2fe4eb76111c6ff4c678a6ba3e059c
 Description-en: Description of Finnish morphology written for libvoikko
@@ -770242,17 +770707,6 @@ Description-en: Chat via WeeChat's relay protocol in Emacs.
  WeeChat is a fast and light chat client that supports IRC and XMPP,
  weechat-el can remote control a weechat instance on localhost or on
  another host, and can use ssl to secure the connection to weechat.
-
-Package: weechat-matrix
-Description-md5: 29f0ff89581bcee1f3aa5ce3b78e590f
-Description-en: matrix plugin for weechat
- A Python plugin for Weechat that allows weechat to communicate
- over the Matrix protocol. Currently supports large parts of the
- Matrix protocol, but end-to-end encryption is still
- experimental.
- .
- Weechat is a fast and light chat client for many operating
- systems. Everything can be done with a keyboard
 
 Package: weechat-scripts
 Description-md5: 68496965b29dcfb0d821429e92643bc2
