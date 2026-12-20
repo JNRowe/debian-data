@@ -4887,7 +4887,7 @@ MD5sum: bc50319592e9fb11867633875c2e5dc9
 SHA256: 5b471e19b41fa46a9cec3f9370f58cdd9aa6ade54a7dbb63759bd8131920367f
 
 Package: coinor-csdp
-Version: 6.2.0-8
+Version: 6.2.0-9
 Installed-Size: 109
 Maintainer: Debian Math Team <team+math@tracker.debian.org>
 Architecture: amd64
@@ -4897,10 +4897,10 @@ Homepage: https://github.com/coin-or/Csdp
 Description-md5: a2d03627064caa942a2b5e1c57dcf72f
 science
 Priority: optional
-Filename: pool/main/c/coinor-csdp/coinor-csdp_6.2.0-8_amd64.deb
-Size: 17068
-MD5sum: 8f9df6da2ed9e65e30f2b6e735cee8b3
-SHA256: ed4944a1755a6f76b8c3f83f2113b26eae972f86113b14e0927e430db3de71c9
+Filename: pool/main/c/coinor-csdp/coinor-csdp_6.2.0-9_amd64.deb
+Size: 17364
+MD5sum: cd01297576449b864d584934337c19f1
+SHA256: 9414a2e946ecbfb3468f65af1a4fe06e6b261c1433e0d945a57793126cc6ddfc
 
 Package: coinor-ipopt
 Version: 3.14.20-1
@@ -6210,6 +6210,22 @@ Size: 10600
 MD5sum: c52cd5e3a9d37430489501ceb410ad50
 SHA256: 94f5293b675eb26ae903bafa6c0b98d9ce471b1829494a2620fa9ff19edfdfb0
 
+Package: deblur
+Version: 1.1.1-5
+Installed-Size: 15035
+Maintainer: Debian Med Packaging Team <debian-med-packaging@lists.alioth.debian.org>
+Architecture: all
+Depends: python3-biom-format, python3-click, python3-h5py (>= 2.2.0), python3-numpy, python3-scipy, python3-skbio, python3:any
+Description: deconvolution for Illumina amplicon sequencing
+Homepage: https://github.com/biocore/deblur
+Description-md5: 4921fec74cbf30ee8bccd475c9017e08
+science
+Priority: optional
+Filename: pool/main/d/deblur/deblur_1.1.1-5_all.deb
+Size: 1732336
+MD5sum: d80fdf4992cfa98d2b4774cfa2320086
+SHA256: 92e6278806ce1805f2f20ca1397ae26194cbdd8b070c82b772d8c779f7746d85
+
 Package: delly
 Version: 2.8.2-1
 Installed-Size: 1914
@@ -7427,6 +7443,23 @@ Filename: pool/main/e/emmax/emmax_0~beta.20100307-6_amd64.deb
 Size: 28200
 MD5sum: dc61df24d1e69d29a18202aa3c277fb4
 SHA256: 42db311097749925d3d188aab72c8cf7791f81ccc502c4ba48f0899ad469ca71
+
+Package: python3-emperor
+Source: emperor
+Version: 1.0.5+ds1-4
+Installed-Size: 630
+Maintainer: Debian Med Packaging Team <debian-med-packaging@lists.alioth.debian.org>
+Architecture: all
+Depends: libjs-jquery-ui, python3-click, python3-jinja2, python3-numpy, python3-pandas, python3-scipy, python3-skbio, python3:any
+Description: visualizing high-throughput microbial community data
+Homepage: https://biocore.github.io/emperor/
+Description-md5: bc8684a696d0a82e86fe5a6704738fbd
+science
+Priority: optional
+Filename: pool/main/e/emperor/python3-emperor_1.0.5+ds1-4_all.deb
+Size: 157572
+MD5sum: f2c20e779b963501674a0a8823738b1f
+SHA256: b2533cfb209297e57d6a5d4ca09af47f284293ffc6ae79cdcf5cbed78d5c292a
 
 Package: ent
 Version: 1.2debian-3
@@ -21868,23 +21901,43 @@ Size: 10108
 MD5sum: ebb11ceb8b0a9223e7846c7c90cbd78d
 SHA256: b7c148ced7cad4c632f270c8db6c6be9a09eb2d24a316a2decc7ae36f23c625a
 
+Package: mhcgnomes
+Source: python-mhcgnomes
+Version: 3.104.1-1
+Installed-Size: 15
+Maintainer: Debian Med Packaging Team <debian-med-packaging@lists.alioth.debian.org>
+Architecture: all
+Replaces: python3-mhcgnomes (<< 3.104.1-1~)
+Depends: python3-mhcgnomes (= 3.104.1-1), python3:any
+Breaks: python3-mhcgnomes (<< 3.104.1-1~)
+Description: command-line tool for parsing MHC names
+Homepage: https://github.com/pirl-unc/mhcgnomes
+Commands: mhcgnomes
+Description-md5: 51b48d2ec0424a9c91f8ff05fad769dc
+science
+Priority: optional
+Filename: pool/main/p/python-mhcgnomes/mhcgnomes_3.104.1-1_all.deb
+Size: 4888
+MD5sum: a05c62ce3a93e93aa0428ad82ea83a59
+SHA256: 45f21c36440ef069d1ec6be1f276e0b6a4228a9cd614e16c244581bd91028819
+
 Package: python3-mhcgnomes
 Source: python-mhcgnomes
-Version: 3.103.2-1
-Installed-Size: 1969
+Version: 3.104.1-1
+Installed-Size: 1976
 Maintainer: Debian Med Packaging Team <debian-med-packaging@lists.alioth.debian.org>
 Architecture: all
 Depends: python3-argcomplete, python3-pandas, python3-yaml, python3:any
-Description: parses MHC genotype identifiers
+Suggests: mhcgnomes
+Description: Python library for parsing MHC names
 Homepage: https://github.com/pirl-unc/mhcgnomes
-Commands: mhcgnomes
-Description-md5: ec3677072483217845f5dfa1107ef0c2
+Description-md5: d78163b8cd6ab618e61570528a18d098
 science
 Priority: optional
-Filename: pool/main/p/python-mhcgnomes/python3-mhcgnomes_3.103.2-1_all.deb
-Size: 230084
-MD5sum: 598cadda4cde3e9d18cde84dd3c3472c
-SHA256: 64380e222bf0479394a0f9fbab5d36f8db7fcde80b620797fa4573283508cd63
+Filename: pool/main/p/python-mhcgnomes/python3-mhcgnomes_3.104.1-1_all.deb
+Size: 232500
+MD5sum: 86a33d104cdb3fdd31a24175689d689b
+SHA256: f0ab4fdc898f131fe573e2f344af6ade8e554635ea2250a00fd0a6791fb63bd1
 
 Package: python3-mpiplus
 Source: python-mpiplus
@@ -22428,6 +22481,139 @@ Filename: pool/main/p/pyzo/pyzo_4.15.0-3_all.deb
 Size: 1431216
 MD5sum: 5ccd24b3e1532700878737af5b231026
 SHA256: 87f3ee665eefaf48d449922ce477d22be89ef8876f23483153ee0bab33734ed5
+
+Package: q2-alignment
+Version: 2026.10.0-2
+Installed-Size: 497
+Maintainer: Debian Med Packaging Team <debian-med-packaging@lists.alioth.debian.org>
+Architecture: all
+Depends: mafft (>= 7.525-2~), python3-setuptools, python3-skbio, q2-types (>= 2026.10), qiime (>= 2026.10), python3:any
+Suggests: sina
+Description: QIIME 2 plugin for generating and manipulating alignments
+Homepage: https://qiime2.org/
+Description-md5: 16319b0f0409648deaf558cab608af9a
+science
+Priority: optional
+Filename: pool/main/q/q2-alignment/q2-alignment_2026.10.0-2_all.deb
+Size: 24360
+MD5sum: 5fa9e9a13d167833e8a7fbcef88bd6fb
+SHA256: 428713d8a686300300970ab9bb6728911e99b77359624dbed7d06300136b79fa
+
+Package: q2-demux
+Version: 2026.10.0+dfsg-2
+Installed-Size: 486
+Maintainer: Debian Med Packaging Team <debian-med-packaging@lists.alioth.debian.org>
+Architecture: all
+Depends: node-d3, python3-numpy, python3-pandas, python3-psutil, python3-pyhmmer, python3-seaborn, python3-skbio, python3-yaml, q2-types (>= 2026.10), q2templates (>= 2026.10), qiime (>= 2026.10), python3:any
+Description: QIIME 2 plugin for demultiplexing of sequence reads
+Homepage: https://qiime2.org/
+Description-md5: 05b91ceb8fd2ec60141762897fc7565d
+science
+Priority: optional
+Filename: pool/main/q/q2-demux/q2-demux_2026.10.0+dfsg-2_all.deb
+Size: 76212
+MD5sum: 1d2f5addb4313bf2b7a5dea7494d22f8
+SHA256: a71c09dde1081fd58c2524b4b62ce87fe694fb6ef85d45b28b3b52cfa73054e5
+
+Package: q2-emperor
+Version: 2026.10.0-1
+Installed-Size: 58
+Maintainer: Debian Med Packaging Team <debian-med-packaging@lists.alioth.debian.org>
+Architecture: all
+Depends: python3-emperor, python3-pandas, q2-types (>= 2026.10), q2templates (>= 2026.10), qiime (>= 2026.10), python3:any
+Description: QIIME2 plugin for display of ordination plots
+Homepage: https://qiime2.org/
+Description-md5: b9d1af22bcb8ca3de67af720e4f304b0
+science
+Priority: optional
+Filename: pool/main/q/q2-emperor/q2-emperor_2026.10.0-1_all.deb
+Size: 12256
+MD5sum: 16a01759a454e36659d359936f0a45df
+SHA256: ea09483e5eef6cefa155bc1fef48faa1676b576dd23b88a07eb8affc3ec14971
+
+Package: q2-phylogeny
+Version: 2026.10.0-2
+Installed-Size: 215
+Maintainer: Debian Med Packaging Team <debian-med-packaging@lists.alioth.debian.org>
+Architecture: amd64
+Depends: fasttree, iqtree, mafft, python3-skbio, q2-alignment (>= 2026.10), q2-types (>= 2026.10), qiime, raxml, python3:any
+Description: QIIME 2 plugin for phylogeny
+Homepage: https://qiime2.org/
+Description-md5: 7b1649a94bd76814078c247c136b4f5e
+science
+Priority: optional
+Filename: pool/main/q/q2-phylogeny/q2-phylogeny_2026.10.0-2_amd64.deb
+Size: 26848
+MD5sum: a1f8cbb245f454568142fee0eb1cd28d
+SHA256: 1055e7e99feabe3c8e325dc75bd3bc89fd12afcfd32a89b2e64c994e4f538d58
+
+Package: q2-quality-filter
+Version: 2026.10.0-1
+Installed-Size: 117
+Maintainer: Debian Med Packaging Team <debian-med-packaging@lists.alioth.debian.org>
+Architecture: all
+Depends: python3-pandas, q2-types (>= 2026.10), q2templates (>= 2026.10), qiime (>= 2026.10), python3:any
+Description: QIIME2 plugin for PHRED-based filtering and trimming
+Homepage: https://qiime2.org/
+Description-md5: 4a31d7ab9f35f8ce66d24fef8642555b
+science
+Priority: optional
+Filename: pool/main/q/q2-quality-filter/q2-quality-filter_2026.10.0-1_all.deb
+Size: 26852
+MD5sum: 9a56e2e9ac46a2d8fd56a1da307c7bf6
+SHA256: fbdd988fd47ca9830e90b387fed8bd37c4cc2b95233b0b9e7522aef0cb3ccfe8
+
+Package: q2-taxa
+Version: 2026.10.0+dfsg-1
+Installed-Size: 457
+Maintainer: Debian Med Packaging Team <debian-med-packaging@lists.alioth.debian.org>
+Architecture: all
+Depends: node-d3-scale-chromatic, node-natural-sort, node-thenby, python3-pandas, q2-types (>= 2026.10), q2templates (>= 2026.10), qiime (>= 2026.10), python3:any
+Description: QIIME 2 plugin for working with feature taxonomy annotations
+Homepage: https://qiime2.org/
+Description-md5: 175194ce17a327ce185389bacc5917dc
+science
+Priority: optional
+Filename: pool/main/q/q2-taxa/q2-taxa_2026.10.0+dfsg-1_all.deb
+Size: 83908
+MD5sum: 6867be6c8f3576026f3f463ae7ac6e61
+SHA256: c28bf551e78d0ba5f4ea60d2a508cdb484d36b641024871a19af6544f235ed53
+
+Package: q2-types
+Version: 2026.10.0+dfsg-4
+Installed-Size: 7735
+Maintainer: Debian Med Packaging Team <debian-med-packaging@lists.alioth.debian.org>
+Architecture: all
+Depends: libopenblas0, python3-biom-format, python3-h5py, python3-ijson, python3-numpy, python3-pandas, python3-pyhmmer, python3-skbio, qiime (>= 2026.10), samtools, python3:any
+Description: QIIME 2 plugin defining types for microbiome analysis
+Homepage: https://qiime2.org/
+Description-md5: 9e1c7ebcaea2dba02eee7928a88a617c
+science
+Priority: optional
+Filename: pool/main/q/q2-types/q2-types_2026.10.0+dfsg-4_all.deb
+Size: 964768
+MD5sum: 6aabc163a2d041364fb2e2312da7ffa7
+SHA256: 6a7895de463df30c91362f7cc6ba55e4c6e87f05bce4fb6b38aa311e14ebfab5
+
+Package: q2-types-examples
+Source: q2-types
+Version: 2026.10.0+dfsg-4
+Installed-Size: 44858
+Maintainer: Debian Med Packaging Team <debian-med-packaging@lists.alioth.debian.org>
+Architecture: all
+Replaces: q2-types (<< 2024.5.0-2)
+Enhances: q2-types
+Breaks: q2-types (<< 2024.5.0-2)
+Description: QIIME 2 plugin defining types for microbiome analysis (example data)
+Multi-Arch: foreign
+Homepage: https://qiime2.org/
+Description-md5: 6be3dbb1ca21a4e9224a1a7053b250b1
+science
+Priority: optional
+Filename: pool/main/q/q2-types/q2-types-examples_2026.10.0+dfsg-4_all.deb
+Size: 4554256
+MD5sum: dce9466bc6e1ee014f51d6ecbf084e96
+SHA256: c37d23fcc2e9378845df7693c5f6229e13c41a5cdf64f79ed038841642f9ce44
 
 Package: q2templates
 Version: 2026.10.0+dfsg-1
@@ -23759,21 +23945,22 @@ MD5sum: 93ada1e9b44236efcb89ef4936b46575
 SHA256: d9b7a26a0eceea5d5ebd72790c6d7347554c0fe5bdf25990c6490317ec952129
 
 Package: rtax
-Version: 0.984-8
-Installed-Size: 106
+Version: 0.984-9
+Installed-Size: 105
 Maintainer: Debian Med Packaging Team <debian-med-packaging@lists.alioth.debian.org>
 Architecture: all
 Depends: perl:any
 Description: Classification of sequence reads of 16S ribosomal RNA gene
 Multi-Arch: foreign
 Homepage: https://github.com/davidsoergel/rtax/
+Commands: rtax
 Description-md5: 02caa91a4d34a2f1eae5d41330161e83
 science
 Priority: optional
-Filename: pool/main/r/rtax/rtax_0.984-8_all.deb
-Size: 26728
-MD5sum: b1a753925fb8ee9a2bcbce5875c36fbd
-SHA256: 3d0b2afb78f2ab4c5c10be4f43b73241b59e06d34c1770fb92f4d321b6869b5a
+Filename: pool/main/r/rtax/rtax_0.984-9_all.deb
+Size: 26420
+MD5sum: 921479737344819f1792dceb4918e7fe
+SHA256: 6d6e6138ac23fc736745af38e387783cd79b6f8099bfe9ce3a80feff6905b167
 
 Package: ruby-rgfa
 Version: 1.3.1+dfsg-3
@@ -24189,6 +24376,23 @@ Filename: pool/main/s/scamp/scamp_2.15.0-1_amd64.deb
 Size: 306612
 MD5sum: 215ba109a0ca4102f44967fe5a964c3a
 SHA256: 92aee6c1ca55056ce13f0daa4d75a59ce44cac78f14116235660e198d6ecf606
+
+Package: scoary
+Version: 1.6.16-10
+Installed-Size: 2686
+Maintainer: Debian Med Packaging Team <debian-med-packaging@lists.alioth.debian.org>
+Architecture: all
+Depends: python3 (>= 3.2), python3-scipy, python3:any
+Suggests: roary
+Description: pangenome-wide association studies
+Homepage: https://github.com/AdmiralenOla/Scoary
+Description-md5: 7cc373b23ea67fb43af0b4321f3400cc
+science
+Priority: optional
+Filename: pool/main/s/scoary/scoary_1.6.16-10_all.deb
+Size: 235408
+MD5sum: d3c46cacd8c805a3e0df63afaa5cdc09
+SHA256: b42817fc89e2a8f63015d58d6db942e225a3a932da865f35f6686c5006058fdf
 
 Package: scrappie
 Source: scrappie (1.4.2-9)
@@ -26739,6 +26943,25 @@ Filename: pool/main/t/tm-align/tm-align_20190822+dfsg-3_amd64.deb
 Size: 866632
 MD5sum: a4a509228c2d96afa8533fd71d017d7d
 SHA256: aaa58b19357072dc31e8669ab9df5bc4f1933a5c2d54f86fa510365824ca147b
+
+Package: tnseq-transit
+Version: 3.3.20-1
+Installed-Size: 98385
+Maintainer: Debian Med Packaging Team <debian-med-packaging@lists.alioth.debian.org>
+Architecture: amd64
+Replaces: transit
+Provides: transit
+Depends: python3-matplotlib, python3-numpy, python3-pil, python3-pubsub, python3-scipy, python3-sklearn, python3-statsmodels, python3-wxgtk4.0, python3:any, bwa
+Breaks: transit
+Description: statistical calculations of essentiality of genes or genomic regions
+Homepage: http://saclab.tamu.edu/essentiality/transit/
+Description-md5: ed6ccc42fdb3924f7848894e28b09ade
+science
+Priority: optional
+Filename: pool/main/t/tnseq-transit/tnseq-transit_3.3.20-1_amd64.deb
+Size: 17564796
+MD5sum: ce6fa7532d4d0f190dde7eeca45d155b
+SHA256: 2047b0c2c40751a1961c84c5b98ca12cf42fd232967062b46aaf219a46d462dc
 
 Package: tombo
 Source: tombo (1.5.1-9)
