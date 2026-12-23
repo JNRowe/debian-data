@@ -6830,24 +6830,25 @@ MD5sum: e0484214cf208791a428fe378cebb805
 SHA256: bd599423e04c74b3f0ad23624c7ffb763878c029654473f3c4b5d89a2d373200
 
 Package: ferm
-Version: 2.7-9
-Installed-Size: 332
+Version: 2.7-10
+Installed-Size: 333
 Maintainer: Debian Ferm Maintainers <ferm@packages.debian.org>
 Architecture: all
-Depends: iptables, perl, systemd | systemd-standalone-tmpfiles | systemd-tmpfiles, perl:any
+Depends: iptables, perl, perl:any
 Recommends: libnet-dns-perl
 Description: maintain and setup complicated firewall rules
 Homepage: https://github.com/MaxKellermann/ferm
+Commands: ferm, import-ferm
 Description-md5: 72483f2f5f9153295b67c751fece6d34
 Tag: devel::compiler, interface::commandline, network::firewall,
  protocol::ipv6, role::program, scope::utility, security::firewall,
  use::configuring
 net
 Priority: optional
-Filename: pool/main/f/ferm/ferm_2.7-9_all.deb
-Size: 115048
-MD5sum: fd6da542fe890fbdd979f4c425201231
-SHA256: 39bdb37512d9f8e86676d72badc800289a0d40e7b458874b2f2b985ee9709e6e
+Filename: pool/main/f/ferm/ferm_2.7-10_all.deb
+Size: 115500
+MD5sum: 7fdf6396e2216be91e0c43725bf5e151
+SHA256: 55a7f8e7363ead0f10c9f77e4aacc4431840f7300c7e05cb3428855d25e879e7
 
 Package: fetch-crl
 Version: 3.0.26-1
@@ -8397,11 +8398,11 @@ MD5sum: 34e277b9cdd655b76fd4eaac1c8c1efd
 SHA256: 355bb8bb648f8c6fb71eda4a173e3b870f8e68575614ed112dccab762e24bdf0
 
 Package: gftp
-Version: 2.9.1~beta-5
-Installed-Size: 29
-Maintainer: Debian QA Group <packages@qa.debian.org>
+Version: 2.9.1~beta-6
+Installed-Size: 28
+Maintainer: xiao sheng wen <atzlinux@debian.org>
 Architecture: all
-Depends: gftp-text (>= 2.9.1~beta-5)
+Depends: gftp-text (>= 2.9.1~beta-6)
 Description: FTP client (metapackage)
 Homepage: https://www.gftp.org/
 Description-md5: 2392ecd1f92535c33f623f169cd19d06
@@ -8410,49 +8411,51 @@ Tag: interface::graphical, interface::x11, network::client, protocol::ftp,
  works-with::file, x11::application
 net
 Priority: optional
-Filename: pool/main/g/gftp/gftp_2.9.1~beta-5_all.deb
-Size: 23000
-MD5sum: bf3acf8152ffee2d96c86ca8b3bb8db5
-SHA256: 1f2b1f37fd945c0464757cf8ab90af075c863d59d7306463f43f9d6db61f35d2
+Filename: pool/main/g/gftp/gftp_2.9.1~beta-6_all.deb
+Size: 22024
+MD5sum: 38c7da8e23b0a0cf932e1963a978ed4f
+SHA256: 4dd051c07335d8869e1fc3723a4b7c0241c349869ae973dcfa17d2dc33df6da5
 
 Package: gftp-common
 Source: gftp
-Version: 2.9.1~beta-5
-Installed-Size: 3824
-Maintainer: Debian QA Group <packages@qa.debian.org>
+Version: 2.9.1~beta-6
+Installed-Size: 3823
+Maintainer: xiao sheng wen <atzlinux@debian.org>
 Architecture: all
 Description: shared files for other gFTP packages
 Multi-Arch: foreign
 Homepage: https://www.gftp.org/
+Commands: gftp
 Description-md5: 98d5899b09301bb91f0933db39baa634
 Tag: interface::graphical, interface::x11, protocol::ftp, role::app-data,
  role::program, use::downloading, works-with::file, x11::application
 net
 Priority: optional
-Filename: pool/main/g/gftp/gftp-common_2.9.1~beta-5_all.deb
-Size: 532828
-MD5sum: 53040a6e9d01d1b03646c3b93e4a6dae
-SHA256: 27b1c6a3f7f0b8652bbe47756e7d51d59f676e4aeee2c243ccc92c4f69539cff
+Filename: pool/main/g/gftp/gftp-common_2.9.1~beta-6_all.deb
+Size: 532488
+MD5sum: c47dc180c0ac329eae663830eccbf7cc
+SHA256: 09cbf58a981d155062637caee00a4c8e4e3f6e178eebf82cf5c8f8063f55440b
 
 Package: gftp-text
 Source: gftp
-Version: 2.9.1~beta-5
-Installed-Size: 265
-Maintainer: Debian QA Group <packages@qa.debian.org>
+Version: 2.9.1~beta-6
+Installed-Size: 280
+Maintainer: xiao sheng wen <atzlinux@debian.org>
 Architecture: amd64
-Depends: libc6 (>= 2.38), libglib2.0-0t64 (>= 2.32.0), libreadline8t64 (>= 6.0), libssl3t64 (>= 3.0.0), gftp-common (= 2.9.1~beta-5)
+Depends: gftp-common (= 2.9.1~beta-6), libc6 (>= 2.38), libglib2.0-0t64 (>= 2.76.0), libreadline8t64 (>= 6.0), libssl3t64 (>= 3.0.0)
 Description: colored FTP client using GLib
 Homepage: https://www.gftp.org/
+Commands: gftp-text
 Description-md5: 290f84bac726d1a33a94ed09e73dd370
 Tag: interface::graphical, interface::text-mode, interface::x11,
  network::client, protocol::ftp, role::program, uitoolkit::ncurses,
  use::downloading, works-with::file, x11::application
 net
 Priority: optional
-Filename: pool/main/g/gftp/gftp-text_2.9.1~beta-5_amd64.deb
-Size: 107704
-MD5sum: 3ab99be491861a3b779343555a3cd2fc
-SHA256: 123501fd8e983798257500fd6a25e2515f2749db5f03a88b605d0d55381277bd
+Filename: pool/main/g/gftp/gftp-text_2.9.1~beta-6_amd64.deb
+Size: 113036
+MD5sum: b7fe57c5aeaf0c3fda422e801544e644
+SHA256: 486a0392c146eea36003a3368ebe1ad6c36d7438b6ca3a4b598310fddd547727
 
 Package: glance-tempest-plugin
 Version: 0.17.0-2
@@ -12220,8 +12223,8 @@ MD5sum: 71fa118b428449e1fa019754f90791b3
 SHA256: 3a085c49d8309c6de54a61a9f961397fc5f097abd8f1d0202353ea0a545c5ccb
 
 Package: iwd
-Version: 3.12-1
-Installed-Size: 2080
+Version: 3.12-2
+Installed-Size: 2141
 Maintainer: Jonas Smedegaard <dr@jones.dk>
 Architecture: amd64
 Depends: libc6 (>= 2.38), libell0 (>= 0.77~), libreadline8t64 (>= 6.0)
@@ -12233,15 +12236,15 @@ Homepage: https://iwd.wiki.kernel.org/
 Description-md5: a38d828be9cfba0c12dd17c9690833ce
 net
 Priority: optional
-Filename: pool/main/i/iwd/iwd_3.12-1_amd64.deb
-Size: 544824
-MD5sum: 6b18e1ddfd9bfd4ca50adf70adc03b0c
-SHA256: 05f0bdaa6c1654db8753f44d411392b2b7f590127e986ad3cfa3929326d33eef
+Filename: pool/main/i/iwd/iwd_3.12-2_amd64.deb
+Size: 566248
+MD5sum: ea2ea10a0f35235fde014a548b95d9a0
+SHA256: 1a681232955a5f1a915413a1d42ce607a35557b3db0f77fe82c169d2b6c31789
 
 Package: network-manager-iwd
 Source: iwd
-Version: 3.12-1
-Installed-Size: 31
+Version: 3.12-2
+Installed-Size: 32
 Maintainer: Jonas Smedegaard <dr@jones.dk>
 Architecture: all
 Depends: iwd
@@ -12252,10 +12255,10 @@ Homepage: https://iwd.wiki.kernel.org/
 Description-md5: f57864617f81ef93398c3d7acbe48556
 net
 Priority: optional
-Filename: pool/main/i/iwd/network-manager-iwd_3.12-1_all.deb
-Size: 12320
-MD5sum: f604863171bedcd84e7b787adfae21d5
-SHA256: 7f2d1de6a05362fe2de8f57d190afaf33d381feb4226b53c90dc552b56323de0
+Filename: pool/main/i/iwd/network-manager-iwd_3.12-2_all.deb
+Size: 12504
+MD5sum: 991ba2022f074eb98f3f2a162620bc94
+SHA256: 6c0a5c59e419620f95ee65ada1dc783e644bf1273272749f92c2cdeb076c156c
 
 Package: iwgtk
 Source: iwgtk (0.9-1)
@@ -14787,8 +14790,8 @@ MD5sum: 13a9dee33449b25535d18dc528221384
 SHA256: c27eb3ba9ecf0e0bec034604032ca2e279d89a09aeaceb8b53b75d9afa69edef
 
 Package: lft
-Version: 4.03-1
-Installed-Size: 527
+Version: 4.03-3
+Installed-Size: 529
 Maintainer: Alex Myczko <tar@debian.org>
 Architecture: amd64
 Depends: libc6 (>= 2.38), libncursesw6 (>= 6), libpcap0.8t64 (>= 1.0.0), libtinfo6 (>= 6)
@@ -14799,10 +14802,10 @@ Tag: implemented-in::c, interface::commandline, network::routing,
  role::program, scope::utility, use::routing
 net
 Priority: optional
-Filename: pool/main/l/lft/lft_4.03-1_amd64.deb
-Size: 226256
-MD5sum: 5c798f78239bb6a2c3c8d09bba228fda
-SHA256: c469c0047118e579c8c28ab13c292fa07710d40fb16970ef4c1b12fda04295ef
+Filename: pool/main/l/lft/lft_4.03-3_amd64.deb
+Size: 226680
+MD5sum: 6c0f490a539ecec34da1323b8b4f3548
+SHA256: e1cc7864ba2d91a6b62e6a0def85b07f5602e1039903b91bcb7543c2e71f2b07
 
 Package: lftp
 Version: 4.9.3-3
@@ -20478,39 +20481,39 @@ MD5sum: e71d5bd5dbf305546b79b72e942cd4a4
 SHA256: fb7d5b4a7e966ebebc7437e64473feae9daf7cf8ea38742a6ab97f4cfb9d5096
 
 Package: nfs-ganesha
-Version: 15.7-2
-Installed-Size: 4377
+Version: 15.13-4
+Installed-Size: 4337
 Maintainer: Christoph Martin <chrism@debian.org>
 Architecture: amd64
 Replaces: python3-nfs-ganesha (<< 7.0-1)
-Depends: default-dbus-system-bus | dbus-system-bus, nfs-common, rpcbind, libacl1 (>= 2.2.23), libblkid1 (>= 2.16), libc6 (>= 2.38), libcap2 (>= 1:2.10), libcom-err2 (>= 1.43.9), libdbus-1-3 (>= 1.10), libgcc-s1 (>= 3.0), libgrpc++1.51t64 (>= 1.51.1), libgrpc29t64 (>= 1.51.1), libgssapi-krb5-2 (>= 1.17), libkrb5-3 (>= 1.6.dfsg.2), libnfsidmap1 (>= 1:3.1.1), libntirpc15.7 (>= 15.7), libprotobuf32t64 (>= 3.21.12), libstdc++6 (>= 13.1), libunwind8, liburcu8t64 (>= 0.13.0), libuuid1 (>= 2.16), libwbclient0 (>= 2:4.0.3+dfsg1)
+Depends: default-dbus-system-bus | dbus-system-bus, nfs-common, rpcbind, libacl1 (>= 2.2.23), libblkid1 (>= 2.16), libc6 (>= 2.38), libcap2 (>= 1:2.10), libcom-err2 (>= 1.43.9), libdbus-1-3 (>= 1.10), libgcc-s1 (>= 3.0), libgrpc++1.51t64 (>= 1.51.1), libgrpc29t64 (>= 1.51.1), libgssapi-krb5-2 (>= 1.17), libkrb5-3 (>= 1.6.dfsg.2), libnfsidmap1 (>= 1:3.2.1), libntirpc15.11 (>= 15.11-3), libprotobuf32t64 (>= 3.21.12), libstdc++6 (>= 13.1), libunwind8, liburcu8t64 (>= 0.13.0), libuuid1 (>= 2.16), libwbclient0 (>= 2:4.0.3+dfsg1)
 Breaks: python3-nfs-ganesha (<< 7.0-1)
 Description: NFS server in User Space
 Homepage: https://github.com/nfs-ganesha/nfs-ganesha
 Description-md5: f71229d779c48b29a16d7e09c4979e7b
 net
 Priority: optional
-Filename: pool/main/n/nfs-ganesha/nfs-ganesha_15.7-2_amd64.deb
-Size: 1223436
-MD5sum: be54b788843000d6ab61fdfdfa66d137
-SHA256: 5c8fe2454d00d590c17875fa13a6ec79adb7a28f23a236f506448cbec7e60cc5
+Filename: pool/main/n/nfs-ganesha/nfs-ganesha_15.13-4_amd64.deb
+Size: 1234056
+MD5sum: 76b2c6bd8d8578b7da950dd6617792e9
+SHA256: a5e8d83ed062c0381ac4812ab71cb4895b28d7f8c63869ef73977d55535bd031
 
 Package: nfs-ganesha-rados-grace
 Source: nfs-ganesha
-Version: 15.7-2
-Installed-Size: 83
+Version: 15.13-4
+Installed-Size: 86
 Maintainer: Christoph Martin <chrism@debian.org>
 Architecture: amd64
-Depends: nfs-ganesha (= 15.7-2), libc6 (>= 2.38), librados2 (>= 20.2.5+ds)
+Depends: nfs-ganesha (= 15.13-4), libc6 (>= 2.38), librados2 (>= 20.2.5+ds)
 Description: nfs-ganesha ganesha-rados-grace program
 Homepage: https://github.com/nfs-ganesha/nfs-ganesha
 Description-md5: 6e9e101abcc4604c41739edf5b110878
 net
 Priority: optional
-Filename: pool/main/n/nfs-ganesha/nfs-ganesha-rados-grace_15.7-2_amd64.deb
-Size: 26608
-MD5sum: a3423a56791430b761baaee6bd65a1bf
-SHA256: 4218d6b3ba237160ba85ae9eb1364d47f0a3b9d7d02d0ada483bc53692240023
+Filename: pool/main/n/nfs-ganesha/nfs-ganesha-rados-grace_15.13-4_amd64.deb
+Size: 30184
+MD5sum: b1a6bd11393aa3f009300505f23e37ab
+SHA256: 7ea0f5979fc0737219fe7872443937db816502a8ac80c4fb1221c1139b37d96b
 
 Package: nfs-common
 Source: nfs-utils
@@ -26010,23 +26013,22 @@ MD5sum: 8506b348fe8ebab6b58193ed456a303d
 SHA256: 8973834439a0a15946b223d5b178c6a28f0702424e3fc4a243971884345a155c
 
 Package: prometheus-apache-exporter
-Version: 1.0.11-1
-Installed-Size: 12174
+Version: 1.1.3-1
+Installed-Size: 13352
 Maintainer: Debian Go Packaging Team <team+pkg-go@tracker.debian.org>
 Architecture: amd64
 Depends: adduser, libc6 (>= 2.34)
-Pre-Depends: init-system-helpers (>= 1.54~)
 Enhances: apache2
 Description: Prometheus exporter for Apache server metrics
 Homepage: https://github.com/Lusitaniae/apache_exporter
 Description-md5: e0f78b4de6d146ff7d1815bf040e9583
-Static-Built-Using: golang-1.24 (= 1.24.9-1), golang-github-alecthomas-units (= 0.0~git20240927.0f3dac3-1), golang-github-beorn7-perks (= 1.0.1-3), golang-github-cespare-xxhash (= 2.3.0-1), golang-github-coreos-go-systemd (= 22.6.0-1), golang-github-go-kit-log (= 0.2.1-1), golang-github-go-logfmt-logfmt (= 0.5.0-2), golang-github-jpillora-backoff (= 1.0.0-1.1), golang-github-mdlayher-socket (= 0.5.1-1), golang-github-mdlayher-vsock (= 1.2.1-2), golang-github-munnerz-goautoneg (= 0.0~git20191010.a7dc8b6-2), golang-github-mwitkow-go-conntrack (= 0.0~git20190716.2f06839-4), golang-github-prometheus-client-golang (= 1.23.0-2), golang-github-prometheus-client-model (= 0.6.2-1), golang-github-prometheus-common (= 0.65.0-1), golang-github-prometheus-exporter-toolkit (= 0.14.0-2), golang-github-prometheus-procfs (= 0.17.0-1), golang-go.crypto (= 1:0.45.0-1), golang-golang-x-net (= 1:0.27.0-2), golang-golang-x-oauth2 (= 0.27.0-1), golang-golang-x-sync (= 0.7.0-1), golang-golang-x-sys (= 0.38.0-1), golang-golang-x-text (= 0.31.0-1), golang-google-protobuf (= 1.36.7-1), golang-gopkg-alecthomas-kingpin.v2 (= 2.2.6-4), golang-yaml.v2 (= 2.4.3-1)
+Static-Built-Using: golang-1.27 (= 1.27.5-1), golang-github-alecthomas-units (= 0.0~git20240927.0f3dac3-2), golang-github-beorn7-perks (= 1.0.1-3), golang-github-cespare-xxhash-v2 (= 2.3.0-4), golang-github-coreos-go-systemd (= 22.6.0-1), golang-github-go-kit-log (= 0.2.1-2), golang-github-go-logfmt-logfmt (= 0.5.0-2), golang-github-golang-jwt-jwt-v5 (= 5.4.0-1), golang-github-google-uuid (= 1.6.0-1), golang-github-jpillora-backoff (= 1.0.0-1.1), golang-github-mdlayher-socket (= 0.8.0-1), golang-github-mdlayher-vsock (= 1.4.0-1), golang-github-munnerz-goautoneg (= 0.0~git20191010.a7dc8b6-2), golang-github-mwitkow-go-conntrack (= 0.0~git20190716.2f06839-4), golang-github-prometheus-client-golang (= 1.25.0-2), golang-github-prometheus-client-model (= 0.6.3-1), golang-github-prometheus-common (= 0.72.1-1), golang-github-prometheus-exporter-toolkit (= 0.20.0-1), golang-github-prometheus-procfs (= 0.21.1-1), golang-github-xhit-go-str2duration (= 2.1.0-2), golang-go.crypto (= 1:0.58.0-1), golang-golang-x-net (= 1:0.63.0-2), golang-golang-x-oauth2 (= 0.38.0-1), golang-golang-x-sync (= 0.25.0-1), golang-golang-x-sys (= 0.50.0+dfsg-1), golang-golang-x-text (= 0.44.0-1), golang-golang-x-time (= 0.16.0-1), golang-google-protobuf (= 1.36.10-2), golang-gopkg-alecthomas-kingpin.v2 (= 2.4.0-1), golang-yaml.v2 (= 2.4.4-1)
 net
 Priority: extra
-Filename: pool/main/p/prometheus-apache-exporter/prometheus-apache-exporter_1.0.11-1_amd64.deb
-Size: 3672512
-MD5sum: 9ab02d6292953f8965c7738332d98446
-SHA256: e48001fd6c28398b94fa7495aaff69fcbf528954cb1b3f0a410d637c37a93808
+Filename: pool/main/p/prometheus-apache-exporter/prometheus-apache-exporter_1.1.3-1_amd64.deb
+Size: 4080608
+MD5sum: 96cc40e8953405e659bb381ab1b36d5b
+SHA256: 9425a94527ceb60deb96f6b393b29ae87f3c66330adc447efd7d4e9452850c46
 
 Package: prometheus-bind-exporter
 Source: prometheus-bind-exporter (0.8.0-1)
@@ -26242,26 +26244,25 @@ MD5sum: 5008b6a0af9bd37745adacdb8d12f550
 SHA256: 45675f07418371c7786af955a16a037f0ed677248a1fa50b45caf36d4840cb01
 
 Package: prometheus-nginx-exporter
-Version: 1.5.1-1
-Installed-Size: 13875
+Version: 1.5.4-1
+Installed-Size: 15056
 Maintainer: Debian Go Packaging Team <team+pkg-go@tracker.debian.org>
 Architecture: amd64
 Depends: adduser, libc6 (>= 2.34)
-Pre-Depends: init-system-helpers (>= 1.54~)
 Description: Prometheus exporter for NGINX webservers
 Homepage: https://github.com/nginx/nginx-prometheus-exporter
 Description-md5: d92e6abf96eb04c2b1aff77e20c8fb4a
-Static-Built-Using: golang-1.24 (= 1.24.9-1), golang-github-alecthomas-units (= 0.0~git20240927.0f3dac3-1), golang-github-beorn7-perks (= 1.0.1-3), golang-github-cespare-xxhash (= 2.3.0-1), golang-github-coreos-go-systemd (= 22.6.0-1), golang-github-go-kit-log (= 0.2.1-1), golang-github-go-logfmt-logfmt (= 0.5.0-2), golang-github-jpillora-backoff (= 1.0.0-1.1), golang-github-mdlayher-socket (= 0.5.1-1), golang-github-mdlayher-vsock (= 1.2.1-2), golang-github-munnerz-goautoneg (= 0.0~git20191010.a7dc8b6-2), golang-github-mwitkow-go-conntrack (= 0.0~git20190716.2f06839-4), golang-github-nginxinc-nginx-plus-go-client (= 3.0.1-1), golang-github-pires-go-proxyproto (= 0.7.0-1), golang-github-prometheus-client-golang (= 1.23.0-2), golang-github-prometheus-client-model (= 0.6.2-1), golang-github-prometheus-common (= 0.65.0-1), golang-github-prometheus-exporter-toolkit (= 0.14.0-2), golang-github-prometheus-procfs (= 0.17.0-1), golang-go.crypto (= 1:0.45.0-1), golang-golang-x-net (= 1:0.27.0-2), golang-golang-x-oauth2 (= 0.27.0-1), golang-golang-x-sync (= 0.7.0-1), golang-golang-x-sys (= 0.38.0-1), golang-golang-x-text (= 0.31.0-1), golang-google-protobuf (= 1.36.7-1), golang-gopkg-alecthomas-kingpin.v2 (= 2.2.6-4), golang-yaml.v2 (= 2.4.3-1)
+Static-Built-Using: golang-1.27 (= 1.27.5-1), golang-github-alecthomas-units (= 0.0~git20240927.0f3dac3-2), golang-github-beorn7-perks (= 1.0.1-3), golang-github-cespare-xxhash-v2 (= 2.3.0-4), golang-github-coreos-go-systemd (= 22.6.0-1), golang-github-go-kit-log (= 0.2.1-2), golang-github-go-logfmt-logfmt (= 0.5.0-2), golang-github-golang-jwt-jwt-v5 (= 5.4.0-1), golang-github-google-uuid (= 1.6.0-1), golang-github-jpillora-backoff (= 1.0.0-1.1), golang-github-mdlayher-socket (= 0.8.0-1), golang-github-mdlayher-vsock (= 1.4.0-1), golang-github-munnerz-goautoneg (= 0.0~git20191010.a7dc8b6-2), golang-github-mwitkow-go-conntrack (= 0.0~git20190716.2f06839-4), golang-github-nginxinc-nginx-plus-go-client (= 3.0.1-2), golang-github-pires-go-proxyproto (= 0.11.0-1), golang-github-prometheus-client-golang (= 1.25.0-2), golang-github-prometheus-client-model (= 0.6.3-1), golang-github-prometheus-common (= 0.72.1-1), golang-github-prometheus-exporter-toolkit (= 0.20.0-1), golang-github-prometheus-procfs (= 0.21.1-1), golang-github-xhit-go-str2duration (= 2.1.0-2), golang-go.crypto (= 1:0.58.0-1), golang-golang-x-net (= 1:0.63.0-2), golang-golang-x-oauth2 (= 0.38.0-1), golang-golang-x-sync (= 0.25.0-1), golang-golang-x-sys (= 0.50.0+dfsg-1), golang-golang-x-text (= 0.44.0-1), golang-golang-x-time (= 0.16.0-1), golang-google-protobuf (= 1.36.10-2), golang-gopkg-alecthomas-kingpin.v2 (= 2.4.0-1), golang-yaml.v2 (= 2.4.4-1)
 net
 Priority: optional
-Filename: pool/main/p/prometheus-nginx-exporter/prometheus-nginx-exporter_1.5.1-1_amd64.deb
-Size: 3770836
-MD5sum: 8d14c85e980c413939c73f5b9e51a7ad
-SHA256: da21468a9614ae4095b3df1285156898f723d7a2eb7b3920687e7775ed1bf93d
+Filename: pool/main/p/prometheus-nginx-exporter/prometheus-nginx-exporter_1.5.4-1_amd64.deb
+Size: 4179848
+MD5sum: 53d42c5204235a72dcf43c39be92be0b
+SHA256: e7b83224eaabb59909e60e9d8a9857d0cfe07282adf078e2f9fdc08fa72cdfbe
 
 Package: prometheus-node-exporter
-Version: 1.11.1-3
-Installed-Size: 16301
+Version: 1.13.1-1
+Installed-Size: 17335
 Maintainer: Debian Go Packaging Team <team+pkg-go@tracker.debian.org>
 Architecture: amd64
 Depends: adduser, libc6 (>= 2.34)
@@ -26269,13 +26270,13 @@ Recommends: dbus, prometheus-node-exporter-collectors
 Description: Prometheus exporter for machine metrics
 Homepage: https://github.com/prometheus/node_exporter
 Description-md5: 9366958e5739169b3c3e951f14e3802f
-Static-Built-Using: golang-1.26 (= 1.26.4-1), golang-dbus (= 5.1.0-1), golang-github-alecthomas-units (= 0.0~git20240927.0f3dac3-2), golang-github-beevik-ntp (= 1.5.0-1), golang-github-beorn7-perks (= 1.0.1-3), golang-github-cespare-xxhash (= 2.3.0-1), golang-github-coreos-go-systemd (= 22.6.0-1), golang-github-cyphar-filepath-securejoin (= 0.5.2-1), golang-github-dennwc-btrfs (= 0.0~git20240418.0167142-1), golang-github-dennwc-ioctl (= 1.0.1-1), golang-github-ema-qdisc (= 1.0.0-1), golang-github-go-kit-log (= 0.2.1-2), golang-github-go-logfmt-logfmt (= 0.5.0-2), golang-github-golang-jwt-jwt-v5 (= 5.3.1-1), golang-github-google-uuid (= 1.6.0-1), golang-github-hashicorp-go-envparse (= 0.1.0-2), golang-github-hodgesds-perf-utils (= 0.7.0-1), golang-github-jpillora-backoff (= 1.0.0-1.1), golang-github-jsimonetti-rtnetlink (= 2.2.0-2), golang-github-mattn-go-xmlrpc (= 0.0.3-3), golang-github-mdlayher-ethtool (= 0.4.1-1), golang-github-mdlayher-genetlink (= 1.4.0-2), golang-github-mdlayher-netlink (= 1.11.2-1), golang-github-mdlayher-socket (= 0.6.1-1), golang-github-mdlayher-vsock (= 1.3.0-1), golang-github-mdlayher-wifi (= 0.8.0-1), golang-github-munnerz-goautoneg (= 0.0~git20191010.a7dc8b6-2), golang-github-mwitkow-go-conntrack (= 0.0~git20190716.2f06839-4), golang-github-opencontainers-selinux (= 1.15.1-1), golang-github-prometheus-client-golang (= 1.23.2-3), golang-github-prometheus-client-model (= 0.6.2-2), golang-github-prometheus-common (= 0.69.0-1), golang-github-prometheus-community-go-runit (= 0.1.0-4), golang-github-prometheus-exporter-toolkit (= 0.17.1-1), golang-github-prometheus-procfs (= 0.21.1-1), golang-github-safchain-ethtool (= 0.7.0-1), golang-go.crypto (= 1:0.53.0-1), golang-go.uber-multierr (= 1.11.0-1), golang-golang-x-net (= 1:0.56.0-1), golang-golang-x-oauth2 (= 0.27.0-1), golang-golang-x-sync (= 0.20.0-1), golang-golang-x-sys (= 0.45.0+dfsg-1), golang-golang-x-text (= 0.36.0-1), golang-golang-x-time (= 0.15.0-1), golang-google-protobuf (= 1.36.10-2), golang-gopkg-alecthomas-kingpin.v2 (= 2.2.6-4), golang-yaml.v2 (= 2.4.3-1)
+Static-Built-Using: golang-1.27 (= 1.27.5-1), golang-dbus (= 5.1.0-1), golang-github-alecthomas-units (= 0.0~git20240927.0f3dac3-2), golang-github-beevik-ntp (= 1.5.0-1), golang-github-beorn7-perks (= 1.0.1-3), golang-github-cespare-xxhash-v2 (= 2.3.0-4), golang-github-coreos-go-systemd (= 22.6.0-1), golang-github-cyphar-filepath-securejoin (= 0.5.2-2), golang-github-dennwc-btrfs (= 0.0~git20240418.0167142-2), golang-github-dennwc-ioctl (= 1.0.1-1), golang-github-ema-qdisc (= 1.0.0-1), golang-github-go-kit-log (= 0.2.1-2), golang-github-go-logfmt-logfmt (= 0.5.0-2), golang-github-golang-jwt-jwt-v5 (= 5.4.0-1), golang-github-google-uuid (= 1.6.0-1), golang-github-hashicorp-go-envparse (= 0.1.0-2), golang-github-hodgesds-perf-utils (= 0.7.0-1), golang-github-jpillora-backoff (= 1.0.0-1.1), golang-github-jsimonetti-rtnetlink (= 2.2.0-2), golang-github-mattn-go-xmlrpc (= 0.0.3-3), golang-github-mdlayher-ethtool (= 0.4.1-1), golang-github-mdlayher-genetlink (= 1.4.0-2), golang-github-mdlayher-netlink (= 1.11.2-1), golang-github-mdlayher-socket (= 0.8.0-1), golang-github-mdlayher-vsock (= 1.4.0-1), golang-github-mdlayher-wifi (= 0.10.0-1), golang-github-munnerz-goautoneg (= 0.0~git20191010.a7dc8b6-2), golang-github-mwitkow-go-conntrack (= 0.0~git20190716.2f06839-4), golang-github-opencontainers-selinux (= 1.15.1-1), golang-github-prometheus-client-golang (= 1.25.0-2), golang-github-prometheus-client-model (= 0.6.3-1), golang-github-prometheus-common (= 0.72.1-1), golang-github-prometheus-community-go-runit (= 0.1.0-4), golang-github-prometheus-exporter-toolkit (= 0.20.0-1), golang-github-prometheus-procfs (= 0.23.0-1), golang-github-safchain-ethtool (= 0.7.0-1), golang-github-xhit-go-str2duration (= 2.1.0-2), golang-go.crypto (= 1:0.58.0-1), golang-go.uber-multierr (= 1.11.0-2), golang-golang-x-net (= 1:0.63.0-2), golang-golang-x-oauth2 (= 0.38.0-1), golang-golang-x-sync (= 0.25.0-1), golang-golang-x-sys (= 0.50.0+dfsg-1), golang-golang-x-text (= 0.44.0-1), golang-golang-x-time (= 0.16.0-1), golang-google-protobuf (= 1.36.10-2), golang-gopkg-alecthomas-kingpin.v2 (= 2.4.0-1), golang-yaml.v2 (= 2.4.4-1)
 net
 Priority: optional
-Filename: pool/main/p/prometheus-node-exporter/prometheus-node-exporter_1.11.1-3_amd64.deb
-Size: 4848596
-MD5sum: d7791890c94fd8d1297d69bc8d70130b
-SHA256: eb42d44b6fcd5040722f5b27b31578bdaeed890f08be24f3592339267ae0e135
+Filename: pool/main/p/prometheus-node-exporter/prometheus-node-exporter_1.13.1-1_amd64.deb
+Size: 5164676
+MD5sum: da80aaa964e74b6284a7f1858a046ff7
+SHA256: 190c940d8c16c0783749c826341d301227edf88e3fdfaed51a0704b55cc0772c
 
 Package: prometheus-node-exporter-collectors
 Version: 0.0~git20260402.7b3b207-1
@@ -26474,21 +26475,21 @@ MD5sum: 653941e1645b9d0dadf2707a5c695a8e
 SHA256: 2e4c36b2219b33ddf2e6f8bd5a69f07016f3b8c811879b55eaae2c1c550ae762
 
 Package: prometheus-smokeping-prober
-Version: 0.11.0-1
-Installed-Size: 13153
+Version: 0.12.0-1
+Installed-Size: 13708
 Maintainer: Debian Go Packaging Team <team+pkg-go@tracker.debian.org>
 Architecture: amd64
 Depends: adduser, debconf, libcap2-bin, debconf (>= 0.5) | debconf-2.0, libc6 (>= 2.34)
 Description: Prometheus style "smokeping" prober
 Homepage: https://github.com/SuperQ/smokeping_prober
 Description-md5: 3d09cbc8d88a6f240ba49a9a4e5d70d1
-Static-Built-Using: golang-1.26 (= 1.26.1-1), golang-github-alecthomas-units (= 0.0~git20240927.0f3dac3-1), golang-github-beorn7-perks (= 1.0.1-3), golang-github-cespare-xxhash (= 2.3.0-1), golang-github-coreos-go-systemd (= 22.6.0-1), golang-github-go-kit-log (= 0.2.1-1), golang-github-go-logfmt-logfmt (= 0.5.0-2), golang-github-golang-jwt-jwt-v5 (= 5.3.1-1), golang-github-google-uuid (= 1.6.0-1), golang-github-jpillora-backoff (= 1.0.0-1.1), golang-github-mdlayher-socket (= 0.5.1-1), golang-github-mdlayher-vsock (= 1.2.1-2), golang-github-munnerz-goautoneg (= 0.0~git20191010.a7dc8b6-2), golang-github-mwitkow-go-conntrack (= 0.0~git20190716.2f06839-4), golang-github-prometheus-client-golang (= 1.23.2-2), golang-github-prometheus-client-model (= 0.6.2-1), golang-github-prometheus-common (= 0.67.4-1), golang-github-prometheus-community-pro-bing (= 0.7.0-1), golang-github-prometheus-exporter-toolkit (= 0.15.0-1), golang-github-prometheus-procfs (= 0.20.1-1), golang-go.crypto (= 1:0.47.0-1), golang-golang-x-net (= 1:0.47.0-2), golang-golang-x-oauth2 (= 0.27.0-1), golang-golang-x-sync (= 0.19.0-1), golang-golang-x-sys (= 0.38.0-1), golang-golang-x-text (= 0.35.0-1), golang-golang-x-time (= 0.14.0-1), golang-google-protobuf (= 1.36.7-1), golang-gopkg-alecthomas-kingpin.v2 (= 2.2.6-4), golang-uber-automaxprocs (= 1.5.3-1), golang-yaml.v2 (= 2.4.3-1)
+Static-Built-Using: golang-1.27 (= 1.27.5-1), golang-github-alecthomas-units (= 0.0~git20240927.0f3dac3-2), golang-github-beorn7-perks (= 1.0.1-3), golang-github-cespare-xxhash-v2 (= 2.3.0-4), golang-github-coreos-go-systemd (= 22.6.0-1), golang-github-go-kit-log (= 0.2.1-2), golang-github-go-logfmt-logfmt (= 0.5.0-2), golang-github-golang-jwt-jwt-v5 (= 5.4.0-1), golang-github-google-uuid (= 1.6.0-1), golang-github-jpillora-backoff (= 1.0.0-1.1), golang-github-mdlayher-socket (= 0.8.0-1), golang-github-mdlayher-vsock (= 1.4.0-1), golang-github-munnerz-goautoneg (= 0.0~git20191010.a7dc8b6-2), golang-github-mwitkow-go-conntrack (= 0.0~git20190716.2f06839-4), golang-github-prometheus-client-golang (= 1.25.0-2), golang-github-prometheus-client-model (= 0.6.3-1), golang-github-prometheus-common (= 0.72.1-1), golang-github-prometheus-community-pro-bing (= 0.9.1-1), golang-github-prometheus-exporter-toolkit (= 0.20.0-1), golang-github-prometheus-procfs (= 0.23.0-1), golang-github-xhit-go-str2duration (= 2.1.0-2), golang-go.crypto (= 1:0.58.0-1), golang-golang-x-net (= 1:0.63.0-2), golang-golang-x-oauth2 (= 0.38.0-1), golang-golang-x-sync (= 0.25.0-1), golang-golang-x-sys (= 0.50.0+dfsg-1), golang-golang-x-text (= 0.44.0-1), golang-golang-x-time (= 0.16.0-1), golang-google-protobuf (= 1.36.10-2), golang-gopkg-alecthomas-kingpin.v2 (= 2.4.0-1), golang-yaml.v2 (= 2.4.4-1)
 net
 Priority: optional
-Filename: pool/main/p/prometheus-smokeping-prober/prometheus-smokeping-prober_0.11.0-1_amd64.deb
-Size: 3910548
-MD5sum: d7970452e5ca1266dcd34a1bc6ca5cbf
-SHA256: 7831931dc9bdd34eb3c4d298d6f46c02876de4e55df29c27d43e7bd563818bd6
+Filename: pool/main/p/prometheus-smokeping-prober/prometheus-smokeping-prober_0.12.0-1_amd64.deb
+Size: 4157420
+MD5sum: 35256b81c26647e163c88a6cbba45c40
+SHA256: 85c4890b67e21b2919e857c0fb454114a8a1eeb1fc61ba986e2ee40100cd4c4d
 
 Package: prometheus-snmp-exporter
 Version: 0.31.0-1
@@ -31472,12 +31473,12 @@ MD5sum: 6a7f59887dede1b43d8f563ca69285f3
 SHA256: 4dca7e5e60a0fff918117b47d5921a44fdcf928f2c5d6e345776942843eace16
 
 Package: suricata
-Version: 1:8.0.8-1
-Installed-Size: 16616
+Version: 1:8.0.9-2
+Installed-Size: 15955
 Maintainer: Sascha Steinbiss <satta@debian.org>
 Architecture: amd64
 Replaces: suricata-hyperscan
-Depends: python3:any, libbpf1 (>= 1:0.7.0), libbsd0 (>= 0.0), libc6 (>= 2.39), libcap-ng0 (>= 0.7.9), libevent-2.1-7t64 (>= 2.1.8-stable), libevent-pthreads-2.1-7t64 (>= 2.1.8-stable), libgcc-s1 (>= 4.2), libhiredis1.1.0 (>= 1.2.0), libhwloc15 (>= 2.15.0), libjansson4 (>= 2.14), liblz4-1 (>= 0.0~r127), libmagic1t64 (>= 5.12), libmaxminddb0 (>= 1.0.2), libnet9 (>= 1.1.5), libnetfilter-log1 (>= 0.0.13), libnetfilter-queue1 (>= 1.0.2), libnfnetlink0 (>= 1.0.2), libnuma1 (>= 2.0.11), libpcap0.8t64 (>= 1.0.0), libpcre2-8-0 (>= 10.47), librte-eal26 (>= 23.11), librte-ethdev26 (>= 25.11~rc1), librte-kvargs26 (>= 23.11), librte-log26 (>= 23.11), librte-mbuf26 (>= 23.11), librte-mempool26 (>= 23.11), librte-net-bond26 (>= 24.11~rc2), libunwind8, libvectorscan5 (>= 5.4.13), libxdp1 (>= 1.2.0), libyaml-0-2, zlib1g (>= 1:1.2.3.4), procps
+Depends: python3:any, libbpf1 (>= 1:0.7.0), libbsd0 (>= 0.0), libc6 (>= 2.39), libcap-ng0 (>= 0.7.9), libevent-2.1-7t64 (>= 2.1.8-stable), libevent-pthreads-2.1-7t64 (>= 2.1.8-stable), libgcc-s1 (>= 4.2), libhiredis1.1.0 (>= 1.2.0), libhwloc15 (>= 2.16.0), libjansson4 (>= 2.14), liblz4-1 (>= 0.0~r127), libmagic1t64 (>= 5.12), libmaxminddb0 (>= 1.0.2), libnet9 (>= 1.1.5), libnetfilter-log1 (>= 0.0.13), libnetfilter-queue1 (>= 1.0.2), libnfnetlink0 (>= 1.0.2), libnuma1 (>= 2.0.11), libpcap0.8t64 (>= 1.0.0), libpcre2-8-0 (>= 10.47), librte-eal26 (>= 23.11), librte-ethdev26 (>= 25.11~rc1), librte-kvargs26 (>= 23.11), librte-log26 (>= 23.11), librte-mbuf26 (>= 23.11), librte-mempool26 (>= 23.11), librte-net-bond26 (>= 24.11~rc2), libunwind8, libvectorscan5 (>= 5.4.13), libxdp1 (>= 1.2.0), libyaml-0-2, zlib1g (>= 1:1.2.3.4), procps
 Recommends: python3, suricata-update
 Suggests: libtcmalloc-minimal4
 Conflicts: suricata-hyperscan
@@ -31487,10 +31488,10 @@ Description-md5: d75d723de9cd9ee5828c14e079cfc931
 Tag: implemented-in::c, role::program, security::ids
 net
 Priority: optional
-Filename: pool/main/s/suricata/suricata_8.0.8-1_amd64.deb
-Size: 4473776
-MD5sum: 18b94b6551e8a3b067e8b79f16820071
-SHA256: c9dd5e394c9d25356d0ed3a3fd398403b0ae5b7f4a081a1b3fd61f137d07600d
+Filename: pool/main/s/suricata/suricata_8.0.9-2_amd64.deb
+Size: 4341148
+MD5sum: 939b3334ede480c622f9a5b02c01def1
+SHA256: 8278274495eaeb1c2b32a02907df409845ffab13b7e547ac05b517290eaa2a7c
 
 Package: suricata-update
 Version: 1.3.8-1
