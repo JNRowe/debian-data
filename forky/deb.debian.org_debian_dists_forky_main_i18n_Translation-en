@@ -9744,18 +9744,6 @@ Description-en: GUI for mapping keyboard keys and mouse controls to a gamepad
  Use evtest, or perhaps jstest from the joystick package, if you
  encounter problems detecting a controller, axes or buttons.
 
-Package: antimony
-Description-md5: 0148c05eecd2be8e7af03a4faad9516f
-Description-en: Computer-aided design CAD tool
- Antimony is a computer-aided design (CAD) tool from a
- parallel universe in which CAD software evolved
- from Lisp machines rather than drafting tables.
- .
- Antimony provides the Python3 Fab that is
- a set of software tools for personal fabrication,
- intended for use with machines common to fab labs.
- For info about Fab visit kokompe.cba.mit.edu/.
-
 Package: antiword
 Description-md5: 91202a9a74fb47111423e1091e439879
 Description-en: Converts MS Word files to text, PS, PDF and XML
@@ -61807,6 +61795,13 @@ Description-en: C++ HTTP/HTTPS server and client library
  ease of use. This is a multi-threaded 'blocking' HTTP library. If you are
  looking for a 'non-blocking' library, this is not the one that you want.
 
+Package: libcpp-httplib0.72
+Description-md5: b889be44cc623fd535a22323ec29fba3
+Description-en: C++ HTTP/HTTPS server and client library
+ cpp-httplib is a C++11 cross platform HTTP/HTTPS library, with a focus on
+ ease of use. This is a multi-threaded 'blocking' HTTP library. If you are
+ looking for a 'non-blocking' library, this is not the one that you want.
+
 Package: libcpp-jwt-dev
 Description-md5: 842756ed932acf83cb041131005888de
 Description-en: JSON Web Token library for C++
@@ -78242,6 +78237,15 @@ Description-en: Digital Forensics Virtual File System
  accessing file-system objects, for which it uses several back-ends
  that provide the actual implementation of the various storage media
  types, volume systems and file systems.
+
+Package: python3-dfwinreg
+Description-md5: 87d44096955307a5a746b2ba3e601023
+Description-en: Digital Forensics Windows Registry library for Python 3
+ dfWinReg, or Digital Forensics Windows Registry, provides read-only
+ access to Windows Registry objects. The goal of dfWinReg is to
+ provide a generic interface for accessing Windows Registry objects
+ that resembles the Registry key hierarchy as seen on a live Windows
+ system.
 
 Package: dgedit
 Description-md5: ffa572948e8ee1b6b3aa067cb48bcaad
@@ -95306,16 +95310,6 @@ Description-en: Eclipse UI Application Services
  .
  This package contains the org.eclipse.e4.ui.services bundle.
 
-Package: libeclipse-e4-ui-swt-gtk-java
-Description-md5: 61e8b04f6936f0dadf16ce0dc73e10e1
-Description-en: Eclipse UI GTK Enhancements
- The Eclipse Platform UI project is responsible for the runtime, user interface
- and help components of Eclipse. Platform UI provides the basic building blocks
- to create the Eclipse IDE and other Eclipse based applications called Rich
- Client Platform (RCP).
- .
- This package contains the org.eclipse.e4.ui.swt.gtk bundle.
-
 Package: libeclipse-e4-ui-widgets-java
 Description-md5: ea8aec609a1c6603d93ac7819976944b
 Description-en: Eclipse UI Custom widgets
@@ -99528,6 +99522,21 @@ Description-en: convert buffer text and decorations to HTML
  and font (simpler output, doesn't rely on CSS). You can also use
  htmlize from your Emacs Lisp code.
 
+Package: elpa-indent-bars
+Description-md5: ef3f94334be92440948d03a6c5537b6f
+Description-en: Emacs minor mode to highlight indentation, with bars — Emacs package
+ ‘indent-bars’ highlights indentation with configurable vertical graphical
+ bars, using stipples. The color and appearance (weight, pattern, position
+ within the character, zigzag, etc.) are all configurable.
+ .
+ Options include depth-varying colors and highlighting the indentation depth of
+ the current line. Bars span blank lines, by default. indent-bars works in any
+ mode using fixed tab or space-based indentation. In the terminal (or on
+ request) it uses vertical bar characters instead of stipple patterns. Optional
+ ‘treesitter’ support is also available.
+ .
+ This package installs the Emacs package ‘indent-bars’.
+
 Package: elpa-counsel
 Description-md5: ba6296e1f5468aa3a6a79adb1f0190ea
 Description-en: collection of Ivy-enhanced versions of common Emacs commands
@@ -100318,7 +100327,7 @@ Description-en: Extra EMBOSS commands to search for protein domains
  files from keyword search of UniProt).
 
 Package: emboss
-Description-md5: 631f0b40fa19ed8d24d0b67284b2cdaa
+Description-md5: 6cc903a8de00f5ef28ff5b9f0847b99b
 Description-en: European molecular biology open software suite
  EMBOSS is a free Open Source software analysis package specially developed for
  the needs of the molecular biology (e.g. EMBnet) user community. The software
@@ -100329,9 +100338,13 @@ Description-en: European molecular biology open software suite
  also integrates a range of currently available packages and tools for sequence
  analysis into a seamless whole. EMBOSS breaks the historical trend towards
  commercial software packages.
+ .
+ Please note: The EMBOSS executables are installed in
+ /usr/lib/debian-med/bin.  Please read /usr/share/doc/emboss/README.Debian
+ for how to make them available in your PATH.
 
 Package: emboss-data
-Description-md5: 79d0d9db011c2a24220e35e5ee92592d
+Description-md5: 15cb28871a4b545c35bd48c30c6b7b23
 Description-en: data files for the EMBOSS package
  EMBOSS is a free Open Source software analysis package specially developed for
  the needs of the molecular biology (e.g. EMBnet) user community. The software
@@ -100343,8 +100356,31 @@ Description-en: data files for the EMBOSS package
  analysis into a seamless whole. EMBOSS breaks the historical trend towards
  commercial software packages.
  .
- This package includes data files needed by EMBOSS, the European Molecular
- Biology Open Software Suite.
+ This package includes the core data files needed by EMBOSS, the European
+ Molecular Biology Open Software Suite.  The large NCBI taxonomy and ontology
+ databases are provided by the optional emboss-data-taxonomy and
+ emboss-data-ontologies packages.
+
+Package: emboss-data-ontologies
+Description-md5: ba9018adbf5245ed21a1ccb00b162c38
+Description-en: ontology data for EMBOSS
+ EMBOSS is a free Open Source software analysis package specially developed for
+ the needs of the molecular biology (e.g. EMBnet) user community.
+ .
+ This package contains the Gene Ontology and other bulky ontology databases
+ (ChEBI, ECO, RO, SO, pathway and software ontologies) and the indexes used by
+ EMBOSS metadata analysis.  It is optional; applications that do not query
+ these ontologies work without it.
+
+Package: emboss-data-taxonomy
+Description-md5: 96e9960604397f5e2a15a3556b37ea84
+Description-en: taxonomy data for EMBOSS
+ EMBOSS is a free Open Source software analysis package specially developed for
+ the needs of the molecular biology (e.g. EMBnet) user community.
+ .
+ This package contains the NCBI taxonomy database and the indexes used by
+ EMBOSS for organism-based sequence retrieval.  It is optional; applications
+ that do not perform taxonomy queries work without it.
 
 Package: emboss-doc
 Description-md5: d926213056ed1d2b8e46debd2a4dc5e3
@@ -100383,7 +100419,7 @@ Description-en: EMBOSS Libraries
  In Debian, these libraries are to be considered private.
 
 Package: emboss-test
-Description-md5: 33b303fdfa62c3269ac3aee5dea31b45
+Description-md5: c2a69f51ab599ea45eb65f9e4d6e0b8b
 Description-en: test files for the EMBOSS package
  EMBOSS is a free Open Source software analysis package specially developed for
  the needs of the molecular biology (e.g. EMBnet) user community. The software
@@ -100397,6 +100433,9 @@ Description-en: test files for the EMBOSS package
  .
  This package includes test files for EMBOSS, the European Molecular Biology
  Open Software Suite.
+ .
+ Data from PROSITE, REBASE, Swiss-Prot and SCOP were removed for licensing
+ reasons and small free examples were added instead.
  .
  It is a good idea to use the data from this package for your bug reports when
  possible.
@@ -117599,6 +117638,11 @@ Description-en: HTTP security headers for Flask
   * Sets a strict Referrer-Policy of strict-origin-when-cross-origin that
     governs which referrer information should be included with requests made.
 
+Package: python3-flask-theme
+Description-md5: b14cfa3283fef0cc7eb70145f5044efa
+Description-en: Infrastructure for theming Flask applications
+ Flask-Theme is an extension to Flask that adds theming support.
+
 Package: python-flaskext.wtf-doc
 Description-md5: c55f12301f397f240b44c1d3616aa523
 Description-en: Simple integration of Flask and WTForms (doc)
@@ -122336,6 +122380,28 @@ Description-en: Inter font family (VF)
  you need to disambiguate "0" from "o", tabular numbers, etc.
  .
  This is the VF variant of the font.
+
+Package: fonts-iosevka
+Description-md5: f2d4bbef56e60a83416668744d4c4b5e
+Description-en: Slender typeface for code, from code
+ This typeface contains 9 weights (Thin to Heavy) alongside with both italic
+ and oblique versions, with the same metrics as the regular one.
+
+Package: fonts-iosevka-slab
+Description-md5: 17ddb32583e22e9d077082bfcfe511dc
+Description-en: Slender typeface for code, from code (slab)
+ This typeface contains 9 weights (Thin to Heavy) alongside with both italic
+ and oblique versions, with the same metrics as the regular one.
+ .
+ This package contains Iosevka Slab variant (monospace, slab-serif).
+
+Package: fonts-iosevka-term
+Description-md5: b7e8d9374c5a44981ba0b3a40900379d
+Description-en: Slender typeface for code, from code (term)
+ This typeface contains 9 weights (Thin to Heavy) alongside with both italic
+ and oblique versions, with the same metrics as the regular one.
+ .
+ This package contains Iosevka Term variant (monospace, default, Term spacing).
 
 Package: fonts-ipaexfont
 Description-md5: 79a5dffc2a4737f2c3bf4e4bfeda5c8b
@@ -174502,20 +174568,6 @@ Description-en: generic constraint development environment
  .
  This package has the API documentation and examples.
 
-Package: libgecode51
-Description-md5: bd5ffd15fb795577fcf16728edcab518
-Description-en: generic constraint development environment
- Gecode is a toolkit for developing constraint-based systems and
- applications. Gecode provides a constraint solver with
- state-of-the-art performance while being modular and extensible.
- .
- Gecode is radically open for programming: it can be easily
- interfaced to other systems. It supports the programming of new
- propagators (as implementation of constraints), branching strategies,
- and search engines. New variable domains can be programmed at the same
- level of efficiency as finite domain and integer set variables that
- come predefined with Gecode.
-
 Package: libgecode53
 Description-md5: bd5ffd15fb795577fcf16728edcab518
 Description-en: generic constraint development environment
@@ -174541,18 +174593,6 @@ Description-en: Gecode support for FlatZinc modelling language
  problems. It is designed to be easily interfaceable to constraint
  solvers (like Gecode). For more information on FlatZinc, please refer
  to the MiniZinc pages of the G12 project <https://minizinc.org/>.
-
-Package: libgecodegist51
-Description-md5: c7dfef157ee1635bf682744be40ef8ee
-Description-en: Gecode Interactive Search Tool library
- Gecode is a toolkit for developing constraint-based systems and
- applications. Gecode provides a constraint solver with
- state-of-the-art performance while being modular and extensible.
- .
- This package contains libgecodegist, a graphical debugging tool, and
- libgecodedriver, a set of helper classes for writing standalone
- programs.  They have been separated from the main Gecode library
- package to avoid pulling in Qt as a dependency.
 
 Package: libgecodegist53
 Description-md5: c7dfef157ee1635bf682744be40ef8ee
@@ -192364,6 +192404,40 @@ Description-en: Common Expression Language (library)
  extensibility via its context which allows for functions and data
  to be provided by the software that embeds it.
 
+Package: golang-charm-bubbles-v2-dev
+Description-md5: 210d6cdb8e06c81222d9391cff31c2fc
+Description-en: TUI components for Bubble Tea (library)
+ TUI primatives and components for Bubble Tea applications, which are used in
+ production in many TUI applications.
+
+Package: golang-charm-bubbletea-v2-dev
+Description-md5: 30e314438ac45a92dc8dcbf1e01f70be
+Description-en: powerful little TUI framework (library)
+ Bubble Tea is Go framework for building terminal apps in a functional and
+ stateful way based on The Elm Architecture. Bubble Tea is well-suited for
+ simple and complex terminal applications, either inline, full-window, or a mix
+ of both.
+
+Package: golang-charm-glamour-v2-dev
+Description-md5: 2d83559d7e8ebe562daff314f2462f4d
+Description-en: stylesheet-based markdown rendering for CLI apps (library)
+ glamour lets CLI-based apps render markdown documents & templates on ANSI
+ compatible terminals. Apps can use their own stylesheet or simply use one of
+ the provided defaults.
+
+Package: golang-charm-huh-v2-dev
+Description-md5: f986fe3830a7531ee95a665be967e3ed
+Description-en: TUI library to build terminal forms and prompts (library)
+ huh? is a simple, powerful library for building interactive forms and prompts
+ in the terminal.
+
+Package: golang-charm-lipgloss-v2-dev
+Description-md5: 7e5a6d3bf05c02d7a3f617707634c5cc
+Description-en: Style definitions for nice terminal layouts (library)
+ Lip Gloss provides style definitions for nice terminal layouts, built with TUIs
+ in mind. Lip Gloss takes an expressive, declarative approach to terminal
+ rendering.
+
 Package: golang-gopkg-check.v1-dev
 Description-md5: 899080f1ef512bfa81b4910c35ba8410
 Description-en: Rich testing extension for Go's testing package
@@ -203175,6 +203249,15 @@ Description-en: Google API Extensions for Go
  the development of APIs for clients and servers based on gRPC and Google
  API conventions.
 
+Package: golang-github-googlecloudplatform-confidential-space-dev
+Description-md5: b807dfffa340e91f410cd2365d8b8a0b
+Description-en: Google Confidential Space codelabs (library)
+ This directory contains the scripts for managing resources required for
+ Confidential Space codelabs. There will be multiple codelabs under
+ codelabs directory and each of these codelabs will have some scripts
+ under scripts directory and sample workload code of that codelab under
+ src folder.
+
 Package: golang-github-googlecloudplatform-grpc-gcp-go-dev
 Description-md5: 2688c07598a79d53465c3cb4ad556a31
 Description-en: gRPC extensions for Google Cloud Platform support
@@ -209633,6 +209716,29 @@ Description-en: sequence go values to allow sorting them (library)
  Notable unsupported types include the builtin complex type, channels,
  functions, and maps with non-string keys. Pointers can be ordered if
  their underlying types can be ordered.
+
+Package: golang-github-ncruces-go-sqlite3-dev
+Description-md5: 2ed0ac1157b6275e99ab9078f501c6f2
+Description-en: Go bindings to SQLite using wasm2go (library)
+ Go module github.com/ncruces/go-sqlite3 is a cgo-free SQLite
+ (https://sqlite.org/) wrapper. It provides a database/sql
+ (https://pkg.go.dev/database/sql) compatible driver, as well as direct
+ access to most of the C SQLite API (https://sqlite.org/cintro.html).
+ .
+ It wraps a Wasm (https://webassembly.org/) build of SQLite, and uses
+ wasm2go (https://github.com/ncruces/wasm2go) to translate it to Go. Go
+ and x/sys (https://pkg.go.dev/golang.org/x/sys) are the *only* required
+ dependencies.
+
+Package: golang-github-ncruces-go-sqlite3-wasm-v6-dev
+Description-md5: c8ff0dc7325f3d6c83cc7de518bbbe07
+Description-en: SQLite WASM binary for ncruces go-sqlite3 (library)
+ Prebuilt WebAssembly build of SQLite consumed by
+ github.com/ncruces/go-sqlite3 (https://github.com/ncruces/go-sqlite3).
+ .
+ Most of the code here is machine translated using wasm2go
+ (https://github.com/ncruces/wasm2go). As such, the original authors
+ retain copyright and the original licenses remain in effect.
 
 Package: golang-github-ncruces-julianday-dev
 Description-md5: ad978aca3157e5570b9a8fbedf73e718
@@ -219541,6 +219647,31 @@ Description-en: natural sort comparisons for Go (library)
  suitable for use with slices.SortFunc
  (https://pkg.go.dev/slices#SortFunc) since go1.21
 
+Package: golang-senan-sqlb-dev
+Description-md5: 9f31a00b63dbad83ea3771863b177d70
+Description-en: Lightweight, type-safe, and reflection-free helpers for `database/sql`
+ sqlb tries to make few assumptions about how you write queries or read
+ results. Scanner and SQLer interfaces can be implemented to help you extend
+ the library. Built-in implementations are provided to cover common cases.
+ .
+ Instead of relying on runtime reflection to map database rows to structs or
+ extract struct fields for queries, sqlb uses explicit Go interfaces
+ .
+ This package contains the library.
+
+Package: sqlbgen
+Description-md5: 75ca64b9edf0137ef7d2af28f8618b61
+Description-en: Automates writing boilerplate for go.senan.xyz/sqlb
+ sqlb tries to make few assumptions about how you write queries or read
+ results. Scanner and SQLer interfaces can be implemented to help you extend
+ the library. Built-in implementations are provided to cover common cases.
+ .
+ Instead of relying on runtime reflection to map database rows to structs or
+ extract struct fields for queries, sqlb uses explicit Go interfaces
+ .
+ sqlbgen automates writing that boilerplate by generating Scanner, Insertable,
+ and Updatable implementations.
+
 Package: golang-senan-sqlitenotify-dev
 Description-md5: 09367d8fbbbf8f4edd080bb40763ba82
 Description-en: SQLite-backed task queues without the polling
@@ -219608,14 +219739,6 @@ Description-en: generic support for the IRC protocol in Go
  the protocol to easy to use Go types. It is meant as a single component in a
  larger IRC library, or for basic IRC bots for which a large IRC package would
  be overkill.
-
-Package: golang-sourcehut-emersion-gqlclient-dev
-Description-md5: f7d20ae9909e02a7b11b98a5b5207cf6
-Description-en: GraphQL client and code generator for Go (library)
- gqlclient can be used as a thin GraphQL client, and can be augmented
- with code generation.
- .
- This package contains the Go library.
 
 Package: golang-sourcehut-mariusor-go-xsd-duration-dev
 Description-md5: 52d7014faec698bc44ec696b8f24a6c3
@@ -319538,6 +319661,22 @@ Description-en: pure Clojure URI library
  This package provides a pure Clojure URI library. It is a modern replacement
  for the now unmaintained url-clojure (cemerick/url).
 
+Package: lamboot-tools
+Description-md5: 467494c228b84014c0f67dbe2eab862e
+Description-en: Linux UEFI boot toolkit: diagnose, repair, migrate
+ lamboot-tools is a suite of command-line tools for diagnosing, repairing,
+ migrating and maintaining UEFI boot configurations on Linux. It works with
+ GRUB, systemd-boot, rEFInd, Limine and LamBoot alike, on any UEFI system.
+ .
+ The tools are lamboot-diagnose (boot-chain scanner), lamboot-esp (EFI System
+ Partition health and cleanup), lamboot-backup (snapshot and restore of the
+ boot configuration), lamboot-repair (online and offline repair),
+ lamboot-migrate (BIOS to UEFI conversion), lamboot-doctor (guided diagnose,
+ repair and verify), lamboot-nvram (UEFI boot entry inventory and cleanup),
+ lamboot-uki-build (unified kernel image builder), lamboot-signing-keys
+ (Secure Boot key lifecycle) and lamboot-toolkit (the suite's dispatcher).
+ Every tool can emit JSON on a stable schema.
+
 Package: lame
 Description-md5: 649ecb033583c1c3e720aad9c3376ab9
 Description-en: MP3 encoding library (frontend)
@@ -383825,6 +383964,40 @@ Description-en: Common/shared code regarding network interface for OpenBSC
  The libosmo-netif library is one of the libraries needed by the
  OpenBSC GSM infrastructure software. This library in particular implements
  the shared code for network interfaces.
+
+Package: libosmo-sccp-dev
+Description-md5: 8e070ef906970234ad41b0d7cca14c80
+Description-en: Development files for libsccp, libmtp and libxua
+ SCCP is a network layer protocol that provides extended routing, flow
+ control, segmentation, connection-orientation, and error correction
+ facilities in Signaling System 7 telecommunications networks. It is heavily
+ used in cellular networks such as GSM. This package contains the development
+ files for the library.
+
+Package: libosmomtp0
+Description-md5: fe3c70e0aec1adc1289180986ebfa2bd
+Description-en: Message Transfer Part for Signaling System 7
+ MTP is part of the Signaling System 7 used for communication in Public
+ Switched Telephone Networks. MTP is responsible for reliable, unduplicated and
+ in-sequence transport of SS7 messages between communication partners.
+ This library is closely related to the libosmosccp library.
+
+Package: libosmosccp0
+Description-md5: 9a8e1655bde7b31c3538347e4f590f92
+Description-en: Library for Signalling Connection Control Part (SCCP)
+ SCCP is a network layer protocol that provides extended routing, flow control,
+ segmentation, connection-orientation, and error correction facilities in
+ Signaling System 7 telecommunications networks.
+ It is heavily used in cellular networks such as GSM.
+
+Package: libosmoxua0
+Description-md5: e7d06984ffdbe59bafb4c4ba160f6fea
+Description-en: Osmocom SCCP support library for generating and parsing messages
+ SCCP is a network layer protocol that provides extended routing, flow control,
+ segmentation, connection-orientation, and error correction facilities in
+ Signaling System 7 telecommunications networks.
+ It is heavily used in cellular networks such as GSM.
+ This library is used to provide generating and parsing message facilities.
 
 Package: libosmocodec-doc
 Description-md5: 3d271a5120a8f319fb0aa5d5fa3f8c71
@@ -450198,6 +450371,14 @@ Description-en: Python port of the JavaScript mdurl package
  provides a pure-Python implementation of several functions from the
  original JavaScript package, such as .decode(), .parse(), .encode().
 
+Package: python3-mdx-wikilink-plus
+Description-md5: 2cfe3899386e3c3bbb52596b9ad46aa9
+Description-en: wikilink extension for Python Markdown
+ mdx-wikilink-plus converts wikilinks ([[wikilink]]) to relative links,
+ including support for GitHub image variant. Absolute links are kept
+ as is (with an automatic label made from the file path part in the
+ URL if label is not given explicitly).
+
 Package: libmeanwhile-dev
 Description-md5: d8851238f01600e4383842daf9b33384
 Description-en: development package for libmeanwhile
@@ -455503,33 +455684,6 @@ Description-en: Lightweight UPnP IGD & PCP/NAT-PMP daemon - nftables backend
  .
  This package provides miniupnpd with nftables backend.
 
-Package: minizinc
-Description-md5: 2e28409cc66f9a9140d34ec21324d233
-Description-en: constraint modelling language and tool chain
- MiniZinc is a medium-level constraint modelling language. It is
- high-level enough to express most constraint problems easily, but
- low-level enough that it can be mapped onto existing solvers easily
- and consistently. It is a subset of the higher-level language Zinc.
- .
- MiniZinc is designed to interface easily to different backend
- solvers.  It does this by transforming an input MiniZinc model and
- data file into a FlatZinc model. FlatZinc models consist of variable
- declaration and constraint definitions as well as a definition of the
- objective function if the problem is an optimization problem. The
- translation from MiniZinc to FlatZinc is specializable to individual
- backend solvers, so they can control what form constraints end up
- in. In particular, MiniZinc allows the specification of global
- constraints by decomposition.
-
-Package: minizinc-ide
-Description-md5: 6c1da2389080c6ea2a47ebc0cb4a43cc
-Description-en: MiniZinc constraint modelling language IDE
- The MiniZinc IDE is a simple Integrated Development Environment for
- writing and running MiniZinc models. It provides a tabbed editor with
- MiniZinc syntax highlighting, configuration dialogs for solver
- options and model parameters, and an integrated environment for
- compiling models and running solvers.
-
 Package: libminizip-ng-dev
 Description-md5: 3883f5c87592554a76248c388101e156
 Description-en: compression library - minizip development files
@@ -457613,6 +457767,121 @@ Description-en: multimedia framework (Python bindings)
  based API.
  .
  This package contains the Python bindings for the mlt package.
+
+Package: mlterm
+Description-md5: 344a7672990ee06ff67716bffa92a42a
+Description-en: MultiLingual TERMinal
+ This is a terminal emulator for X Window System, which supports
+ various encodings including ISO-8859-[1-11,13-16], TCVN5712, VISCII,
+ TIS-620 (same as ISO-8859-11), KOI8-{R,U,T}, CP{1251,1255}, GEORGEAN-PS,
+ EUC-JP, EUC-JISX0213, ISO-2022-JP{,1,2,3}, Shift_JIS, Shift_JISX0213,
+ ISO-2022-KR, EUC-KR, UHC, JOHAB, EUC-CN (aka GB2312), GBK, ISO-2022-CN,
+ Big5, EUC-TW, HZ, UTF-8, and GB18030.
+ .
+ Doublewidth characters for east Asian, combining characters for
+ Thai, Vietnamese, and other diacritics, BiDi (bi-directionality)
+ for Arabic and Hebrew as well as Arabic shaping are all supported.
+ Though mlterm supports Indic complex languages such as Hindi, this
+ Debian package is not compiled with Indic support.
+ .
+ Since mlterm checks the current locale and selects appropriate encoding,
+ you don't need to configure mlterm to display your language and
+ encoding.
+ .
+ mlterm also supports unique features such as scrollbar API,
+ multiple windows, multiple XIM, anti-alias using FreeType and Xft,
+ and so on.
+
+Package: mlterm-common
+Description-md5: 6c4111c276af77faa0c71a1d79d48752
+Description-en: MultiLingual TERMinal, common files
+ mlterm is a terminal emulator for X Window System, which supports
+ various encodings, doublewidth characters, BiDi, Arabic shaping,
+ and so on.
+ .
+ This package contains necessary files which are common for mlterm
+ and mlterm-tiny packages.
+
+Package: mlterm-im-fcitx
+Description-md5: fd8b6e6063a381871e4e7f80ae72e664
+Description-en: MultiLingual TERMinal, Flexible Input Method plugin
+ mlterm is a terminal emulator for X Window System, which supports
+ various encodings, doublewidth characters, BiDi, Arabic shaping,
+ and so on.
+ .
+ This package contains Flexible Input Method plugin for mlterm.
+
+Package: mlterm-im-ibus
+Description-md5: fd69d0e7b658456abd4c05fa0ae33cd5
+Description-en: MultiLingual TERMinal, IBus input method plugin
+ mlterm is a terminal emulator for X Window System, which supports
+ various encodings, doublewidth characters, BiDi, Arabic shaping,
+ and so on.
+ .
+ This package contains IBus input method plugin for mlterm.
+
+Package: mlterm-im-m17nlib
+Description-md5: ba68b671a62fdda3868ba330617c9e58
+Description-en: MultiLingual TERMinal, m17nlib input method plugin
+ mlterm is a terminal emulator for X Window System, which supports
+ various encodings, doublewidth characters, BiDi, Arabic shaping,
+ and so on.
+ .
+ This package contains m17nlib input method plugin for mlterm.
+
+Package: mlterm-im-skk
+Description-md5: 0d6e069592c2c808a4f0e02b033e7556
+Description-en: MultiLingual TERMinal, SKK input method plugin
+ mlterm is a terminal emulator for X Window System, which supports
+ various encodings, doublewidth characters, BiDi, Arabic shaping,
+ and so on.
+ .
+ This package contains Simple Kana Kanji (SKK) Input Method plugin for mlterm.
+
+Package: mlterm-im-uim
+Description-md5: f9ecfa6349ce5f511d1009f7efba56e6
+Description-en: MultiLingual TERMinal, uim input method plugin
+ mlterm is a terminal emulator for X Window System, which supports
+ various encodings, doublewidth characters, BiDi, Arabic shaping,
+ and so on.
+ .
+ This package contains uim input method plugin for mlterm.
+
+Package: mlterm-tiny
+Description-md5: 66b7b5eb8dc1342743d0e39203115140
+Description-en: MultiLingual TERMinal, tiny version
+ This is a terminal emulator for X Window System, which supports
+ various encodings including ISO-8859-[1-11,13-16], TCVN5712, VISCII,
+ TIS-620 (same as ISO-8859-11), KOI8-{R,U,T}, CP{1251,1255}, GEORGEAN-PS,
+ EUC-JP, EUC-JISX0213, ISO-2022-JP{,1,2,3}, Shift_JIS, Shift_JISX0213,
+ ISO-2022-KR, EUC-KR, UHC, JOHAB, EUC-CN (aka GB2312), GBK, ISO-2022-CN,
+ Big5, EUC-TW, HZ, UTF-8, and GB18030.
+ .
+ Doublewidth characters for east Asian, combining characters for
+ Thai, Vietnamese, and other diacritics, BiDi (bi-directionality)
+ for Arabic and Hebrew as well as Arabic shaping are all supported.
+ Though mlterm supports Indic complex languages such as Hindi, this
+ Debian package is not compiled with Indic support.
+ .
+ Since mlterm checks the current locale and selects appropriate encoding,
+ you don't need to configure mlterm to display your language and
+ encoding.
+ .
+ mlterm also supports unique features such as scrollbar API,
+ multiple windows, multiple XIM, anti-alias using FreeType and Xft,
+ and so on.
+ .
+ This tiny version does not support fancy features such as background
+ image and so on, except for i18n-related features.
+
+Package: mlterm-tools
+Description-md5: 910b0b310112a693b82e13230a41c984
+Description-en: MultiLingual TERMinal, additional tools
+ mlterm is a terminal emulator for X Window System, which supports
+ various encodings, doublewidth characters, BiDi, Arabic shaping,
+ and so on.
+ .
+ This package contains configuration tools and so on for mlterm.
 
 Package: mlton
 Description-md5: 18ef7128ca27de5518ac711ae460c414
@@ -476889,7 +477158,7 @@ Description-en: Secure store-and-forward files, mail, and commands
  full-duplex resumable data transmission exists.
 
 Package: libnng-dev
-Description-md5: 127155107dc43cb344a8849b7b2344a8
+Description-md5: c8b3b2aaf2607ec18af72fe09bccdffb
 Description-en: Lightweight Messaging Library - development
  Lightweight, broker-less library, offering a simple API to solve
  common recurring messaging problems, such as publish/subscribe,
@@ -476899,11 +477168,11 @@ Description-en: Lightweight Messaging Library - development
  the application instead of the plumbing.
  .
  This package contains the header files needed for developing programs
- using libwebsockets and a static library.
+ using libnng and a static library.
 
 Package: libnng-doc
-Description-md5: e5305122e67359fe18e1da9119fff901
-Description-en: Lightweight Messaging Library - HTML documentation
+Description-md5: e59fc8a3be2d95b037abba28935a4802
+Description-en: Lightweight Messaging Library - mdbook documentation
  Lightweight, broker-less library, offering a simple API to solve
  common recurring messaging problems, such as publish/subscribe,
  RPC-style request/reply, or service discovery. The API frees the
@@ -476911,10 +477180,10 @@ Description-en: Lightweight Messaging Library - HTML documentation
  retries, and other common considerations, so that they can focus on
  the application instead of the plumbing.
  .
- This package installs HTML documentation for developing programs using
- libwebsockets.
+ This package installs mdbook documentation for developing programs using
+ libnng.
 
-Package: libnng1
+Package: libnng2
 Description-md5: f2e865e7a6e1d42209aa49e7e0aecb36
 Description-en: Lightweight Messaging Library - shared library
  Lightweight, broker-less library, offering a simple API to solve
@@ -494043,6 +494312,19 @@ Description-en: animate.css effects as ES modules for the Web Animations API
  Common easing functions are also exported, and TypeScript declarations are
  included for the animations and easings.
 
+Package: node-shoelace-style-localize
+Description-md5: 589f09cdb55c216720c5104287efc4d4
+Description-en: localization controller for Lit custom elements
+ This library provides a reactive controller that localizes custom elements
+ built with Lit or other libraries implementing the Reactive Controller
+ pattern. It registers translations, looks up localized terms with regional
+ fallbacks, and formats dates, numbers, and relative times using the Intl
+ APIs.
+ .
+ Changes to the document language or an element's lang and dir attributes are
+ tracked automatically, and translations can be registered on demand. The
+ library also supports server-side rendering without a DOM.
+
 Package: node-should-sinon
 Description-md5: e99bfe1916ef6f0a6f010eb0c2f77603
 Description-en: Sinon.js assertions for should.js
@@ -494227,6 +494509,16 @@ Description-en: SNTP client
  `t` offset to the local time.
  .
  Node.js is an event-based server-side JavaScript engine.
+
+Package: node-so-ric-colorspace
+Description-md5: 15d439b0787593904e633dae5d813d1f
+Description-en: Node.js module for generating hexadecimal colors from namespaces
+ The first part of a namespace determines the base color. Each following
+ part contributes a color that the module mixes into the current color
+ before increasing its saturation.
+ .
+ The same namespace always produces the same color. A colon separates
+ namespace parts by default, and callers can specify a different delimiter.
 
 Package: node-socket.io-parser
 Description-md5: 8ced632cb9a60ad4d6fa457070ff9c30
@@ -519897,6 +520189,23 @@ Description-en: Python interface for interacting with OpenWebIf devices
  directly to the screen. It connects to the target device via its web
  interface, facilitating communication and control operations.
 
+Package: libopenxlsx-dev
+Description-md5: 5b23b1658c0039c465a1e0eebeec6016
+Description-en: C++ library for manipulating OOXML (xlsx) files (development)
+ OpenXLSX is a C++ library for reading, writing, creating and modifying Office
+ Open XML (OOXML) files, with the .xlsx file extension.
+ .
+ This package contains the headers, static libraries and symbolic links
+ required to compile and develop software using libopenxlsx.
+
+Package: libopenxlsx0
+Description-md5: 1abbd1d3ba4c7039ab83470fafb2de5e
+Description-en: C++ library for manipulating OOXML (xlsx) files
+ OpenXLSX is a C++ library for reading, writing, creating and modifying Office
+ Open XML (OOXML) files, with the .xlsx file extension.
+ .
+ This package contains the shared runtime library.
+
 Package: libopenxr-dev
 Description-md5: bbcfe44d8583c528180709ac5cb32d5f
 Description-en: OpenXR software development kit -- development headers
@@ -535506,6 +535815,34 @@ Description-en: powerful alternative to var_export()
  The output is valid and standalone PHP code, that does not depend on the
  brick/varexporter library.
 
+Package: php-brotli
+Description-md5: e7b696c28188c687a04870d23ddd04f3
+Description-en: Brotli extension for PHP
+ PHP extension for compression and decompression with the Brotli library.
+ It provides functions to compress and uncompress data in one go or
+ incrementally, a compress.brotli:// stream wrapper, an output handler
+ and optional compression of the output with Brotli.
+ .
+ This is empty package that depends on default PHP version.
+
+Package: php-brotli-all-dev
+Description-md5: bdbeb6bc894795999ba7b406085468f1
+Description-en: Brotli extension for PHP
+ PHP extension for compression and decompression with the Brotli library.
+ It provides functions to compress and uncompress data in one go or
+ incrementally, a compress.brotli:// stream wrapper, an output handler
+ and optional compression of the output with Brotli.
+ .
+ This is empty package that depends on all PHP versions.
+
+Package: php8.6-brotli
+Description-md5: a5b0bb8a8c7cd1f35228333800841f7d
+Description-en: Brotli extension for PHP
+ PHP extension for compression and decompression with the Brotli library.
+ It provides functions to compress and uncompress data in one go or
+ incrementally, a compress.brotli:// stream wrapper, an output handler
+ and optional compression of the output with Brotli.
+
 Package: php-cache-integration-tests
 Description-md5: e3d86bcfadeb640ecf4bd5ec5c7ef253
 Description-en: Integration tests for PSR-6 and PSR-16 cache implementations
@@ -537897,6 +538234,43 @@ Description-md5: 16b5d9a1e0edd6877260e0935e49be18
 Description-en: PHP extension for interfacing with MessagePack
  This extension provide API for communicating with MessagePack serialization.
 
+Package: php-mustache
+Description-md5: 7a6b3819de8ddc390c38bb4e1e16104f
+Description-en: Mustache template engine for PHP
+ This extension renders templates written in Mustache, the logic-less
+ template language. It is implemented in C++ on top of libmustache, so
+ templates are parsed and rendered without generating or evaluating PHP
+ code.
+ .
+ It provides the Mustache, MustacheAST, MustacheData and MustacheTemplate
+ classes.
+ .
+ This is empty package that depends on default PHP version.
+
+Package: php-mustache-all-dev
+Description-md5: fdb9cbef681ad10a2743ae60d9f17808
+Description-en: Mustache template engine for PHP
+ This extension renders templates written in Mustache, the logic-less
+ template language. It is implemented in C++ on top of libmustache, so
+ templates are parsed and rendered without generating or evaluating PHP
+ code.
+ .
+ It provides the Mustache, MustacheAST, MustacheData and MustacheTemplate
+ classes.
+ .
+ This is empty package that depends on all PHP versions.
+
+Package: php8.6-mustache
+Description-md5: 15399da7306fbb65dcdbc513ff7baa56
+Description-en: Mustache template engine for PHP
+ This extension renders templates written in Mustache, the logic-less
+ template language. It is implemented in C++ on top of libmustache, so
+ templates are parsed and rendered without generating or evaluating PHP
+ code.
+ .
+ It provides the Mustache, MustacheAST, MustacheData and MustacheTemplate
+ classes.
+
 Package: php-mysqlnd-ed25519
 Description-md5: a98a408f58a333781b67f976e9f3128e
 Description-en: MariaDB ed25519 authentication plugin for mysqlnd
@@ -539996,6 +540370,28 @@ Description-en: Hierarchical Profiler for PHP
  number of calls for each function. Additionally, it supports ability
  to compare two runs (hierarchical DIFF reports), or aggregate results
  from multiple runs.
+
+Package: php-xlswriter
+Description-md5: 7ce7e737cdbf9ecaf35b83a9b454c53d
+Description-en: Efficient and fast xlsx file extension for PHP
+ xlswriter is a PHP C Extension that can be used to write text, numbers,
+ formulas and hyperlinks to multiple worksheets in an Excel 2007+ XLSX file.
+ .
+ This is empty package that depends on default PHP version.
+
+Package: php-xlswriter-all-dev
+Description-md5: d7deef2440f4f0b11461203ef94c7095
+Description-en: Efficient and fast xlsx file extension for PHP
+ xlswriter is a PHP C Extension that can be used to write text, numbers,
+ formulas and hyperlinks to multiple worksheets in an Excel 2007+ XLSX file.
+ .
+ This is empty package that depends on all PHP versions.
+
+Package: php8.6-xlswriter
+Description-md5: b818cb455727abdd76a20ebbb6c949c3
+Description-en: Efficient and fast xlsx file extension for PHP
+ xlswriter is a PHP C Extension that can be used to write text, numbers,
+ formulas and hyperlinks to multiple worksheets in an Excel 2007+ XLSX file.
 
 Package: php-xml-util
 Description-md5: d308208e16abde9c679b55164c29ab6c
@@ -582564,6 +582960,13 @@ Description-en: compatibility layer for the AST of various Python versions (Pyth
  .
  This package contains the Python 3 version of the library.
 
+Package: python3-gb-io
+Description-md5: 76eb828875d9dfb73b0ed9e5f025d524
+Description-en: Python interface to gb-io, a fast GenBank parser and serializer written in Rust
+ gb-io is a fast GenBank parser and serializer written in Rust. This package
+ provides the Python bindings: GenBank and FASTA records can be parsed from
+ files and dumped back to text, exposing a Biopython-like Record API.
+
 Package: python3-gbinder
 Description-md5: 38e1daca176c4ccfcbb475d2e18bf2bf
 Description-en: Cython extension module for C++ gbinder functions
@@ -603243,6 +603646,13 @@ Description-en: text parsing library for building custom parsers (Python 3)
  .
  This package installs the library for Python 3.
 
+Package: python3-thash
+Description-md5: b4b1c8136e0a6ba679d05732f090d4c1
+Description-en: compact representation of an image placeholder
+ ThumbHash represents an image as ~20 bytes — small enough to inline in
+ HTML, large enough to render a recognizable color/aspect placeholder
+ before the real image loads.
+
 Package: python3-thinc
 Description-md5: 0ea333890bcf999de543ee67c131d0ac
 Description-en: Practical Machine Learning for NLP in Python
@@ -618456,12 +618866,12 @@ Description-en: Qtilitools library package
  applications. It is comparable to lxqt-build-tools.
 
 Package: qt5-image-formats-plugins
-Description-md5: 30fd0955510c2d95c63eb508d0a30b5d
+Description-md5: 7b4189e70cdd2c46312a9f88577ddbdc
 Description-en: Qt 5 Image Formats module
  Qt is a cross-platform C++ application framework. Qt's primary feature
  is its rich set of widgets that provide standard GUI functionality.
  .
- This package contains plugins for adding support for ICNS, MNG, TGA, TIFF,
+ This package contains plugins for adding support for ICNS, TGA, TIFF,
  WBMP and WEBP image formats.
 
 Package: libqt5keychain1
@@ -628050,6 +628460,14 @@ Description-en: Functions for Generating Restricted Permutations of Data
  or one of the restricted designs. The 'permute' package is modelled after
  the permutation schemes of 'Canoco 3.1' (and later) by Cajo ter Braak.
 
+Package: r-cran-phangorn
+Description-md5: 30da123f29512ae1bddc3b06ad7dd4fa
+Description-en: GNU R package for phylogenetic analysis
+ phangorn is a tool for reconstructing phylogenies, using distance-based
+ methods, maximum parsimony or maximum likelihood, and performing Hadamard
+ conjugation. It also offers functions for comparing trees, phylogenetic models
+ or splits, simulating character data and performing congruence analysis.
+
 Package: r-cran-pheatmap
 Description-md5: d9c529ca313a6a8685176c39641af74c
 Description-en: GNU R package to create pretty heatmaps
@@ -628062,6 +628480,29 @@ Description-en: GNU R base package for phylogenetic structures and comparative d
  This R package provides a base S4 class for comparative methods,
  incorporating one or more trees and trait data as these are used in
  other packages dealing with phylogenetic structures and comparative data.
+
+Package: r-cran-phytools
+Description-md5: f66836da7553b77091704af997f63b10
+Description-en: GNU R phylogenetic tools for comparative biology
+ A wide range of functions for phylogenetic analysis. Functionality is
+ concentrated in phylogenetic comparative biology, but also includes a
+ diverse array of methods for visualizing, manipulating, reading or
+ writing, and even inferring phylogenetic trees and data. Included among
+ the functions in phylogenetic comparative biology are various for
+ ancestral state reconstruction, model-fitting, simulation of phylogenies
+ and data, and multivariate analysis. There are a broad range of plotting
+ methods for phylogenies and comparative data which include, but are not
+ restricted to, methods for mapping trait evolution on trees, for
+ projecting trees into phenotypic space or a geographic map, and for
+ visualizing correlated speciation between trees. Finally, there are a
+ number of functions for reading, writing, analyzing, inferring,
+ simulating, and manipulating phylogenetic trees and comparative data not
+ covered by other packages. For instance, there are functions for
+ randomly or non-randomly attaching species or clades to a phylogeny, for
+ estimating supertrees or consensus phylogenies from a set, for
+ simulating trees and phylogenetic data under a range of models, and for
+ a wide variety of other manipulations and analyses that phylogenetic
+ biologists might find useful in their research.
 
 Package: r-cran-pillar
 Description-md5: bc9dc31896c87d53548c5f932be77031
@@ -631814,6 +632255,13 @@ Description-en: Polygon and Path Transformations
  points, changing center of rotation, etc. The 'transformr' package provides an
  extensive framework for manipulating the shapes of polygons and paths and can
  be seen as the spatial brother to the 'tweenr' package.
+
+Package: r-cran-treespace
+Description-md5: bcf524f5d6c4233540ef0ee8660a4f8e
+Description-en: Statistical Exploration of Landscapes of Phylogenetic Trees
+ Tools for the exploration of distributions of phylogenetic trees.
+ This package includes a shiny interface which can be started from R using
+ 'treespaceServer()'.
 
 Package: r-cran-triebeard
 Description-md5: 000909ffcefab340f99df20b5586cecc
@@ -660693,14 +661141,19 @@ Description-en: Pure Rust implementation of the AES-SIV Misuse-Resistant Authent
  debcargo for use with cargo and dh-cargo.
 
 Package: librust-age-dev
-Description-md5: c89e31bdd1a4397da1f995558b4ca88b
-Description-en: [BETA] A simple, secure, and modern encryption library - Rust source code
+Description-md5: 11e839ee4b5c8d8d5631bdfbc1e6310b
+Description-en: Simple, secure, and modern encryption library - Rust source code
  Source code for Debianized Rust crate "age"
 
 Package: librust-age-core-dev
-Description-md5: 884b7f930e878e9b2a6a1fd0b5080810
-Description-en: [BETA] Common functions used across the age crates - Rust source code
+Description-md5: 007b6e96ed058cb7cb0c1a10d8ccd95b
+Description-en: Common functions used across the age crates - Rust source code
  Source code for Debianized Rust crate "age-core"
+
+Package: librust-age-plugin-dev
+Description-md5: eaf0b58464c02d4a6f32ab3d2fb774f9
+Description-en: API for writing age plugins - Rust source code
+ Source code for Debianized Rust crate "age-plugin"
 
 Package: librust-ahash-dev
 Description-md5: e220653abf313100bf1093166450758c
@@ -662424,8 +662877,8 @@ Description-en: Bcrypt-pbkdf password-based key derivation function - Rust sourc
  Source code for Debianized Rust crate "bcrypt-pbkdf"
 
 Package: librust-bech32-dev
-Description-md5: b20d6bbf02f113b6839590b016dcfb07
-Description-en: Encodes and decodes the Bech32 format and implements the bech32 and bech32m checksums - Rust source code
+Description-md5: 0a56b666407aceb4c0aa63702dc71503
+Description-en: Implementation of the Bech32 and Bech32m encoding formats - Rust source code
  Source code for Debianized Rust crate "bech32"
 
 Package: librust-beef-dev
@@ -663112,6 +663565,11 @@ Description-en: Brotli decompressor library avoiding the rust stdlib - Rust sour
  github.com/dropbox/rust-brotli
  .
  Source code for Debianized Rust crate "brotli-decompressor"
+
+Package: librust-brownstone-dev
+Description-md5: 328cf09da660571edb0e3bf125d9ccbf
+Description-en: Utilities for building fixed-size arrays - Rust source code
+ Source code for Debianized Rust crate "brownstone"
 
 Package: librust-browserslist-data-dev
 Description-md5: 72623ca2b8d6d407710835f711fbe2c6
@@ -666521,6 +666979,12 @@ Description-md5: 1994ba7e917115b91a8a2a457127ccb3
 Description-en: Safe and extensible ORM and Query Builder - Rust source code
  Source code for Debianized Rust crate "diesel"
 
+Package: librust-diesel-attribute-parser-dev
+Description-md5: c787f686c37c69e4c9cc0fc1ee12b27a
+Description-en: Attribute parser used internally by the Diesel derive macros - Rust source code
+ This crate is internal to Diesel and should not be used directly.
+ Source code for Debianized Rust crate "diesel_attribute_parser"
+
 Package: librust-diesel-derives-dev
 Description-md5: e1c538368f09eda7ce44bc8e50efee1d
 Description-en: Proc macro derives for diesel - Rust source code
@@ -667350,6 +667814,11 @@ Package: librust-elasticlunr-rs-dev
 Description-md5: c1ba6f39081f76dfd5f938838665eca3
 Description-en: Partial Rust port of elasticlunr.js for search indexes - Rust source code
  Source code for Debianized Rust crate "elasticlunr-rs"
+
+Package: librust-elementtree-dev
+Description-md5: ad49fe1ec7b70b84deb349fd816e28bf
+Description-en: Parse an XML file into Python elementtree like structure - Rust source code
+ Source code for Debianized Rust crate "elementtree"
 
 Package: librust-elf-rs-dev
 Description-md5: 25839fd7a2558d4a53105a220afdfe9a
@@ -668191,6 +668660,11 @@ Description-en: pretty-printer and ndjson logger for log crate - Rust source cod
  This package contains the source for the Rust femme crate,
  for use with cargo.
 
+Package: librust-femtovg-dev
+Description-md5: de5761944972a5c053c6601903188b09
+Description-en: Antialiased 2D vector drawing library - Rust source code
+ Source code for Debianized Rust crate "femtovg"
+
 Package: librust-fern-dev
 Description-md5: c812d3348f62f67ba6e3b46d252cb65b
 Description-en: Simple, efficient logging - Rust source code
@@ -668587,6 +669061,16 @@ Package: librust-float16-dev
 Description-md5: fe870b7f210975b17a0c0a07421c7ab8
 Description-en: Half-precision f16 and bf16 floating-point types - Rust source code
  Source code for Debianized Rust crate "float16"
+
+Package: librust-flub-dev
+Description-md5: fe2943a254d5a567cf3e334fe5fa27e4
+Description-en: Zero-dependency derive(Error) - Rust source code
+ Source code for Debianized Rust crate "flub"
+
+Package: librust-flub-derive-dev
+Description-md5: a237e5a6ae55129b5cb6b3db1136b0e8
+Description-en: Derive behind flub - Rust source code
+ Source code for Debianized Rust crate "flub-derive"
 
 Package: librust-fluent-dev
 Description-md5: bc1184a860f9133dd3823dfec86e929c
@@ -671733,6 +672217,11 @@ Description-md5: dc4acd28ee6a92af976425d47e8cca53
 Description-en: Functions for indenting multiline strings - Rust source code
  Source code for Debianized Rust crate "indent"
 
+Package: librust-indent-write-dev
+Description-md5: 8b7339293d72af569c205ed63b71e86e
+Description-en: Simple Write adapters to add line indentation - Rust source code
+ Source code for Debianized Rust crate "indent_write"
+
 Package: librust-indenter-dev
 Description-md5: b647a8bca8d6522992c47b14733754fd
 Description-en: Formatter wrapper that indents the text, designed for error display impls - Rust source code
@@ -672090,6 +672579,28 @@ Description-md5: 3c8f87fb6af72177fe243104333f944f
 Description-en: Provides common I/O operations - Rust source code
  This package contains the source for the Rust io_operations crate, packaged by
  debcargo for use with cargo and dh-cargo.
+
+Package: librust-io-proxy-dev
+Description-md5: 51aa61245f08f5e6c19714073ee8bb60
+Description-en: proxy client library - Rust source code
+ I/O Proxy is a proxy client library for Rust,
+ composed of 2 feature-gated layers:
+ .
+  * Low-level I/O-free coroutines:
+    no_std-compatible state machines
+    containing the whole proxy handshake logic, usable anywhere
+  * Mid-level light client:
+    a standard, blocking pump driving a handshake
+    over a stream you opened yourself
+ .
+ There is no full client with connection and TLS handling:
+ the crate never opens a socket.
+ It tunnels a stream you already hold,
+ and any TLS negotiation happens
+ on top of the established tunnel afterwards.
+ .
+ This package contains the source for the Rust crate io-proxy,
+ for use with cargo.
 
 Package: librust-io-sasl-dev
 Description-md5: ec4087300fe36bdb9e1f5acb3972d229
@@ -672558,6 +673069,11 @@ Description-en: JSON event parser and serializer - Rust source code
  This package contains the source for the Rust json-event-parser crate,
  for use with cargo.
 
+Package: librust-json-patch-dev
+Description-md5: e53352852387a4cfc0fa4cb63257fa9e
+Description-en: RFC 6902, JavaScript Object Notation (JSON) Patch - Rust source code
+ Source code for Debianized Rust crate "json-patch"
+
 Package: librust-json-pretty-compact-dev
 Description-md5: 239de7ff609857062eebdf6918b31f5d
 Description-en: Compact & pretty formatter for serde_json - Rust source code
@@ -672585,6 +673101,11 @@ Package: librust-jsonpath-rust-dev
 Description-md5: 42e33fc499333e752f2a422eb7d4856c
 Description-en: Library provides the basic functionality to find the set of the data according to the filtering query - Rust source code
  Source code for Debianized Rust crate "jsonpath-rust"
+
+Package: librust-jsonptr-dev
+Description-md5: 4dbd8672808dced7b333fda16e2eafac
+Description-en: JSON Pointer operations (RFC 6901) - Rust source code
+ Source code for Debianized Rust crate "jsonptr"
 
 Package: librust-jsonschema-dev
 Description-md5: 1a9bc74ec8caa483724c0799b2fb5179
@@ -674697,6 +675218,11 @@ Package: librust-maybe-async-dev
 Description-md5: 22fcf1b727c21b6e48989af2d223985e
 Description-en: Procedure macro to unify SYNC and ASYNC implementation - Rust source code
  Source code for Debianized Rust crate "maybe-async"
+
+Package: librust-maybe-async-cfg-dev
+Description-md5: feff661823221dab62b8f62d15645759
+Description-en: Unify sync and async implementations behind crate features - Rust source code
+ Source code for Debianized Rust crate "maybe-async-cfg"
 
 Package: librust-maybe-dangling-dev
 Description-md5: 1998199f52f6fbad5b682a9dc8d86f1d
@@ -677213,6 +677739,11 @@ Description-md5: 0f8c9b0c8b545585ec5f865a5b03b13d
 Description-en: Generic implementation of PBKDF2 - Rust source code
  Source code for Debianized Rust crate "pbkdf2"
 
+Package: librust-pbr-dev
+Description-md5: 66c16333b32700665ca46100a876623f
+Description-en: Console progress bar for Rust - Rust source code
+ Source code for Debianized Rust crate "pbr"
+
 Package: librust-pcap-dev
 Description-md5: 861cf9ad998ca604d32974c1fa45c2a2
 Description-en: Packet capture API around pcap/wpcap - Rust source code
@@ -678162,6 +678693,11 @@ Description-md5: edf613f291b4e8c95df7c7e5cc03e9e5
 Description-en: Unvalidated string and character types - Rust source code
  Source code for Debianized Rust crate "potential_utf"
 
+Package: librust-pound-derive-impl-dev
+Description-md5: b0ae0ae016dd85097b2440526443588b
+Description-en: Expansion behind pound's derive macros - Rust source code
+ Source code for Debianized Rust crate "pound-derive-impl"
+
 Package: librust-powerfmt-dev
 Description-md5: ebee3589da849512f0b12b7424ab5ed9
 Description-en: `powerfmt` is a library that provides utilities for formatting values - Rust source code
@@ -678822,6 +679358,11 @@ Description-md5: f1a48a0f92eb4e8510702b22a025fdb9
 Description-en: Convert pulldown-cmark Events back to the string they were parsed from - Rust source code
  Source code for Debianized Rust crate "pulldown-cmark-to-cmark"
 
+Package: librust-pulp-dev
+Description-md5: 4a352539dd89e31cad2cbcfe91fbf675
+Description-en: Safe generic simd - Rust source code
+ Source code for Debianized Rust crate "pulp"
+
 Package: librust-pulp-macro-dev
 Description-md5: 200a2acacec600d38313b17065a414c1
 Description-en: Safe generic simd - Rust source code
@@ -679310,8 +679851,8 @@ Description-en: Generic radix trie data-structure - Rust source code
  debcargo for use with cargo and dh-cargo.
 
 Package: rage
-Description-md5: d2348896a332f063bc04173efa018262
-Description-en: A simple, secure, and modern encryption tool.
+Description-md5: cde645f0ab33dbf91e10d09ab713dcb8
+Description-en: simple, secure, and modern encryption tool
  rage is a simple, modern, and secure file encryption tool, using the age
  format.
  It features small explicit keys, no config options, and UNIX-style
@@ -680114,6 +680655,11 @@ Package: librust-reqsign-aliyun-oss-dev
 Description-md5: 034e1acd9ad46c86c252e078846906e7
 Description-en: Aliyun OSS signing implementation for reqsign - Rust source code
  Source code for Debianized Rust crate "reqsign-aliyun-oss"
+
+Package: librust-reqsign-aws-core-dev
+Description-md5: 5924a31b1950bcea30a3cbe40de8b6db
+Description-en: Shared AWS credential and request canonicalization support for reqsign - Rust source code
+ Source code for Debianized Rust crate "reqsign-aws-core"
 
 Package: librust-reqsign-aws-v4-dev
 Description-md5: ed7f5b10596419e5e5a8f33b568e5c37
@@ -683537,6 +684083,11 @@ Description-md5: bc557bab6c06a5dcc5be3dfbe9845fc8
 Description-en: Procedural (proc) macros for sqlparser - Rust source code
  Source code for Debianized Rust crate "sqlparser_derive"
 
+Package: librust-sqlstate-dev
+Description-md5: 152e48a9be488d9d57008d5898ed432e
+Description-en: SQLSTATE error codes as a structured type - Rust source code
+ Source code for Debianized Rust crate "sqlstate"
+
 Package: librust-sqlx-dev
 Description-md5: 73361f5800bc81855c98de1556273cd7
 Description-en: 🧰 The Rust SQL Toolkit - Rust source code
@@ -686036,6 +686587,11 @@ Description-md5: 378aae144bb0ed7c3309ca066434fd42
 Description-en: Derive macros for the trustfall query engine - Rust source code
  Source code for Debianized Rust crate "trustfall_derive"
 
+Package: librust-trustfall-rustdoc-dev
+Description-md5: bb9edca99f44c3a1f40ca5fb2ac910a8
+Description-en: Run Trustfall queries across multiple format versions - Rust source code
+ Source code for Debianized Rust crate "trustfall_rustdoc"
+
 Package: librust-trustfall-rustdoc-adapter-dev
 Description-md5: b68be12a431e9bdff34a45b3311b51af
 Description-en: Trustfall query adapter for rustdoc JSON data - Rust source code
@@ -687024,6 +687580,11 @@ Description-md5: 0ce81e915e60297b4bf65baa258df3fb
 Description-en: Provides raw types for parsing login records in classic utmp (UNIXv1 & OpenBSD) file - Rust source code
  Source code for Debianized Rust crate "utmp-classic-raw"
 
+Package: librust-utmpx-dev
+Description-md5: 523e51f96e74a7113b6be1c7991490a0
+Description-en: Rust bindings and wrapper around `utmpx.h` - Rust source code
+ Source code for Debianized Rust crate "utmpx"
+
 Package: librust-utoipa-dev
 Description-md5: 36eb0fda5355f314c26149f6701a4788
 Description-en: Compile time generated OpenAPI documentation for Rust - Rust source code
@@ -687246,6 +687807,11 @@ Package: librust-vec-strings-dev
 Description-md5: 9a1974fbed64a0fa00811b41b9b5ebe0
 Description-en: Store any string efficiently in an immutable way - Rust source code
  Source code for Debianized Rust crate "vec-strings"
+
+Package: librust-venial-dev
+Description-md5: 8bb66513f321818864e89ff17dcb5387
+Description-en: Very small syn - Rust source code
+ Source code for Debianized Rust crate "venial"
 
 Package: librust-vergen-dev
 Description-md5: f3ad62e4c301f1bc945885f103f069f3
@@ -687723,6 +688289,11 @@ Package: librust-watchman-client-dev
 Description-md5: 466bdbcf94ed4c2c0d126b6aa0a759d6
 Description-en: Client for the Watchman file watching service - Rust source code
  Source code for Debianized Rust crate "watchman_client"
+
+Package: librust-watto-dev
+Description-md5: 6366aecdf51af0f8dbfb4e31f648ec80
+Description-en: Utilities for parsing and serializing Plain Old Data - Rust source code
+ Source code for Debianized Rust crate "watto"
 
 Package: librust-wayland-backend-dev
 Description-md5: 0962acc59a00408bf3f7bb5ea3e374a8
@@ -706487,7 +707058,7 @@ Description-en: Library for Linux filesystem snapshot management tool (header fi
  This package contains the header files for libsnapper, allowing the development
  of third-party tools.
 
-Package: libsnapper7t64
+Package: libsnapper8
 Description-md5: ae52d7367536a864df43c03735c4976b
 Description-en: Library for Linux filesystem snapshot management tool
  Snapper is a tool for Linux filesystem snapshot management. Apart from the
@@ -706517,6 +707088,23 @@ Description-en: Linux filesystem snapshot management tool
    * Command line interface
    * D-Bus interface
    * PAM module to create snapshots during login and logout (libpam-snapper)
+
+Package: snapper-backup
+Description-md5: 8efcc90146454cb27f4ddfd3c30b70a5
+Description-en: Linux filesystem snapshot management tool (backup of snapshots)
+ Snapper is a tool for Linux filesystem snapshot management. Apart from the
+ obvious creation and deletion of snapshots, it can compare snapshots and revert
+ differences between snapshots. In simple terms, this allows root and non-root
+ users to view older versions of files and revert changes.
+ .
+ This package contains snbk, which transfers btrfs snapshots created by
+ snapper to another btrfs filesystem, locally or over ssh, and restores them
+ from there. It also contains snapper-sync, which keeps snapshot numbers
+ unique between a snapper config and its backups.
+ .
+ The backup timer is not enabled by default. Configure a backup in
+ /etc/snapper/backup-configs (see snapper-backup-configs(5)) and then enable
+ snapper-backup.timer.
 
 Package: snapper-gui
 Description-md5: 7ea717b12f7aeb4fae77e62c44208f07
@@ -760646,6 +761234,14 @@ Description-en: Show Timezone differences with local time in command-line interf
   - Support daylight saving time
   - Support multiple output formats
 
+Package: tcl-tzint
+Description-md5: 9c9acc2c1a9837be291677c5f3c101ef
+Description-en: Tcl extension to libzint, a QR code/barcode encoding library
+ The tzint extension supports over 50 symbologies including Code 128,
+ Data Matrix, USPS OneCode, EAN-128, UPC/EAN, ITF, QR Code, Code 16k,
+ PDF417, MicroPDF417, LOGMARS, Maxicode, GS1 DataBar, Aztec,
+ Composite Symbols and more.
+
 Package: tzsp2pcap
 Description-md5: 17aa419f9b4d7b9bb0657c3b2d822cc5
 Description-en: simple live TaZmen Sniffer Protocol (TZSP) to pcap converter
@@ -763036,6 +763632,17 @@ Description-en: Advanced iptables-firewall script
  system that can store its configurations in regular files or
  LDAP databases.
 
+Package: ibus-uim
+Description-md5: 4069767a15a6facda28c187ab25d94a8
+Description-en: Universal Input Method - support IBus integration
+ Uim is an input method module library which supports various scripts and can
+ act as a front end for a range of input methods, including Anthy, Canna,
+ or SKK (for Japanese), Pinyin (for Chinese), Byeoru (for Korean), and
+ M17n (for many other languages). Most of its functions are implemented in
+ Scheme, so it's very simple and flexible.
+ .
+ This package contains IBus integration for uim.
+
 Package: libuim-custom2
 Description-md5: 95ecf48b184888c048deac99b4aeb3e8
 Description-en: Universal Input Method - uim-custom API library
@@ -763185,17 +763792,6 @@ Description-en: Universal Input Method - GTK 4.x IM module
  applications. The module is implemented as a GIO module implementing the
  "gtk-im-module" extension point, and is registered automatically through
  the libgtk-4-1 triggers.
-
-Package: uim-ibus
-Description-md5: 4069767a15a6facda28c187ab25d94a8
-Description-en: Universal Input Method - support IBus integration
- Uim is an input method module library which supports various scripts and can
- act as a front end for a range of input methods, including Anthy, Canna,
- or SKK (for Japanese), Pinyin (for Chinese), Byeoru (for Korean), and
- M17n (for many other languages). Most of its functions are implemented in
- Scheme, so it's very simple and flexible.
- .
- This package contains IBus integration for uim.
 
 Package: uim-ipa-x-sampa
 Description-md5: c2650de1193bcb2174f13bebef0e458d
@@ -784829,6 +785425,14 @@ Description-en: H.265/HEVC video stream encoder (shared library)
  .
  This package contains the shared library.
 
+Package: libx265-224
+Description-md5: 9a85cf11805d7cd3e922b7e2ad8ea348
+Description-en: H.265/HEVC video stream encoder (shared library)
+ libx265 is an encoding library for creating H.265/High Efficiency Video Coding
+ (HEVC) video streams.
+ .
+ This package contains the shared library.
+
 Package: libx265-dev
 Description-md5: 8b1b41e7bb4b748be95bef53ac9409e5
 Description-en: H.265/HEVC video stream encoder (development files)
@@ -798784,6 +799388,15 @@ Description-en: Qt-based YUV player with an advanced analytic toolset
  Note: YUV is kind of RAW image format stored by color spaces. Y stands
  for luminance component, so it's in black-and-white, while UV are
  chromatic parts of the image.
+
+Package: yuzu
+Description-md5: 98ab0c40893617c61badb67f7651fc39
+Description-en: Nintendo Switch Emulator
+ yuzu is an experimental open-source emulator for the Nintendo Switch
+ from the creators of Citra.
+ .
+ It is written in C++ with portability in mind, with builds actively
+ maintained for Windows and Linux.
 
 Package: yydebug
 Description-md5: 46744d8ace731bed1378de758eb7a107
