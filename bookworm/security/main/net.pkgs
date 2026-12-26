@@ -780,6 +780,252 @@ Filename: pool/updates/main/f/fastnetmon/fastnetmon_1.2.4-2+deb12u1_amd64.deb
 Size: 1182308
 SHA256: ff3beb5112ff115198995fc586e382eca2a719c0b065800680bca5cbedb0bd90
 
+Package: freeradius
+Version: 3.2.1+dfsg-4+deb12u2
+Installed-Size: 2402
+Maintainer: Debian FreeRADIUS Packaging Team <pkg-freeradius-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Provides: radius-server
+Depends: freeradius-common, freeradius-config, libfreeradius3 (= 3.2.1+dfsg-4+deb12u2), lsb-base, libc6 (>= 2.34), libcrypt1 (>= 1:4.1.0), libct4 (>= 0.64), libgdbm6 (>= 1.16), libjson-c5 (>= 0.15), libpam0g (>= 0.99.7.1), libperl5.36 (>= 5.36.0), libreadline8 (>= 6.0), libsqlite3-0 (>= 3.7.15), libssl3 (>= 3.0.0), libsystemd0, libtalloc2 (>= 2.0.4~git20101213), libwbclient0 (>= 2:4.2.1+dfsg)
+Suggests: freeradius-krb5, freeradius-ldap, freeradius-mysql, freeradius-postgresql, freeradius-python3, snmp
+Description: high-performance and highly configurable RADIUS server
+Homepage: http://www.freeradius.org/
+Description-md5: 8f93db923be1449fe3d8c09996bd75e7
+Recommends: freeradius-utils
+net
+Priority: optional
+Filename: pool/updates/main/f/freeradius/freeradius_3.2.1+dfsg-4+deb12u2_amd64.deb
+Size: 633720
+SHA256: cd41865648c12c7e4a68239533a75d3becd04c07871a7055ebdb2a9a8796798d
+
+Package: freeradius-common
+Source: freeradius
+Version: 3.2.1+dfsg-4+deb12u2
+Installed-Size: 1256
+Maintainer: Debian FreeRADIUS Packaging Team <pkg-freeradius-maintainers@lists.alioth.debian.org>
+Architecture: all
+Depends: adduser
+Conflicts: radiusd-livingston, xtradius, yardradius
+Description: FreeRADIUS common files
+Homepage: http://www.freeradius.org/
+Description-md5: 1c7945f97894906b5aaee9b087c2f56c
+net
+Priority: optional
+Filename: pool/updates/main/f/freeradius/freeradius-common_3.2.1+dfsg-4+deb12u2_all.deb
+Size: 231240
+SHA256: 9b52bcbf4a155e0f1631b65ac4bcd668cdc320e93eb9168268c4436807189c30
+
+Package: freeradius-config
+Source: freeradius
+Version: 3.2.1+dfsg-4+deb12u2
+Installed-Size: 1228
+Maintainer: Debian FreeRADIUS Packaging Team <pkg-freeradius-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Depends: adduser, ca-certificates, freeradius-common, make, openssl, ssl-cert
+Breaks: freeradius-config
+Description: FreeRADIUS default config files
+Homepage: http://www.freeradius.org/
+Description-md5: ac5463a5cccad417d59c5cd9a88dd876
+net
+Priority: optional
+Filename: pool/updates/main/f/freeradius/freeradius-config_3.2.1+dfsg-4+deb12u2_amd64.deb
+Size: 206600
+SHA256: b1e5a46f6608889f5a30cd38b82b6ba77d3f44a865169464ec4d57885d9e94ef
+
+Package: freeradius-dhcp
+Source: freeradius
+Version: 3.2.1+dfsg-4+deb12u2
+Installed-Size: 98
+Maintainer: Debian FreeRADIUS Packaging Team <pkg-freeradius-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Depends: freeradius (= 3.2.1+dfsg-4+deb12u2), libc6 (>= 2.14)
+Description: DHCP module for FreeRADIUS server
+Homepage: http://www.freeradius.org/
+Description-md5: 63c03705d2b33716c280099cb1b24d9d
+net
+Priority: optional
+Filename: pool/updates/main/f/freeradius/freeradius-dhcp_3.2.1+dfsg-4+deb12u2_amd64.deb
+Size: 28964
+SHA256: c3b552f3f994a972fd24ce264c4e071c7f103c32e5dae50acb0eb7e99c40b21a
+
+Package: freeradius-iodbc
+Source: freeradius
+Version: 3.2.1+dfsg-4+deb12u2
+Installed-Size: 41
+Maintainer: Debian FreeRADIUS Packaging Team <pkg-freeradius-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Depends: freeradius (= 3.2.1+dfsg-4+deb12u2), libc6 (>= 2.4), libiodbc2 (>= 3.52.7)
+Description: iODBC module for FreeRADIUS server
+Homepage: http://www.freeradius.org/
+Description-md5: 6347edefac75f466ab02895aecb1a016
+net
+Priority: optional
+Filename: pool/updates/main/f/freeradius/freeradius-iodbc_3.2.1+dfsg-4+deb12u2_amd64.deb
+Size: 13260
+SHA256: 692e0a91e3ff0d1493e45b8a548e3886e7c82a62bf3a7b90cd215d35e56ae381
+
+Package: freeradius-krb5
+Source: freeradius
+Version: 3.2.1+dfsg-4+deb12u2
+Installed-Size: 47
+Maintainer: Debian FreeRADIUS Packaging Team <pkg-freeradius-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Depends: freeradius (= 3.2.1+dfsg-4+deb12u2), libc6 (>= 2.4), libcom-err2 (>= 1.43.9), libkrb5-3 (>= 1.13~alpha1+dfsg)
+Description: kerberos module for FreeRADIUS server
+Homepage: http://www.freeradius.org/
+Description-md5: 3a5c3602207569628c542943459c0429
+net
+Priority: optional
+Filename: pool/updates/main/f/freeradius/freeradius-krb5_3.2.1+dfsg-4+deb12u2_amd64.deb
+Size: 14232
+SHA256: b6318e49b7e8a592299c2c4adb55fa260f53fa6340d79a91716a1ea5b37d757c
+
+Package: freeradius-ldap
+Source: freeradius
+Version: 3.2.1+dfsg-4+deb12u2
+Installed-Size: 125
+Maintainer: Debian FreeRADIUS Packaging Team <pkg-freeradius-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Depends: freeradius (= 3.2.1+dfsg-4+deb12u2), libc6 (>= 2.14), libldap-2.5-0 (>= 2.5.4)
+Description: LDAP module for FreeRADIUS server
+Homepage: http://www.freeradius.org/
+Description-md5: cc9ad4f60cb78e6b940d44e4c3b57d1d
+net
+Priority: optional
+Filename: pool/updates/main/f/freeradius/freeradius-ldap_3.2.1+dfsg-4+deb12u2_amd64.deb
+Size: 39968
+SHA256: c75838454475bf15ac44c9b6ae92aec957002ef50c6c79be56bf0722d49933d3
+
+Package: freeradius-memcached
+Source: freeradius
+Version: 3.2.1+dfsg-4+deb12u2
+Installed-Size: 51
+Maintainer: Debian FreeRADIUS Packaging Team <pkg-freeradius-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Depends: freeradius (= 3.2.1+dfsg-4+deb12u2), libc6 (>= 2.4), libmemcached11 (>= 1.1.4)
+Description: Memcached module for FreeRADIUS server
+Homepage: http://www.freeradius.org/
+Description-md5: 6c7415181d540694968e8e8c5fbf1877
+net
+Priority: optional
+Filename: pool/updates/main/f/freeradius/freeradius-memcached_3.2.1+dfsg-4+deb12u2_amd64.deb
+Size: 14828
+SHA256: 2a31c59e80d64fd80e3121cc1484ccd343973f2b59963e00d220fd124af0de6c
+
+Package: freeradius-mysql
+Source: freeradius
+Version: 3.2.1+dfsg-4+deb12u2
+Installed-Size: 51
+Maintainer: Debian FreeRADIUS Packaging Team <pkg-freeradius-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Depends: freeradius (= 3.2.1+dfsg-4+deb12u2), libc6 (>= 2.4), libmariadb3 (>= 3.0.0)
+Description: MySQL module for FreeRADIUS server
+Homepage: http://www.freeradius.org/
+Description-md5: 4423793fbfc997cd42deec2bcb196555
+net
+Priority: optional
+Filename: pool/updates/main/f/freeradius/freeradius-mysql_3.2.1+dfsg-4+deb12u2_amd64.deb
+Size: 15348
+SHA256: a035d162e7a5391bf30a295e2ee88c698663b84f0363ffe500465853d80e1bac
+
+Package: freeradius-postgresql
+Source: freeradius
+Version: 3.2.1+dfsg-4+deb12u2
+Installed-Size: 70
+Maintainer: Debian FreeRADIUS Packaging Team <pkg-freeradius-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Depends: freeradius (= 3.2.1+dfsg-4+deb12u2), libc6 (>= 2.15), libpq5 (>= 8.4~)
+Description: PostgreSQL module for FreeRADIUS server
+Homepage: http://www.freeradius.org/
+Description-md5: 21c022ad780dbebcad8db320d076ccd0
+net
+Priority: optional
+Filename: pool/updates/main/f/freeradius/freeradius-postgresql_3.2.1+dfsg-4+deb12u2_amd64.deb
+Size: 18864
+SHA256: 741f592307a3c5d6ae8d6919d39f2d3ba56759561ef19c07d5c41ffdd36a4f0f
+
+Package: freeradius-python3
+Source: freeradius
+Version: 3.2.1+dfsg-4+deb12u2
+Installed-Size: 64
+Maintainer: Debian FreeRADIUS Packaging Team <pkg-freeradius-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Depends: freeradius (= 3.2.1+dfsg-4+deb12u2), libc6 (>= 2.34), libpython3.11 (>= 3.11.0)
+Description: Python 3 module for FreeRADIUS server
+Homepage: http://www.freeradius.org/
+Description-md5: 80f8197fc7d045314f87c86f25224510
+net
+Priority: optional
+Filename: pool/updates/main/f/freeradius/freeradius-python3_3.2.1+dfsg-4+deb12u2_amd64.deb
+Size: 20396
+SHA256: 69967d8f9f9781166340f9b7eb18a490bf01be85d1a2b80d7803b67e1362fe9e
+
+Package: freeradius-redis
+Source: freeradius
+Version: 3.2.1+dfsg-4+deb12u2
+Installed-Size: 54
+Maintainer: Debian FreeRADIUS Packaging Team <pkg-freeradius-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Depends: freeradius (= 3.2.1+dfsg-4+deb12u2), libc6 (>= 2.4), libhiredis0.14 (>= 0.14.0)
+Description: Redis module for FreeRADIUS server
+Homepage: http://www.freeradius.org/
+Description-md5: 409331feca6e7b06facbc4bac2a0f07b
+net
+Priority: optional
+Filename: pool/updates/main/f/freeradius/freeradius-redis_3.2.1+dfsg-4+deb12u2_amd64.deb
+Size: 15512
+SHA256: b18718e676d3be9a6b5334102350a9feb8b07058e428db6aa6f6c37bb21fee89
+
+Package: freeradius-rest
+Source: freeradius
+Version: 3.2.1+dfsg-4+deb12u2
+Installed-Size: 79
+Maintainer: Debian FreeRADIUS Packaging Team <pkg-freeradius-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Depends: freeradius (= 3.2.1+dfsg-4+deb12u2), libc6 (>= 2.14), libcurl4 (>= 7.16.2), libjson-c5 (>= 0.15)
+Description: REST module for FreeRADIUS server
+Homepage: http://www.freeradius.org/
+Description-md5: 84efad4f894dd87ee01e51563cfab4f8
+net
+Priority: optional
+Filename: pool/updates/main/f/freeradius/freeradius-rest_3.2.1+dfsg-4+deb12u2_amd64.deb
+Size: 27240
+SHA256: 897f4af4a0df98bdc73f15db7d9dc6ceed6aeaf384b32305680bdfb97465c2a2
+
+Package: freeradius-utils
+Source: freeradius
+Version: 3.2.1+dfsg-4+deb12u2
+Installed-Size: 362
+Maintainer: Debian FreeRADIUS Packaging Team <pkg-freeradius-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Depends: freeradius-common, freeradius-config, libfreeradius3 (= 3.2.1+dfsg-4+deb12u2), libc6 (>= 2.34), libgdbm6 (>= 1.16), libpcap0.8 (>= 0.9.8), libpcre3, libssl3 (>= 3.0.0), libtalloc2 (>= 2.0.4~git20101213)
+Conflicts: radiusd-livingston, yardradius
+Description: FreeRADIUS client utilities
+Homepage: http://www.freeradius.org/
+Description-md5: 24b3cb63eaad19ed5b58df947d58078e
+Recommends: libdbi-perl
+net
+Priority: optional
+Filename: pool/updates/main/f/freeradius/freeradius-utils_3.2.1+dfsg-4+deb12u2_amd64.deb
+Size: 105068
+SHA256: aa82525b5388e7c351bd4f2deb33fceb5c9736a4347de3333af5c53653900ffc
+
+Package: freeradius-yubikey
+Source: freeradius
+Version: 3.2.1+dfsg-4+deb12u2
+Installed-Size: 55
+Maintainer: Debian FreeRADIUS Packaging Team <pkg-freeradius-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Depends: freeradius (= 3.2.1+dfsg-4+deb12u2), libc6 (>= 2.4), libykclient3 (>= 2.11), libyubikey0 (>= 1.5)
+Description: Yubikey module for FreeRADIUS server
+Homepage: http://www.freeradius.org/
+Description-md5: 085fe9fe99855d39801336fb78e00a38
+net
+Priority: optional
+Filename: pool/updates/main/f/freeradius/freeradius-yubikey_3.2.1+dfsg-4+deb12u2_amd64.deb
+Size: 16148
+SHA256: 04c64289ab668c581413de62e1725ba4eff04294ced5aa548023b30d2cdcf1e5
+
 Package: frr
 Version: 8.4.4-1.1~deb12u2
 Installed-Size: 20258

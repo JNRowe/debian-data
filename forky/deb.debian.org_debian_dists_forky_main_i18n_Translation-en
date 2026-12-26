@@ -23707,6 +23707,19 @@ Description-en: ncurses Tetris clone with a bastard algorithm
  Playing bastet can be a painful experience, especially if you usually
  make "canyons" and wait for the long I-shaped block.
 
+Package: bat-syntaxes
+Description-md5: 56aae09a72b578b4ad8c699a8fd6dedc
+Description-en: syntax definitions and themes of bat (sources)
+ bat is a cat(1) clone with syntax highlighting and git integration.
+ .
+ This package contains the Sublime Text syntax definitions (.sublime-syntax)
+ and TextMate color themes (.tmTheme) that bat compiles into its integrated
+ syntax and theme sets, together with their license files. They are taken
+ from the git submodules of upstream bat at the matching release.
+ .
+ It is used to build the bat and bat-assets packages. The files can also be
+ used with "batcat cache --build" to make a custom syntax set.
+
 Package: batalert
 Description-md5: 4a30da299a07e14e930604af30e8b9b7
 Description-en: Battery notifications/alerts for your favorite WM!
@@ -49552,17 +49565,18 @@ Description-en: Innovative and comfortable desktop (Documentation)
  This package contains the documentation files distributed with Cinnamon.
 
 Package: cinnamon-control-center
-Description-md5: 37bb08041c8507e847360436bc62febb
+Description-md5: d4a91e56999c41883f558e2094ef9c1f
 Description-en: configuration applets for the Cinnamon desktop
  This package contains configuration applets for the Cinnamon desktop,
- allowing to set the date and time, regional settings, network configuration,
- screen resolution, and other Cinnamon parameters.
+ allowing to configure displays, network connections, color management
+ and graphics tablets.
 
 Package: cinnamon-control-center-data
-Description-md5: 1bd4f69feaf5b384956d45684850d147
+Description-md5: b6e61aeb9ea2b532c699a64a9eb8c67a
 Description-en: configuration applets for Cinnamon - data files
- This package contains data files (icons, pixmaps, locales files) needed by
- the configuration applets in the cinnamon-control-center package.
+ This package contains data files (icons, user interface definitions and
+ settings schemas) needed by the configuration applets in the
+ cinnamon-control-center package.
 
 Package: libcinnamon-control-center-dev
 Description-md5: ee023f81d9d00f715c25ff3fb94c6b81
@@ -49666,7 +49680,7 @@ Description-en: Cinnamon screen saver and locker
  sane and secure defaults, and be well integrated with the Cinnamon desktop.
 
 Package: cinnamon-session
-Description-md5: 0361118c974a1d7833385553aa7c1bab
+Description-md5: 4093d771188fb1db8ad40f10fc1c8ba3
 Description-en: Cinnamon Session Manager - Minimal runtime
  The Cinnamon Session Manager is in charge of starting the core components
  of the Cinnamon desktop, and applications that should be launched at
@@ -49674,20 +49688,20 @@ Description-en: Cinnamon Session Manager - Minimal runtime
  running applications.
  .
  This package contains the binaries for the Cinnamon Session Manager, but
- no startup scripts. It is meant for those willing to start
- cinnamon-session by hand with the components of their choice, and for
- applications such as MDM that use cinnamon-session internally.
+ no session definitions, which are shipped by cinnamon-common. It is meant
+ for those willing to start cinnamon-session by hand with the components of
+ their choice.
 
 Package: cinnamon-session-common
-Description-md5: a0e321d40ad03e6982f4f1352502dac6
+Description-md5: 15a79a8caf47728d7ff95d05d1a2d5dd
 Description-en: Cinnamon Session Manager - common files
  The Cinnamon Session Manager is in charge of starting the core components
  of the Cinnamon desktop, and applications that should be launched at
  login time. It also features a way to save and restore currently
  running applications.
  .
- This package contains the translations, data files and startup scripts
- which are common to the Cinnamon and Cinnamon fallback sessions.
+ This package contains the Xsession startup script and the icons of the
+ Cinnamon Session Manager.
 
 Package: cinnamon-settings-daemon
 Description-md5: 3756e02ea22b0a676b6feb8d986f801c
@@ -73002,45 +73016,6 @@ Description-en: List of packages the Debian cloud images needs
  This empty package contains dependencies on all packages the cloud images
  need.  It helps the release team to make sure those packages are available.
 
-Package: debian-codemods
-Description-md5: 7b502237285f92aeb570b7041c6a11e9
-Description-en: codemods for automatically fixing problems in Debian packages
- This package contains a set of scripts that can automatically fix common
- problems in Debian packages:
- .
-  * apply-multiarch-hints: applies multiarch hints to debian/control
-  * deb-scrub-obsolete: removes obsolete dependencies and maintscript snippets
-  * deb-vcs-publish: adds VCS metadata to debian/control
-  * fix-watch-file: updates the debian/watch file to use the latest format
-
-Package: librust-debian-workspace-dev
-Description-md5: 6705fe5b67a5e91cfafa708971da3806
-Description-en: Debian package manipulation workspace - Rust source code
- This package contains the source for the Rust debian-workspace crate,
- packaged for use with cargo, debcargo, and pkg-rust-autopkgtest.
-
-Package: librust-lintian-brush-dev
-Description-md5: 0760cc853ddf9206e3cb5a0c6b0dcd16
-Description-en: lintian issue fixer - Rust source code
- This package contains the source for the Rust lintian-brush crate,
- packaged for use with cargo, debcargo, and pkg-rust-autopkgtest.
-
-Package: librust-multiarch-hints-dev
-Description-md5: 2dca2f345b25dd8610b63829c0311f0b
-Description-en: apply multiarch hints to Debian packages - Rust source code
- This package contains the source for the Rust multiarch-hints crate,
- packaged for use with cargo, debcargo, and pkg-rust-autopkgtest.
-
-Package: lintian-brush
-Description-md5: 702d37c69cd2067b837ea7650ab558ea
-Description-en: automatically fix lintian problems
- This package contains a set of scripts that can automatically fix more than 160
- common lintian issues in Debian packages.
- .
- It comes with a wrapper script that invokes the scripts, updates
- the changelog (if desired) and commits each change to
- version control.
-
 Package: debian-codesearch-cli
 Description-md5: 229e6e0b95cdc6a17d608ac62f35b174
 Description-en: client for Debian Code Search
@@ -91139,50 +91114,6 @@ Description-en: Digital Video Broadcasting (DVB) initial scan files
  .
  Contains ATSC scan tables for the following countries:
   United States
-
-Package: dua-cli
-Description-md5: 290971d64f533e29a8410bf085ed476a
-Description-en: View and manage disk space usage interactively, fast
- dua-cli (Disk Usage Analyzer) is a fast, interactive command-line
- tool for exploring and managing disk space usage. Built in Rust, it
- leverages parallel directory traversal to deliver results
- significantly faster than traditional tools.
- .
- Key features:
-  - Non-interactive mode similar to du(1) for scripting and pipelines
-  - Full-screen TUI for navigating the filesystem tree and inspecting
-   directory sizes
-  - Safe deletion through a multi-stage confirmation workflow
-  - Prints marked paths to stdout on exit for shell pipeline integration
-  - Works over SSH and on headless servers, unlike graphical tools
-  - Reports size on disk by default, with apparent size as an option
-  - Hard links counted once, matching the behaviour of du(1)
- .
- Compared to alternatives available in Debian, dua-cli combines the
- speed of multi-threaded scanning with an interactive terminal
- interface, making it suitable for both quick inspections and
- systematic disk space management.
-
-Package: librust-dua-cli-dev
-Description-md5: d43bcd03e1ca896c3cc8bd8140107bcd
-Description-en: Rust library for disk space usage analysis and management
- This package contains the source for the Rust dua-cli crate, providing
- the core library components for disk space usage analysis. It exposes
- the building blocks used by the dua-cli binary, including parallel
- directory traversal, filesystem tree representation, byte format
- utilities, and interactive TUI support.
- .
- Key features:
-  - Parallel directory traversal via jwalk for fast filesystem scanning
-  - Filesystem tree data structures for aggregating and querying usage
-  - Byte formatting utilities supporting binary and metric units
-  - Optional TUI components built on ratatui and crossterm
-  - Cross-device traversal handling and inode deduplication
-  - Configurable walk options for apparent size and hard link counting
- .
- This package is part of the dua-cli suite and is primarily intended
- for Rust developers who wish to build tools that analyse or manage
- disk space usage.
 
 Package: dualsensectl
 Description-md5: f4ddfbf43e01d061401f816e576dbba4
@@ -110661,6 +110592,18 @@ Description-en: GNU R package for financial engineering -- fCopulae
  .
  fCopulae provides functions for (nonlinear) dependence structure modelling.
 
+Package: fcp-support
+Description-md5: e2aa16301fc577a52f2e764caca2c02d
+Description-en: Focusrite Control Protocol userspace utilities
+ This package provides the user-space components required for full
+ functionality of the Focusrite USB audio interfaces that use the Linux FCP
+ (Focusrite Control Protocol) driver: the Scarlett 4th Gen 16i16, 18i16 and
+ 18i20, and the ISA C8X.
+ .
+ It provides a daemon (used to communicate with the device via the kernel
+ driver as well as create the corresponding ALSA controls and transfer
+ control changes to and from the device) and a firmware update CLI utility.
+
 Package: fcrackzip
 Description-md5: 2887248ef69d8c1c66e81e9fd95b065b
 Description-en: password cracker for zip archives
@@ -110787,11 +110730,12 @@ Description-en: F-Droid build server and repository tools for Android
  repository.
 
 Package: fdupes
-Description-md5: d917c30aa3870e8a38071caa9a905475
-Description-en: identifies duplicate files within given directories
- FDupes uses md5sums and then a byte by byte comparison to find
- duplicate files within a set of directories. It has several useful
- options including recursion.
+Description-md5: c022222dcd86a3310ed2c444f71ae224
+Description-en: identify or delete duplicate files within given directories
+ FDupes finds duplicate files within a set of directories by comparing file
+ sizes and MD5 signatures, followed by a byte-by-byte comparison. It can list,
+ summarize or delete the duplicates it finds, and has several useful options,
+ including recursion and the exclusion of files matching a pattern.
 
 Package: fdutils
 Description-md5: e2b723712d21225aa16f5415960c53bb
@@ -118666,6 +118610,15 @@ Description-en: C++ library for epub validation
  creation utilities.
  .
  This package contains the shared library.
+
+Package: flightgear
+Description-md5: e95b997d5af2952a0f05908f9e3ad9ae
+Description-en: Flight Gear Flight Simulator
+ FlightGear Flight Simulator (often shortened to FlightGear or FGFS)
+ is a sophisticated free, completely open-source flight simulator
+ framework, created by volunteers.
+ .
+ This package contains the runtime binaries.
 
 Package: flightgear-data-ai
 Description-md5: a6014edd8a69ea164a8a33726d9425c7
@@ -175269,6 +175222,30 @@ Description-en: meta-build system for ninja
  originally, part of the Chromium source tree, and has since been
  extracted into its own standalone repo.
 
+Package: generator-scripting-language
+Description-md5: 5a179059900204995bfc9ec6467ff829
+Description-en: Generator Scripting Language code generator
+ GSL/4.1 is a code construction tool.  It will generate code in all
+ languages and for all purposes.  If this sounds too good to be true,
+ welcome to 1996, when we invented these techniques.  Magic is simply
+ technology that is twenty years ahead of its time. In addition to
+ code construction, GSL has been used to generate database schema
+ definitions, user interfaces, reports, system administration tools
+ and much more.
+
+Package: generator-scripting-language-examples
+Description-md5: 7ef0b275b5917668f88f21def15261fc
+Description-en: Examples for the Generator Scripting Language code generator
+ GSL/4.1 is a code construction tool.  It will generate code in all
+ languages and for all purposes.  If this sounds too good to be true,
+ welcome to 1996, when we invented these techniques.  Magic is simply
+ technology that is twenty years ahead of its time. In addition to
+ code construction, GSL has been used to generate database schema
+ definitions, user interfaces, reports, system administration tools
+ and much more.
+ .
+ This package contains examples to get started with gsl.
+
 Package: libgeners-dev
 Description-md5: 1d2e692998c9d512716d749435757ef2
 Description-en: generic serialization library for C++ (development package)
@@ -188043,9 +188020,9 @@ Description-en: Sudoku puzzle game for GNOME
  annotations, trackers, and much more.
 
 Package: gnome-sushi
-Description-md5: 3fb472cca544a8af3274614677b3a54f
+Description-md5: 89f9fb71d167b0e18714954867ac64c0
 Description-en: sushi is a quick previewer for nautilus
- Sushi is a Gtk+ and Javascript-based quick previewer
+ Sushi is a Gtk4 and Javascript-based quick previewer
  for Nautilus, the GNOME desktop file manager.
  Sushi is a DBus-activated service. It is capable of previewing
  documents, PDFs, sound and video files (using GStreamer),
@@ -194159,14 +194136,6 @@ Description-en: API Handler Testing for Golang Web framework
   - HttpRouter
   - Pat
   - beego
-
-Package: golang-github-approvals-go-approval-tests-dev
-Description-md5: 77cd229526a33048fa5bcf398e94f4dd
-Description-en: ApprovalTests for go
- Golden master Verification Library.
- .
- ApprovalTests allows for easy testing of larger objects, strings and
- anything else that can be saved to a file(images, sounds, csv, etc.)
 
 Package: golang-github-apptainer-container-key-client-dev
 Description-md5: 5f800949bafa405f38a26733a0600cd9
@@ -219410,6 +219379,18 @@ Description-en: Go package for dealing with maps, slices, JSON and other data
  worry too much about type assertions, missing data, default values etc.
  .
  This package contains the source.
+
+Package: golang-opentelemetry-auto-dev
+Description-md5: ecd2fddf587a0f4cb3a8ab3c60093752
+Description-en: OpenTelemetry Go auto-instrumentation using eBPF
+ OpenTelemetry Auto Instrumentation provides a way to instrument Go
+ applications automatically without requiring manual code changes.
+ It utilizes eBPF technology to intercept execution at the kernel
+ level and collect telemetry data such as traces and metrics directly
+ from the running process.
+ .
+ This package contains the root module (go.opentelemetry.io/auto)
+ and the sdk submodule (go.opentelemetry.io/auto/sdk).
 
 Package: golang-opentelemetry-collector-dev
 Description-md5: b7c8d7327ce860977386e61a9df8264f
@@ -280143,15 +280124,6 @@ Description-en: High Performance Matrix Preconditioners - Development Files
  .
  This package contains the headers and symlinks necessary to develop
  programs which use hypre.
-
-Package: libhypre64-301
-Description-md5: eb3b32ffb2fb640c4e2c96da274ced79
-Description-en: High Performance Matrix Preconditioners - 64-bit (bigint) Shared Library
- Hypre is a set of matrix preconditioning libraries to aid in the
- solution of large systems of linear equations.
- .
- This package contains the shared library supporting 64-bit integers
- for both HYPRE_BigInt and HYPRE_Int (--with-bigint).
 
 Package: libhypre64-302
 Description-md5: eb3b32ffb2fb640c4e2c96da274ced79
@@ -464248,7 +464220,7 @@ Description-en: computer algebra algorithms for solving polynomial systems (deve
  .
  This package contains the development files for the library.
 
-Package: libmsolve4
+Package: libmsolve5
 Description-md5: 77c644a57b7aa365a1d8d5aa5d8d2c76
 Description-en: computer algebra algorithms for solving polynomial systems (shared library)
  msolve is an open source C library implementing computer algebra
@@ -533308,9 +533280,9 @@ Description-en: Virtual package depending on latest PETSc development package
  This is a dummy package which depends on the most recent version of
  libpetsc-complexX-dev with complex number support (X=version).
 
-Package: libpetsc-complex3.25
-Description-md5: ccc2e67542adf6df9ade7e57c61aa8c0
-Description-en: Shared libraries for version 3.25 of PETSc with Complex Numbers
+Package: libpetsc-complex3.26
+Description-md5: a205c7867856df755194b63b4113cc18
+Description-en: Shared libraries for version 3.26 of PETSc with Complex Numbers
  PETSc is the "Portable Extensible Toolkit for Scientific
  Computation", a suite of data structures and routines for the
  scalable (parallel) solution of scientific applications modeled by
@@ -533319,13 +533291,13 @@ Description-en: Shared libraries for version 3.25 of PETSc with Complex Numbers
  applications, as well as various papers and talks, demonstrate the
  features of the PETSc libraries.
  .
- This package contains the PETSc 3.25 shared library, supporting
+ This package contains the PETSc 3.26 shared library, supporting
  complex numbers.
  .
- It provides soname libpetsc-complex3.25
+ It provides soname libpetsc-complex3.26
 
-Package: libpetsc-complex3.25-dbg
-Description-md5: 98e2ddfdd70b383c1dd2732b88128cc9
+Package: libpetsc-complex3.26-dbg
+Description-md5: 19ff0d005d52302619c53ca91daa5ce6
 Description-en: Debugging libraries for PETSc
  PETSc is the "Portable Extensible Toolkit for Scientific
  Computation", a suite of data structures and routines for the
@@ -533336,13 +533308,13 @@ Description-en: Debugging libraries for PETSc
  features of the PETSc libraries.
  .
  This package provides the development files and debugging libraries for
- debugging applications using PETSc 3.25 with complex number support.
+ debugging applications using PETSc 3.26 with complex number support.
  .
  Libraries include unstripped symbols, but this package is also built with
  internal PETSc debugging activated (--with-debugging=1).
 
-Package: libpetsc-complex3.25-dev
-Description-md5: 675e0231ec333027564f98534c5d5359
+Package: libpetsc-complex3.26-dev
+Description-md5: 54ae558dbc093e5e8f4faec0bb00199b
 Description-en: Static libraries, shared links, header files for PETSc
  PETSc is the "Portable Extensible Toolkit for Scientific
  Computation", a suite of data structures and routines for the
@@ -533353,7 +533325,7 @@ Description-en: Static libraries, shared links, header files for PETSc
  features of the PETSc libraries.
  .
  This package provides the development files for building applications
- using PETSc 3.25 with support for complex numbers.
+ using PETSc 3.26 with support for complex numbers.
  .
  Note HYPRE is not supported with PETSc complex.
 
@@ -533385,8 +533357,23 @@ Description-en: Shared libraries for version 3.25 of PETSc
  .
  It provides soname libpetsc-real3.25
 
-Package: libpetsc-real3.25-dbg
-Description-md5: 0ef22f028650f312c58d3bacc148d366
+Package: libpetsc-real3.26
+Description-md5: e8defa1ac232e011d35f6895f27955f1
+Description-en: Shared libraries for version 3.26 of PETSc
+ PETSc is the "Portable Extensible Toolkit for Scientific
+ Computation", a suite of data structures and routines for the
+ scalable (parallel) solution of scientific applications modeled by
+ partial differential equations.  It employs the MPI standard for all
+ message-passing communication.  Several sample scientific
+ applications, as well as various papers and talks, demonstrate the
+ features of the PETSc libraries.
+ .
+ This package contains the PETSc 3.26 shared library for real numbers.
+ .
+ It provides soname libpetsc-real3.26
+
+Package: libpetsc-real3.26-dbg
+Description-md5: b4a70e47647db5c231b84b66ebdade40
 Description-en: Debugging libraries for PETSc
  PETSc is the "Portable Extensible Toolkit for Scientific
  Computation", a suite of data structures and routines for the
@@ -533397,13 +533384,13 @@ Description-en: Debugging libraries for PETSc
  features of the PETSc libraries.
  .
  This package provides the development files and debugging libraries for
- debugging applications using PETSc 3.25 with real numbers.
+ debugging applications using PETSc 3.26 with real numbers.
  .
  Libraries include unstripped symbols, but this package is also built with
  internal PETSc debugging activated (--with-debugging=1).
 
-Package: libpetsc-real3.25-dev
-Description-md5: d1ae15c0acba66b55c86f9c06f7308d7
+Package: libpetsc-real3.26-dev
+Description-md5: 020e834811897b600f4a3ddc13431f35
 Description-en: Static libraries, shared links, header files for PETSc
  PETSc is the "Portable Extensible Toolkit for Scientific
  Computation", a suite of data structures and routines for the
@@ -533414,10 +533401,10 @@ Description-en: Static libraries, shared links, header files for PETSc
  features of the PETSc libraries.
  .
  This package provides the development files for building applications
- using PETSc 3.25 with real numbers.
+ using PETSc 3.26 with real numbers.
 
-Package: libpetsc3.25-dev-common
-Description-md5: 7ab080d4983aff58567725729ce315b1
+Package: libpetsc3.26-dev-common
+Description-md5: d189bf8cea07b383f5d54d9f58eb3e63
 Description-en: Common header and support dev files for PETSc
  PETSc is the "Portable Extensible Toolkit for Scientific
  Computation", a suite of data structures and routines for the
@@ -533428,10 +533415,10 @@ Description-en: Common header and support dev files for PETSc
  features of the PETSc libraries.
  .
  This package provides header and other support files common to the
- various dev packages (with real or complex number support) for PETSc 3.25.
+ various dev packages (with real or complex number support) for PETSc 3.26.
 
-Package: libpetsc3.25-dev-examples
-Description-md5: ad2c09b14fd94aa81410e3388dbe77bf
+Package: libpetsc3.26-dev-examples
+Description-md5: 56c27f69698205e88c21cfb152dfb080
 Description-en: Static libraries, shared links, header files for PETSc
  PETSc is the "Portable Extensible Toolkit for Scientific
  Computation", a suite of data structures and routines for the
@@ -533441,7 +533428,7 @@ Description-en: Static libraries, shared links, header files for PETSc
  applications, as well as various papers and talks, demonstrate the
  features of the PETSc libraries.
  .
- This package provides example, test, and tutorial scripts for PETSc 3.25.
+ This package provides example, test, and tutorial scripts for PETSc 3.26.
 
 Package: libpetsc64-complex-dev
 Description-md5: 8e048939ed9ca0178d7c639bca3b6702
@@ -533457,9 +533444,9 @@ Description-en: Latest 64-bit PETSc development package with complex numbers
  libpetsc64-complexX-dev with complex number support and 64-bit
  indexing (X=version).
 
-Package: libpetsc64-complex3.25
-Description-md5: ccce3105465b48f1c0442c7dce887d19
-Description-en: Shared libraries for version 3.25 of 64-bit PETSc with Complex Numbers
+Package: libpetsc64-complex3.26
+Description-md5: 24739c6112c00a7b54a2829569fd5545
+Description-en: Shared libraries for version 3.26 of 64-bit PETSc with Complex Numbers
  PETSc is the "Portable Extensible Toolkit for Scientific
  Computation", a suite of data structures and routines for the
  scalable (parallel) solution of scientific applications modeled by
@@ -533468,13 +533455,13 @@ Description-en: Shared libraries for version 3.25 of 64-bit PETSc with Complex N
  applications, as well as various papers and talks, demonstrate the
  features of the PETSc libraries.
  .
- This package contains the PETSc 3.25 shared library, supporting
+ This package contains the PETSc 3.26 shared library, supporting
  complex numbers and 64-bit indexing.
  .
- It provides soname libpetsc64-complex3.25
+ It provides soname libpetsc64-complex3.26
 
-Package: libpetsc64-complex3.25-dbg
-Description-md5: 80464f96537722e3af066dd9c183d8c0
+Package: libpetsc64-complex3.26-dbg
+Description-md5: 22efedd768490613280f11191222d4cb
 Description-en: Debugging libraries for 64-bit PETSc with Complex Numbers
  PETSc is the "Portable Extensible Toolkit for Scientific
  Computation", a suite of data structures and routines for the
@@ -533485,14 +533472,14 @@ Description-en: Debugging libraries for 64-bit PETSc with Complex Numbers
  features of the PETSc libraries.
  .
  This package provides the development files and debugging libraries
- for debugging applications using PETSc 3.25 with complex number
+ for debugging applications using PETSc 3.26 with complex number
  support and 64-bit indexing.
  .
  Libraries include unstripped symbols, but this package is also built
  with internal PETSc debugging activated (--with-debugging=1).
 
-Package: libpetsc64-complex3.25-dev
-Description-md5: 856ea94fe5f4d818bbf40a9cd530b912
+Package: libpetsc64-complex3.26-dev
+Description-md5: 42fdacbdbb66226d93933756261407fb
 Description-en: Development files for 64-bit PETSc with complex numbers
  PETSc is the "Portable Extensible Toolkit for Scientific
  Computation", a suite of data structures and routines for the
@@ -533503,7 +533490,7 @@ Description-en: Development files for 64-bit PETSc with complex numbers
  features of the PETSc libraries.
  .
  This package provides the development files for building applications
- using PETSc 3.25 with support for complex numbers and 64-bit
+ using PETSc 3.26 with support for complex numbers and 64-bit
  indexing.
  .
  Note HYPRE is not supported with PETSc complex.
@@ -533522,9 +533509,9 @@ Description-en: Virtual package depending on latest 64-bit PETSc development pac
  libpetsc64-realX-dev with real number support and 64-bit indexing
  (X=version).
 
-Package: libpetsc64-real3.25
-Description-md5: b68f80ea9462979cd4b63d52ea6db846
-Description-en: Shared libraries for version 3.25 of 64-bit PETSc
+Package: libpetsc64-real3.26
+Description-md5: 8cbc623608837f8777e8dcf5e1b771a1
+Description-en: Shared libraries for version 3.26 of 64-bit PETSc
  PETSc is the "Portable Extensible Toolkit for Scientific
  Computation", a suite of data structures and routines for the
  scalable (parallel) solution of scientific applications modeled by
@@ -533533,13 +533520,13 @@ Description-en: Shared libraries for version 3.25 of 64-bit PETSc
  applications, as well as various papers and talks, demonstrate the
  features of the PETSc libraries.
  .
- This package contains the PETSc 3.25 shared library for real numbers
+ This package contains the PETSc 3.26 shared library for real numbers
  and 64-bit indexing.
  .
- It provides soname libpetsc-real3.25
+ It provides soname libpetsc-real3.26
 
-Package: libpetsc64-real3.25-dbg
-Description-md5: f5e151bf319546528c3df86c4f7f8b52
+Package: libpetsc64-real3.26-dbg
+Description-md5: b39edc8693b38856144fd733ebfbbcf3
 Description-en: Debugging libraries for PETSc
  PETSc is the "Portable Extensible Toolkit for Scientific
  Computation", a suite of data structures and routines for the
@@ -533550,13 +533537,13 @@ Description-en: Debugging libraries for PETSc
  features of the PETSc libraries.
  .
  This package provides the development files and debugging libraries for
- debugging applications using PETSc 3.25 with real numbers and 64-bit indexing.
+ debugging applications using PETSc 3.26 with real numbers and 64-bit indexing.
  .
  Libraries include unstripped symbols, but this package is also built with
  internal PETSc debugging activated (--with-debugging=1).
 
-Package: libpetsc64-real3.25-dev
-Description-md5: 6dbce8389c6878c544700dd66546eb32
+Package: libpetsc64-real3.26-dev
+Description-md5: 37ae59fb4e7750b2d7a185cd5889e608
 Description-en: Static libraries, shared links, header files for 64-bit PETSc
  PETSc is the "Portable Extensible Toolkit for Scientific
  Computation", a suite of data structures and routines for the
@@ -533567,7 +533554,7 @@ Description-en: Static libraries, shared links, header files for 64-bit PETSc
  features of the PETSc libraries.
  .
  This package provides the development files for building applications
- using PETSc 3.25 with real numbers and 64-bit indexing.
+ using PETSc 3.26 with real numbers and 64-bit indexing.
 
 Package: petsc-dev
 Description-md5: 3f2d51ee4293c9884962bdd029114979
@@ -533583,8 +533570,8 @@ Description-en: Virtual package depending on latest PETSc development package
  on the most recent version of PETSc with real number support. So if
  you install it then you will get upgrades automatically.
 
-Package: petsc3.25-doc
-Description-md5: 6f21f15079d87ea292f35d3c21386afa
+Package: petsc3.26-doc
+Description-md5: 137cca8e4d89de2b0bc5b843b20fc4d2
 Description-en: Documentation and examples for PETSc
  PETSc is the "Portable Extensible Toolkit for Scientific
  Computation", a suite of data structures and routines for the
@@ -533594,7 +533581,7 @@ Description-en: Documentation and examples for PETSc
  applications, as well as various papers and talks, demonstrate the
  features of the PETSc libraries.
  .
- This package contains documentation for developing with PETSc 3.25.
+ This package contains documentation for developing with PETSc 3.26.
 
 Package: petsc64-dev
 Description-md5: 0c7bb43d5b8764eb33b4afa476163e5e
@@ -533644,14 +533631,14 @@ Description-en: Python 3 bindings for 64-bit PETSc libraries (complex numbers)
  This is a dummy package depending on the petsc4py build for the latest version
  of PETSc with complex number support and 64-bit indexing.
 
-Package: python3-petsc4py-64-complex3.25
-Description-md5: 0b4fb91728dc6f7e4d792308cab87242
-Description-en: Python 3 bindings for 64-bit PETSc 3.25 libraries (complex numbers)
+Package: python3-petsc4py-64-complex3.26
+Description-md5: 50755e18be49bf7e8f0145c8e589968f
+Description-en: Python 3 bindings for 64-bit PETSc 3.26 libraries (complex numbers)
  PETSc is a suite of data structures and routines for the scalable (parallel)
  solution of scientific applications modeled by partial differential equations.
  It employs the MPI standard for all message-passing communication.
  .
- This package provides Python 3 bindings to almost all functions of PETSc 3.25
+ This package provides Python 3 bindings to almost all functions of PETSc 3.26
  with complex number support and 64-bit indexing.
 
 Package: python3-petsc4py-64-real
@@ -533664,14 +533651,14 @@ Description-en: Python 3 bindings for 64-bit PETSc libraries (real numbers)
  This is a dummy package depending on the petsc4py build for the latest version
  of PETSc with real number support and 64-bit indexing.
 
-Package: python3-petsc4py-64-real3.25
-Description-md5: eb206176b5021d2f3fade060fa117e0a
-Description-en: Python 3 bindings for 64-bit PETSc 3.25 libraries (real numbers)
+Package: python3-petsc4py-64-real3.26
+Description-md5: 2a310913053990c14245c70990d5a91e
+Description-en: Python 3 bindings for 64-bit PETSc 3.26 libraries (real numbers)
  PETSc is a suite of data structures and routines for the scalable (parallel)
  solution of scientific applications modeled by partial differential equations.
  It employs the MPI standard for all message-passing communication.
  .
- This package provides Python 3 bindings to almost all functions of PETSc 3.25
+ This package provides Python 3 bindings to almost all functions of PETSc 3.26
  with real number support and 64-bit indexing.
 
 Package: python3-petsc4py-complex
@@ -533684,14 +533671,14 @@ Description-en: Python 3 bindings for PETSc libraries (complex numbers)
  This is a dummy package depending on the petsc4py build for the latest version
  of PETSc with complex number support.
 
-Package: python3-petsc4py-complex3.25
-Description-md5: 1d2ded8e50c6930bc8608a9ddd92dcd3
-Description-en: Python 3 bindings for PETSc 3.25 libraries (complex numbers)
+Package: python3-petsc4py-complex3.26
+Description-md5: 748c534fdc45de80d176e1f92b6b60e9
+Description-en: Python 3 bindings for PETSc 3.26 libraries (complex numbers)
  PETSc is a suite of data structures and routines for the scalable (parallel)
  solution of scientific applications modeled by partial differential equations.
  It employs the MPI standard for all message-passing communication.
  .
- This package provides Python 3 bindings to almost all functions of PETSc 3.25
+ This package provides Python 3 bindings to almost all functions of PETSc 3.26
  with complex number support.
 
 Package: python3-petsc4py-real
@@ -533704,14 +533691,14 @@ Description-en: Python 3 bindings for PETSc libraries (real numbers)
  This is a dummy package depending on the petsc4py build for the latest version
  of PETSc with real number support.
 
-Package: python3-petsc4py-real3.25
-Description-md5: 6f2c144b44f97b5c03c0a7d40836acf3
-Description-en: Python 3 bindings for PETSc 3.25 libraries (real numbers)
+Package: python3-petsc4py-real3.26
+Description-md5: 8d23274416b7783eff14deb14ca05edd
+Description-en: Python 3 bindings for PETSc 3.26 libraries (real numbers)
  PETSc is a suite of data structures and routines for the scalable (parallel)
  solution of scientific applications modeled by partial differential equations.
  It employs the MPI standard for all message-passing communication.
  .
- This package provides Python 3 bindings to almost all functions of PETSc 3.25
+ This package provides Python 3 bindings to almost all functions of PETSc 3.26
  with real number support.
 
 Package: pexec
@@ -545839,6 +545826,27 @@ Description-en: identification of known plasmids from whole-genome sequencing re
  of simulated and real bacterial WGS samples, resulting in 100%
  sensitivity and 99.98% specificity.
 
+Package: plaso
+Description-md5: 58eb9a8e184b801f77c2f41f8364007f
+Description-en: super timeline all the things -- metapackage
+ This is a metapackage that depends on the Python 3
+ package of the Plaso libraries and scripts.
+
+Package: python3-plaso
+Description-md5: 1fe06f6705e438baec444e3944f78c10
+Description-en: super timeline all the things -- Python 3
+ Plaso (plaso langar að safna öllu) is the Python based back-end
+ engine used by tools such as log2timeline for automatic creation of a
+ super timelines. The goal of log2timeline (and thus plaso) is to
+ provide a single tool that can parse various log files and forensic
+ artifacts from computers and related systems, such as network
+ equipment to produce a single correlated timeline. This timeline can
+ then be easily analysed by forensic investigators/analysts, speeding
+ up investigations by correlating the vast amount of information found
+ on an average computer system.
+ .
+ This package contains a Plaso installation for Python 3.
+
 Package: plast
 Description-md5: 4b63eae2f5668e99072b1e4733b13da7
 Description-en: Parallel Local Sequence Alignment Search Tool
@@ -556457,17 +556465,6 @@ Description-en: PMix Reference Run Time Environment -- common files
  PMIX is the OpenMPI implementation of the Process Management Interface (PMI)
  Exascale API. This package provides platform independent files for the
  Reference Run Time Environment.
-
-Package: prs
-Description-md5: 0a139fe841ebbee3fd90aafdae944bce
-Description-en: secure, fast and convenient password manager
- prs is a secure, fast and convenient password manager for the terminal. It
- features GPG to securely store your secrets and integrates git for automatic
- synchronization between multiple machines. It also features a built-in password
- generator, recipient management, history tracking, rollbacks, housekeeping
- utilities and more.
- .
- prs is mostly compatible with pass(1).
 
 Package: prt
 Description-md5: fc9522f66fda95badfdaa9bcae0eea46
@@ -579079,6 +579076,22 @@ Description-en: set of high-level abstractions for Django forms - Python 3.x
  .
  This package contains the Python 3.x module.
 
+Package: python3-django-global-permissions
+Description-md5: fef003936ef8f6236b16da7aaef570d3
+Description-en: Global permissions for Django (Python3 version)
+ django-global-permissions implements a permission layer for Django
+ projects where a permission is not attached to any particular model
+ instance or content type.
+ .
+ Permissions are ordinary records made of a human-readable name and a
+ codename, and can be created either through the Django admin or
+ programmatically via the GlobalPermission model. They are granted to
+ users like any other permission and checked with has_perm(), e.g.
+ user.has_perm("global_permissions.my_perm_codename"), or in templates
+ through the perms context variable.
+ .
+ This package contains the Python 3 version of the library.
+
 Package: python3-django-gravatar2
 Description-md5: 3ebf39b98e9f41fad75735bb4367e530
 Description-en: Python3 library that provides essential Gravatar support
@@ -584335,18 +584348,15 @@ Description-en: Python 3 interface to GSSAPI
  supports; see package documentation for a detailed list of what is available.
 
 Package: python3-gtfparse
-Description-md5: b92d07db0ee12ea16a536214ed6a9b45
-Description-en: parser for gene transfer format (aka GFF2)
- You find a gene in the genome? Or a feature about it?
- The gene transfer format (GTF, identical to GFF2)
- allows your program or your database to exchange
- this information so it can be presented with genome
- browsers or used e.g. as a selection for other features
- like nucleotide variants.
+Description-md5: 9b22bcbfc3c95b5614c434a27cb926f8
+Description-en: parser and writer for Gene Transfer Format files
+ Gene Transfer Format (GTF, also known as GFF2) describes genomic features
+ such as genes, transcripts and exons. It is used to exchange annotations
+ between databases, analysis tools and genome browsers.
  .
- This package provides a parser for GTF/GFF2 files, i.e.
- sets of routines that read that file and support the
- computational interpretation of these data.
+ This package reads GTF annotations into pandas data frames or dictionaries
+ and writes data frames back to GTF, including gzip-compressed files.
+ Polars data frames are supported when python3-polars is installed.
 
 Package: python3-guess-language
 Description-md5: 9ab229fe6fa6810ffc2e0213136d3d21
@@ -584559,6 +584569,24 @@ Description-en: hardware detection and classification utilities
  Filter hardware according to hardware profiles.
  .
  This package contains the Python 3.x module.
+
+Package: python3-harfile
+Description-md5: 9418fb65f4d868d5af6cbd16882ba250
+Description-en: Writer for HTTP Archive (HAR) files (Python3 version)
+ Small, dependency-free Python library for producing HAR files, the
+ JSON-based interchange format used by browsers, proxies and API tools
+ to record HTTP traffic.
+ .
+ Entries are streamed to the output as they are added rather than
+ accumulated in memory, so the resulting file stays valid even if the
+ writing code fails partway through. Both real files and in-memory
+ text buffers are accepted as output targets.
+ .
+ The library covers requests, responses, timings and other HAR fields
+ directly, making it convenient for recording test runs, replaying
+ captured traffic or exporting data for browser developer tools.
+ .
+ This package contains the Python 3 version of the library.
 
 Package: python3-hashids
 Description-md5: fa3299f3a4e76d923e8594b502ccaba9
@@ -607723,6 +607751,17 @@ Description-en: objectpath XStatic packaging standard - Python 3.x
  .
  This package contains the Python 3.x module for objectpath.
 
+Package: python3-xstatic-pygments
+Description-md5: a5f4c08b759c1486c94004b9f209e058
+Description-en: Pygments XStatic support - Python 3.x
+ XStatic is a Python web development tool for handling required static data
+ files from external projects, such as CSS, images, and JavaScript. It provides
+ a lightweight infrastructure to manage them via Python modules that your app
+ can depend on in a portable, virtualenv-friendly way instead of using embedded
+ copies.
+ .
+ This package provides Pygments support as a Python 3.x module.
+
 Package: python3-xstatic-qunit
 Description-md5: b514aed18d61ac8cb77c871eefdab720
 Description-en: QUnit XStatic support - Python 3.x
@@ -621919,6 +621958,13 @@ Description-en: QWebDAV Library development files (Qt6 variant)
  This package contains development files necessary to develop Qt6
  applications using the QWebDAV library.
 
+Package: qwertone
+Description-md5: bd98aed559ecc8d0c184775c9dd31c22
+Description-en: simple music synthesizer
+ Qwertone is a simple music synthesizer app.
+ .
+ It is basically a toy piano, but using a QWERTY keyboard for the input.
+
 Package: qwinff
 Description-md5: c31a4c595724ff1a5a626b4ffca1ecee
 Description-en: GUI for FFmpeg
@@ -622434,6 +622480,17 @@ Description-en: Schemas for the Alabaster Framework
  We use a separate package instead of storing the schemas in alabaster.base
  itself, to avoid conflating management of the schemas with code maintenence.
 
+Package: r-bioc-aroma.light
+Description-md5: 5526c0325421cdfef60a7421816a5a58
+Description-en: BioConductor methods normalization and visualization of microarray data
+ This BioConductor module provides light-weight methods for
+ normalization and visualization of microarray data using only basic R
+ data types.
+ .
+ Methods for microarray analysis that take basic data types such as
+ matrices and lists of vectors. These methods can be used standalone, be
+ utilized in other packages, or be wrapped up in higher-level classes.
+
 Package: r-bioc-assorthead
 Description-md5: 5843fc70cb6d774e10e90cee78546461
 Description-en: Assorted Header-Only C++ Libraries
@@ -622457,6 +622514,11 @@ Description-en: General utility functions for developing Bioconductor packages
  for show methods. It aims to coalesce the various helper functions
  often re-used throughout the Bioconductor ecosystem.
 
+Package: r-bioc-bioccheck
+Description-md5: 54aeaed78be261351df74368fb2f782b
+Description-en: Bioconductor-specific package checks
+ Executes Bioconductor-specific package checks.
+
 Package: r-bioc-biocfilecache
 Description-md5: cb2a05a83f223df146b787b1be739d12
 Description-en: Manage Files Across Sessions
@@ -622470,15 +622532,77 @@ Description-md5: e472ed179b7cf66abc300bf075dbb3d6
 Description-en: S4 generic functions used in Bioconductor
  The package defines many S4 generic functions used in Bioconductor.
 
+Package: r-bioc-biocio
+Description-md5: 7e02261d280b4012465fd57c56fc6f2f
+Description-en: standard input and output for Bioconductor packages
+ Implements `import()` and `export()` standard generics
+ for importing and exporting biological data formats. `import()`
+ supports whole-file as well as chunk-wise iterative import. The
+ `import()` interface optionally provides a standard mechanism for
+ 'lazy' access via `filter()` (on row or element-like components of
+ the file resource), `select()` (on column-like components of the
+ file resource) and `collect()`. The `import()` interface
+ optionally provides transparent access to remote (e.g. via https)
+ as well as local access. Developers can register a file extension,
+ e.g., `.loom` for dispatch from character-based URIs to specific
+ `import()` / `export()` methods based on classes representing file
+ types, e.g., `LoomFile()`.
+
+Package: r-bioc-biocstyle
+Description-md5: 374b475d0ca368cee04ef1aaea771950
+Description-en: Standard styles for vignettes and other Bioconductor documents
+ Provides standard formatting styles for Bioconductor PDF and HTML documents.
+ Package vignettes illustrate use and functionality.
+
 Package: r-bioc-biocversion
 Description-md5: 8c6c05e2f84d5ebf3ba3e9f6da38deca
 Description-en: Set the appropriate version of Bioconductor packages
  This package provides repository information for the appropriate version
  of Bioconductor.
 
+Package: r-bioc-biocviews
+Description-md5: 7915c7397be5941382170269c7dbaba9
+Description-en: Categorized views of R package repositories
+ Infrastructure to support 'views' used to classify
+ Bioconductor packages. 'biocViews' are directed acyclic
+ graphs of terms from a controlled vocabulary. There are three
+ major classifications, corresponding to 'software', 'annotation',
+ and 'experiment data' packages.
+
+Package: r-bioc-biomformat
+Description-md5: a170a6dba439df360d9b88863fe25f45
+Description-en: GNU R interface package for the BIOM file format
+ This is an R package for interfacing with the BIOM format. This package
+ includes basic tools for reading biom-format files, accessing and
+ subsetting data tables from a biom object (which is more complex than a
+ single table), as well as limited support for writing a biom-object back
+ to a biom-format file. The design of this API is intended to match the
+ Python API and other tools included with the biom-format project, but
+ with a decidedly "R flavor" that should be familiar to R users. This
+ includes S4 classes and methods, as well as extensions of common core
+ functions/methods.
+
+Package: r-bioc-bladderbatch
+Description-md5: 953f901eb3a21c0d8de1d9a139a28ddc
+Description-en: Bladder gene expression data illustrating batch effects
+ This package contains microarray gene expression data on 57 bladder
+ samples from 5 batches. The data are used as an illustrative example for
+ the sva package.
+
+Package: r-bioc-chemminer
+Description-md5: 548bb2844b288b63b9f05806d6ccb2f8
+Description-en: Cheminformatics Toolkit for R
+ ChemmineR is a cheminformatics package for analyzing drug-like small
+ molecule data in R. Its latest version contains functions for efficient
+ processing of large numbers of molecules, physicochemical/structural
+ property predictions, structural similarity searching, classification and
+ clustering of compound libraries with a wide spectrum of algorithms.
+ In addition, it offers visualization functions for compound clustering results
+ and chemical structures.
+
 Package: r-bioc-ctc
-Description-md5: d23517869f850fd6ec0d90fffbb99b14
-Description-en: Cluster and Tree Conversion.
+Description-md5: e302f0a76f3b51dee4209f13c70291e9
+Description-en: Cluster and Tree Conversion
  Tools for export and import classification trees and clusters to other programs
 
 Package: r-bioc-decontam
@@ -622508,6 +622632,12 @@ Description-md5: 503b046fb4512cda1e553cfcb7b8e8c1
 Description-en: Assessment of duplication rates in RNA-Seq datasets
  Duplication rate quality control for RNA-Seq datasets.
 
+Package: r-bioc-ebseq
+Description-md5: 373ae22f232cee77b57882181123930c
+Description-en: R package for gene and isoform differential expression analysis of RNA-seq data
+ Differential Expression analysis at both gene and isoform level using RNA-seq
+ data
+
 Package: r-bioc-edger
 Description-md5: 9a51e45cac669542217dd1a00c1071d2
 Description-en: Empirical Analysis of Digital Gene Expression Data in R
@@ -622520,6 +622650,26 @@ Description-en: Empirical Analysis of Digital Gene Expression Data in R
  metabolomics, or proteomics spectral counts. RNA-seq analyses can be conducted
  at the gene or isoform level, and tests can be conducted for differential exon
  or transcript usage.
+
+Package: r-bioc-eir
+Description-md5: ef44f490e2829c6a3838baa433e0f2af
+Description-en: Accelerated similarity searching of small molecules
+ The eiR package provides utilities for accelerated
+ structure similarity searching of very large small molecule
+ data sets using an embedding and indexing approach.
+
+Package: r-bioc-fmcsr
+Description-md5: d1f3a57230ca30c553235d5053b2bd5c
+Description-en: Mismatch Tolerant Maximum Common Substructure Searching
+ The fmcsR package introduces an efficient maximum common substructure (MCS)
+ algorithms combined with a novel matching strategy that allows for atom
+ and/or bond mismatches in the substructures shared among two small molecules.
+ The resulting flexible MCSs (FMCSs) are often larger than strict MCSs,
+ resulting in the identification of more common features in their source
+ structures, as well as a higher sensitivity in finding compounds with weak
+ structural similarities. The fmcsR package provides several utilities to use
+ the FMCS algorithm for pairwise compound comparisons, structure similarity
+ searching and clustering.
 
 Package: r-bioc-genomeinfodbdata
 Description-md5: 7eeba7d3c05ac6729bd494e4d48e2da4
@@ -622537,6 +622687,18 @@ Package: r-bioc-graph
 Description-md5: 96999771ece6ecb9829a24fe4b75fd10
 Description-en: graph: A package to handle graph data structures
  A package that implements some simple graph handling capabilities.
+
+Package: r-bioc-gypsum
+Description-md5: fb1eec94821346383078616156b88145
+Description-en: Interface to the gypsum REST API
+ Client for the gypsum REST API (https://gypsum.artifactdb.com), a cloud-based
+ file store in the ArtifactDB ecosystem.
+ .
+ This package provides functions for uploads, downloads, and various
+ adminstrative and management tasks.
+ .
+ Check out the documentation at https://github.com/ArtifactDB/gypsum-worker for
+ more details.
 
 Package: r-bioc-hilbertvis
 Description-md5: baabf6eeff5e5ed9a6902e8cc589b0dd
@@ -622563,6 +622725,17 @@ Description-md5: 9b91ce52e6381506edeb7698d698e582
 Description-en: package providing hypergraph data structures
  A package that implements some simple capabilities for representing
  and manipulating hypergraphs.
+
+Package: r-bioc-ihw
+Description-md5: e4005f10a90f6b670f0dd79018f4c723
+Description-en: GNU R independent hypothesis weighting
+ Independent hypothesis weighting (IHW) is a multiple testing procedure
+ that increases power compared to the method of Benjamini and Hochberg by
+ assigning data-driven weights to each hypothesis. The input to IHW is a
+ two-column table of p-values and covariates. The covariate can be any
+ continuous-valued or categorical variable that is thought to be
+ informative on the statistical properties of each hypothesis test, while
+ it is independent of the p-value under the null hypothesis.
 
 Package: r-bioc-impute
 Description-md5: 500007af82f14f6cdc75452c7ab36938
@@ -622611,6 +622784,16 @@ Description-en: Integrative network analysis of omics data
  canonical pathways and gene-gene interaction networks to generate
  mechanistic hypotheses. It includes two main parts, 1) Marker set enrichment
  analysis (MSEA); 2) Weighted Key Driver Analysis (wKDA).
+
+Package: r-bioc-metagenomeseq
+Description-md5: 94464de5c2c71a4dfa0ee8df6ad57e97
+Description-en: GNU R statistical analysis for sparse high-throughput sequencing
+ MetagenomeSeq is designed to determine features (be it Operational
+ Taxanomic Unit (OTU), species, etc.) that are differentially abundant
+ between two or more groups of multiple samples. metagenomeSeq is
+ designed to address the effects of both normalization and under-sampling
+ of microbial communities on disease association detection and the
+ testing of feature correlations.
 
 Package: r-bioc-metapod
 Description-md5: cd4ae2fa55f66e837e7fb0dc61e6fc1c
@@ -622687,6 +622870,29 @@ Package: r-bioc-protgenerics
 Description-md5: fa4b7a2e503672804cf404e140e64ac8
 Description-en: Generic infrastructure for Bioconductor mass spectrometry packages
  S4 generic functions and classes needed by Bioconductor proteomics packages.
+
+Package: r-bioc-qusage
+Description-md5: f9dc111f769112330e0073d23db792b4
+Description-en: qusage: Quantitative Set Analysis for Gene Expression
+ This package is an implementation the Quantitative Set Analysis
+ for Gene Expression (QuSAGE) method described in (Yaari G. et al,
+ Nucl Acids Res, 2013). This is a novel Gene Set Enrichment-type test,
+ which is designed to provide a faster, more accurate, and easier to understand
+ test for gene expression studies. qusage accounts for inter-gene correlations
+ using the Variance Inflation Factor technique proposed by Wu et al.
+ (Nucleic Acids Res, 2012). In addition, rather than simply evaluating
+ the deviation from a null hypothesis with a single number (a P value),
+ qusage quantifies gene set activity with a complete probability
+ density function (PDF). From this PDF, P values and confidence intervals can
+ be easily extracted. Preserving the PDF also allows for post-hoc analysis
+ (e.g., pair-wise comparisons of gene set activity) while maintaining
+ statistical traceability. Finally, while qusage is compatible with individual
+ gene statistics from existing methods (e.g., LIMMA), a Welch-based method
+ is implemented that is shown to improve specificity. The QuSAGE package also
+ includes a mixed effects model implementation, as described in (Turner JA et
+ al, BMC Bioinformatics, 2015), and a meta-analysis framework as described in
+ (Meng H, et al. PLoS Comput Biol. 2019). For questions, contact Chris Bolen
+ (cbolen1@gmail.com) or Steven Kleinstein (steven.kleinstein@yale.edu)
 
 Package: r-bioc-qvalue
 Description-md5: d3a4f7edcdca2913cd5c4bb6927089f4
@@ -622787,13 +622993,15 @@ Description-en: Data for the TCGAbiolinksGUI package
  Supporting data for the TCGAbiolinksGUI package.
 
 Package: r-bioc-tximportdata
-Description-md5: 133868adf949cc11504a3ac771693043
+Description-md5: 79df617284dcbc3a8ddf3f92cfb37ce2
 Description-en: tximportData
  This package provides the output of running various transcript abundance
- quantifiers on a set of 6 RNA-seq samples from the GEUVADIS project.
+ quantifiers on a set of 2 RNA-seq samples from the GEUVADIS project.
  The quantifiers were Cufflinks, RSEM, kallisto, Salmon and Sailfish.
- alevin example output is also included. Forr details on version numbers,
- sample information, and details on calls, see the package vignette.
+ alevin example output is also included. Inferential replicate data
+ from earlier versions is archived at <doi:10.5281/zenodo.22982575>. For
+ details on version numbers, sample information, and details on calls,
+ see the package vignette.
 
 Package: r-bioc-ucsc.utils
 Description-md5: e46393c8c8d2bd70d1b4b1962f624a21
@@ -625800,9 +626008,21 @@ Description-en: Font Metrics and Font Management Utilities for R Graphics
  outputs such as 'ggiraph'.
 
 Package: r-cran-gee
-Description-md5: ba153622ee7243047e3623954026ac2e
+Description-md5: caf56ee84bc57be5e4fde7549fa7df36
 Description-en: Generalized Estimation Equation Solver
- Generalized Estimation Equation solver.
+ This package fits regression models to clustered or longitudinal data, where
+ observations within the same group (e.g. repeated measurements on one subject)
+ are correlated. It implements the generalized estimating equations (GEE)
+ approach, which extends generalized linear models to such data and estimates
+ population-averaged effects.
+ .
+ The gee() function supports:
+ .
+  * Gaussian, binomial, Poisson and Gamma response families;
+  * several working correlation structures, including independence,
+    exchangeable, autoregressive, m-dependent, unstructured and user-defined;
+  * model-based and robust ("sandwich") standard errors, the latter remaining
+    valid if the working correlation structure is misspecified.
 
 Package: r-cran-geepack
 Description-md5: 8f1c9646feff52cc4a99f2a29cea4f31
@@ -646746,16 +646966,6 @@ Description-en: Routing Recognition and Generation Tools for Python 3
     functions
   * Extensive unit tests
 
-Package: routine-update
-Description-md5: b278878e0ac53abad116c91b61e09af8
-Description-en: routine updater for a Debian source package
- Will pull new upstream version first and then will perform common cleanups.
- .
- It contains several steps all with the intention to
- .
-  * reduce lintian warnings
-  * keep all packages in a "modern" packaging shape
-
 Package: libroutino-dev
 Description-md5: 966d0e8199fe023d28b9d9ec8eea72ee
 Description-en: Routino library development headers
@@ -662025,6 +662235,11 @@ Description-md5: bde97529eac22d09467eb61f8924093f
 Description-en: Load additional CLI args from file - Rust source code
  Source code for Debianized Rust crate "argfile"
 
+Package: librust-argfile-0.2-dev
+Description-md5: bde97529eac22d09467eb61f8924093f
+Description-en: Load additional CLI args from file - Rust source code
+ Source code for Debianized Rust crate "argfile"
+
 Package: librust-argh-dev
 Description-md5: a29743506d72b22b57e57063f87f4f7b
 Description-en: Derive-based argument parsing optimized for code size - Rust source code
@@ -673910,20 +674125,6 @@ Description-md5: 127642bb0a7e62125f1fa06edaff46c6
 Description-en: Key String: optimized for map keys - Rust source code
  Source code for Debianized Rust crate "kstring"
 
-Package: kubie
-Description-md5: 6701754f7ef84b5b6238dcbd98d5a2cd
-Description-en: more powerful alternative to kubectx and kubens
- kubie is a Kubernetes context switching tool inspired by kubectx and
- kubens, with additional features including:
- .
-  - Spawning shells in a specific context and namespace
-  - Per-context namespace history and independent shell history
-  - Scope and state directories for flexible session management
-  - Completions for bash, zsh, fish and elvish
- This package contains the following binaries built from the Rust crate
- "kubie":
-  - kubie
-
 Package: librust-kurbo-dev
 Description-md5: 8fe185bd1ab13cb1e5d0797da114c88e
 Description-en: 2D curves library - Rust source code
@@ -675224,6 +675425,11 @@ Description-en: ls command with a lot of pretty colors and some other stuff
  colorls project.
 
 Package: librust-lsp-server-dev
+Description-md5: 9c1b97537892fb80fddc487b7476d5d2
+Description-en: Generic LSP server scaffold - Rust source code
+ Source code for Debianized Rust crate "lsp-server"
+
+Package: librust-lsp-server-0.7-dev
 Description-md5: 9c1b97537892fb80fddc487b7476d5d2
 Description-en: Generic LSP server scaffold - Rust source code
  Source code for Debianized Rust crate "lsp-server"
@@ -677118,13 +677324,6 @@ Package: librust-numbat-dev
 Description-md5: fb8559e7a9c3292f19d21746e3a75fc9
 Description-en: Programming language for scientific computations - Rust source code
  Source code for Debianized Rust crate "numbat"
-
-Package: numbat
-Description-md5: aff2d9d8f51f129fc24a04fd32297348
-Description-en: CLI for numbat, a programming language for scientific computations
- This package contains the following binaries built from the Rust crate
- "numbat-cli":
-  - numbat
 
 Package: librust-numbat-exchange-rates-dev
 Description-md5: b26b3ddf70c30c8fddd254490e6b9fe9
@@ -679148,6 +679347,11 @@ Package: librust-potential-utf-dev
 Description-md5: edf613f291b4e8c95df7c7e5cc03e9e5
 Description-en: Unvalidated string and character types - Rust source code
  Source code for Debianized Rust crate "potential_utf"
+
+Package: librust-pound-derive-dev
+Description-md5: e20de5d10d3a16a1c0cdad8855b5b341
+Description-en: Derive macros for pound - Rust source code
+ Source code for Debianized Rust crate "pound-derive"
 
 Package: librust-pound-derive-impl-dev
 Description-md5: b0ae0ae016dd85097b2440526443588b
@@ -682505,13 +682709,6 @@ Description-md5: f2f372693b26bfe2f900a9f898317d8a
 Description-en: Simple crate for determining whether two file paths point to the same file - Rust source code
  Source code for Debianized Rust crate "same-file"
 
-Package: samply
-Description-md5: 78be373589558d91bd34185efb22630f
-Description-en: Command line profiler for Linux
- This package contains the following binaries built from the Rust crate
- "samply":
-  - samply
-
 Package: librust-samply-api-dev
 Description-md5: a810dbcec4435f05d67a030b1a6c7551
 Description-en: JSON API for querying symbol information, uses samply-symbols - Rust source code
@@ -685788,22 +685985,6 @@ Package: librust-taskchampion-dev
 Description-md5: 19f2971d2e80caaad69306c6672c2449
 Description-en: Personal task-tracking - Rust source code
  Source code for Debianized Rust crate "taskchampion"
-
-Package: taskwarrior-tui
-Description-md5: 1c27879ecf6735685c53a0c16f5b407f
-Description-en: Taskwarrior Terminal User Interface
- A text interface for the feature-rich console based todo list manager.
- .
- Features:
-  - vim-like navigation
-  - live filter updates
-  - add, delete, complete, log tasks
-  - multiple selection
-  - tab completion
-  - colors based on taskwarrior
- This package contains the following binaries built from the Rust crate
- "taskwarrior-tui":
-  - taskwarrior-tui
 
 Package: librust-tcmalloc-dev
 Description-md5: b4e7f235afe81b7e8ae63d52e1b10b43
@@ -698997,6 +699178,16 @@ Description-en: session manager for Emacs IDEs
  environment CIDER uses Sesman to associate the REPL process for a
  project to buffers editing that project's code.
 
+Package: session-manager-plugin
+Description-md5: 8ebd6794ce55ddbd19f4be2763f23063
+Description-en: AWS Systems Manager Session Manager plugin for the AWS CLI
+ Session Manager is a capability of AWS Systems Manager that provides secure,
+ auditable node management without the need to open inbound ports, maintain
+ bastion hosts, or manage SSH keys.
+ .
+ This plugin extends the AWS Command Line Interface (AWS CLI) to start and
+ end interactive sessions with managed instances.
+
 Package: session-token
 Description-md5: faeb6c0400763e7d8c584b95d6e59863
 Description-en: command-line script for generating session tokens
@@ -702389,76 +702580,6 @@ Description-en: Fast Unicode validation and transcoding - utilities
  .
  This package ships several command line tools.
 
-Package: libsimdutf35
-Description-md5: b1263939bec6d4a3442587bcad37a187
-Description-en: Fast Unicode validation and transcoding
- Most modern software relies on the Unicode standard. In memory, Unicode
- strings are represented using either UTF-8 or UTF-16. The UTF-8 format is the
- de facto standard on the web (JSON, HTML, etc.) and it has been adopted as the
- default in many popular programming languages (Go, Zig, Rust, Swift, etc.).
- The UTF-16 format is standard in Java, C# and in many Windows technologies.
- .
- Not all sequences of bytes are valid Unicode strings. It is unsafe to use
- Unicode strings in UTF-8 and UTF-16LE without first validating them.
- Furthermore, we often need to convert strings from one encoding to another, by
- a process called transcoding. For security purposes, such transcoding should
- be validating: it should refuse to transcode incorrect strings.
- .
- This library provide fast Unicode functions such as
- .
-  * ASCII, UTF-8, UTF-16LE/BE and UTF-32 validation, with and without error
-    identification,
-  * Latin1 to UTF-8 transcoding,
-  * Latin1 to UTF-16LE/BE transcoding
-  * Latin1 to UTF-32 transcoding
-  * UTF-8 to Latin1 transcoding, with or without validation, with and without
-    error identification,
-  * UTF-8 to UTF-16LE/BE transcoding, with or without validation, with and
-    without error identification,
-  * UTF-8 to UTF-32 transcoding, with or without validation, with and without
-    error identification,
-  * UTF-16LE/BE to Latin1 transcoding, with or without validation, with and
-    without error identification,
-  * UTF-16LE/BE to UTF-8 transcoding, with or without validation, with and
-    without error identification,
-  * UTF-32 to Latin1 transcoding, with or without validation, with and without
-    error identification,
-  * UTF-32 to UTF-8 transcoding, with or without validation, with and without
-    error identification,
-  * UTF-32 to UTF-16LE/BE transcoding, with or without validation, with and
-    without error identification,
-  * UTF-16LE/BE to UTF-32 transcoding, with or without validation, with and
-    without error identification,
-  * From an UTF-8 string, compute the size of the Latin1 equivalent string,
-  * From an UTF-8 string, compute the size of the UTF-16 equivalent string,
-  * From an UTF-8 string, compute the size of the UTF-32 equivalent string
-    (equivalent to UTF-8 character counting),
-  * From an UTF-16LE/BE string, compute the size of the Latin1 equivalent
-    string,
-  * From an UTF-16LE/BE string, compute the size of the UTF-8 equivalent
-    string,
-  * From an UTF-32 string, compute the size of the UTF-8 or UTF-16LE equivalent
-    string,
-  * From an UTF-16LE/BE string, compute the size of the UTF-32 equivalent
-    string (equivalent to UTF-16 character counting),
-  * UTF-8 and UTF-16LE/BE character counting,
-  * UTF-16 endianness change (UTF16-LE/BE to UTF-16-BE/LE),
-  * WHATWG forgiving-base64 (with or without URL encoding) to binary,
-  * Binary to base64 (with or without URL encoding).
- .
- The functions are accelerated using SIMD instructions (e.g., ARM NEON, SSE,
- AVX, AVX-512, RISC-V Vector Extension, LoongSon, POWER, etc.). When your
- strings contain hundreds of characters, we can often transcode them at speeds
- exceeding a billion characters per second. You should expect high speeds not
- only with English strings (ASCII) but also Chinese, Japanese, Arabic, and so
- forth. We handle the full character range (including, for example, emojis).
- .
- The library compiles down to a small library of a few hundred kilobytes. Our
- functions are exception-free and non allocating. We have extensive tests and
- extensive benchmarks.
- .
- This package ships the shared object.
-
 Package: libsimdutf39
 Description-md5: b1263939bec6d4a3442587bcad37a187
 Description-en: Fast Unicode validation and transcoding
@@ -704130,33 +704251,6 @@ Description-en: OPAL firmware utilities
  The 'gard' utility, can read, parse and clear hardware gard partitions on
  OpenPower platforms.
 
-Package: librust-skim-dev
-Description-md5: b05020fa3d63b3bc6d42a5964d58f51c
-Description-en: Fuzzy Finder in rust! - Rust source code
- Source code for Debianized Rust crate "skim"
- .
- This package contains the source of the Rust skim crate.
-
-Package: skim
-Description-md5: 94077539bc9594b5338efdbb4d99c6f2
-Description-en: fuzzy finder for the shell
- skim is a fuzzy finder for the shell that can be used to quickly
- search for files, browse the shell history, as filter and more.
- For a complete overview on how to setup skim refer to the manpage and
- README.md.
- .
- The binary is named sk.
- .
- This package contains the main binary.
-
-Package: vim-skim
-Description-md5: 721f28af8fec9d5cf22822b6bbed1fc6
-Description-en: fuzzy finder for the shell (vim plugin)
- skim is a fuzzy finder for the shell that can be used to quickly
- search for files, browse the shell history, as filter and more.
- .
- This package contains the vim plugin.
-
 Package: python-skimage-doc
 Description-md5: 12f0b0e6adcdd585b8ea21272c4ea042
 Description-en: Documentation and examples for scikit-image
@@ -704709,8 +704803,8 @@ Description-en: Scalable Library for Eigenvalue Problem Computations
  This is a dummy package which depends on the latest version of SLEPc
  with complex number support.
 
-Package: libslepc-complex3.25
-Description-md5: 771fbfb8b8494b6c027f7884544da307
+Package: libslepc-complex3.26
+Description-md5: 647e17feabf32d778e3157a6b9d6ff16
 Description-en: Scalable Library for Eigenvalue Problem Computations
  SLEPc is a software library for the solution of large scale sparse eigenvalue
  problems on parallel computers. It is an extension of PETSc and can be used
@@ -704718,11 +704812,11 @@ Description-en: Scalable Library for Eigenvalue Problem Computations
  arithmetic. It can also be used for computing a partial SVD of a large,
  sparse, rectangular matrix.
  .
- This package contains the shared libraries for SLEPc 3.25
+ This package contains the shared libraries for SLEPc 3.26
  with complex numbers.
 
-Package: libslepc-complex3.25-dev
-Description-md5: bcf5d831f6077ed72412099744941238
+Package: libslepc-complex3.26-dev
+Description-md5: 13d68adc1f620b235ce7a0caca74bd50
 Description-en: Scalable Library for Eigenvalue Problem Computations
  SLEPc is a software library for the solution of large scale sparse eigenvalue
  problems on parallel computers. It is an extension of PETSc and can be used
@@ -704731,7 +704825,7 @@ Description-en: Scalable Library for Eigenvalue Problem Computations
  sparse, rectangular matrix.
  .
  This package contains the static libraries, shared links, and header files
- for SLEPc 3.25 with complex numbers.
+ for SLEPc 3.26 with complex numbers.
 
 Package: libslepc-real-dev
 Description-md5: 50f188ce774f08415c0ece65b18a4523
@@ -704756,8 +704850,19 @@ Description-en: Scalable Library for Eigenvalue Problem Computations
  .
  This package contains the shared libraries for SLEPc 3.25 with real numbers.
 
-Package: libslepc-real3.25-dev
-Description-md5: d3410c206a097bafe95369e303f2281c
+Package: libslepc-real3.26
+Description-md5: ce36465b522afd4eb0d030884737812f
+Description-en: Scalable Library for Eigenvalue Problem Computations
+ SLEPc is a software library for the solution of large scale sparse eigenvalue
+ problems on parallel computers. It is an extension of PETSc and can be used
+ for either standard or generalized eigenproblems, with real or complex
+ arithmetic. It can also be used for computing a partial SVD of a large,
+ sparse, rectangular matrix.
+ .
+ This package contains the shared libraries for SLEPc 3.26 with real numbers.
+
+Package: libslepc-real3.26-dev
+Description-md5: 1b66bfe5e762afcf6d776ced33a36fae
 Description-en: Scalable Library for Eigenvalue Problem Computations
  SLEPc is a software library for the solution of large scale sparse eigenvalue
  problems on parallel computers. It is an extension of PETSc and can be used
@@ -704766,10 +704871,10 @@ Description-en: Scalable Library for Eigenvalue Problem Computations
  sparse, rectangular matrix.
  .
  This package contains the static libraries, shared links, and header files
- for SLEPc 3.25 with real numbers.
+ for SLEPc 3.26 with real numbers.
 
-Package: libslepc3.25-dev-examples
-Description-md5: 305ee07938e009dcc9a3c23a5bc7b09a
+Package: libslepc3.26-dev-examples
+Description-md5: 8de7ff07f8a23c4c6e4a3e72c8a8bb76
 Description-en: Scalable Library for Eigenvalue Problem Computations
  SLEPc is a software library for the solution of large scale sparse eigenvalue
  problems on parallel computers. It is an extension of PETSc and can be used
@@ -704777,7 +704882,7 @@ Description-en: Scalable Library for Eigenvalue Problem Computations
  arithmetic. It can also be used for computing a partial SVD of a large,
  sparse, rectangular matrix.
  .
- This package contains example, test, and tutorial scripts for SLEPc 3.25.
+ This package contains example, test, and tutorial scripts for SLEPc 3.26.
 
 Package: libslepc64-complex-dev
 Description-md5: 417c5ae1f45fae79f6ef05dbf6bcacf0
@@ -704791,8 +704896,8 @@ Description-en: Scalable Library for Eigenvalue Problem Computations (64-bit)
  This is a dummy package which depends on the latest version of SLEPc
  with complex number support and 64-bit indexing.
 
-Package: libslepc64-complex3.25
-Description-md5: 29e3ff3811f71ee1a5b06fd48a98a9a8
+Package: libslepc64-complex3.26
+Description-md5: e12a168a9d5dec8c7142b2bd47a4b1fc
 Description-en: Scalable Library for Eigenvalue Problem Computations (64-bit)
  SLEPc is a software library for the solution of large scale sparse eigenvalue
  problems on parallel computers. It is an extension of PETSc and can be used
@@ -704800,11 +704905,11 @@ Description-en: Scalable Library for Eigenvalue Problem Computations (64-bit)
  arithmetic. It can also be used for computing a partial SVD of a large,
  sparse, rectangular matrix.
  .
- This package contains the shared libraries for SLEPc 3.25
+ This package contains the shared libraries for SLEPc 3.26
  with complex numbers and 64-bit indexing.
 
-Package: libslepc64-complex3.25-dev
-Description-md5: c6317aaade7d3454d2c77fee94d9f1cd
+Package: libslepc64-complex3.26-dev
+Description-md5: eaf137f0ad7b7675332134432380de36
 Description-en: Scalable Library for Eigenvalue Problem Computations (64-bit)
  SLEPc is a software library for the solution of large scale sparse eigenvalue
  problems on parallel computers. It is an extension of PETSc and can be used
@@ -704813,7 +704918,7 @@ Description-en: Scalable Library for Eigenvalue Problem Computations (64-bit)
  sparse, rectangular matrix.
  .
  This package contains the static libraries, shared links, and header files
- for SLEPc 3.25 with complex numbers and 64-bit indexing.
+ for SLEPc 3.26 with complex numbers and 64-bit indexing.
 
 Package: libslepc64-real-dev
 Description-md5: df3db3a12caba60daa3391f3abcd38bd
@@ -704827,8 +704932,8 @@ Description-en: Scalable Library for Eigenvalue Problem Computations (64-bit)
  This is a dummy package which depends on the latest version of SLEPc
  with real number support and 64-bit indexing.
 
-Package: libslepc64-real3.25
-Description-md5: 7b8689923fb56202f3e1c5a3d8611dd5
+Package: libslepc64-real3.26
+Description-md5: 25c9a3a8ed2b2b9022c8e327607476c6
 Description-en: Scalable Library for Eigenvalue Problem Computations (64-bit)
  SLEPc is a software library for the solution of large scale sparse eigenvalue
  problems on parallel computers. It is an extension of PETSc and can be used
@@ -704836,11 +704941,11 @@ Description-en: Scalable Library for Eigenvalue Problem Computations (64-bit)
  arithmetic. It can also be used for computing a partial SVD of a large,
  sparse, rectangular matrix.
  .
- This package contains the shared libraries for SLEPc 3.25 with real
+ This package contains the shared libraries for SLEPc 3.26 with real
  numbers and 64-bit indexing.
 
-Package: libslepc64-real3.25-dev
-Description-md5: c16087ef85cac1f7a067ae7262083336
+Package: libslepc64-real3.26-dev
+Description-md5: d8085f456978f8428c4d430b7db6cefe
 Description-en: Scalable Library for Eigenvalue Problem Computations (64-bit)
  SLEPc is a software library for the solution of large scale sparse eigenvalue
  problems on parallel computers. It is an extension of PETSc and can be used
@@ -704849,7 +704954,7 @@ Description-en: Scalable Library for Eigenvalue Problem Computations (64-bit)
  sparse, rectangular matrix.
  .
  This package contains the static libraries, shared links, and header files
- for SLEPc 3.25 with real numbers and 64-bit indexing.
+ for SLEPc 3.26 with real numbers and 64-bit indexing.
 
 Package: slepc-dev
 Description-md5: 401ffbf37608baaea035f71eea102d0d
@@ -704862,7 +704967,7 @@ Description-en: Scalable Library for Eigenvalue Problem Computations
  .
  This is a dependency package which depends on the latest version of SLEPc.
 
-Package: slepc3.25-doc
+Package: slepc3.26-doc
 Description-md5: e26c7639c4076228fcff58e6117cbb60
 Description-en: Scalable Library for Eigenvalue Problem Computations
  SLEPc is a software library for the solution of large scale sparse eigenvalue
@@ -704925,16 +705030,16 @@ Description-en: Python 3 bindings for 64-bit SLEPc libraries (complex numbers)
  Access by setting environment variable SLEPC_DIR if the system default
  version of SLEPc is not already set to the 64-bit complex build.
 
-Package: python3-slepc4py-64-complex3.25
-Description-md5: 160a2e1aa371fe8fc91db95220735dbe
-Description-en: Python 3 bindings for 64-bit SLEPc 3.25 libraries (complex numbers)
+Package: python3-slepc4py-64-complex3.26
+Description-md5: a67e6c0122267136da169bd9a2ed2315
+Description-en: Python 3 bindings for 64-bit SLEPc 3.26 libraries (complex numbers)
  SLEPc is the Scalable Library for Eigenvalue Problem Computations.
  .
  It is based on PETSc and employs the MPI standard for all
  message-passing communication.
  .
  This package provides Python 3 bindings to almost all functions of
- SLEPc 3.25 with complex number support and 64-bit indexing.
+ SLEPc 3.26 with complex number support and 64-bit indexing.
  .
  Access by setting environment variable SLEPC_DIR if the system default
  version of SLEPc is not already set to the 64-bit complex build.
@@ -704954,16 +705059,16 @@ Description-en: Python 3 bindings for SLEPc 64-bit libraries (real numbers)
  Access by setting environment variable SLEPC_DIR if the system default
  version of SLEPc is not already set to the 64-bit build.
 
-Package: python3-slepc4py-64-real3.25
-Description-md5: 7248b6752610f0fb9d7b8f04d0b38c7f
-Description-en: Python 3 bindings for 64-bit SLEPc 3.25 libraries (real numbers)
+Package: python3-slepc4py-64-real3.26
+Description-md5: 4d690518c5191bb715316bc665581389
+Description-en: Python 3 bindings for 64-bit SLEPc 3.26 libraries (real numbers)
  SLEPc is the Scalable Library for Eigenvalue Problem Computations.
  .
  It is based on PETSc and employs the MPI standard for all
  message-passing communication.
  .
  This package provides Python 3 bindings to almost all functions of
- SLEPc 3.25 with real number support and 64-bit indexing.
+ SLEPc 3.26 with real number support and 64-bit indexing.
  .
  Access by setting environment variable SLEPC_DIR if the system default
  version of SLEPc is not already set to the 64-bit build.
@@ -704982,16 +705087,16 @@ Description-en: Python 3 bindings for SLEPc libraries (complex numbers)
  Access by setting environment variable SLEPC_DIR if the system default
  version of SLEPc is not already set to the complex build.
 
-Package: python3-slepc4py-complex3.25
-Description-md5: 2237cc63eb416e4089dc37614dd59daa
-Description-en: Python 3 bindings for SLEPc 3.25 libraries (complex numbers)
+Package: python3-slepc4py-complex3.26
+Description-md5: 5d01e0e9a6a80b277a9e6402d1d3327e
+Description-en: Python 3 bindings for SLEPc 3.26 libraries (complex numbers)
  SLEPc is the Scalable Library for Eigenvalue Problem Computations.
  .
  It is based on PETSc and employs the MPI standard for all
  message-passing communication.
  .
  This package provides Python 3 bindings to almost all functions of
- SLEPc 3.25 with complex number support.
+ SLEPc 3.26 with complex number support.
  .
  Access by setting environment variable SLEPC_DIR if the system default
  version of SLEPc is not already set to the complex build.
@@ -705007,16 +705112,16 @@ Description-en: Python 3 bindings for SLEPc libraries (real numbers)
  This is a dummy package that depends on slepc4py for
  the latest version of SLEPc with real number support.
 
-Package: python3-slepc4py-real3.25
-Description-md5: 84441597bed151f18a579f6152d1f5f7
-Description-en: Python 3 bindings for SLEPc 3.25 libraries (real numbers)
+Package: python3-slepc4py-real3.26
+Description-md5: 03858e013bc64c49e4f3e91d583fca04
+Description-en: Python 3 bindings for SLEPc 3.26 libraries (real numbers)
  SLEPc is the Scalable Library for Eigenvalue Problem Computations.
  .
  It is based on PETSc and employs the MPI standard for all
  message-passing communication.
  .
  This package provides Python 3 bindings to almost all functions of
- SLEPc 3.25 with real number support.
+ SLEPc 3.26 with real number support.
 
 Package: libtsk-dev
 Description-md5: 0b95c9cdb87be6a011ef3c0c84371026
@@ -718057,28 +718162,9 @@ Description-en: Handle World Coordinate Systems in Astronomy (documentation)
  .
  This package contains the HTML and PDF documentation.
 
-Package: libstarlink-ast-err9
-Description-md5: 48447f04ec220da8a1ce34bda1cf06bc
-Description-en: Handle World Coordinate Systems in Astronomy (error reporting)
- AST implements an object oriented model for describing physical
- coordinate systems, and the transformations that exist between them.
- .
- This package contains the default error reporting shared library. All
- error messages are printed to stderr.
-
-Package: libstarlink-ast-grf3d9
-Description-md5: d6fe8723a530fc168432ba79d8a2b1dc
-Description-en: Handle World Coordinate Systems in Astronomy (dummy 3d routines)
- AST implements an object oriented model for describing physical
- coordinate systems, and the transformations that exist between them.
- .
- This package contains the default (dummy) 3d graphics shared library.
- This library resolves all 3d graphics calls and reports an error if they
- are called.
-
 Package: libstarlink-ast9
-Description-md5: 5143f04c71841f17f7d94ab409a6415e
-Description-en: Handle World Coordinate Systems in Astronomy (main shared lib)
+Description-md5: dbb425c6e85494ffe3d2ea78644608ac
+Description-en: Handle World Coordinate Systems in Astronomy (shared libraries)
  AST implements an object oriented model for describing physical
  coordinate systems, and the transformations that exist between them.
  .
@@ -718093,7 +718179,8 @@ Description-en: Handle World Coordinate Systems in Astronomy (main shared lib)
  allows general purpose code to be written that makes no
  assumptions about the nature of the coordinate systems.
  .
- This package contains the main shared library.
+ This package contains the main shared library, the default error
+ handler, the 2D and 3D graphics stubs and the logging modules.
 
 Package: libstarlink-pal-dev
 Description-md5: 2fcebae6660cb5fb5c51bac9c69c931a
@@ -718791,12 +718878,11 @@ Description-en: Sextractor and Astrometry.net-Based Internal Astrometric Solver
  This package contains the Stellar Solver shared library.
 
 Package: stenc
-Description-md5: ab0e392fc75009fcbf3f725b68d7ec4b
+Description-md5: 52b09f3cc07ac9f669e869c61ad3fcb1
 Description-en: SCSI Tape Encryption Manager
- Stenc manages encryption on capabale LTO tape drives with hardware-based
- encryption. Program should work on any other SSP capable tape drives. Built
- specifically for Linux and AIX. Now supports key change auditing and key
- descriptors (uKAD).
+ Stenc manages hardware-based data encryption on LTO (generation 4 and
+ newer) and other SCSI Security Protocol (SSP) capable tape drives. It
+ supports key change auditing via syslog and key descriptors (uKAD).
 
 Package: libstencil-clojure
 Description-md5: 94a99881e5692bf91868313dd549edc8
@@ -753295,10 +753381,10 @@ Description-en: Tool used in initramfs to seal/unseal FDE key to the TPM
  the TPM persistent object using TPM2 ESAPI.
 
 Package: tpm2-openssl
-Description-md5: dc182823fe2e166165b4fdae64fe2335
-Description-en: OpenSSL 3 engine for tpm2-tss
- With this engine for OpenSSL you can use OpenSSL library
- (version 3) and command line tools with any TPM2 implementation as
+Description-md5: 0553f24d5e60bd6a8bfef055724b3ae6
+Description-en: OpenSSL provider for tpm2-tss
+ With this provider for OpenSSL you can use OpenSSL library
+ and command line tools with any TPM2 implementation as
  backend for the crypto operations.
 
 Package: libtpm2-pkcs11-1
@@ -770133,6 +770219,35 @@ Description-en: converts vapi files to SWIG, C++, GIR or GEAR files
  interface files, C++ source files, GIR or GEAR.
  .
  It allows easy, fully automatic generation of language bindings for vala code.
+
+Package: valentina
+Description-md5: d1f6828fe9ae1850efe03b8497b0a811
+Description-en: pattern making program
+ Valentina is a pattern drafting software tool
+ for small-batch and custom-sized clothing manufacturing.
+ .
+ Valentina allows designers to create and model patterns of clothing,
+ using either standard sizing tables
+ or an individual’s set of measurements.
+ It blends new technologies with traditional methods
+ to create a unique pattern making tool.
+ .
+ The "tape" executable is provided as "valentina-tape",
+ and the "puzzle" executable is provided as "valentina-puzzle".
+
+Package: valentina-l10n
+Description-md5: 0989bbfb518e26b0a8f84c64384bf969
+Description-en: pattern making program - locale data
+ Valentina is a pattern drafting software tool
+ for small-batch and custom-sized clothing manufacturing.
+ .
+ Valentina allows designers to create and model patterns of clothing,
+ using either standard sizing tables
+ or an individual’s set of measurements.
+ It blends new technologies with traditional methods
+ to create a unique pattern making tool.
+ .
+ This package provides locale data for Valentina.
 
 Package: valgrind
 Description-md5: 0cb016d4f438ed8069cda723e3bb7786
@@ -789331,6 +789446,15 @@ Description-en: C++ Implementation of the Jupyter Kernel protocol (library)
  .
  This package contains the shared library.
 
+Package: libxeus16
+Description-md5: c9b0fc6f37086ac6ad0e12a58cd3e07d
+Description-en: C++ Implementation of the Jupyter Kernel protocol (library)
+ xeus enables custom kernel authors to implement Jupyter kernels more
+ easily. It takes the burden of implementing the Jupyter Kernel protocol
+ so developers can focus on implementing the interpreter part of the Kernel.
+ .
+ This package contains the shared library.
+
 Package: xeus-dev
 Description-md5: 84482c4de7e085bcbfa01cb13e6d4415
 Description-en: C++ Implementation of the Jupyter Kernel protocol (headers)
@@ -789368,6 +789492,15 @@ Description-en: Native jupyter kernel for python (binary)
  This package contains the xpython executable and jupyter kernel configuration.
 
 Package: libxeus-zmq8
+Description-md5: 2666756e1b741120391db2040636086c
+Description-en: ZeroMQ middleware for xeus (library)
+ xeus-zmq provides the ZMQ transport for the Jupyter kernel protocol. This
+ was formerly part of libxeus but was split into a separate library for
+ xeus >= 3
+ .
+ This package contains the shared library.
+
+Package: libxeus-zmq9
 Description-md5: 2666756e1b741120391db2040636086c
 Description-en: ZeroMQ middleware for xeus (library)
  xeus-zmq provides the ZMQ transport for the Jupyter kernel protocol. This
@@ -791747,14 +791880,38 @@ Description-en: Small utility to change the AccessX settings of XKEYBOARD
   5. RepeatKeys sets the same parameters as the global repeat settings, but
      it is important to make note of it as an accessibility feature as well.
 
-Package: xkcdpass
-Description-md5: b21be9318564a9fff0cd0a96dbee4f38
-Description-en: secure passphrase generator inspired by XKCD 936
+Package: python3-xkcdpass
+Description-md5: ba9ac7e61c3253e492b600a06f147165
+Description-en: secure passphrase generator inspired by XKCD 936 — Python 3
  A flexible and scriptable password generator which generates strong
  passphrases, inspired by XKCD 936:
  .
      $ xkcdpass
      > correct horse battery staple
+ .
+ This package installs the Python 3 library.
+
+Package: xkcdpass
+Description-md5: 8ce245d533635d27dfe43d6f79fadf79
+Description-en: secure passphrase generator inspired by XKCD 936 — command-line tool
+ A flexible and scriptable password generator which generates strong
+ passphrases, inspired by XKCD 936:
+ .
+     $ xkcdpass
+     > correct horse battery staple
+ .
+ This package installs the command-line program.
+
+Package: xkcdpass-doc
+Description-md5: 4c6069bfbc701684abfac4eaa203ebbd
+Description-en: secure passphrase generator inspired by XKCD 936 — documentation
+ A flexible and scriptable password generator which generates strong
+ passphrases, inspired by XKCD 936:
+ .
+     $ xkcdpass
+     > correct horse battery staple
+ .
+ This package installs example Python scripts, as documentation.
 
 Package: xkb-data
 Description-md5: 3253e95e707af859f77590b31f05da3b
