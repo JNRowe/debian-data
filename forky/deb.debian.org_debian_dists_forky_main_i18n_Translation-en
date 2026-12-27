@@ -927,17 +927,6 @@ Description-en: extensions to the C++ standard library (development files)
  This package contains header files and other data necessary for developing with
  Abseil.
 
-Package: libabsl20260526
-Description-md5: 0c12eff1a67912071e9fcce1a2b03a41
-Description-en: extensions to the C++ standard library
- Abseil is an open-source collection of C++ library code designed to augment the
- C++ standard library. The Abseil library code is collected from Google's C++
- codebase and has been extensively tested and used in production. In some cases,
- Abseil provides pieces missing from the C++ standard; in others, Abseil
- provides alternatives to the standard for special needs.
- .
- This package contains Abseil's shared libraries.
-
 Package: libabsl20260817
 Description-md5: 0c12eff1a67912071e9fcce1a2b03a41
 Description-en: extensions to the C++ standard library
@@ -7601,6 +7590,22 @@ Description-en: Debug tools for AMD Zen systems
  amd-debug-tools is a collection of tools for BIOS, CPPC and s0i3 debugging
  tools for use on AMD Zen systems.
 
+Package: rocm-device-libs-22
+Description-md5: 2f13e52fa35b59eeeeb649773f164984
+Description-en: AMD specific device-side language runtime libraries
+ Set of AMD specific device-side language runtime libraries, specifically: the
+ Open Compute library controls, the Open Compute Math library, the Open Compute
+ Kernel library, the OpenCL built-in library, the HIP built-in library, and the
+ Heterogeneous Compute built-in library.
+
+Package: amd-device-libs-23
+Description-md5: 2f13e52fa35b59eeeeb649773f164984
+Description-en: AMD specific device-side language runtime libraries
+ Set of AMD specific device-side language runtime libraries, specifically: the
+ Open Compute library controls, the Open Compute Math library, the Open Compute
+ Kernel library, the OpenCL built-in library, the HIP built-in library, and the
+ Heterogeneous Compute built-in library.
+
 Package: amdgcn-tools-21
 Description-md5: 6772d97a613191b1bf7c8b99061efe8f
 Description-en: linker tools for the amdgcn architecture
@@ -13568,6 +13573,17 @@ Description-en: Flat theme with transparent elements
  .
  Arc is available in four variants:
  Arc, Arc-Darker, Arc-Dark, Arc-Lighter
+
+Package: arcanist
+Description-md5: e241930b2b2a09fe65a15f025655631d
+Description-en: command-line interface for Phorge
+ Arcanist is the command-line tool for Phorge.  It allows you to interact
+ with Phorge installs to send code for review, download patches, transfer
+ files, view status, make API calls, and run lint and unit tests.
+ .
+ The package installs the arcanist and phage commands.  The upstream arc
+ command name is not installed because the unrelated Debian arc package
+ already provides /usr/bin/arc.
 
 Package: arch-install-scripts
 Description-md5: 3ecc720d254b4134c5c01b1cd9a07be6
@@ -25217,6 +25233,13 @@ Description-en: Microbenchmark support library, tools and documentation
  Library to support the benchmarking of functions, similar to unit-tests.
  .
  This package contains tools and documentation.
+
+Package: libbenchmark1.10.0
+Description-md5: ff992efc40623f1296489b28e55ca328
+Description-en: Microbenchmark support library, shared library
+ Library to support the benchmarking of functions, similar to unit-tests.
+ .
+ This package contains the shared library.
 
 Package: libbenchmark1.9.1
 Description-md5: ff992efc40623f1296489b28e55ca328
@@ -39791,7 +39814,7 @@ Description-en: high performance meta-compressor optimized for binary data
  instructions (SSE2) and multi-threading capabilities of CPUs, in order to
  accelerate the compression / decompression process to a maximum.
 
-Package: libblosc2-9
+Package: libblosc2-10
 Description-md5: e269fdfa366ac0ce55402c8748f91580
 Description-en: Fast, compressed, persistent binary data store library for C
  Blosc is a high performance compressor optimized for binary data. It has been
@@ -52826,12 +52849,6 @@ Description-en: object oriented library for crystallographic computing
  This package contains shared libraries needed to run programs that
  have been developed using the clipper libraries.
 
-Package: libclipper2-2
-Description-md5: 85287b7fc94a36cd9ea9b2b6a7f490df
-Description-en: polygon clipping, offsetting and triangulation library
- Clipper2 provides C++ polygon clipping, offsetting and triangulation
- support. This package contains the default Clipper2 shared library.
-
 Package: libclipper2-3
 Description-md5: ccbfe211e526e9e1479215da10bdfff6
 Description-en: polygon clipping and offsetting library
@@ -52844,12 +52861,6 @@ Description-en: development files for Clipper2
  Clipper2 provides C++ polygon clipping and offsetting.
  This package contains the headers, CMake package files,
  pkg-config metadata, and unversioned linker symlinks.
-
-Package: libclipper2utils2
-Description-md5: 902c8b98d3e030b3eea7cfcb62396e28
-Description-en: polygon clipping, offsetting and triangulation utility library
- Clipper2 provides C++ polygon clipping, offsetting and triangulation
- support. This package contains the Clipper2 utility shared library.
 
 Package: libclipper2utils3
 Description-md5: 3affb881139a26bdce5e60d5937f0460
@@ -57665,6 +57676,21 @@ Description-en: Java API for accessing various filesystems
  a Zip archive.
  .
  This is a part of the Apache Commons Project.
+
+Package: comodoro
+Description-md5: 66111afc12f326fce7f299b6fca476bc
+Description-en: CLI to manage timers
+ Comodoro is a command-line interface to manage timers.
+ .
+ Features
+  * Centralized server timer
+    controllable by multiple clients at the same time
+  * Multi protocols
+    (Unix sockets and TCP only supported for now)
+  * Cycles customizable via config file
+    (Pomodoro style, 52/17 style, custom)
+  * Server and timer hooks customizable via config file
+    (send system notification or run shell command)
 
 Package: elpa-company
 Description-md5: cbc31355851dd3d0dab01c227f4d82e7
@@ -64305,14 +64331,17 @@ Description-en: plugin for DebHelper to register .cruft and .purge files
  https://github.com/a-detiste/dh-cruft-test
 
 Package: crumb
-Description-md5: 186c5968b1d31e1f41c8016303be599c
-Description-en: self-hosted agent harness and natural-language terminal
+Description-md5: 0ca979d44ff74b160df54e9dd4a30cd6
+Description-en: terminal with a built-in, supervised AI coding agent
  Crumb combines a normal interactive shell with an optional, supervised agent
- runtime. It keeps execution, tool permissions, sessions, memory, and model
- selection under the user's control.
+ runtime. Commands run in the user's own shell; plain-English requests go to
+ the agent, which asks before risky actions. Execution, tool permissions,
+ sessions and memory stay under the user's control. Models are provided by the
+ Pollinations service by default.
  .
- The Debian build uses the system SQLite library and reads provider credentials
- from the environment. Ordinary shell use does not require an AI provider.
+ The Debian build uses the system SQLite library and reads provider
+ credentials from environment variables or owner-only key files. Ordinary
+ shell use does not require an AI provider.
 
 Package: crun
 Description-md5: 528a25a9c7b1136d9e41411bebc303fd
@@ -65557,6 +65586,33 @@ Description-en: Compile Time Regular Expression library in C++ (documentation)
  for matching/searching/capturing during compile-time or runtime.
  .
  This package contains the documentation of libctre.
+
+Package: ctsim
+Description-md5: e0fbb9c7d4d4456310875ece4bc02034
+Description-en: Computed tomography simulator
+ CTSim provides an interactive computed tomography simulator. Computed
+ tomography is the technique of estimating the interior of an object
+ by measuring x-ray absorption through that object.
+ .
+ A phantom object is defined geometrically or read from an image, scanned
+ with a choice of beam geometries, and reconstructed by filtered
+ backprojection or direct Fourier inversion. The reconstruction can then
+ be compared against the original, so the effect of a filter, a view
+ count or an interpolation method can be measured rather than judged by
+ eye.
+ .
+ CTSim has both a graphical interface and command-line tools, the two
+ producing identical results. Scripts drive the whole program and record
+ what they did; the demonstrations supplied with CTSim use them to show
+ what each part does, reproducing figures from Herman's "Fundamentals of
+ Computerized Tomography".
+
+Package: ctsim-doc
+Description-md5: 55500ce1147bc42ac3c794d36c8359fc
+Description-en: Documentation for ctsim
+ The CTSim user manual as PDF and HTML, describing the theory and use
+ of CTSim, a computed tomography simulator.  The ctsim program's Help
+ menu opens these files.
 
 Package: ctwm
 Description-md5: 62bf740f4727b4e0f5d71dbd4398f7e0
@@ -71896,6 +71952,19 @@ Description-en: OFFIS DICOM toolkit development libraries and headers
  Note: This version was compiled with libssl support.
 
 Package: libdcmtk20
+Description-md5: 9d56449377a2c35a2b0e8bd566fdec0e
+Description-en: OFFIS DICOM toolkit runtime libraries
+ DCMTK includes a collection of libraries and applications for examining,
+ constructing and converting DICOM image files, handling offline media,
+ sending and receiving images over a network connection, as well as
+ demonstrative image storage and worklist servers.
+ .
+ This package contains the runtime libraries for the DCMTK utility
+ applications.
+ .
+ Note: This version was compiled with libssl support.
+
+Package: libdcmtk21
 Description-md5: 9d56449377a2c35a2b0e8bd566fdec0e
 Description-en: OFFIS DICOM toolkit runtime libraries
  DCMTK includes a collection of libraries and applications for examining,
@@ -89924,6 +89993,19 @@ Description-en: Property extractor for Android apps
  DroidLysis can optionally use dex2jar to provide more information.
  It is free software but not currently in Debian, and must be
  separately downloaded into ~/.local/share/droidlysis.
+
+Package: python3-dromedary
+Description-md5: 3b0bc490846aa6375f2f6fb58b4e5624
+Description-en: transport abstraction layer for version control systems
+ Dromedary is a transport layer abstraction.
+ .
+ It provides a uniform interface for accessing files and directories across
+ different protocols and storage backends. Supported transports include:
+  - Local filesystem access
+  - HTTP/HTTPS for web-based repositories
+  - SFTP for secure remote access
+  - Memory-based transport for testing
+  - Various transport decorators for additional functionality
 
 Package: drool
 Description-md5: b0f5bb710ec053387e2b0bee49e00a9a
@@ -123069,14 +123151,19 @@ Description-en: Material Designs icon font (legacy versions 5 and 6)
  licensing issues.
 
 Package: fonts-materialdesignicons-webfont
-Description-md5: 7d42416e64b460321fc019de0ff43698
-Description-en: font containing Material Design Icons
- Material Design Icons' growing icon collection allows designers and developers
- targeting various platforms to download icons in the format, color and size
- they need for any project. This font contains icons form this collection.
+Description-md5: 9f0d107dad7203b0cec489e59802ce71
+Description-en: Material Designs icon font (version 7)
+ The Material Design icon font from the Pictogrammers icon group is a
+ growing collection of icons that can be used in a wide variety of
+ projects.  This package contains the font in TTF and WOFF2 formats,
+ along with the relevant CSS and SCSS files and a JSON metadata file.
  .
- This package also provides Css, Scss and LESS files to use webfonts from this
- package.
+ All brand icons have been removed from this package because of
+ licensing issues.
+ .
+ This package contains the current (Debian) release of version 7 of
+ the font.  Versions 5 and 6 of the font can be found in the package
+ fonts-materialdesignicons-legacy.
 
 Package: fonts-meera-inimai
 Description-md5: c0d58e71a93f5ce6a9af1c2d8dfe2620
@@ -192281,6 +192368,15 @@ Description-en: Protovalidate's validate.proto compiled to Go (library)
  the same code buf.build serves as the Go module
  buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go.
 
+Package: golang-buf-go-protovalidate-dev
+Description-md5: 81b4ad83631c4cc7698a89b51b6bf16b
+Description-en: Protocol Buffer Validation for Go (library)
+ Protovalidate (https://protovalidate.com/) is the semantic validation
+ library for Protobuf. It provides standard annotations to validate
+ common rules on messages and fields, as well as the ability to use CEL
+ (https://cel.dev) to write custom rules. It's the next generation of
+ protoc-gen-validate (https://github.com/bufbuild/protoc-gen-validate).
+
 Package: golang-github-bugsnag-panicwrap-dev
 Description-md5: 683ed5fb51cdf4563df3187842dfc2bb
 Description-en: Go library for catching and handling panics in Go applications
@@ -193760,13 +193856,6 @@ Description-en: Stuff that's missing in Go stdlib, or hasn't made it into its ow
  .
  This package provides Go source code for the missinggo.
 
-Package: golang-github-anacrolix-sync-dev
-Description-md5: ee46f146b3c025553c632681f54153af
-Description-en: sync clone to help with diagnosing deadlocks (Go library)
- Go sync clone to help with diagnosing deadlocks.
- .
- This package contains the Go development library.
-
 Package: golang-github-anacrolix-tagflag-dev
 Description-md5: 7800c8d58cc863be6efcfac175156241
 Description-en: declarative flag parsing for Go using struct tags
@@ -194137,6 +194226,14 @@ Description-en: API Handler Testing for Golang Web framework
   - Pat
   - beego
 
+Package: golang-github-approvals-go-approval-tests-dev
+Description-md5: 77cd229526a33048fa5bcf398e94f4dd
+Description-en: ApprovalTests for go
+ Golden master Verification Library.
+ .
+ ApprovalTests allows for easy testing of larger objects, strings and
+ anything else that can be saved to a file(images, sounds, csv, etc.)
+
 Package: golang-github-apptainer-container-key-client-dev
 Description-md5: 5f800949bafa405f38a26733a0600cd9
 Description-en: Go client for Apptainer key storage and retrieval using HKP (library)
@@ -194264,6 +194361,15 @@ Description-en: tables for terminals, in Go (library)
   - Intelligently wrap/pad/measure ANSI coloured input
   - Support for double-width unicode characters
   - Load data from CSV files
+
+Package: golang-github-aquasecurity-trivy-checks-dev
+Description-md5: 2e7e9b0702ca79bf6514b3031d8c0717
+Description-en: misconfiguration checks for Trivy (library)
+ This package holds the misconfiguration checks that Trivy runs, written in
+ Rego: checks for cloud services (AWS, Azure, Google Cloud, DigitalOcean,
+ GitHub, OpenStack, Oracle, CloudStack, Nifcloud), Dockerfiles and Kubernetes
+ manifests, the Rego libraries they share, and the compliance report
+ specifications. The Go package embeds the checks and loads their metadata.
 
 Package: golang-github-aquasecurity-trivy-db-dev
 Description-md5: 8b0498a880a329f4082e9b74781d022d
@@ -208809,6 +208915,23 @@ Description-en: library for decoding generic map values into native Go structure
  simpler to just decode this into a map[string]interface{} structure, read the
  "type" key, then use something like this library to decode it into the proper
  structure.
+
+Package: golang-github-mitchellh-pointerstructure-dev
+Description-md5: b1cf2158e05ed9fd6233a3fe4fc1f127
+Description-en: Addressing and modifying values in Go structures using a string syntax
+ pointerstructure is a Go library for identifying a specific
+ value within any Go structure using a string syntax.
+ This library is based on JSON pointer (RFC 6901).
+ .
+ The goal of pointerstructure is to provide a single, well-known
+ format for addressing a specific value. This can be useful for
+ user provided input on structures, diffs of structures, etc.
+ .
+ Features:
+  * Get the value for an address.
+  * Set the value for an address within an existing structure.
+  * Delete the value at an address.
+  * Sorting a list of addresses.
 
 Package: golang-github-mitchellh-reflectwalk-dev
 Description-md5: 7049c1433fdf2dcb48c7928638179f81
@@ -232441,6 +232564,24 @@ Description-en: hashing tool supporting several hashes and recursivity
  web-page to lookup hashes.
  .
  This tool is useful in forensics investigations and network security.
+
+Package: libhashtree-dev
+Description-md5: 7e36c398c28a6335ff3d51d2ed70f8c2
+Description-en: SHA256 library optimized for Merkle tree computation
+ Hashtree is a SHA256 library highly optimized for Merkle tree computation. It
+ is based on the implementation of Intel in intel-ipsec-mb with a few
+ modifications like hardcoding the scheduled words of the padding block.
+ .
+ The library exposes a single header file with the low level SHA functions.
+ They take a buffer of 64 byte chunks and write one 32 byte digest for each
+ chunk. There are implementations in assembly for x86-64 (SSE, AVX, AVX2,
+ AVX-512 and SHA-NI), ARMv8 (NEON and the SHA2 extension) and 64-bit RISC-V
+ (plain, Zbb and Zknh), and a generic implementation in C. The function
+ hashtree_hash selects the implementation at run time according to the
+ features of the CPU.
+ .
+ This package has the header file and the static library. Upstream does not
+ build a shared library.
 
 Package: libghc-abstract-par-dev
 Description-md5: 7739ba25836d6711b71c06fe90cf7859
@@ -341635,6 +341776,17 @@ Description-en: Perl module for manipulating iCalendar (RFC2445) files
  entries, free/busy time indicators and time zone descriptors, but this module
  currently only implements to-do items and events.
 
+Package: libdata-ical-timezone-perl
+Description-md5: 576ef83b0585eee5b924b759f5dd5e2d
+Description-en: iCalendar VTIMEZONE definitions from the Olson database
+ Data::ICal::TimeZone provides ready-made VTIMEZONE components for the named
+ zones of the Olson time zone database, as Data::ICal entry objects that can be
+ added directly to an iCalendar document.
+ .
+ Each zone is a generated class under Data::ICal::TimeZone::Object, so no
+ parsing of tzdata happens at runtime. The bundled definitions were generated
+ from the version of tzdata that was current at the time of upload.
+
 Package: libdata-ieee754-perl
 Description-md5: 83b5a0f966ef81eeeba7d59c932376d0
 Description-en: Perl module to pack and unpack big-endian IEEE754 floats and doubles
@@ -363687,7 +363839,7 @@ Description-en: C++ library of signal processing and communication routines: Deb
  This package has the debugging symbols for IT++ which may
  be useful while debugging IT++ based applications.
 
-Package: libixion-0.20-0
+Package: libixion-0.21-0
 Description-md5: 978470dd60cbe746550ca0b34089951d
 Description-en: general purpose formula parser & interpreter library
  Ixion is a general purpose formula parser & interpreter that can calculate
@@ -374966,14 +375118,6 @@ Description-en: automatically convert POD to a README
  containing POD, whenever the author runs "Makefile.PL". Several output
  formats are supported: plain-text, HTML, PDF or manpage.
 
-Package: libmodule-install-rtx-perl
-Description-md5: 664c8ebea0c190abdeb2766fae33b3bb
-Description-en: RT extension installer
- This Module::Install extension implements several functions
- for installing RT extensions.
- .
- This is for Debian packagers of RT extensions.
-
 Package: libmodule-install-substitute-perl
 Description-md5: 4a467179d600a27c681df3496c63c7fa
 Description-en: substitute values into files before install
@@ -383418,7 +383562,7 @@ Description-en: documentation for the OpenShot video library
  .
  This package provides the documentation.
 
-Package: libopenshot33
+Package: libopenshot34
 Description-md5: 9a6752fee7d26667c4090bff9b2449fd
 Description-en: library for high-quality video editing
  OpenShot Library (libopenshot) is an open-source project dedicated to
@@ -383629,7 +383773,7 @@ Description-en: High-level API for encoding Opus audio streams (library)
  .
  This package provides the libopusenc runtime library.
 
-Package: liborcus-0.21-0
+Package: liborcus-0.22-0
 Description-md5: 800af55a60213c5d36dbb1945e9972b5
 Description-en: library for processing spreadsheet documents
  Orcus is a library that provides a collection of standalone file processing
@@ -383680,7 +383824,7 @@ Description-en: library for processing spreadsheet documents - documentation
  .
  This package contains the API documentation.
 
-Package: liborcus-mso-0.21-0
+Package: liborcus-mso-0.22-0
 Description-md5: 7ceafb935aba99dc50ba66ce07b0f55e
 Description-en: library for processing spreadsheet documents - MS Office encryption library
  Orcus is a library that provides a collection of standalone file processing
@@ -383693,7 +383837,7 @@ Description-en: library for processing spreadsheet documents - MS Office encrypt
  .
  This package contains a library for handling MS Office encryption.
 
-Package: liborcus-parser-0.21-0
+Package: liborcus-parser-0.22-0
 Description-md5: 3fd0f4f34e632a623a2c5703bf7fcfc5
 Description-en: library for processing spreadsheet documents - parser library
  Orcus is a library that provides a collection of standalone file processing
@@ -383706,7 +383850,7 @@ Description-en: library for processing spreadsheet documents - parser library
  .
  This package contains the parser library.
 
-Package: liborcus-spreadsheet-model-0.21-0
+Package: liborcus-spreadsheet-model-0.22-0
 Description-md5: 352029f606c7e1adcd4ffecfa1028e33
 Description-en: library for processing spreadsheet documents - spreadsheet model library
  Orcus is a library that provides a collection of standalone file processing
@@ -384740,14 +384884,6 @@ Description-en: modules for manipulating pdb and prc database files
  Palm is a collection of Perl modules useful for manipulating Palm Pilot
  databases, including Palm::ToDo, Palm::Datebook, Palm::Address, and
  Palm::Memo.
-
-Package: libpam-abl
-Description-md5: 789ce08b518a05d9764bf9713f98255c
-Description-en: blocks hosts attempting a brute force attack
- a PAM module that provides auto blacklisting of hosts and users responsible
- for repeated failed authentication attempts. Generally configured so that
- blacklisted users still see normal login prompts but are guaranteed
- to fail to authenticate.
 
 Package: libpam-afs-session
 Description-md5: 7a08b5843f4c8a2abbb8d29ebcc472cf
@@ -405619,6 +405755,27 @@ Description-md5: c0e15432e113028efae136c985d7fa3e
 Description-en: infix element-of-list meta-operator
  Syntax::Operator::In provides an infix meta-operator that implements a
  element-of-list test on either strings or numbers.
+
+Package: libsyntax-operator-into-perl
+Description-md5: d487174bb3f72a2392ceb9fd4684d429
+Description-en: destructuring bind assignment operator
+ Syntax::Operator::Into provides an experimental infix operator that acts
+ somewhat like a combination of list assignment, and destructuring bind.
+ .
+ Values on the left-hand side of this operator are evaluated as normal, and
+ then tested to see if they are compatible with the list of bindings on the
+ right-hand side. This list of bindings may contain new lexical variables
+ (which are created by the operator, similar to the 'my' keyword), and other
+ elements that may form a recursive data structure.
+ .
+ When the operator is evaluated, the entire structure of the values received
+ on the left-hand side is tested to see if it is compatible with the binding
+ shape required on the right. If the values are found to be compatible, then
+ each is assigned into its corresponding variable, and the entire operator
+ returns true. If any value does not match the binding structure it ought to
+ be associated with, the entire test stops and the operator returns false,
+ without further error. In this fashion, the operator can be used to implement
+ conditional assignment and execution based on whether it succeeded.
 
 Package: libsyntax-operator-is-perl
 Description-md5: f553559b5e511db9dbd2d4baa84a4e5f
@@ -432125,6 +432282,22 @@ Description-en: Identify new lines added to the end of log files
  file, it will new find lines added to the old file as well as to the
  new file.
 
+Package: loggerhead
+Description-md5: 42788b0165128ea74f39e42e44e89d12
+Description-en: Web viewer for Breezy
+ This is a web viewer for projects in the Breezy version control system.
+ It can be used to navigate a branch history, annotate files, view patches and
+ perform searches.
+
+Package: loggerhead-doc
+Description-md5: ed782269f77488d4e6792641c4fb178f
+Description-en: Web viewer for Breezy (documentation)
+ This is a web viewer for projects in the Breezy version control system.
+ It can be used to navigate a branch history, annotate files, view patches and
+ perform searches.
+ .
+ This package provides the documentation.
+
 Package: python3-logging-tree
 Description-md5: 24db8b37cad61c1663a6687bd038dcdc
 Description-en: introspect and display the logging tree in Python3
@@ -453779,14 +453952,6 @@ Description-en: Lightweight, general, scalable C++ library for finite element me
  application development on a wide variety of platforms, ranging from laptops
  to supercomputers.
 
-Package: libmfem4.9
-Description-md5: e1ccc7afcf6f837f0196eee7faa3d6ac
-Description-en: Lightweight, general, scalable C++ library for finite element methods
- This is a modular parallel C++ library for finite element methods. Its goal is
- to enable high-performance scalable finite element discretization research and
- application development on a wide variety of platforms, ranging from laptops
- to supercomputers.
-
 Package: mffm-fftw-dev
 Description-md5: df172243f06762f46238082665ff792a
 Description-en: C++ wrapper for the fftw.org C library (version 3)
@@ -469186,6 +469351,16 @@ Description-en: consensus caller for nanopore sequencing data
  consensus sequence for a draft genome assembly, detect base
  modifications, call SNPs and indels with respect to a reference genome
  and more.
+
+Package: nanopub
+Description-md5: 3633dc6e6ae028c7b209bde8bf005665
+Description-en: CLI tool to sign nanopublications
+ nanopub-cli is a command-line tool
+ to check, sign, and publish nanopublications.
+ .
+ A nanopublication is a small knowledge graph snippet
+ with metadata that is treated
+ as an independent (scientific) publication.
 
 Package: nanostat
 Description-md5: fbad1370cf6948ea26fb47aeeb5e4a03
@@ -485172,6 +485347,19 @@ Description-en: Native addon build tool for Node.js
  .
  Node.js is an event-based server-side javascript engine.
 
+Package: node-gyp-build
+Description-md5: 5e980b573f61acf2e31c91fc3d94e87b
+Description-en: build tool and bindings loader for node-gyp with prebuild support
+ This module acts as an install script and runtime bindings loader for native
+ Node.js addons built with node-gyp. Before rebuilding an addon, it checks for
+ an existing compiled build and for a compatible prebuilt binary.
+ .
+ Prebuilds are selected by runtime, ABI or N-API version, platform,
+ architecture, libc flavour, ARM version and libuv version. The loader can
+ also find prebuilds installed alongside the Node.js executable. The
+ node-gyp-build-optional command exits successfully so optional native
+ dependencies are not compiled.
+
 Package: node-gzip-size
 Description-md5: 289b4b02e01ffe6dc338e6bd7c0223e6
 Description-en: Get the gzipped size of a string or buffer
@@ -493933,6 +494121,15 @@ Description-en: Seamless integration between Rollup and TypeScript
  .
  Node.js is an event-based server-side JavaScript engine.
 
+Package: node-rollup-plugin-virtual
+Description-md5: 0f05977da525918a1bed1bee306638f4
+Description-en: Rollup plugin to load virtual modules from memory
+ This is a plugin for the Rollup module bundler that serves modules from an
+ in-memory map rather than from disk. It lets a build inject a synthetic entry
+ point or stub a module without writing a temporary file into the source tree.
+ .
+ Node.js is an event-based server-side JavaScript engine.
+
 Package: node-rollup-pluginutils
 Description-md5: 7479f1fe2edba752a9bddd2d08ffdcd6
 Description-en: Base functionality for rollup plugins
@@ -496583,6 +496780,25 @@ Description-en: Implementation of tslib for javascript
  .
  Node.js is an event-based server-side JavaScript engine.
 
+Package: node-tsparticles
+Description-md5: 887960cd167fb2e011ac6a0fa92a9f95
+Description-en: JavaScript library for interactive particle animations
+ tsParticles draws animated particles on an HTML canvas. Options control
+ their shape, colour, size, opacity, movement, links, collisions and
+ lifecycle changes. Particles can respond to pointer movement and clicks,
+ while emitters, absorbers, masks, themes and sounds extend their
+ behaviour.
+ .
+ Bundles provide full, slim, basic, confetti, fireworks, ribbons and
+ particles.js compatibility configurations. Presets include links,
+ ambient, snow, stars and other particle arrangements. The package also
+ includes particle effects, colour palettes, motion paths, easing
+ functions and individual plugins, shapes, updaters and interactions that
+ can be loaded separately.
+ .
+ CommonJS and ES module builds with TypeScript declarations are supplied.
+ Adapters are included for jQuery, Lit, Preact, React and Web Components.
+
 Package: tsx
 Description-md5: 768794460c52a3eda195037d7a62249d
 Description-en: Execute TypeScript in Node.js
@@ -498054,6 +498270,21 @@ Description-en: compile-time `with` statement - Node.js module
  strict mode, which is supported by this module.
  .
  Node.js is an event-based server-side JavaScript engine.
+
+Package: node-wobble
+Description-md5: ffc3ac22915d5705c48e5bc06894d41d
+Description-en: spring physics simulation library
+ This library implements a scalar spring simulation using the closed-form
+ solution of the damped harmonic oscillator equations. Springs are configured
+ with stiffness, damping, mass, initial velocity, and start and end values.
+ .
+ Under-damped, critically damped, and over-damped springs are supported.
+ Damping ratios above one can be clamped to critical damping, overshoot can
+ be clamped, and rest thresholds can be configured.
+ .
+ The simulation runs through requestAnimationFrame and notifies listeners
+ when it starts, updates, and stops. The spring configuration can be updated
+ while an animation is in progress.
 
 Package: node-wordwrap
 Description-md5: 858cea74f3e1d5a8336e1d5a1a60265d
@@ -516811,7 +517042,7 @@ Description-en: development files for OpenJPEG, a JPEG 2000 image library
  This package contains the development files for openjpeg 2.x
 
 Package: libopenjp2-tools
-Description-md5: f29e7484a0cd49077edc02dc570a9a4b
+Description-md5: 36754e68918718f5825d12376d287541
 Description-en: command-line tools using the JPEG 2000 library
  This package provides with command-line tools allowing for conversions between
  several formats and also provides tools for encoding and decoding
@@ -516822,11 +517053,6 @@ Description-en: command-line tools using the JPEG 2000 library
   - opj_compress: encodes pnm, pgm, pgx, bmp, and ppm files to j2k,
                   and jp2.
   - opj_dump: dump information contains in j2k and jp2.
-  - index_create: create jp2 with JPIP index file from a j2k file.
-  - frames_to_mj2: convert YUV video streams to mj2 format.
-  - mj2_to_frames: convert mj2 video streams to YUV format.
-  - wrap_j2k_in_mj2: wrap j2k codestreams into mj2 format.
-  - extract-j2k-from_mj2: extract j2k codestreams from the mj2 format.
 
 Package: libopenjpip-dec-server
 Description-md5: 200d1d78759ac8db1c5fffc4421914fa
@@ -521620,6 +521846,29 @@ Description-en: Whole-slide imaging support for Orthanc (digital pathology)
  plugin to display such DICOM images by any standard Web browser. The
  implementation follows DICOM Supplement 145.
 
+Package: ortie
+Description-md5: 0c798efae294e0faa5074ffba6536c53
+Description-en: CLI to manage OAuth tokens
+ Ortie is a command-line interface to manage OAuth tokens.
+ .
+ Features
+  * Every common grant:
+    authorization code with PKCE, device code,
+    client credentials by secret or signed JWT
+  * Token lifecycle:
+    refreshed when read or on demand, inspected without printing it,
+    revoked at the server
+  * Your own storage:
+    tokens read and written through your commands,
+    such as pass or secret-tool
+  * Ready-made providers:
+    Google, Microsoft and Fastmail accounts
+  * Account check proving the token storage reads,
+    the token is usable and every endpoint answers
+  * REPL unlocking the secret store once per session,
+    and MCP server never handing a token to the agent
+  * JSON output of every command
+
 Package: libortp-dev
 Description-md5: 491be54d6f8bf5d7d33c535279fda3c1
 Description-en: Development files for the ortp RTP library
@@ -523756,6 +524005,176 @@ Description-en: Square, futuristic font family
  Its intuitive strokes ensure legibility at small sizes and quick
  glances, while angled cuts add charisma to big headlines.
 
+Package: libjs-oxigraph
+Description-md5: de19e50d49c54e96faa82c24ac475f8e
+Description-en: Oxigraph SPARQL database - JavaScript bindings for browsers
+ Oxigraph is a graph database written in Rust
+ implementing the SPARQL standard.
+ .
+ Oxigraph for JavaScript is an API on top of Oxigraph,
+ offering a simple in-memory store
+ with SPARQL 1.1 Query and SPARQL 1.1 Update capabilities.
+ The store is also able to load RDF
+ serialized in Turtle, TriG, N-Triples, N-Quads and RDF/XML.
+ .
+ Oxigraph implements the RDF/JS datamodel specification.
+ .
+ This package provides Oxigraph for JavaScript
+ compiled with WebAssembly usable with Node.js -
+ an event-based server-side JavaScript engine.
+
+Package: librust-oxigraph-dev
+Description-md5: 871c69461d17c64b261a2426e76a6999
+Description-en: SPARQL database and RDF toolkit - Rust source code
+ Oxigraph is a graph database library
+ implementing the SPARQL standard.
+ Its goal is to provide a compliant, safe
+ and fast on-disk graph database.
+ It also provides a set of utility functions
+ for reading, writing, and processing RDF files.
+ .
+ Oxigraph implements the following specifications:
+  * SPARQL 1.1 Query, SPARQL 1.1 Update, and SPARQL 1.1 Federated Query.
+  * Turtle, TriG, N-Triples, N-Quads, and RDF XML
+    RDF serialization formats for both data ingestion and retrieval.
+  * SPARQL Query Results XML Format,
+    SPARQL 1.1 Query Results JSON Format
+    and [SPARQL 1.1 Query Results CSV and TSV Formats.
+ .
+ Support for RDF 1.2 and SPARQL 1.2 is also available
+ behind the rdf-12 feature.
+ .
+ This package contains the source for the Rust crate oxigraph,
+ for use with cargo.
+
+Package: librust-oxrdf-dev
+Description-md5: c8793d7b9cf18985e4dbec147c0cbd1d
+Description-en: data structures related to RDF - Rust source code
+ OxRDF is a simple library
+ providing datastructures encoding RDF 1.1 concepts.
+ It is intended to be a basic building block
+ of other crates like Oxigraph or Spargebra.
+ .
+ Oxjsonld is a parser and serializer for the JSON-LD format.
+ .
+ OxRDF I/O is a set of parsers and serializers for RDF.
+ .
+ OxRdfXml is a parser and serializer for RDF/XML.
+ .
+ Oxttl is a set of parsers and serializers
+ for Turtle, TriG, N-Triples, N-Quads and N3.
+ .
+ Support for RDF 1.2 is available
+ behind the rdf-12 feature,
+ except for the language N3 in Oxttl.
+ .
+ This package contains the source
+ for the Rust crates oxjsonld, oxrdf, oxrdfio, oxrdfxml and oxttl,
+ for use with cargo.
+
+Package: librust-oxrocksdb-sys-dev
+Description-md5: bf8d77d1e33bff2fceef42856116ad47
+Description-en: Rust bindings for RocksDB for Oxigraph - Rust source code
+ oxrocksdb-sys provides RocksDB bindings for Oxigraph.
+ .
+ Oxigraph is a graph database library
+ implementing the SPARQL standard.
+ .
+ This package contains the source for the Rust crate oxrocksdb-sys,
+ for use with cargo.
+
+Package: librust-oxsdatatypes-dev
+Description-md5: 52e8ba83649824dfa5583606841e71f6
+Description-en: some XSD datatypes for SPARQL implementations - Rust source code
+ oxsdatatypes is an implementation
+ of some XML Schema Definition Language Datatypes.
+ Its main aim is to ease the implementation of SPARQL and XPath.
+ .
+ This package contains the source for the Rust crate oxsdatatypes,
+ for use with cargo.
+
+Package: librust-sparesults-dev
+Description-md5: 91f53d9bdc1ff0ea0f22b2fce8138686
+Description-en: SPARQL query results formats parsers and serializers - Rust source code
+ Sparesults is a set of parsers and serializers
+ for SPARQL query results formats.
+ It is intended to be a building piece
+ for SPARQL client and server implementations in Rust like Oxigraph.
+ .
+ It supports SPARQL Query Results XML Format (Second Edition),
+ SPARQL 1.1 Query Results JSON Format
+ and SPARQL 1.1 Query Results CSV and TSV Formats.
+ .
+ Support for SPARQL 1.2 is also available
+ behind the sparql-12 feature.
+ .
+ This package contains the source for the Rust crate sparesults,
+ for use with cargo.
+
+Package: librust-spargebra-dev
+Description-md5: 5d84d0de0da6c16187e78e46085d2225
+Description-en: SPARQL parser - Rust source code
+ Spargebra is a SPARQL parser.
+ It supports both SPARQL 1.1 Query and SPARQL 1.1 Update.
+ This crate is intended to be a building piece
+ for SPARQL implementations in Rust like Oxigraph.
+ .
+ sparopt is a work in progress SPARQL Query optimizer.
+ .
+ Support for SPARQL 1.2 is also available
+ behind the sparql-12 feature.
+ .
+ This package contains the source
+ for the Rust crates spargebra and sparopt,
+ for use with cargo.
+
+Package: node-oxigraph
+Description-md5: b520d3b49c6a8277ae491dc39ac68e74
+Description-en: Oxigraph SPARQL database - JavaScript bindings for Node.js
+ Oxigraph is a graph database written in Rust
+ implementing the SPARQL standard.
+ .
+ Oxigraph for JavaScript is an API on top of Oxigraph,
+ offering a simple in-memory store
+ with SPARQL 1.1 Query and SPARQL 1.1 Update capabilities.
+ The store is also able to load RDF
+ serialized in Turtle, TriG, N-Triples, N-Quads and RDF/XML.
+ .
+ Oxigraph implements the RDF/JS datamodel specification.
+ .
+ This package provides Oxigraph for JavaScript
+ compiled with WebAssembly,
+ directly usable in modern web browsers that supports WeakRef.
+
+Package: oxigraph
+Description-md5: 2b388bec760e553ed4f6c1c0d97a647b
+Description-en: RDF graph CLI tool and SPARQL HTTP server
+ Oxigraph CLI is a graph database
+ implementing the SPARQL standard.
+ It is packaged as a command-line tool
+ allowing to manipulate RDF files and query them using SPARQL,
+ and also allows to spawn a HTTP server on top of the database.
+ .
+ Oxigraph implements the following specifications:
+  * SPARQL 1.1 Query,
+    SPARQL 1.1 Update, and
+    SPARQL 1.1 Federated Query.
+  * Turtle, TriG, N-Triples, N-Quads, and RDF/XML
+    RDF serialization formats for both data ingestion and retrieval.
+  * SPARQL Query Results XML Format,
+    SPARQL 1.1 Query Results JSON Format and
+    SPARQL 1.1 Query Results CSV and TSV Formats.
+  * SPARQL 1.1 Protocol and
+    SPARQL 1.1 Graph Store HTTP Protocol.
+ .
+ SPARQL is an RDF query language -
+ that is, a semantic query language for databases -
+ able to retrieve and manipulate data
+ stored in Resource Description Framework (RDF) format.
+ .
+ Resource Description Framework (RDF) is a standard model
+ for data interchange on the Web.
+
 Package: oxref
 Description-md5: 5680beed26bda09d6f78efc6f8f48aaa
 Description-en: cross reference utility
@@ -523768,6 +524187,27 @@ Description-en: cross reference utility
  Oxref does not interpret the object files and libraries itself, but calls
  objdump(1) to do so. The output produced by objdump is then filtered by
  oxref, generating the cross reference listing.
+
+Package: oxrq
+Description-md5: 8f6b09e7f75da7dc2a9fdf92c10ceb51
+Description-en: CLI tool for running SPARQL queries over RDF data
+ OxRQ is a simple command-line tool (oxrq) for running SPARQL queries
+ over a stream of RDF data or a set of RDF files.
+ It uses Oxigraph for all functionality.
+ .
+ This tool is primarily made for working with "one-off" queries
+ over a set of RDF source files on the command-line.
+ It can be used to query, edit and/or create new RDF data using SPARQL.
+ .
+ (It is loosely inspired by the workflow of AWK,
+ and in some ways aims to be an alternative
+ to the venerable rasqal and rapper tools.)
+ .
+ Resource Description Framework (RDF) is a standard model
+ for data interchange on the Web.
+ .
+ SPARQL is an semantic query language for databases,
+ able to retrieve and manipulate data stored in RDF format.
 
 Package: kde-style-oxygen-qt6
 Description-md5: 20b932e0a9e746ae01883e50975a8fba
@@ -535591,6 +536031,18 @@ Description-en: phonon calculations at harmonic and quasi-harmonic levels (Pytho
  quasi-harmonic levels.
  .
  This package contains Python 3 module.
+
+Package: phoronix-test-suite
+Description-md5: e01099f119f52f9f3ea986add34c4413
+Description-en: Comprehensive automated testing and benchmarking platform
+ The Phoronix Test Suite is the most comprehensive testing and benchmarking
+ platform available. The Phoronix Test Suite allows for carrying out tests in a
+ fully automated manner from test installation to execution and reporting. The
+ Phoronix Test Suite is built to be extensible and ships with over 450 test
+ profiles and 100 test suites.
+ .
+ The software is designed to effectively carry out both qualitative and
+ quantitative benchmarks in a clean, reproducible, and easy-to-use manner.
 
 Package: gir1.2-phosh-0-dev
 Description-md5: e4cc118c30ca77d49e1a5a45b68b9851
@@ -550128,13 +550580,6 @@ Description-en: PDF rendering library -- development files (Qt 6 interface)
  .
  This package contains the headers and development libraries needed to
  build applications using the Qt 6-based Poppler interface.
-
-Package: libpoppler162
-Description-md5: 74b6b371a9886bca4fc2c2761b5a2fec
-Description-en: PDF rendering library
- Poppler is a PDF rendering library based on Xpdf PDF viewer.
- .
- This package contains the shared core library.
 
 Package: libpoppler166
 Description-md5: 74b6b371a9886bca4fc2c2761b5a2fec
@@ -582964,6 +583409,32 @@ Description-en: data management framework for Python
  well as provides popular platforms integrations. The framework is
  powered by the lightweight yet comprehensive Frictionless Standards.
 
+Package: python3-friendly
+Description-md5: 0c818496829a8ff63605d3457f0e1628
+Description-en: Friendlier tracebacks in any language
+ Friendly is a Python module designed to replace Python's default tracebacks
+ with error messages that are clear, educational, and adaptable to beginners,
+ while remaining useful for experienced developers. It analyzes exceptions at
+ runtime and provides detailed explanations of the causes, potential solutions,
+ and context of the error, including the values of relevant variables.
+ .
+ Key Features:
+  - Accessible explanations
+     Translates complex Python errors (like IndexError, NameError) into
+     plain language, with practical suggestions (e.g. "Did you mean cos
+     instead of cost?")
+  - Multilingual support
+     Provides full translations into French, Spanish, Russian, Tamil and
+     partial translations into Hebrew/Italian, allowing non-English-speaking
+     users to understand errors in their native language.
+  - Flexible integration
+     Works in terminals, IDEs (like VS Code, Jupyter Notebooks) and
+     educational environments (Mu, custom IDLE via friendly_idle)
+  - Color modes (--format light/dark) for better readability
+  - Advanced diagnostics
+     Pinpoints the exact location of the error, variable values at the time
+     of the error and the scope of available names.
+
 Package: python3-friendly-styles
 Description-md5: c5d37b262c287c22652431bf6725f044
 Description-en: Pygments styles designed for friendly/friendly-traceback
@@ -591765,6 +592236,18 @@ Description-en: Open-Source PEMFC Simulation Tool
  (static/dynamic) that predict the optimum operating
  parameters of PEMFC.
 
+Package: python3-open-banking-io
+Description-md5: 74120a33f694b615d802477f6fb7c865
+Description-en: Python client for open-banking.io with local envelope decryption
+ Server-to-server client for the open-banking.io service. It authenticates
+ with an API key and decrypts locally, with the exported private key, the
+ zero-knowledge data envelopes returned by the service (ECDH P-256, HKDF and
+ AES-256-GCM), so that the service only ever handles ciphertext.
+ .
+ It lets one list bank accounts and balances, fetch transactions with
+ pagination, list bank connections, trigger synchronisations and run network
+ diagnostics. Amounts are exposed as decimal.Decimal values.
+
 Package: python3-open-meteo
 Description-md5: 5a2d025235bdd65685cfbde238c709ff
 Description-en: asynchronous client for the Open-Meteo API
@@ -593823,6 +594306,29 @@ Description-en: Easy way to write your own Pandas flavor.
  each of these functions backwards compatible with
  older versions of Pandas.
 
+Package: python3-pandas-plink
+Description-md5: bc953f8352822feba3b81afac329885c
+Description-en: Read PLINK files into Pandas data frames
+ pandas-plink reads and writes PLINK1 binary (bed/bim/fam) files into
+ xarray-backed data structures, exposing the genotypes as a dask array
+ and the variant and sample annotations as pandas data frames.  Reading
+ of PLINK2 binary (pgen/pvar/psam) files is supported as well.
+ .
+ It is the genotype import layer of the tensorqtl mapper for
+ quantitative trait loci analysis.
+
+Package: python3-pandera
+Description-md5: d59b2411164dd4a9794053028d077f8c
+Description-en: Provides a flexible and expressive API for data validation
+ pandera is a light-weight and flexible data validation library for
+ statistical data objects. It provides an expressive and readable
+ API for validating pandas data structures (DataFrame, Series) in
+ production data pipelines, based on a DataFrameSchema description
+ with named columns, data types and check functions.
+ .
+ This package provides the python3 implementation.  It is required
+ as runtime dependency for the tensorqtl QTL mapper.
+
 Package: python3-pandocfilters
 Description-md5: c8cf59100d2a51b65f2126def916148b
 Description-en: python3 bindings for Pandoc's filters
@@ -595665,8 +596171,8 @@ Description-en: easy progress reporting for Python
  This is the Python 3 version.
 
 Package: python3-progressbar
-Description-md5: 5148bbfa1d2d37db6f66a4ce12d2a913
-Description-en: text progress bar library for Python (Python 3)
+Description-md5: 4ba580ec74dc567c0b0743dade0d95df
+Description-en: text progress bar library for Python
  A text progress bar is typically used to display the progress of a long
  running operation, providing a visual cue that processing is underway.
  .
@@ -595674,13 +596180,12 @@ Description-en: text progress bar library for Python (Python 3)
  is given by a number of widgets. A widget is an object that may display
  differently depending on the state of the progress bar. There are three types
  of widgets:
-   - a string, which always shows itself
-   - a ProgressBarWidget, which may return a different value every time its
-     update method is called
-   - a ProgressBarWidgetHFill, which is like ProgressBarWidget, except it
-     expands to fill the remaining width of the line.
  .
- This package contains the Python 3 version of progressbar.
+  - a string, which always shows itself
+  - a Widget, which may return a different value every time its update method
+    is called
+  - a WidgetHFill, which is like Widget, except it expands to fill the
+    remaining width of the line
 
 Package: python3-prometheus-client
 Description-md5: 4e31c2358989e1c26d82fcaeaf24a2bd
@@ -599054,12 +599559,13 @@ Description-en: Rate limited wrapper for Python 3's thread safe queues
  to require blocking the main thread.
 
 Package: python3-raygeo
-Description-md5: 207ae6913ee1f195d0e9fd42a2efd3cd
-Description-en: 2D/3D geometry library for Python
+Description-md5: a708c68f177253b3308cfb640a5594d1
+Description-en: 2D/3D geometry and machine-control library for Python
  RayGeo is a high-performance 2D/3D geometry library for Python,
  built in Rust with PyO3.
  .
- This package provides the Python 3 module.
+ This package provides the Python 3 module, including native machine
+ drivers for local and remote controllers.
 
 Package: python3-raylib
 Description-md5: 2ea1eed40f8ddd7725be86ab3c672672
@@ -599974,6 +600480,24 @@ Description-en: plugin for the ReportLab PDF Toolkit.
  to use its mapping of ReportLab font names to extract paths for
  rendering this is no doubt the reason for its slowness when
  rendering text.
+
+Package: python3-rnanorm
+Description-md5: 203f065e113ae84c29296884e443d199
+Description-en: Python3 module for common RNA-seq normalization methods
+ rnanorm implements common RNA-seq normalization methods, both as
+ sklearn-compatible classes and as a command line tool:
+ .
+  * CPM  (counts per million)
+  * UQ   (upper quartile)
+  * TMM  (trimmed mean of M-values)
+  * RLE  (relative log expression)
+  * CTF  (counts trimmed mean)
+  * CUF  (counts median)
+  * TPM  (transcripts per million)
+  * FPKM (fragments per kilobase million)
+ .
+ Normalization factors can optionally be computed from a set of
+ skewing eroding genes (e.g. housekeeping genes).
 
 Package: python3-roborock
 Description-md5: 118dcd9b800c8fb691f685f3cc2980a4
@@ -601527,6 +602051,14 @@ Description-en: Python3 data structures, algorithms, educational resources for b
  educational resources for bioinformatics.
  .
  This is the package for Python3
+
+Package: python3-skosmos-client
+Description-md5: 0ddbadf2d5a12135ec6ac5c48b9f4ff7
+Description-en: Python client library for accessing Skosmos REST API
+ This is a Python 3 client library for accessing Skosmos REST API
+ endpoints such as the Finto API. The API can be used to get information about
+ vocabularies, look up and search for concepts and to retrieve information
+ about individual concepts.
 
 Package: python3-skytools
 Description-md5: 64f4a1f90937a89ae5d4802c73743b55
@@ -603809,6 +604341,38 @@ Description-en: retry code until it succeeeds
   * Specify wait condition (i.e. exponential backoff sleeping between attempts)
   * Customize retrying on Exceptions
   * Customize retrying on expected returned result
+
+Package: python3-tensorqtl
+Description-md5: 0367f8f8648552ab31dd175e09ee2e6a
+Description-en: GPU-accelerated QTL mapper
+ tensorQTL is a GPU-enabled QTL mapper achieving speedups of up to
+ 200-300 fold for cis- and trans-QTL mapping compared to CPU-based
+ implementations like FastQTL.  It computes permutation-based
+ p-values and beta-approximated q-values for cis-QTL mapping and
+ supports interaction and independent variant analysis.
+ .
+ This package is the successor of the FastQTL QTL mapper and is
+ intended as a replacement.  Genotypes are read in PLINK bed/bim/fam
+ format (via pandas-plink); import of PLINK2 binary pgen files
+ requires the Pgenlib module which is not (yet) packaged in Debian.
+ It can be run on CPU as well as on GPU.
+
+Package: python3-tensorqtl-examples
+Description-md5: 9e1c9a79b414a108308a9c0155c370da
+Description-en: GPU-accelerated QTL mapper (example data)
+ tensorQTL is a GPU-enabled QTL mapper achieving speedups of up to
+ 200-300 fold for cis- and trans-QTL mapping compared to CPU-based
+ implementations like FastQTL.  It computes permutation-based
+ p-values and beta-approximated q-values for cis-QTL mapping and
+ supports interaction and independent variant analysis.
+ .
+ This package is the successor of the FastQTL QTL mapper and is
+ intended as a replacement.  Genotypes are read in PLINK bed/bim/fam
+ format (via pandas-plink); import of PLINK2 binary pgen files
+ requires the Pgenlib module which is not (yet) packaged in Debian.
+ It can be run on CPU as well as on GPU.
+ .
+ This package contains example data for python3-tensor-qtl
 
 Package: python-term-image-doc
 Description-md5: 989d994b00ddbf14a32c16af173299dd
@@ -610108,11 +610672,61 @@ Description-en: QIIME2 plugin for display of ordination plots
  availability page. The future plugins page lists plugins that are being
  developed.
 
+Package: q2-feature-table
+Description-md5: 83feee8249cdeab96cfccc270a6206c8
+Description-en: QIIME 2 plugin supporting operations on feature tables
+ QIIME 2 is a powerful, extensible, and decentralized microbiome analysis
+ package with a focus on data and analysis transparency. QIIME 2 enables
+ researchers to start an analysis with raw DNA sequence data and finish with
+ publication-quality figures and statistical results.
+ Key features:
+  * Integrated and automatic tracking of data provenance
+  * Semantic type system
+  * Plugin system for extending microbiome analysis functionality
+  * Support for multiple types of user interfaces (e.g. API, command line,
+ graphical)
+ .
+ QIIME 2 is a complete redesign and rewrite of the QIIME 1 microbiome analysis
+ pipeline. QIIME 2 will address many of the limitations of QIIME 1, while
+ retaining the features that makes QIIME 1 a powerful and widely-used analysis
+ pipeline.
+ .
+ QIIME 2 currently supports an initial end-to-end microbiome analysis pipeline.
+ New functionality will regularly become available through QIIME 2 plugins. You
+ can view a list of plugins that are currently available on the QIIME 2 plugin
+ availability page. The future plugins page lists plugins that are being
+ developed.
+
 Package: q2-phylogeny
 Description-md5: 7b1649a94bd76814078c247c136b4f5e
 Description-en: QIIME 2 plugin for phylogeny
  QIIME 2 plugin for phylogenetic reconstruction, and operations on
  phylogenetic trees.
+
+Package: q2-quality-control
+Description-md5: 7ed6f72155adf63f8fb06c3ca977e0b3
+Description-en: QIIME 2 plugin for quality assurance of feature and sequence data
+ QIIME 2 is a powerful, extensible, and decentralized microbiome analysis
+ package with a focus on data and analysis transparency. QIIME 2 enables
+ researchers to start an analysis with raw DNA sequence data and finish with
+ publication-quality figures and statistical results.
+ Key features:
+  * Integrated and automatic tracking of data provenance
+  * Semantic type system
+  * Plugin system for extending microbiome analysis functionality
+  * Support for multiple types of user interfaces (e.g. API, command line,
+    graphical)
+ .
+ QIIME 2 is a complete redesign and rewrite of the QIIME 1 microbiome analysis
+ pipeline. QIIME 2 will address many of the limitations of QIIME 1, while
+ retaining the features that makes QIIME 1 a powerful and widely-used analysis
+ pipeline.
+ .
+ QIIME 2 currently supports an initial end-to-end microbiome analysis pipeline.
+ New functionality will regularly become available through QIIME 2 plugins. You
+ can view a list of plugins that are currently available on the QIIME 2 plugin
+ availability page. The future plugins page lists plugins that are being
+ developed.
 
 Package: q2-quality-filter
 Description-md5: 4a31d7ab9f35f8ce66d24fef8642555b
@@ -610138,6 +610752,39 @@ Description-en: QIIME2 plugin for PHRED-based filtering and trimming
  can view a list of plugins that are currently available on the QIIME 2 plugin
  availability page. The future plugins page lists plugins that are being
  developed.
+
+Package: q2-sample-classifier
+Description-md5: 571a02e74d70b0fa79c09e5f2e1f4106
+Description-en: QIIME 2 plugin for machine learning prediction of sample data
+ QIIME 2 is a powerful, extensible, and decentralized microbiome analysis
+ package with a focus on data and analysis transparency. QIIME 2 enables
+ researchers to start an analysis with raw DNA sequence data and finish with
+ publication-quality figures and statistical results.
+ Key features:
+  * Integrated and automatic tracking of data provenance
+  * Semantic type system
+  * Plugin system for extending microbiome analysis functionality
+  * Support for multiple types of user interfaces (e.g. API, command line,
+    graphical)
+ .
+ QIIME 2 is a complete redesign and rewrite of the QIIME 1 microbiome analysis
+ pipeline. QIIME 2 will address many of the limitations of QIIME 1, while
+ retaining the features that makes QIIME 1 a powerful and widely-used analysis
+ pipeline.
+ .
+ QIIME 2 currently supports an initial end-to-end microbiome analysis pipeline.
+ New functionality will regularly become available through QIIME 2 plugins. You
+ can view a list of plugins that are currently available on the QIIME 2 plugin
+ availability page. The future plugins page lists plugins that are being
+ developed.
+ .
+ Microbiome studies often aim to predict outcomes or differentiate samples
+ based on their microbial compositions, tasks that can be efficiently
+ performed by supervised learning methods. The q2-sample-classifier plugin
+ makes these methods more accessible, reproducible, and interpretable to
+ a broad audience of microbiologists, clinicians, and others who wish to
+ utilize supervised learning methods for predicting sample characteristics
+ based on microbiome composition or other "omics" data
 
 Package: q2-taxa
 Description-md5: 175194ce17a327ce185389bacc5917dc
@@ -610274,6 +610921,19 @@ Description-en: Simple, REST-API compliant daemon for automated testing
  tasks to be carried out entirely automatically.
  .
  Q.A.D. can also take a screenshot and send it back to invoker.
+
+Package: qaic
+Description-md5: dabe5afbd5ca2fd6fb90fa2822908523
+Description-en: IDL compiler for Qualcomm FastRPC remote interfaces
+ QAIC (Qaic's Another IDL Compiler) translates interface definition
+ language (IDL) files into C code for the FastRPC framework, which lets
+ programs on the application processor call functions that run on a
+ Qualcomm Hexagon DSP.
+ .
+ For each interface it generates a C header, a stub that is linked into
+ the program on the application processor and marshals the arguments, and
+ a skeleton that is linked into the library on the DSP and unmarshals them
+ before it calls the implementation.
 
 Package: qalculate-gtk
 Description-md5: 1c59962049fdd4c3cc46b664e2db7756
@@ -615694,12 +616354,12 @@ Description-en: Qt 6 HTTP Server examples
  This package contains the examples for the Qt HTTP Server submodule.
 
 Package: qt6-image-formats-plugins
-Description-md5: 4c5d0d6005abcb19e90c5de3985ded59
+Description-md5: 0ede238cc56ba0b870fb5fb911ff1da1
 Description-en: Qt 6 Image Formats plugins
  Qt is a cross-platform C++ application framework. Qt's primary feature
  is its rich set of widgets that provide standard GUI functionality.
  .
- This package contains plugins for adding support for ICNS, MNG, TGA, TIFF,
+ This package contains plugins for adding support for ICNS, TGA, TIFF,
  WBMP and WEBP image formats.
 
 Package: qt6-imageformats-doc
@@ -622548,6 +623208,12 @@ Description-en: standard input and output for Bioconductor packages
  `import()` / `export()` methods based on classes representing file
  types, e.g., `LoomFile()`.
 
+Package: r-bioc-biocparallel
+Description-md5: c535d617de4c9c80d699dd2f137e53cd
+Description-en: Bioconductor facilities for parallel evaluation
+ This package provides modified versions and novel implementation of functions
+ for parallel evaluation, tailored to use with Bioconductor objects.
+
 Package: r-bioc-biocstyle
 Description-md5: 374b475d0ca368cee04ef1aaea771950
 Description-en: Standard styles for vignettes and other Bioconductor documents
@@ -622923,6 +623589,12 @@ Description-en: HTSlib high-throughput sequencing library as an R package
  to developers of other R packages who wish to make use of HTSlib.
  Motivation and instructions for use of this package are in the vignette,
  vignette(package="Rhtslib", "Rhtslib").
+
+Package: r-bioc-rots
+Description-md5: 15b3ebbc09df5264cc3e1ec9f65a6559
+Description-en: Reproducibility-Optimized Test Statistic
+ Calculates the Reproducibility-Optimized Test Statistic (ROTS) for
+ differential testing in omics data.
 
 Package: r-bioc-rsubread
 Description-md5: 9877bc848af9159e51e183ad3b389e66
@@ -625867,8 +626539,8 @@ Description-en: apply function to elements in parallel using futures
  via the future framework.
 
 Package: r-cran-future.batchtools
-Description-md5: 6318a4918c645e7a71659c0405907b7e
-Description-en: A Future API for Parallel and Distributed Processing using 'batchtools'
+Description-md5: 3755f7ca61c7928bd3c94993a86559fd
+Description-en: Future API for Parallel and Distributed Processing using 'batchtools'
  Implementation of the Future API <doi:10.32614/RJ-2021-048> on top of
  the 'batchtools' package. This allows you to process futures, as defined
  by the 'future' package, in parallel out of the box, not only on your local
@@ -630358,6 +631030,12 @@ Description-en: Rcpp Machine Learning Library
  Fast machine learning algorithms including matrix factorization and divisive
  clustering for large sparse and dense matrices.
 
+Package: r-cran-rcppnumerical
+Description-md5: cd6213b87476373721f7dd68a1966033
+Description-en: 'Rcpp' Integration for Numerical Computing Libraries
+ A collection of open source libraries for numerical computing
+ (numerical integration, optimization, etc.) and their integration with 'Rcpp'.
+
 Package: r-cran-rcppparallel
 Description-md5: 33e0e1ca6e4cd7102cb489dac22b3502
 Description-en: parallel programming tools for Rcpp
@@ -633719,6 +634397,31 @@ Description-en: framework for microbiome analysis (formerly QIIME 2)
  The framework provides the API and plugin architecture.  Analysis
  functionality is made available through plugins, which are packaged
  separately.
+
+Package: rachis-cli
+Description-md5: f7258d9cb282f6e37709ccc05ecca0b5
+Description-en: Click-based command line interface for QIIME 2
+ QIIME 2 is a powerful, extensible, and decentralized microbiome analysis
+ package with a focus on data and analysis transparency. QIIME 2 enables
+ researchers to start an analysis with raw DNA sequence data and finish with
+ publication-quality figures and statistical results.
+ Key features:
+  * Integrated and automatic tracking of data provenance
+  * Semantic type system
+  * Plugin system for extending microbiome analysis functionality
+  * Support for multiple types of user interfaces (e.g. API, command line,
+ graphical)
+ .
+ QIIME 2 is a complete redesign and rewrite of the QIIME 1 microbiome analysis
+ pipeline. QIIME 2 will address many of the limitations of QIIME 1, while
+ retaining the features that makes QIIME 1 a powerful and widely-used analysis
+ pipeline.
+ .
+ QIIME 2 currently supports an initial end-to-end microbiome analysis pipeline.
+ New functionality will regularly become available through QIIME 2 plugins. You
+ can view a list of plugins that are currently available on the QIIME 2 plugin
+ availability page. The future plugins page lists plugins that are being
+ developed.
 
 Package: racket
 Description-md5: eb37b392a59f619c0e5aba669c36e8e2
@@ -639202,199 +639905,6 @@ Description-en: Tool for moving running programs between ptys
  it changes the program's controlling terminal. This means that
  actions such as window resizes and interrupts are sent to the process
  from the new terminal.
-
-Package: request-tracker5
-Description-md5: cc637b64181d8b990856c5a0955b2e2e
-Description-en: extensible trouble-ticket tracking system
- Request Tracker (RT) is a ticketing system which
- enables a group of people to intelligently and efficiently manage
- tasks, issues, and requests submitted by a community of users. It
- features web, email, and command-line interfaces (see the package
- rt5-clients).
- .
- RT manages key tasks such as the identification, prioritization,
- assignment, resolution, and notification required by
- enterprise-critical applications, including project management, help
- desk, NOC ticketing, CRM, and software development.
- .
- This package provides the 5 series of RT. It can be installed alongside
- the 3.8 and 4 series without any problems.
- .
- This package provides the core of RT.
- .
- This package supports three database types out of the box: MySQL,
- PostgreSQL and SQLite. In order to support a zero-configuration install,
- SQLite will be used by default, but is not recommended for production
- use. Please see /usr/share/doc/request-tracker5/NOTES.Debian for more
- details and consider installing rt5-db-postgresql or rt5-db-mysql at
- the same time as this package.
-
-Package: rt5-apache2
-Description-md5: 3628f319e3d24f548764a66eea3d14d5
-Description-en: Apache 2 specific files for request-tracker5
- Request Tracker (RT) is a ticketing system which
- enables a group of people to intelligently and efficiently manage
- tasks, issues, and requests submitted by a community of users. It
- features web, email, and command-line interfaces (see the package
- rt5-clients).
- .
- RT manages key tasks such as the identification, prioritization,
- assignment, resolution, and notification required by
- enterprise-critical applications, including project management, help
- desk, NOC ticketing, CRM, and software development.
- .
- This package provides the 5 series of RT. It can be installed alongside
- the 3.8 and 4 series without any problems.
- .
- This package provides various configuration files and manages the
- necessary dependencies for running RT version 5 on the Apache 2 web
- server.
-
-Package: rt5-clients
-Description-md5: 9548b28abdf294924085ca45be7bfca6
-Description-en: mail gateway and command-line interface to request-tracker5
- Request Tracker (RT) is a ticketing system which
- enables a group of people to intelligently and efficiently manage
- tasks, issues, and requests submitted by a community of users. It
- features web, email, and command-line interfaces (see the package
- rt5-clients).
- .
- RT manages key tasks such as the identification, prioritization,
- assignment, resolution, and notification required by
- enterprise-critical applications, including project management, help
- desk, NOC ticketing, CRM, and software development.
- .
- This package provides the 5 series of RT. It can be installed alongside
- the 3.8 and 4 series without any problems.
- .
- This package provides support for injecting tickets into Request Tracker
- from a mail server via rt-mailgate. It may be installed onto any
- machine where you want to use the "rt" command-line interface.
-
-Package: rt5-db-mysql
-Description-md5: 9f03358a474f091bb6f231b5b132aee5
-Description-en: MySQL database backend for request-tracker5
- Request Tracker (RT) is a ticketing system which
- enables a group of people to intelligently and efficiently manage
- tasks, issues, and requests submitted by a community of users. It
- features web, email, and command-line interfaces (see the package
- rt5-clients).
- .
- RT manages key tasks such as the identification, prioritization,
- assignment, resolution, and notification required by
- enterprise-critical applications, including project management, help
- desk, NOC ticketing, CRM, and software development.
- .
- This package provides the 5 series of RT. It can be installed alongside
- the 3.8 and 4 series without any problems.
- .
- This empty package provides dependencies and dbconfig-common support for
- using Request Tracker version 5 with a MySQL database.
-
-Package: rt5-db-postgresql
-Description-md5: 5f31ea6e044651638509d39f7c4e108d
-Description-en: PostgreSQL database backend for request-tracker5
- Request Tracker (RT) is a ticketing system which
- enables a group of people to intelligently and efficiently manage
- tasks, issues, and requests submitted by a community of users. It
- features web, email, and command-line interfaces (see the package
- rt5-clients).
- .
- RT manages key tasks such as the identification, prioritization,
- assignment, resolution, and notification required by
- enterprise-critical applications, including project management, help
- desk, NOC ticketing, CRM, and software development.
- .
- This package provides the 5 series of RT. It can be installed alongside
- the 3.8 and 4 series without any problems.
- .
- This empty package provides dependencies and dbconfig-common support for
- using Request Tracker version 5 with a PostgreSQL database.
-
-Package: rt5-db-sqlite
-Description-md5: 7c8e6166928ab9570f60469dbb92264f
-Description-en: SQLite database backend for request-tracker5
- Request Tracker (RT) is a ticketing system which
- enables a group of people to intelligently and efficiently manage
- tasks, issues, and requests submitted by a community of users. It
- features web, email, and command-line interfaces (see the package
- rt5-clients).
- .
- RT manages key tasks such as the identification, prioritization,
- assignment, resolution, and notification required by
- enterprise-critical applications, including project management, help
- desk, NOC ticketing, CRM, and software development.
- .
- This package provides the 5 series of RT. It can be installed alongside
- the 3.8 and 4 series without any problems.
- .
- This empty package provides dependencies and dbconfig-common support for
- using Request Tracker version 5 with a local SQLite (version 3) database.
- .
- This package will be pulled in by default by request-tracker5, but SQLite
- is not recommended for production use.  Please see
- /usr/share/doc/request-tracker5/NOTES.Debian for more details and
- consider installing rt5-db-postgresql or rt5-db-mysql instead of this
- package.
-
-Package: rt5-doc-html
-Description-md5: b24b2f19791517990b3086036d358b37
-Description-en: HTML documentation for request-tracker5
- Request Tracker (RT) is a ticketing system which
- enables a group of people to intelligently and efficiently manage
- tasks, issues, and requests submitted by a community of users. It
- features web, email, and command-line interfaces (see the package
- rt5-clients).
- .
- RT manages key tasks such as the identification, prioritization,
- assignment, resolution, and notification required by
- enterprise-critical applications, including project management, help
- desk, NOC ticketing, CRM, and software development.
- .
- This package provides the 5 series of RT. It can be installed alongside
- the 3.8 and 4 series without any problems.
- .
- This package provides HTML documentation for RT.
-
-Package: rt5-fcgi
-Description-md5: 7be2ac00b3384c2fd8da9d0da7beadef
-Description-en: External FastCGI support for request-tracker5
- Request Tracker (RT) is a ticketing system which
- enables a group of people to intelligently and efficiently manage
- tasks, issues, and requests submitted by a community of users. It
- features web, email, and command-line interfaces (see the package
- rt5-clients).
- .
- RT manages key tasks such as the identification, prioritization,
- assignment, resolution, and notification required by
- enterprise-critical applications, including project management, help
- desk, NOC ticketing, CRM, and software development.
- .
- This package provides the 5 series of RT. It can be installed alongside
- the 3.8 and 4 series without any problems.
- .
- This package provides an external FCGI interface for web servers
- including, but not limited to, nginx, and is not needed for web servers
- such as Apache which invoke FCGI programs directly.
-
-Package: rt5-standalone
-Description-md5: b175ea28d891e566be025e7a60468a4c
-Description-en: Standalone web server support for request-tracker5
- Request Tracker (RT) is a ticketing system which
- enables a group of people to intelligently and efficiently manage
- tasks, issues, and requests submitted by a community of users. It
- features web, email, and command-line interfaces (see the package
- rt5-clients).
- .
- RT manages key tasks such as the identification, prioritization,
- assignment, resolution, and notification required by
- enterprise-critical applications, including project management, help
- desk, NOC ticketing, CRM, and software development.
- .
- This package provides the 5 series of RT. It can be installed alongside
- the 3.8 and 4 series without any problems.
- .
- This metapackage provides the standalone web server interface.
 
 Package: python-requests-doc
 Description-md5: 0b503e0518c248e0d862b06784ccc224
@@ -648336,104 +648846,6 @@ Description-en: Test application which simulates a real-time periodic load
  AQuoSA framework and SCHED_DEADLINE. It can be run with a simple
  command-line config, or a more complex set of tasks/threads
  configured in a (json) config file.
-
-Package: rt5-extension-assetautoname
-Description-md5: ecee220484a6991528f1156cf4b12599
-Description-en: AssetAutoName extension (for RT5)
- This extension adds automatic asset name generation from other fields
- to Request Tracker 5.
-
-Package: rt5-extension-assets-import-csv
-Description-md5: 9549e768fe690d5235efcee7b8112450
-Description-en: Import Assets from CSV files (for RT5)
- This extension allows importing and updating Asset records in Request Tracker 5
- from CSV files.
-
-Package: rt5-extension-calendar
-Description-md5: 38ad138d9a8b3c852eaddb74e66772a3
-Description-en: Calendar view of tickets and reminders (for RT5)
- This extension for Request Tracker 5 provides a calendar view for your tickets
- and your reminders so you see when your next ticket is due, and the display
- ticket search results in a calendar.
- .
- There's a portlet to put on your home page (see Settings -> RT at a Glance).
-
-Package: rt5-extension-commandbymail
-Description-md5: 62868508eeac445ddd0d0a0eec93a8ae
-Description-en: Issue status and other commands by email for Request Tracker 5
- CommandByMail allows commands to be sent to Request Tracker 5
- in emails. These are similar to those used by debbugs and allow
- tickets to be closed, reassigned, moved between queues and other
- commands.
-
-Package: rt5-extension-customfieldsonupdate
-Description-md5: 558404b0ff59c63569f42263967168d9
-Description-en: edit ticket's custom fields on reply/comment (for RT5)
- This extension adds often requested feature for Request Tracker 5 - update of
- ticket's custom fields on reply and comment.
-
-Package: rt5-extension-elapsedbusinesstime
-Description-md5: 7c32c7915f7ff1d1d8efa3f1399c44ef
-Description-en: ElapsedBusinessTime extension (for RT5)
- This extension adds a fields for elapsed business time (general, and forced
- into hours or minutes) in reports for tickets within Request Tracker 5.
-
-Package: rt5-extension-jsgantt
-Description-md5: bb0d735ef6877c95fa22e472f85e41a9
-Description-en: Gantt charts for your tickets (for RT5)
- Gantt charts are ubiquitous for project planning and management.
- This extension provides dynamically generated Gantt charts for
- any ticket search in RT using the date fields for each ticket.
- It also provides a Gantt chart for the dependencies of a ticket
- so you can see how your entire project fits together.
-
-Package: rt5-extension-mergeusers
-Description-md5: 237d132c4e5dcb0285f858d795fc0c96
-Description-en: Merge users (for RT5)
- This extension allows merging two users into the same effective user in
- Request Tracker 5.
-
-Package: rt5-extension-nagios
-Description-md5: ec9417425f9b47122179f7a45a41960a
-Description-en: Merge and resolve Nagios tickets in Request Tracker (for RT5)
- Nagios <http://www.nagios.org> is a monitoring system that enables
- organizations to identify and resolve IT infrastructure problems.
- .
- This extension allows email alerts generated by Nagios to be aggregated
- and resolved as it generates them when received by Request Tracker 5.
- It does this by examining the standard subject line that Nagios generates.
-
-Package: rt5-extension-repeatticket
-Description-md5: a88ede7580026b232397d56176d64776
-Description-en: Repeat tickets in Request Tracker based on a schedule (for RT5)
- The RepeatTicket extension for the Request Tracker trouble-ticket tracking
- system allows you to set up recurring tickets so new tickets are
- automatically created based on a schedule. The new tickets are populated
- with the subject and initial content of the original ticket in the
- recurrence.
- .
- After you activate the plugin all tickets will have a Recurrence tab on the
- create and edit pages. To set up a repeating ticket, click the checkbox to
- "Enable Recurrence" and fill out the schedule for the new tickets.
- .
- New tickets are created when you initially save the recurrence, if new
- tickets are needed, and when your daily cron job runs the rt-repeat-ticket
- script.
-
-Package: rt5-extension-resetpassword
-Description-md5: a91684515958c899f2eef3e4227ab8ab
-Description-en: Reset Password extension (for RT5)
- This extension provides functionality to allow users to get a reset password
- link in Request Tracker 5.
-
-Package: rt5-extension-smsnotify
-Description-md5: 9ab0ff80e314c26f4226484d0723c7f7
-Description-en: Send SMS notifications from Request Tracker (for RT5)
- Use RT::Extension::SMSNotify to send text message notifications to mobile
- phones when events occur in Request Tracker 5, or via RT Crontool to do
- time-based alerting for things like SLA warnings.
- .
- Useful in conjunction with the RT::Extension::SLA module.
 
 Package: rt-tests
 Description-md5: 81e88645d2b857477b854a1c8cc59ad8
@@ -665255,6 +665667,14 @@ Description-en: Compact owned string types - Rust source code
  This crate was forked for Ruff and ty from the crate "lean_string".
  Source code for Debianized Rust crate "char_str"
 
+Package: librust-char-str-0.0-dev
+Description-md5: 8626cb1905f20af24548dbd4ad378894
+Description-en: Compact owned string types - Rust source code
+ Compact owned strings with mutable and immutable variants.
+ .
+ This crate was forked for Ruff and ty from the crate "lean_string".
+ Source code for Debianized Rust crate "char_str"
+
 Package: librust-chardetng-dev
 Description-md5: abd2d62c01c398e72d37d35d4460eacd
 Description-en: Character encoding detector for legacy Web content - Rust source code
@@ -667913,10 +668333,9 @@ Description-en: Helper macros for handling manually loading optional system libr
  Source code for Debianized Rust crate "dlib"
 
 Package: librust-dlv-list-dev
-Description-md5: 8e136386a1b37cc038fa345333abd7b5
+Description-md5: fe5602be4f507d32492e4c2c1d125bca
 Description-en: Semi-doubly linked list implemented using a vector - Rust source code
- This package contains the source for the Rust dlv-list crate, packaged by
- debcargo for use with cargo and dh-cargo.
+ Source code for Debianized Rust crate "dlv-list"
 
 Package: librust-dmidecode-dev
 Description-md5: 130319f6dbf3a8f7599e9093c739099a
@@ -672462,6 +672881,16 @@ Description-md5: 2b6364f508c99c167f76ca81f690edbf
 Description-en: Format Hurl files - Rust source code
  Source code for Debianized Rust crate "hurlfmt"
 
+Package: hussh
+Description-md5: 5a9fb8bdcdbdc72621b7c2c907cb21a1
+Description-en: Memory-safe SSH daemon for restricted TCP forwarding
+ A minimal SSH server that only implements TCP forwarding ("direct-tcpip"). It
+ is intended for use as a restricted SSH tunnel, proxy or jump host where
+ interactive login sessions and remote command execution are not required or
+ desired. Only public-key authentication is supported, password logins are never
+ accepted. An optional low-interaction honeypot mode can log or report
+ unsolicited password authentication attempts.
+
 Package: librust-hut-dev
 Description-md5: b547bb2bc2a1dce7f6e046f63c1bbb2b
 Description-en: HID Usage Tables - Rust source code
@@ -673230,6 +673659,25 @@ Description-md5: 3ecd5abd54c617cadb896cfb58efcf1e
 Description-en: File/socket handle/descriptor utilities - Rust source code
  Source code for Debianized Rust crate "io-extras"
 
+Package: librust-io-http-dev
+Description-md5: 7e457fe4aef3d95dd913d76542cf463f
+Description-en: HTTP client library - Rust source code
+ I/O HTTP is an HTTP client library,
+ composed of 3 feature-gated layers:
+ .
+  * Low-level I/O-free coroutines:
+    no_std-compatible state machines
+    containing the whole HTTP logic, usable anywhere
+  * Mid-level light client:
+    a standard, blocking client
+    wrapping a stream you opened yourself
+  * High-level full client:
+    the light client plus TCP connections and TLS negotiations
+    handled for you
+ .
+ This package contains the source for the Rust crate io-http,
+ for use with cargo.
+
 Package: librust-io-lifetimes-dev
 Description-md5: 3b000047b6837d247401b9e118cab6f2
 Description-en: Low-level I/O ownership and borrowing library - Rust source code
@@ -673240,10 +673688,34 @@ Description-md5: b9dda95b30b651a8fbe9fa1274045370
 Description-en: Maildir client library for Rust - Rust source code
  Source code for Debianized Rust crate "io-maildir"
 
+Package: librust-io-managesieve-dev
+Description-md5: 81d635810eadf51b76f2db06719440dc
+Description-en: ManageSieve client library for Rust - Rust source code
+ Source code for Debianized Rust crate "io-managesieve"
+
 Package: librust-io-mbox-dev
 Description-md5: 326630a976874d7205ac3570eb49fefa
 Description-en: Mbox client library for Rust - Rust source code
  Source code for Debianized Rust crate "io-mbox"
+
+Package: librust-io-oauth-dev
+Description-md5: 35e889fd723dff2c06fb933324dd472e
+Description-en: OAuth client library - Rust source code
+ I/O OAuth is an OAuth client,
+ composed of 3 feature-gated layers:
+ .
+  * Low-level I/O-free coroutines:
+    no_std-compatible state machines
+    containing the whole OAuth logic, usable anywhere
+  * Mid-level light client:
+    a standard, blocking client wrapping a stream
+    you opened yourself
+  * High-level full client:
+    the light client plus TCP connections and TLS negotiations
+    handled for you
+ .
+ This package contains the source for the Rust crate io-oauth,
+ for use with cargo.
 
 Package: librust-io-operations-dev
 Description-md5: 3c8f87fb6af72177fe243104333f944f
@@ -673277,6 +673749,11 @@ Package: librust-io-sasl-dev
 Description-md5: ec4087300fe36bdb9e1f5acb3972d229
 Description-en: SASL client library - Rust source code
  Source code for Debianized Rust crate "io-sasl"
+
+Package: librust-io-smtp-dev
+Description-md5: 04a6aab8b6325841d7c391ca9b1958d8
+Description-en: SMTP client and server library for Rust - Rust source code
+ Source code for Debianized Rust crate "io-smtp"
 
 Package: librust-io-tee-dev
 Description-md5: 4dae7f5cc2f376752295b4603a36f902
@@ -674271,8 +674748,8 @@ Description-en: no_std read-only exFAT reader for UEFI bootloaders (removable me
  Source code for Debianized Rust crate "lamexfat"
 
 Package: librust-lamfat-dev
-Description-md5: 21b8048ef562252cba40f44b75fe3155
-Description-en: no_std read/write FAT12/16/32 filesystem library (republish of fatfs)
+Description-md5: 2a0b56603e3188959abfd2cdc4e731cb
+Description-en: no_std read/write FAT12/16/32 filesystem library (fork of fatfs)
  Source code for Debianized Rust crate "lamfat"
 
 Package: librust-lamfold-dev
@@ -677325,6 +677802,13 @@ Description-md5: fb8559e7a9c3292f19d21746e3a75fc9
 Description-en: Programming language for scientific computations - Rust source code
  Source code for Debianized Rust crate "numbat"
 
+Package: numbat
+Description-md5: aff2d9d8f51f129fc24a04fd32297348
+Description-en: CLI for numbat, a programming language for scientific computations
+ This package contains the following binaries built from the Rust crate
+ "numbat-cli":
+  - numbat
+
 Package: librust-numbat-exchange-rates-dev
 Description-md5: b26b3ddf70c30c8fddd254490e6b9fe9
 Description-en: Fetch and parse currency exchange rates from the ECB - Rust source code
@@ -677638,6 +678122,56 @@ Package: librust-opendal-layer-timeout-dev
 Description-md5: 01df735d6c2b2afab65a751a60e3d857
 Description-en: Apache OpenDAL timeout layer - Rust source code
  Source code for Debianized Rust crate "opendal-layer-timeout"
+
+Package: librust-opendal-service-azblob-dev
+Description-md5: 2f6b9cbacf03ad44cbb8344f36b5f29a
+Description-en: Apache OpenDAL Azure Blob Storage service implementation - Rust source code
+ Source code for Debianized Rust crate "opendal-service-azblob"
+
+Package: librust-opendal-service-azure-common-dev
+Description-md5: cfb7e40c505da06616cfdc86f3dd0bde
+Description-en: Shared Azure helpers for Apache OpenDAL services - Rust source code
+ Source code for Debianized Rust crate "opendal-service-azure-common"
+
+Package: librust-opendal-service-cos-dev
+Description-md5: 5410e25537920b365db60c1129eb481f
+Description-en: Apache OpenDAL COS service implementation - Rust source code
+ Source code for Debianized Rust crate "opendal-service-cos"
+
+Package: librust-opendal-service-gcs-dev
+Description-md5: 5c36ead41f00e0a8007089a9e8dacf1c
+Description-en: Apache OpenDAL Google Cloud Storage service implementation - Rust source code
+ Source code for Debianized Rust crate "opendal-service-gcs"
+
+Package: librust-opendal-service-ghac-dev
+Description-md5: c93814f38b000e439ead4c1c3e40a1f8
+Description-en: Apache OpenDAL GitHub Actions Cache service implementation - Rust source code
+ Source code for Debianized Rust crate "opendal-service-ghac"
+
+Package: librust-opendal-service-memcached-dev
+Description-md5: e3b6e83a996cf63c6d9c4c071583a215
+Description-en: Apache OpenDAL Memcached service implementation - Rust source code
+ Source code for Debianized Rust crate "opendal-service-memcached"
+
+Package: librust-opendal-service-oss-dev
+Description-md5: 5a7d9fdbb0a229179bef73567b5e6e3b
+Description-en: Apache OpenDAL Aliyun OSS service implementation - Rust source code
+ Source code for Debianized Rust crate "opendal-service-oss"
+
+Package: librust-opendal-service-redis-dev
+Description-md5: 513393eb70b4e6ec7600ec5adab3deed
+Description-en: Apache OpenDAL Redis service implementation - Rust source code
+ Source code for Debianized Rust crate "opendal-service-redis"
+
+Package: librust-opendal-service-s3-dev
+Description-md5: 2c3b87e8fbc1e6e8ee553f0dbe6913c3
+Description-en: Apache OpenDAL S3 service implementation - Rust source code
+ Source code for Debianized Rust crate "opendal-service-s3"
+
+Package: librust-opendal-service-webdav-dev
+Description-md5: 8304ab11d9d73c0aabc069655784705e
+Description-en: Apache OpenDAL Webdav service implementation - Rust source code
+ Source code for Debianized Rust crate "opendal-service-webdav"
 
 Package: librust-opener-dev
 Description-md5: 1e8c8646360ed3b3be2861f4525ff2b3
@@ -678150,8 +678684,8 @@ Description-en: Traits and implementations for parsing command-line arguments - 
  debcargo for use with cargo and dh-cargo.
 
 Package: librust-parse-datetime-dev
-Description-md5: ca07906381e06a65c420433ca74c6ab1
-Description-en: Parsing human-readable time strings and converting them to a Zoned datetime - Rust source code
+Description-md5: 3e8327e2fcd4c134336d86409a8d1702
+Description-en: Parsing human-readable time strings and converting them to a Jiff zoned datetime - Rust source code
  Source code for Debianized Rust crate "parse_datetime"
 
 Package: librust-parse-display-dev
@@ -678330,6 +678864,11 @@ Description-md5: b0ee48b3f170617d4d2262be58c7bcb9
 Description-en: Extending `Path` and `PathBuf` in order to parse the path which contains dots - Rust source code
  This package contains the source for the Rust path-dedot crate, packaged by
  debcargo for use with cargo and dh-cargo.
+
+Package: librust-path-dedot-3-dev
+Description-md5: 812dd65418318c48969a27929c75d06a
+Description-en: Extending `Path` and `PathBuf` in order to parse the path which contains dots - Rust source code
+ Source code for Debianized Rust crate "path-dedot"
 
 Package: librust-path-facts-dev
 Description-md5: 4d617557961d18ed5352ade337d3edbc
@@ -678901,6 +679440,43 @@ Description-en: PIC-like diagramming language to SVG converter - CLI tool
  .
  This package provides the command-line tool pikchr-cli.
 
+Package: librust-pimalaya-cli-dev
+Description-md5: 3775620369d8a1a51b6fd2fe6ddb674c
+Description-en: CLI utils for Pimalaya - Rust source code
+ Pimalaya CLI provides shared building blocks
+ for the Pimalaya command-line tools:
+ the pieces every command-line interface would otherwise reimplement,
+ factored out behind cargo features
+ so each binary pulls in only what it uses.
+ Unlike the io-* protocol libraries this crate is deliberately std,
+ since it exists to talk to a terminal, a filesystem and a human.
+ .
+ Features
+  * Argument parsing glue:
+    shared clap arguments and the ready-made completion,
+    manual page and JSON Schema generation commands,
+    so every binary exposes them the same way.
+  * Output rendering:
+    a printer that writes command output
+    and a reporter that writes failures,
+    both to stdout, as JSON or as plain text.
+  * Logging:
+    a logger initialized from a shared verbosity flag.
+  * Interactive input:
+    text, confirmation and choice prompts,
+    and a cancellable spinner for long-running work.
+  * Sessions:
+    a read-eval-print loop running the binary's own commands over stdin,
+    and a Model Context Protocol server over stdio
+    whose tools may take their input from the clap grammar,
+    both holding one account open across commands.
+  * Build helpers:
+    small utilities for build scripts,
+    such as feature and git metadata.
+ .
+ This package contains the source for the Rust crate pimalaya-cli,
+ for use with cargo.
+
 Package: librust-pimalaya-config-dev
 Description-md5: 2c3ecff3caa1f00e5807504121600972
 Description-en: config utils for Pimalaya - Rust source code
@@ -678917,6 +679493,20 @@ Description-en: config utils for Pimalaya - Rust source code
   * Sample configuration variants
  .
  This package contains the source for the Rust crate pimalaya-config,
+ for use with cargo.
+
+Package: librust-pimalaya-stream-dev
+Description-md5: 67ccccf9eda28ba7ed13cd3a37d09b6d
+Description-en: blocking stream and TLS utils for Pimalaya - Rust source code
+ Stream provides blocking stream and TLS utils for Pimalaya
+ .
+ It opens the streams those clients run on:
+ TCP, TLS and Unix-domain sockets, proxy resolution,
+ and the plain-to-TLS upgrade STARTTLS needs.
+ Anyone building a client on io-imap, io-smtp, io-http or a sibling
+ is a first-class consumer.
+ .
+ This package contains the source for the Rust crate pimalaya-stream,
  for use with cargo.
 
 Package: librust-pin-cell-dev
@@ -679198,10 +679788,9 @@ Description-en: Include resources in your applications - Rust source code
  by debcargo for use with cargo and dh-cargo.
 
 Package: librust-podio-dev
-Description-md5: b071761468861c23efb19e559db10dec
+Description-md5: 1cbdb192890b7a4752dfb06f47e94832
 Description-en: Additional trait for Read and Write to read and write Plain Old Data - Rust source code
- This package contains the source for the Rust podio crate, packaged by debcargo
- for use with cargo and dh-cargo.
+ Source code for Debianized Rust crate "podio"
 
 Package: librust-poison-guard-dev
 Description-md5: 90dfcd0d64fd6253cab0e0a892d9accb
@@ -679347,6 +679936,11 @@ Package: librust-potential-utf-dev
 Description-md5: edf613f291b4e8c95df7c7e5cc03e9e5
 Description-en: Unvalidated string and character types - Rust source code
  Source code for Debianized Rust crate "potential_utf"
+
+Package: librust-pound-dev
+Description-md5: d7f499d5863e6d505f18b129ae439983
+Description-en: Low footprint, derive-first CLI parser - Rust source code
+ Source code for Debianized Rust crate "pound"
 
 Package: librust-pound-derive-dev
 Description-md5: e20de5d10d3a16a1c0cdad8855b5b341
@@ -681457,10 +682051,9 @@ Description-en: Derive macros for result-like - Rust source code
  Source code for Debianized Rust crate "result-like-derive"
 
 Package: librust-retain-mut-dev
-Description-md5: 76aa92b9a5ee3a52e05fb92f6e1d4ea9
-Description-en: Provide retain_mut method that has the same functionality as retain but gives mutable borrow to the predicate - Rust source code
- This package contains the source for the Rust retain_mut crate, packaged by
- debcargo for use with cargo and dh-cargo.
+Description-md5: b2869868477e629fd8d9fd3ea4e50e3c
+Description-en: Provide retain_mut method with a mutable borrow to the predicate
+ Source code for Debianized Rust crate "retain_mut"
 
 Package: librust-retry-dev
 Description-md5: df08fe51764ea82106c060d32d5a31e6
@@ -684258,10 +684851,9 @@ Description-en: Slotmap data structure - Rust source code
  Source code for Debianized Rust crate "slotmap"
 
 Package: librust-slug-dev
-Description-md5: b1d6fd6060c7ca970b234f4e7e72c160
+Description-md5: 05e50ba9da13048d7e99df9cf68b2fba
 Description-en: Convert a unicode string to a slug - Rust source code
- This package contains the source for the Rust slug crate, packaged by debcargo
- for use with cargo and dh-cargo.
+ Source code for Debianized Rust crate "slug"
 
 Package: librust-sm3-dev
 Description-md5: 8daf70c39602c53d38d2db3ea5540067
@@ -684805,6 +685397,11 @@ Description-en: SQLite driver implementation for SQLx - Rust source code
  Not for direct use; see the `sqlx` crate for details.
  .
  Source code for Debianized Rust crate "sqlx-sqlite"
+
+Package: librust-sqz-dev
+Description-md5: 73e991daabc4babf1becbdd9072d3446
+Description-en: High-Level library for Sequoia PGP - Rust source code
+ Source code for Debianized Rust crate "sqz"
 
 Package: librust-srcsrv-dev
 Description-md5: 43b338ff840317173a45aee409b11a03
@@ -689454,6 +690051,13 @@ Description-md5: 1491682d55e4611706013897f18af227
 Description-en: User's home directory as per XDG Specification - Rust source code
  Source code for Debianized Rust crate "xdg-home"
 
+Package: xh
+Description-md5: 8ca52e4526d263fe0f1b40e8aea99163
+Description-en: Friendly and fast tool for sending HTTP requests
+ xh reimplements as much as possible the design of HTTPie, a more ergonomic
+ and friendly frontend for curl, with a focus on improved performance.
+ It's not a curl frontend itself, however.
+
 Package: librust-xi-unicode-dev
 Description-md5: 28a653fa24f0f744fed2c85128059a76
 Description-en: Unicode utilities useful for text editing, including a line breaking iterator - Rust source code
@@ -689726,6 +690330,14 @@ Package: librust-yubico-ng-dev
 Description-md5: 5a649cfce98ab3a170c4ffee5559a4c0
 Description-en: Yubikey client API library - Rust source code
  Source code for Debianized Rust crate "yubico_ng"
+
+Package: librust-yubikey-dev
+Description-md5: 9db66c18edec25655fc9e3d55c49891a
+Description-en: Pure Rust cross-platform host-side driver for YubiKey devices from Yubico with support for hardware-backed public-key decryption and digital signatures using the Personal Identity Verification (PIV) application - Rust source code
+ Supports RSA (1024/2048/3072/4096) or ECC (NIST P-256/P-384) algorithms e.g,
+ PKCS#1v1.5, ECDSA
+ .
+ Source code for Debianized Rust crate "yubikey"
 
 Package: librust-yuv-dev
 Description-md5: 3bc5c72d09619bedbaef4b214ef209f1
@@ -700897,6 +701509,15 @@ Description-en: generates concise, unambiguous, URL-safe UUIDs for Python 3
  this problem by generating uuids using Python's built-in uuid module and then
  translating them to base57 using lowercase and uppercase letters and digits,
  and removing similar-looking characters such as l, 1, I, O and 0.
+
+Package: shortwave
+Description-md5: 16fab122f1b3a101a8cb34ac67abf2f1
+Description-en: listen to internet radio
+ Shortwave is an internet radio player that provides access to a station
+ database with over 30,000 stations. Saving favorite stations and download of
+ single tracks is also possible. Additionally, shortwave features a miniplayer.
+ .
+ Shortwave is a GNOME Circle app.
 
 Package: shotcut
 Description-md5: 7e81fdac9e6aa16c46d802ed474d5125
@@ -718354,14 +718975,6 @@ Description-en: Task scheduler for heterogeneous multicore machines - tools
  .
  This package contains StarPU tools.
 
-Package: starship
-Description-md5: c29a4dcf02902a4bfc52d9838690c3fd
-Description-en: fast and customizable shell prompt
- Starship is a shell prompt that is fast and configurable, and works on most
- common shells. It shows information from various sources in a way easy to
- grasp at a glance, including but not limited to: the hostname/username/cwd
- trio, git, project language and runtime.
-
 Package: startpar
 Description-md5: 0c9124f682949681b7de1f6421c0bfe1
 Description-en: run processes in parallel and multiplex their output
@@ -719112,6 +719725,27 @@ Description-en: structured terminal forms language/library
  terminals.
  .
  This package contains the shared library for libstfl.
+
+Package: stgit
+Description-md5: d6e7c4f9aa71542e1a733da8f87ae3b7
+Description-en: manage stacks of patches in a git repository
+ stgit provides similar functionality to quilt
+ (i.e. pushing/popping patches to/from a stack) on top of git.
+ .
+ These operations are performed using git commands and the patches
+ are stored as git commit objects, allowing easy merging of the stgit
+ patches into other repositories using standard git functionality.
+
+Package: stgit-contrib
+Description-md5: af8fdd9f5258635895264c9c97312f49
+Description-en: set of contributed scripts to help working with stgit
+ This package provides the following helper scripts:
+  * stg-cvs: synchronize a CVS mirror branch and commit patches to CVS
+  * stg-gitk: display the StGit stack in gitk without patch-log clutter
+  * stg-k: run an stg command while preserving uncommitted local changes
+  * stg-mdiff: show meta-diffs (the difference between two patch diffs)
+  * stg-show: git-show with StGit reference name support
+  * stg-unnew: reverse an stg-new, restoring patch contents to the working tree
 
 Package: stiff
 Description-md5: cc5516ce019c76d247f0b99e6b930675
@@ -760517,6 +761151,24 @@ Description-en: simple interprocess messaging system (turnstile suss backend int
  first log in and does not end until all their login sessions have finished.
  .
  See the dbus description for more information about D-Bus in general.
+
+Package: turtlefmt
+Description-md5: ba79d41abe30e4c5e0fdf6351efca0a8
+Description-en: auto formatter for RDF Turtle
+ turtlefmt is an auto formatter for RDF Turtle.
+ .
+ For now, it...
+  * validates that the file is valid
+  * maintains consistent indentation and line jumps
+  * normalises string and IRI escapes
+    to reduce their number as much as possible
+  * enforces the use of `"` instead of `'` in literals
+  * uses literals short notation for booleans, integers, decimals and doubles
+    when it keeps the lexical representation unchanged
+  * uses `a` for `rdf:type` where possible
+ .
+ Resource Description Framework (RDF) is a standard model
+ for data interchange on the Web.
 
 Package: tutka
 Description-md5: a030555aeddac862e6cfbffc6f0a360e
