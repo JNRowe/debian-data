@@ -319,6 +319,40 @@ Filename: pool/updates/main/c/cjson/libcjson-dev_1.7.18-3.1+deb13u1_amd64.deb
 Size: 28836
 SHA256: 7ecaefc5e9182578bfeb75b8eb50d54dd4a99cbd397f65e62495e82dbbeff35f
 
+Package: condor-dev
+Source: condor
+Version: 23.9.6+dfsg-2.1+deb13u1
+Installed-Size: 2928
+Maintainer: Debian HPC Team <debian-hpc@lists.debian.org>
+Architecture: amd64
+Replaces: htcondor-dev (<< 23.9.6+dfsg-2.1+deb13u1), libclassad-dev
+Conflicts: htcondor-dev (<< 23.9.6+dfsg-2.1+deb13u1), libclassad-dev
+Breaks: htcondor-dev (<< 23.9.6+dfsg-2.1+deb13u1), libclassad-dev
+Description: distributed workload management system - development files
+Homepage: https://htcondor.org/
+Description-md5: dc9a883b5eba811692b8493cb216896e
+libdevel
+Priority: optional
+Filename: pool/updates/main/c/condor/condor-dev_23.9.6+dfsg-2.1+deb13u1_amd64.deb
+Size: 458372
+SHA256: c1e913aa0d170338e1863d3273134f2710d3c0c793c863193deb4198f0c1b4f6
+
+Package: htcondor-dev
+Source: condor
+Version: 23.9.6+dfsg-2.1+deb13u1
+Installed-Size: 33
+Maintainer: Debian HPC Team <debian-hpc@lists.debian.org>
+Architecture: amd64
+Depends: condor-dev (= 23.9.6+dfsg-2.1+deb13u1)
+Description: transitional dummy package
+Homepage: https://htcondor.org/
+Description-md5: 3b54c3d7137fefb339a29d0c9ad53e9c
+libdevel
+Priority: optional
+Filename: pool/updates/main/c/condor/htcondor-dev_23.9.6+dfsg-2.1+deb13u1_amd64.deb
+Size: 10112
+SHA256: 65ba78a5266f3566021c2a5f40428df1b725c2ac68dc90951f46cf407d8ddff1
+
 Package: libcfg-dev
 Source: corosync
 Version: 3.1.9-2+deb13u1
@@ -2095,6 +2129,64 @@ Priority: optional
 Filename: pool/updates/main/l/linux/libcpupower-dev_6.12.122-1_amd64.deb
 Size: 1632976
 SHA256: dc0251eb4de4e88261e25372f58c75be51e77a77fe752ffb922943130890f89d
+
+Package: libmariadb-dev
+Source: mariadb
+Version: 1:11.8.10+ds-0+deb13u1
+Installed-Size: 1011
+Maintainer: Debian MySQL Maintainers <pkg-mysql-maint@lists.alioth.debian.org>
+Architecture: amd64
+Replaces: libmariadb-client-lgpl-dev, libmariadb-dev-compat (<< 1:11.8.10+ds-0+deb13u1), libmariadbclient-dev (<< 1:10.3), libmysqlclient-dev, libmysqld-dev (<< 1:11.8.10+ds-0+deb13u1)
+Depends: libmariadb3 (= 1:11.8.10+ds-0+deb13u1), libssl-dev, zlib1g-dev, libc6 (>= 2.34)
+Conflicts: libmariadbclient16-dev, libmysqlclient-dev
+Breaks: libmariadb-client-lgpl-dev, libmariadb-dev-compat (<< 1:11.8.10+ds-0+deb13u1), libmariadbclient-dev (<< 1:10.3), libmysqlclient-dev, libmysqld-dev (<< 1:11.8.10+ds-0+deb13u1)
+Description: MariaDB database development files
+Homepage: https://mariadb.org/
+Description-md5: 5147f292c112a0def76ef58780903826
+libdevel
+Priority: optional
+Filename: pool/updates/main/m/mariadb/libmariadb-dev_11.8.10+ds-0+deb13u1_amd64.deb
+Size: 278944
+SHA256: cfe5a1ad66a521baab866ebf3b42eb35726d398fbf20d810c0b83efa5ccc5995
+
+Package: libmariadb-dev-compat
+Source: mariadb
+Version: 1:11.8.10+ds-0+deb13u1
+Installed-Size: 73
+Maintainer: Debian MySQL Maintainers <pkg-mysql-maint@lists.alioth.debian.org>
+Architecture: amd64
+Replaces: libmariadb-client-lgpl-dev-compat, libmariadbclient-dev (<< 1:10.3), libmariadbclient-dev-compat, libmysqlclient-dev
+Provides: libmariadb-client-lgpl-dev-compat, libmariadbclient-dev-compat
+Depends: libmariadb-dev (= 1:11.8.10+ds-0+deb13u1)
+Conflicts: libmariadb-client-lgpl-dev-compat, libmariadbclient-dev-compat, libmysqlclient-dev
+Breaks: libmariadb-client-lgpl-dev-compat, libmariadbclient-dev (<< 1:10.3), libmariadbclient-dev-compat, libmysqlclient-dev
+Description: MariaDB Connector/C, compatibility symlinks
+Homepage: https://mariadb.org/
+Description-md5: 4e4bcacf382bb1ad738f392fb886a606
+libdevel
+Priority: optional
+Filename: pool/updates/main/m/mariadb/libmariadb-dev-compat_11.8.10+ds-0+deb13u1_amd64.deb
+Size: 29944
+SHA256: d5254aa97f1286ce0751fdf3a5199805759f770052b55831d1e3af3031b6cb25
+
+Package: libmariadbd-dev
+Source: mariadb
+Version: 1:11.8.10+ds-0+deb13u1
+Installed-Size: 49204
+Maintainer: Debian MySQL Maintainers <pkg-mysql-maint@lists.alioth.debian.org>
+Architecture: amd64
+Replaces: libmariadb-dev (<< 1:10.4), libmysqld-dev
+Provides: libmysqld-dev
+Depends: libmariadb-dev (= 1:11.8.10+ds-0+deb13u1), libmariadbd19t64 (= 1:11.8.10+ds-0+deb13u1)
+Breaks: libmariadb-dev (<< 1:10.4), libmysqld-dev
+Description: MariaDB embedded database, development files
+Homepage: https://mariadb.org/
+Description-md5: 57b62f47260297660375c045a8e96b07
+libdevel
+Priority: optional
+Filename: pool/updates/main/m/mariadb/libmariadbd-dev_11.8.10+ds-0+deb13u1_amd64.deb
+Size: 6679984
+SHA256: 39d42e4988968dc517c2482f8d265047184abc1214252ad8feecd2e716449677
 
 Package: libmunge-dev
 Source: munge
