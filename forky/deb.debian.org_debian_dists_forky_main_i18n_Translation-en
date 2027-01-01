@@ -71770,19 +71770,6 @@ Description-en: OFFIS DICOM toolkit development libraries and headers
  .
  Note: This version was compiled with libssl support.
 
-Package: libdcmtk20
-Description-md5: 9d56449377a2c35a2b0e8bd566fdec0e
-Description-en: OFFIS DICOM toolkit runtime libraries
- DCMTK includes a collection of libraries and applications for examining,
- constructing and converting DICOM image files, handling offline media,
- sending and receiving images over a network connection, as well as
- demonstrative image storage and worklist servers.
- .
- This package contains the runtime libraries for the DCMTK utility
- applications.
- .
- Note: This version was compiled with libssl support.
-
 Package: libdcmtk21
 Description-md5: 9d56449377a2c35a2b0e8bd566fdec0e
 Description-en: OFFIS DICOM toolkit runtime libraries
@@ -201582,6 +201569,12 @@ Description-en: go-gcfg/gcfg fork for usage in src-d/go-git (library)
  Gcfg reads INI-style configuration files into Go structs;
  supports user-defined types and subsections.
 
+Package: golang-github-go-git-gcfg-v2-dev
+Description-md5: 31e39beed6c0898d4ff7c634008093c0
+Description-en: go-gcfg/gcfg fork for usage in src-d/go-git (library)
+ Gcfg reads INI-style configuration files into Go structs;
+ supports user-defined types and subsections.
+
 Package: golang-github-go-git-go-billy-dev
 Description-md5: 9850298b5c64f4527c35feef8f524344
 Description-en: missing interface filesystem abstraction for Go
@@ -212528,6 +212521,30 @@ Package: golang-github-remyoudompheng-go-liblzma-dev
 Description-md5: 653bab6ba401d69055454083b5bb565b
 Description-en: Go bindings for XZ Utils/liblzma
  Provides Go bindings for XZ Utils/liblzma
+
+Package: golang-github-renekroon-ttlcache-dev
+Description-md5: 53771f748a0ba8b11e3c284cc4655913
+Description-en: In-memory string-interface{} map with expiration for Golang
+ TTLCache is a simple key/value cache in golang with the following functions:
+ .
+   - Thread-safe
+   - Individual expiring time or global expiring time, you can choose
+   - Auto-Extending expiration on Get
+   - DNS style TTL, see SkipTtlExtensionOnHit(bool)
+   - Fast and memory efficient
+   - Can trigger callback on key expiration
+ .
+ Project TTLCache was forked from wunderlist/ttlcache to add extra functions
+ not available in the original scope. The main differences are:
+ .
+   - An item can store any kind of object, previously, only strings could be
+     saved
+   - Optionally, you can add callbacks to: check if a value should expire, be
+     notified if a value expires, and be notified when new values are added
+     to the cache
+   - The expiration can be either global or per item
+   - Can exist items without expiration time
+   - Expirations and callbacks are realtime
 
 Package: golang-github-restic-chunker-dev
 Description-md5: d8bfa9fcf8073c667f72e9dd528fbe02
@@ -417306,31 +417323,35 @@ Description-en: VP8 and VP9 video codec encoding/decoding tools
  This package contains the commandline tools vpxdec and vpxenc.
 
 Package: libvsapm-dev
-Description-md5: 22e28dbe03f0a1a0d98e1569e267a709
-Description-en: Apple Partition Map (APM) volume system format access library -- development files
- libvsapm is a library to access the Apple Partition Map (APM) volume system format.
+Description-md5: fff7067d2f2289f7a8605e4929b2d8a2
+Description-en: Apple Partition Map (APM) access library -- development files
+ libvsapm is a library to access the Apple Partition Map (APM) volume
+ system format.
  .
  This package includes the development support files.
 
 Package: libvsapm-utils
-Description-md5: b65b34fdc777ec9d1bdaa752c3cb916b
-Description-en: Apple Partition Map (APM) volume system format access library -- Utilities
- libvsapm is a library to access the Apple Partition Map (APM) volume system format.
+Description-md5: fa8305f9bbd71fa02075699dea7225dd
+Description-en: Apple Partition Map (APM) access library -- Utilities
+ libvsapm is a library to access the Apple Partition Map (APM) volume
+ system format.
  .
  This package contains vsapminfo, a utility to determine information
  about an Apple partition.
 
 Package: libvsapm1
-Description-md5: 73e6dec1204c282b172c5daeb2d59ade
-Description-en: Apple Partition Map (APM) volume system format access library
- libvsapm is a library to access the Apple Partition Map (APM) volume system format.
+Description-md5: 932a01c8b5e57c397f1e0f307851a726
+Description-en: Apple Partition Map (APM) access library
+ libvsapm is a library to access the Apple Partition Map (APM) volume
+ system format.
  .
  This package contains the shared library.
 
 Package: python3-vsapm
-Description-md5: 62b5656c386775ec877e8de5fed3e53c
-Description-en: Apple Partition Map (APM) volume system format access library -- Python 3 bindings
- libvsapm is a library to access the Apple Partition Map (APM) volume system format.
+Description-md5: b2d7f9feb38f508be692370eb79af840
+Description-en: Apple Partition Map (APM) access library -- Python 3 bindings
+ libvsapm is a library to access the Apple Partition Map (APM) volume
+ system format.
  .
  This package includes Python 3 bindings.
 
@@ -480017,6 +480038,17 @@ Description-en: Simple HTML5 charts using the canvas element (Node module)
  modern browsers (IE9+). And it redraws charts on window resize for perfect
  scale granularity.
 
+Package: node-chart2music
+Description-md5: 5523c497efc2cebc1fc150fec9c8d673
+Description-en: JavaScript library for exploring charts through sound
+ Chart2Music represents data values as tones of different pitches. Users
+ can play a series of values, move between individual points with the
+ arrow keys and switch between data series.
+ .
+ The library generates chart descriptions and reports the selected
+ values to screen readers. It works alongside existing charts, including
+ charts displayed as images.
+
 Package: node-chartjs-adapter-date-fns
 Description-md5: f0b2d805ebea44387129a2384dcb8fee
 Description-en: Chart.js adapter to use date-fns for time functionalities
@@ -492365,9 +492397,9 @@ Description-en: helper scripts to build ProseMirror packages
  Node.js is an event-based server-side JavaScript engine.
 
 Package: node-prosemirror-commands
-Description-md5: 6821d8263e0ee43150093dec908984a6
+Description-md5: ab9642510af40f889b5801247a97c54c
 Description-en: Editing commands for ProseMirror
- ProseMirror module packaged for Node.js: prosemirror-commands 1.7.2.
+ ProseMirror module packaged for Node.js: prosemirror-commands.
  .
  Node.js is an event-based server-side JavaScript engine.
 
@@ -492394,9 +492426,9 @@ Description-en: undo history for the prosemirror editor
  Node.js is an event-based server-side JavaScript engine.
 
 Package: node-prosemirror-inputrules
-Description-md5: a0e07d509d1aa40da5633515b891c5b7
+Description-md5: 72690b85cecf3c2137881e89dd1ca568
 Description-en: Automatic transforms on text input for ProseMirror
- ProseMirror module packaged for Node.js: prosemirror-inputrules 1.5.1.
+ ProseMirror module packaged for Node.js: prosemirror-inputrules.
  .
  Node.js is an event-based server-side JavaScript engine.
 
@@ -511016,6 +511048,29 @@ Description-en: simple converter from OpenDocument Text to plain text
  It is small and fast, can output the document in many encodings and
  adopts to your locale.
 
+Package: odyssey
+Description-md5: 8fb14b4364bd341a0d786fce743dc4d6
+Description-en: Scalable PostgreSQL connection pooler
+ Odyssey is an advanced multi-threaded PostgreSQL connection pooler and request
+ router.
+ .
+ Multi-threaded processing
+ .
+ Odyssey can significantly scale processing performance by specifying a number
+ of additional worker threads. Each worker thread is responsible for
+ authentication and proxying client-to-server and server-to-client requests.
+ All worker threads are sharing global server connection pools. Multi-threaded
+ design plays important role in SSL/TLS performance.
+ .
+ Advanced transactional pooling
+ .
+ Odyssey tracks current transaction state and in case of unexpected client
+ disconnection can emit automatic Cancel connection and do Rollback of
+ abandoned transaction, before putting server connection back to the server
+ pool for reuse. Additionally, last server connection owner client is
+ remembered to reduce a need for setting up client options on each
+ client-to-server assignment.
+
 Package: offlineimap
 Description-md5: bfe8ebc058cce6653c20fea6f85a4246
 Description-en: transitional package
@@ -511158,16 +511213,91 @@ Description-en: Modem emulator used by the oFono mobile telephony stack
  (or other) hardware.
 
 Package: ofxstatement
-Description-md5: 402bc94f465cf3da0e31218cdc03c570
-Description-en: tool to convert proprietary bank statement to OFX format
+Description-md5: d2c1bdf8f725c941f8b14ad473c657a7
+Description-en: tool to convert proprietary bank statements to OFX format
  Most internet banking systems are capable of exporting account transactions to
- some sort of computer readable formats, but few supports standard data formats,
- like OFX. On the other hand, personal accounting tools, such as GnuCash support
- standard formats only, and will probably never support proprietary statement
- formats of online banking systems.
+ some sort of computer readable formats, but few support standard data formats,
+ like OFX. On the other hand, personal accounting tools, such as GnuCash,
+ support standard formats only, and will probably never support proprietary
+ statement formats of online banking systems.
  .
- Ofxstatement is a tool to convert proprietary bank statement to OFX format,
- suitable for importing to GnuCash
+ Ofxstatement is a tool to convert proprietary bank statements to OFX format,
+ suitable for importing to GnuCash.
+
+Package: ofxstatement-plugins
+Description-md5: 0379f2ac43ac554154ed3243aa311ac3
+Description-en: set of plugins for ofxstatement
+ Most internet banking systems are capable of exporting account transactions to
+ some sort of computer readable formats, but few support standard data formats,
+ like OFX. On the other hand, personal accounting tools, such as GnuCash,
+ support standard formats only, and will probably never support proprietary
+ statement formats of online banking systems.
+ .
+ This package provides most of the plugins listed on the ofxstatement homepage:
+  * banking.statements.nordea
+  * banking.statements.osuuspankki
+  * ofxstatement-airbankcz
+  * ofxstatement-al_bank
+  * ofxstatement-austrian
+  * ofxstatement-bbva
+  * ofxstatement-be-argenta
+  * ofxstatement-be-belfius
+  * ofxstatement-be-hellobank-fr
+  * ofxstatement-be-ing
+  * ofxstatement-be-kbc
+  * ofxstatement-be-keytrade
+  * ofxstatement-be-triodos
+  * ofxstatement-be-vdk-fr
+  * ofxstatement-betterment
+  * ofxstatement-bkk
+  * ofxstatement-bubbas
+  * ofxstatement-cd-tmb
+  * ofxstatement-chebanca
+  * ofxstatement-co-operative
+  * ofxstatement-consors
+  * ofxstatement-cz-komercni
+  * ofxstatement-czech
+  * ofxstatement-de-ing
+  * ofxstatement-de-triodos
+  * ofxstatement-directa
+  * ofxstatement-dutch
+  * ofxstatement-ee-seb
+  * ofxstatement-ee-swedbank
+  * ofxstatement-fidelity
+  * ofxstatement-fineco
+  * ofxstatement-french
+  * ofxstatement-germany
+  * ofxstatement-handelsbanken
+  * ofxstatement-icorner
+  * ofxstatement-intesasp
+  * ofxstatement-is-arionbanki
+  * ofxstatement-iso20022
+  * ofxstatement-lansforsakringar
+  * ofxstatement-latvian
+  * ofxstatement-lfs
+  * ofxstatement-lithuanian
+  * ofxstatement-mbank-sk
+  * ofxstatement-mbankcz
+  * ofxstatement-mt940
+  * ofxstatement-n26
+  * ofxstatement-nordigen
+  * ofxstatement-otp
+  * ofxstatement-partnersbankacz
+  * ofxstatement-paypal-2
+  * ofxstatement-polish
+  * ofxstatement-postfinance
+  * ofxstatement-raiffeisencz
+  * ofxstatement-revolut
+  * ofxstatement-russian
+  * ofxstatement-santander-es
+  * ofxstatement-schwab-json
+  * ofxstatement-seb
+  * ofxstatement-skippaycz
+  * ofxstatement-spardabank
+  * ofxstatement-sparkasse-freiburg
+  * ofxstatement-transferwise
+  * ofxstatement-unicreditcz
+  * ofxstatement-zm-stanbic
 
 Package: oggfwd
 Description-md5: 172f143a2120138be7c35a42fbcb308c
@@ -511552,6 +511682,28 @@ Description-en: Detects data about your operating system and reports it in JSON
    * Network configuration and statistics
    * Available languages
    * Virtualization
+
+Package: ohcount
+Description-md5: e187d8d164da42616f03e955eb4e690d
+Description-en: Source code line counter
+ Ohcount supports over 70 popular programming languages.
+ Ohcount does more than just count lines of code. It can also detect
+ popular open source licenses such as GPL within a large directory of source
+ code. It can also detect code that targets a particular programming API,
+ such as Win32 or KDE.
+ Ohcount is the line counter which powers http://www.openhub.net/
+
+Package: ohcount-doc
+Description-md5: 48239a7db26bcc2dc61ea929e6a460f9
+Description-en: Source code line counter - Documentation
+ Ohcount supports over 70 popular programming languages.
+ Ohcount does more than just count lines of code. It can also detect
+ popular open source licenses such as GPL within a large directory of source
+ code. It can also detect code that targets a particular programming API,
+ such as Win32 or KDE.
+ Ohcount is the line counter which powers http://www.openhub.net/
+ .
+ This package contains the documentation.
 
 Package: liboidc-agent-dev
 Description-md5: 313d99aa9f3d838d17f172585f99f5a9
@@ -532911,6 +533063,22 @@ Description-en: client for pdudaemon
  .
  This package provides the client
 
+Package: peanutbutter
+Description-md5: 37ddf139b6baa4361d7d6fa7425ab54a
+Description-en: Wayland screen locker for touch-based Linux mobile devices
+ By default, the screen is segregated into 4 quadrants (resolution 2):
+ .
+ 1. Top left
+ 2. Top right
+ 3. Bottom left
+ 4. Bottom right
+ .
+ The passcode consists of any combination of these and is configured through the
+ environment variable `PEANUTBUTTER_PASSCODE` which takes a sequence of digits
+ to represent the quadrants, e.g. `1132` for `TOP_LEFT`, `TOP_LEFT`,
+ `BOTTOM_LEFT`, `TOP_RIGHT`. This happens to also be the default passcode if the
+ environment variable is not set.
+
 Package: pebble
 Description-md5: 250fa5b1a10946c58f617f175c54538e
 Description-en: ACME (RFC 8555) test-only server
@@ -536128,6 +536296,27 @@ Description-en: daemon to proxy WebDAV request to the Spice virtio channel
  .
  This package contains a daemon to proxy WebDAV request to the Spice virtio
  channel.
+
+Package: phoenix
+Description-md5: 562c3da8a1ac85eb56860c1b3d7cbb49
+Description-en: Firefox and Firefox ESR configurations for improved privacy
+ Phoenix is a suite of configurations and advanced modifications for Mozilla
+ Firefox and FireFox ESR, designed to put the user first with a focus on
+ privacy, security, freedom, & usability.
+ .
+ Some elementary features:
+ .
+  * Enables HTTPS-First
+  * Explicitly blocks insecure downloads
+  * Clears browsing history on exit by default
+  * Clears form data on exit by default
+  * Clears cache on exit by default
+  * Clears active logins (sessions) on exit by default
+ .
+ THIS PACKAGE CLEARS YOUR SEARCH HISTORY.
+ THE CONSEQUENCES OF LOSING BROWSER DATA ARE THE RESPONSIBILITY OF THE USER.
+ YOU MUST READ THE WIKI BEFORE INSTALLING THIS.
+ https://codeberg.org/celenity/Phoenix/wiki
 
 Package: firm-phoenix-ware
 Description-md5: 6d0b4551d71df3c7e6e085de23346b8b
@@ -541157,6 +541346,17 @@ Description-en: A Twig extension for Symfony Cache
  .
  It provides a single `cache` tag that allows one to cache template
  fragments.
+ .
+ Twig itself is a flexible, fast and secure template engine for PHP.
+
+Package: php-twig-clock-extra
+Description-md5: 4d6a5c8049fbc2bb49816cfa187c6929
+Description-en: A Twig extension for PSR-20 clocks
+ Twig String extension that reads a PSR-20 clock. It provides
+ the following functions:
+ .
+  - now: returns the current time of the clock.
+  - today: returns the start of the current day of the clock.
  .
  Twig itself is a flexible, fast and secure template engine for PHP.
 
@@ -576200,6 +576400,18 @@ Description-en: Pure-Python HTTP server
  .
  This package installs the library for Python 3.
 
+Package: python-chess-com-api-doc
+Description-md5: 8c87fa4c81168f03c9103de0e3c46015
+Description-en: Python wrapper for the Chess.com API - documentation
+ A modern, fully typed, asynchronous Python wrapper for the Chess.com API.
+ .
+ This package provides detailed API documentation.
+
+Package: python3-chess-com-api
+Description-md5: 8e5e2328c437ac6eb6e29f3347310e69
+Description-en: Python wrapper for the Chess.com API
+ A modern, fully typed, asynchronous Python wrapper for the Chess.com API.
+
 Package: python3-chevron
 Description-md5: 318d4f9a4d42ce9e649882545319696a
 Description-en: Python implementation of mustache  (Python 3)
@@ -578800,6 +579012,26 @@ Description-en: Standalone tools related to diskimage-builder - Python 3.x
  additional dependencies.
  .
  This package contains the Python 3.x module.
+
+Package: dicom2nifti
+Description-md5: e89ddd4a742e83b0b94ea5ebf087b3ea
+Description-en: convert DICOM images to NIfTI files - command-line tool
+ dicom2nifti converts DICOM series into NIfTI files. It supports most
+ anatomical CT and MR data, including 4D MR acquisitions such as DTI and
+ fMRI, with vendor specific handling for GE, Siemens, Philips and Hitachi
+ scanners.
+ .
+ This package provides the dicom2nifti command-line tool.
+
+Package: python3-dicom2nifti
+Description-md5: df1d1eaf611d2601f69ff3a2f891ed96
+Description-en: convert DICOM images to NIfTI files - Python module
+ dicom2nifti converts DICOM series into NIfTI files. It supports most
+ anatomical CT and MR data, including 4D MR acquisitions such as DTI and
+ fMRI, with vendor specific handling for GE, Siemens, Philips and Hitachi
+ scanners.
+ .
+ This package provides the Python 3 module.
 
 Package: python3-dicompylercore
 Description-md5: ff86834afb7d0180a98c27dd562a0bc3
@@ -590080,6 +590312,32 @@ Description-en: client for Ubiquiti mFi controllers and devices
  connected entities such as mPort hardware, sensors, relay outputs, digital
  inputs, and mPower outlets. It can also request state changes for controllable
  devices, for example switching outputs or outlets on and off.
+
+Package: mhcflurry
+Description-md5: ac0f6ebe63b55c484b6ff1bb67cf7d4e
+Description-en: MHC class I peptide presentation prediction tools
+ MHCflurry predicts which peptides are likely to be displayed by major
+ histocompatibility complex (MHC) class I molecules.  It provides neural
+ network models for binding affinity, antigen processing, and presentation,
+ as well as tools for training models and scanning protein sequences for
+ candidate epitopes.
+ .
+ This package provides the command-line tools.  Trained model weights are
+ distributed separately and can be retrieved with the mhcflurry downloads
+ command.
+
+Package: python3-mhcflurry
+Description-md5: 636f22c3c182735b9b52a506c23e307e
+Description-en: MHC class I peptide presentation predictor
+ MHCflurry predicts which peptides are likely to be displayed by major
+ histocompatibility complex (MHC) class I molecules.  It provides neural
+ network models for binding affinity, antigen processing, and presentation,
+ as well as Python interfaces for training models and scanning protein
+ sequences for candidate epitopes.
+ .
+ This package provides the Python 3 library.  The mhcflurry package
+ provides the command-line tools for retrieving the separately distributed
+ model weights.
 
 Package: mhcgnomes
 Description-md5: 51b48d2ec0424a9c91f8ff05fad769dc
@@ -647645,6 +647903,206 @@ Description-en: Utilities and templates for ROS 2 ament packages
  This package is a Python 3 helper library which provides various
  utilities for ament packages, such as templates for environment hooks.
 
+Package: python3-colcon-argcomplete
+Description-md5: e58cc7b841d994f6a973a195dc651748
+Description-en: Extension for colcon to provide command line completion
+ This package is part of Robot OS version 2 (ROS2).
+ It extends colcon, the meta build tool used in ROS2, by providing command
+ line completion using argcomplete.
+
+Package: python3-colcon-bash
+Description-md5: 426586bd87a8b51675e638890ef24613
+Description-en: collective construction meta build tool - bash extension
+ This package is part of ROS 2, the Robot Operating System.
+ colcon is a meta build tool to improve the workflow of building, testing and
+ using multiple software packages. It is the recommended tool for ROS 2 to set
+ up workspaces and build packages from source, but can also handle old ROS 1
+ workspaces.
+ .
+ This package provides the bash extension for colcon.
+
+Package: python3-colcon-cd
+Description-md5: 04a866a5030c8f2cd569ac2bbd4c5733
+Description-en: Extension for colcon to change the current working directory
+ This package is part of ROS 2, the Robot Operating System.
+ colcon is a meta build tool to improve the workflow of building, testing and
+ using multiple software packages. It is the recommended tool for ROS 2 to set
+ up workspaces and build packages from source, but can also handle old ROS 1
+ workspaces.
+ .
+ This package provides a shell extension to change the current working directory
+ to the source directory of any ROS package in the current workspace.
+
+Package: python3-colcon-cmake
+Description-md5: 59b853d7e67976d9c17164ff0cfe351d
+Description-en: collective construction meta build tool - CMake extension
+ This package is part of ROS 2, the Robot Operating System.
+ colcon is a meta build tool to improve the workflow of building, testing and
+ using multiple software packages. It is the recommended tool for ROS 2 to set
+ up workspaces and build packages from source, but can also handle old ROS 1
+ workspaces.
+ .
+ This package provides the CMake extension for colcon.
+
+Package: colcon
+Description-md5: 9e5096ed7e7af4c9951a1696a626167b
+Description-en: collective construction meta build tool
+ This package is part of ROS 2, the Robot Operating System.
+ colcon is a meta build tool to improve the workflow of building, testing and
+ using multiple software packages. It is the recommended tool for ROS 2 to set
+ up workspaces and build packages from source, but can also handle old ROS 1
+ workspaces.
+ .
+ This package installs the main colcon executable.
+
+Package: python3-colcon-core
+Description-md5: 1c3625c70673342b3a59d88b240e54d2
+Description-en: collective construction meta build tool - core library
+ This package is part of ROS 2, the Robot Operating System.
+ colcon is a meta build tool to improve the workflow of building, testing and
+ using multiple software packages. It is the recommended tool for ROS 2 to set
+ up workspaces and build packages from source, but can also handle old ROS 1
+ workspaces.
+ .
+ This package installs the core library for Python 3.
+
+Package: python3-colcon-defaults
+Description-md5: 8a56936a584b054aa2b77e40fa2e1d08
+Description-en: Extension for colcon to provide custom default values
+ This package is part of Robot OS version 2 (ROS2).
+ It extends colcon, the meta build tool used in ROS2, by making it possible
+ to provide custom default values for the command line arguments from a
+ configuration file.
+
+Package: python3-colcon-devtools
+Description-md5: 734fff816e296112775b2e05a6c4803a
+Description-en: collective construction meta build tool - developer tools
+ This package is part of ROS 2, the Robot Operating System.
+ colcon is a meta build tool to improve the workflow of building, testing and
+ using multiple software packages. It is the recommended tool for ROS 2 to set
+ up workspaces and build packages from source, but can also handle old ROS 1
+ workspaces.
+ .
+ This package provides developer tools for plugin system introspection.
+
+Package: python3-colcon-library-path
+Description-md5: 97baba6b9abacf807dc0a8f2d0a733b8
+Description-en: Extension for colcon to find shared libraries
+ This package is part of Robot OS version 2 (ROS2).
+ It extends colcon, the meta build tool used in ROS2, by setting
+ an environment variable to find shared libraries at runtime.
+
+Package: python3-colcon-metadata
+Description-md5: c6f543e3779eadef38c71dbaad59ef19
+Description-en: Extension for colcon to fetch and manage package metadata
+ This package is part of Robot OS version 2 (ROS2).
+ It extends colcon, the meta build tool used in ROS2, by adding the ability to
+ fetch and manage package metadata from repositories.
+
+Package: python3-colcon-notification
+Description-md5: 0384cbde1ddcb17f0bde97d14313bdc2
+Description-en: collective construction meta build tool - status notifications
+ This package is part of ROS 2, the Robot Operating System.
+ colcon is a meta build tool to improve the workflow of building, testing and
+ using multiple software packages. It is the recommended tool for ROS 2 to set
+ up workspaces and build packages from source, but can also handle old ROS 1
+ workspaces.
+ .
+ This package provides desktop status notifications for colcon.
+
+Package: python3-colcon-output
+Description-md5: 9332b24bcddf10452b0aa5651cff97f3
+Description-en: Extension for colcon to customize the output in various ways
+ This package is part of Robot OS version 2 (ROS2).
+ It extends colcon, the meta build tool used in ROS2, by customizing the
+ output in various ways.
+
+Package: python3-colcon-package-information
+Description-md5: 0860840394b47a4e5de119a3920a679c
+Description-en: collective construction meta build tool - package information
+ This package is part of ROS 2, the Robot Operating System.
+ colcon is a meta build tool to improve the workflow of building, testing and
+ using multiple software packages. It is the recommended tool for ROS 2 to set
+ up workspaces and build packages from source, but can also handle old ROS 1
+ workspaces.
+ .
+ This package provides a plugin for package information.
+
+Package: python3-colcon-package-selection
+Description-md5: 87e1b156cf8d90e7ebcdc66b0ea36a95
+Description-en: Extension for colcon to select a subset of packages for processing
+ This package is part of Robot OS version 2 (ROS2).
+ It extends colcon, the meta build tool used in ROS2, by adding the possibility
+ to select a subset of packages for processing.
+
+Package: python3-colcon-parallel-executor
+Description-md5: b9f3218d1f5ed1eb59ba8aecb990efac
+Description-en: collective construction meta build tool - parallel executor
+ This package is part of ROS 2, the Robot Operating System.
+ colcon is a meta build tool to improve the workflow of building, testing and
+ using multiple software packages. It is the recommended tool for ROS 2 to set
+ up workspaces and build packages from source, but can also handle old ROS 1
+ workspaces.
+ .
+ This package provides a parallel executor to build multiple packages in
+ parallel.
+
+Package: python3-colcon-pkg-config
+Description-md5: 1b7a0375fe003edc9318f8a7aedb7f1f
+Description-en: Extension for colcon to find pkg-config files
+ This package is part of Robot OS version 2 (ROS2).
+ It extends colcon, the meta build tool used in ROS2, by setting an environment
+ variable to find pkg-config files.
+
+Package: python3-colcon-python-setup-py
+Description-md5: bf9a007fe4a85283f532f8d457e88805
+Description-en: Extension for colcon to identify packages with setup.py
+ This package is part of Robot OS version 2 (ROS2).
+ It extends colcon, the meta build tool used in ROS2, by identifying
+ packages with a setup.py file by introspecting the arguments to the
+ setup() function call of setuptools.
+
+Package: python3-colcon-recursive-crawl
+Description-md5: 69e409b3b222c2deb5df1c1bf5cf656f
+Description-en: collective construction meta build tool - recursive crawl extension
+ This package is part of ROS 2, the Robot Operating System.
+ colcon is a meta build tool to improve the workflow of building, testing and
+ using multiple software packages. It is the recommended tool for ROS 2 to set
+ up workspaces and build packages from source, but can also handle old ROS 1
+ workspaces.
+ .
+ This package provides the recursive crawl extension to discover buildable
+ packages in a source tree.
+
+Package: python3-colcon-ros
+Description-md5: 8829199bb13b6a2fdf631c5b24d34d47
+Description-en: collective construction meta build tool - ROS extension
+ This package is part of ROS 2, the Robot Operating System.
+ colcon is a meta build tool to improve the workflow of building, testing and
+ using multiple software packages. It is the recommended tool for ROS 2 to set
+ up workspaces and build packages from source, but can also handle old ROS 1
+ workspaces.
+ .
+ This package provides specialized ROS support for colcon.
+
+Package: python3-colcon-test-result
+Description-md5: f90c4fb335845e48a4e7884f888a8c06
+Description-en: Extension for colcon to provide information about test results
+ This package is part of Robot OS version 2 (ROS2).
+ It extends colcon, the meta build tool used in ROS2, by providing information
+ about test results.
+
+Package: python3-colcon-zsh
+Description-md5: 43762a73f91f39104cd21008715a675c
+Description-en: collective construction meta build tool - zsh extension
+ This package is part of ROS 2, the Robot Operating System.
+ colcon is a meta build tool to improve the workflow of building, testing and
+ using multiple software packages. It is the recommended tool for ROS 2 to set
+ up workspaces and build packages from source, but can also handle old ROS 1
+ workspaces.
+ .
+ This package provides the zsh extension for colcon.
+
 Package: libosrf-memory-tools0d
 Description-md5: 87cc8319bbfcb8ea74aa4513a4e22fcc
 Description-en: OSRF testing tools for ROS 2
@@ -647768,6 +648226,189 @@ Description-en: JACK client for transmission recording and audio logging
  designed for use by radio stations, who are legally required to keep
  a recording of all their output. Rotter runs continuously, writing to
  a new file every hour.
+
+Package: roundcube
+Description-md5: d6553eaac17c025256cb902a265e252d
+Description-en: skinnable AJAX based webmail solution for IMAP servers - metapackage
+ RoundCube Webmail is a browser-based multilingual IMAP client with an
+ application-like user interface. It provides full functionality
+ expected from an e-mail client, including MIME support, address book,
+ folder manipulation and message filters.
+ .
+ The user interface is fully skinnable using XHTML and CSS 2.
+ .
+ This package will install a full roundcube application.
+
+Package: roundcube-core
+Description-md5: 070b49746ffa5175d706c57880b405e7
+Description-en: skinnable AJAX based webmail solution for IMAP servers
+ RoundCube Webmail is a browser-based multilingual IMAP client with an
+ application-like user interface. It provides full functionality
+ expected from an e-mail client, including MIME support, address book,
+ folder manipulation and message filters.
+ .
+ The user interface is fully skinnable using XHTML and CSS 2.
+ .
+ This package provides the core code for roundcube. You should install
+ it along with one of the roundcube database metapackages.
+
+Package: roundcube-mysql
+Description-md5: e3030807c558599393412b21babfca91
+Description-en: metapackage providing MySQL dependencies for RoundCube
+ This package provides MySQL dependencies for RoundCube Webmail, a
+ skinnable AJAX based webmail solution for IMAP servers. Install this
+ one if you want to use a MySQL database with RoundCube.
+
+Package: roundcube-pgsql
+Description-md5: 7a8d9c1ae68fcd3b5176a88c3c7750d8
+Description-en: metapackage providing PostgreSQL dependencies for RoundCube
+ This package provides PostgreSQL dependencies for RoundCube Webmail,
+ a skinnable AJAX based webmail solution for IMAP servers. Install
+ this one if you want to use a PostgreSQL database with RoundCube.
+
+Package: roundcube-plugins
+Description-md5: 9d938733bb09501e1220d825f58b84a0
+Description-en: skinnable AJAX based webmail solution for IMAP servers - plugins
+ RoundCube Webmail is a browser-based multilingual IMAP client with an
+ application-like user interface. It provides full functionality
+ expected from an e-mail client, including MIME support, address book,
+ folder manipulation and message filters.
+ .
+ The user interface is fully skinnable using XHTML and CSS 2.
+ .
+ This package provides several plugins for Roundcube. They should be
+ enabled in the configuration of Roundcube.
+
+Package: roundcube-sqlite3
+Description-md5: 57abc373e59353dec211093c19a195fe
+Description-en: metapackage providing SQLite dependencies for RoundCube
+ This package provides SQLite dependencies for RoundCube Webmail,
+ a skinnable AJAX based webmail solution for IMAP servers. Install
+ this one if you want to use a SQLite database with RoundCube.
+
+Package: roundcube-plugin-compose-addressbook
+Description-md5: 2525134e1bdae706cb14ecf9e77e5f9f
+Description-en: compose_addressbook plugin for Roundcube Webmail
+ Roundcube Webmail is a browser-based multilingual IMAP client with an
+ application-like user interface.  It provides full functionality
+ expected from an e-mail client, including MIME support, address book,
+ folder manipulation and message filters.
+ .
+ This package provide the 'compose_addressbook' third-party plugin, which adds
+ a button to the compose screen thereby enabling contact selection with the
+ mouse.  These contacts can then be added to recipients (To/Cc/Bcc) with a mouse
+ click.
+ .
+ This plugin does not work with the larry skin, as it already has an
+ addressbook in the compose area.  Only use with the classic skin.
+
+Package: roundcube-plugin-contextmenu
+Description-md5: 51a5b5da737b3bfa58889db5b3adb474
+Description-en: ContextMenu plugin for Roundcube Webmail
+ Roundcube Webmail is a browser-based multilingual IMAP client with an
+ application-like user interface.  It provides full functionality
+ expected from an e-mail client, including MIME support, address book,
+ folder manipulation and message filters.
+ .
+ This package provide the 'ContextMenu' third-party plugin, which creates
+ context menus for various parts of Roundcube using commands from the toolbars.
+
+Package: roundcube-plugin-dovecot-impersonate
+Description-md5: 84b9d22b9ace0108b0ab42f3e842a940
+Description-en: dovecot_impersonate plugin for Roundcube Webmail
+ Roundcube Webmail is a browser-based multilingual IMAP client with an
+ application-like user interface.  It provides full functionality
+ expected from an e-mail client, including MIME support, address book,
+ folder manipulation and message filters.
+ .
+ This package provide the 'dovecot_impersonate' third-party plugin, which
+ enables impersonation of another user using the dovecot master user feature.
+
+Package: roundcube-plugin-fail2ban
+Description-md5: 56bf6963564dd2d002789b09c6c86e32
+Description-en: fail2ban plugin for Roundcube Webmail
+ Roundcube Webmail is a browser-based multilingual IMAP client with an
+ application-like user interface.  It provides full functionality
+ expected from an e-mail client, including MIME support, address book,
+ folder manipulation and message filters.
+ .
+ This package provide the 'fail2ban' third-party plugin, which displays failed
+ login attempts in syslog or userlogins log file.  Fail2Ban can in turn use
+ this information Fail2Ban to block the attacker's IP for a set amount of time.
+
+Package: roundcube-plugin-html5-notifier
+Description-md5: 5cd5b0b2fe18a0287b0c30175d4acb07
+Description-en: HTML5_Notifier plugin for Roundcube Webmail
+ Roundcube Webmail is a browser-based multilingual IMAP client with an
+ application-like user interface.  It provides full functionality
+ expected from an e-mail client, including MIME support, address book,
+ folder manipulation and message filters.
+ .
+ This package provide the 'HTML5_Notifier' third-party plugin, which displays
+ desktop notifications like the ones from Google Mail.
+
+Package: roundcube-plugin-keyboard-shortcuts
+Description-md5: 850332745136a10f2427878f8ac4430c
+Description-en: keyboard_shortcuts plugin for Roundcube Webmail
+ Roundcube Webmail is a browser-based multilingual IMAP client with an
+ application-like user interface.  It provides full functionality
+ expected from an e-mail client, including MIME support, address book,
+ folder manipulation and message filters.
+ .
+ This package provide the 'keyboard_shortcuts' third-party plugin, which allows
+ some functionality to be handled with the keyboard.  It adds an icon to the
+ mail screen to view all available shortcuts.
+
+Package: roundcube-plugin-listcommands
+Description-md5: 9a4db013307fcb3d7b2890648b6105f8
+Description-en: listcommands plugin for Roundcube Webmail
+ Roundcube Webmail is a browser-based multilingual IMAP client with an
+ application-like user interface.  It provides full functionality
+ expected from an e-mail client, including MIME support, address book,
+ folder manipulation and message filters.
+ .
+ This package provide the 'listcommands' third-party plugin, which adds a set
+ of commands to the email headers in order to manage mailinglist posting.  This
+ lets the user easily subscribe, unsubscribe, check the archives etc.
+
+Package: roundcube-plugin-message-highlight
+Description-md5: 25f26932915d2657116e230b11a4da2d
+Description-en: message_highlight plugin for Roundcube Webmail
+ Roundcube Webmail is a browser-based multilingual IMAP client with an
+ application-like user interface.  It provides full functionality
+ expected from an e-mail client, including MIME support, address book,
+ folder manipulation and message filters.
+ .
+ This package provide the 'message_highlight' third-party plugin, which enables
+ colorizing the message index rows based on specific criteria like sender,
+ recipient and subject.
+
+Package: roundcube-plugin-sauserprefs
+Description-md5: 06490beed3ff8a3b29f9263963e1d61d
+Description-en: SAUserPrefs plugin for Roundcube Webmail
+ Roundcube Webmail is a browser-based multilingual IMAP client with an
+ application-like user interface.  It provides full functionality
+ expected from an e-mail client, including MIME support, address book,
+ folder manipulation and message filters.
+ .
+ This package provide the 'SAUserPrefs' third-party plugin, which adds the
+ ability for users to edit they SpamAssassin user preferences from within
+ Roundcube.  It interacts via SQL with preferences stored in a database.
+
+Package: roundcube-plugin-thunderbird-labels
+Description-md5: a49eab940a50f8239560108c64eefa14
+Description-en: thunderbird_labels plugin for Roundcube Webmail
+ Roundcube Webmail is a browser-based multilingual IMAP client with an
+ application-like user interface.  It provides full functionality
+ expected from an e-mail client, including MIME support, address book,
+ folder manipulation and message filters.
+ .
+ This package provide the 'thunderbird_labels' third-party plugin, which
+ emulates Thunderbird's behaviour:
+  - displays the message rows using the same colors as Thunderbird does;
+  - label of a message can be changed/set exactly like in Thunderbird;
+  - keyboard shortcuts on keys 0-5 work like in Thunderbird; and
+  - integrates into contextmenu plugin when available.
 
 Package: roundcube-skin-classic
 Description-md5: 2c42a280a20f1c848e6b0e8a0a447334
@@ -681434,6 +682075,11 @@ Description-md5: 5265c52df52ebca6e4b1d32d58367651
 Description-en: Simple encoder/decoder for quoted-printable data - Rust source code
  Source code for Debianized Rust crate "quoted_printable"
 
+Package: librust-quoted-printable-codec-dev
+Description-md5: cb58c084ff7ce97637b69e6b12409bed
+Description-en: Quoted-printable encoder and decoder with SIMD and no_std - Rust source code
+ Source code for Debianized Rust crate "quoted-printable-codec"
+
 Package: librust-r-description-dev
 Description-md5: 98a09a2229df2af0da1334fc7dd11851
 Description-en: Parsing and editor for R DESCRIPTION files - Rust source code
@@ -681942,8 +682588,8 @@ Description-en: Simple work-stealing parallelism for Rust - Rust source code
  Source code for Debianized Rust crate "rayon"
 
 Package: librust-rayon-cond-dev
-Description-md5: f235c615e715615c14cb7aab6b81ac31
-Description-en: Experimental iterator wrapper that is conditionally parallel or serial - Rust source code
+Description-md5: 9968e6edf1032afee8b02579a9b7e39a
+Description-en: Experimental iterator wrapper with conditional parallelism - Rust source code
  Source code for Debianized Rust crate "rayon-cond"
 
 Package: librust-rayon-core-dev
@@ -687100,6 +687746,22 @@ Package: librust-taskchampion-dev
 Description-md5: 19f2971d2e80caaad69306c6672c2449
 Description-en: Personal task-tracking - Rust source code
  Source code for Debianized Rust crate "taskchampion"
+
+Package: taskwarrior-tui
+Description-md5: 1c27879ecf6735685c53a0c16f5b407f
+Description-en: Taskwarrior Terminal User Interface
+ A text interface for the feature-rich console based todo list manager.
+ .
+ Features:
+  - vim-like navigation
+  - live filter updates
+  - add, delete, complete, log tasks
+  - multiple selection
+  - tab completion
+  - colors based on taskwarrior
+ This package contains the following binaries built from the Rust crate
+ "taskwarrior-tui":
+  - taskwarrior-tui
 
 Package: librust-tcmalloc-dev
 Description-md5: b4e7f235afe81b7e8ae63d52e1b10b43
@@ -767251,10 +767913,10 @@ Description-en: Framework for Evolutionary Computation - Swing library
  evolutionary programs.
 
 Package: uncrustify
-Description-md5: 70ebfc68c4b2bf4b0ec03f57e51f78ec
+Description-md5: 0fba6a15eb748b70d02111cfbf0808ac
 Description-en: C, C++, ObjectiveC, C#, D, Java, Pawn and VALA source code beautifier
  Uncrustify is a highly configurable source code formatter. It aligns
- preprocessor define's, assignments, arithmetics and is able to fix spacing
+ preprocessor defines, assignments, arithmetics and is able to fix spacing
  between operators.
 
 Package: undbx
@@ -789749,7 +790411,7 @@ Description-en: Library to read/write EEG data file formats (development files)
  This package contains the files needed to compile and link programs which
  use xdffileio.
 
-Package: libxdffileio0
+Package: libxdffileio1
 Description-md5: e0042191c2f7988926fb7d40ab00dd29
 Description-en: Library to read/write EEG data file formats
  xdffileio is a library that provides a unified interface for writing and
@@ -789765,6 +790427,44 @@ Description-en: Library to read/write EEG data file formats
  transformation of a recorded file or its conversion to another file format.
  xdffileio currently supports EDF, BDF, GDF1 and GDF2 file formats and more
  will be added in future.
+
+Package: python3-pyxdf
+Description-md5: e52a297b4cb415025aad2af16962410b
+Description-en: Library to read/write EEG data file formats (python bindings)
+ xdffileio is a library that provides a unified interface for writing and
+ reading various biosignal file formats in realtime (i.e. streaming). It has
+ been designed to provide a flexible, consistent and generic interface to
+ all supported file formats while minimizing the overhead the function
+ calls: the heaviest operations (type casting, scaling and formatting) are
+ offloaded into a separated thread. This design makes its particularly
+ suitable to be directly used in a data acquisition loop (like in
+ electrophysiology recording or in Brain-Computer Interfaces (BCI)).
+ .
+ The genericity of the interface makes trivial various operations like
+ transformation of a recorded file or its conversion to another file format.
+ xdffileio currently supports EDF, BDF, GDF1 and GDF2 file formats and more
+ will be added in future.
+ .
+ This package contains the Python Bindings for xdffileio.
+
+Package: xdffileio-bin
+Description-md5: a06cb5facfec32837e08f7abc401d3e4
+Description-en: Library to read/write EEG data file formats (program files)
+ xdffileio is a library that provides a unified interface for writing and
+ reading various biosignal file formats in realtime (i.e. streaming). It has
+ been designed to provide a flexible, consistent and generic interface to
+ all supported file formats while minimizing the overhead the function
+ calls: the heaviest operations (type casting, scaling and formatting) are
+ offloaded into a separated thread. This design makes its particularly
+ suitable to be directly used in a data acquisition loop (like in
+ electrophysiology recording or in Brain-Computer Interfaces (BCI)).
+ .
+ The genericity of the interface makes trivial various operations like
+ transformation of a recorded file or its conversion to another file format.
+ xdffileio currently supports EDF, BDF, GDF1 and GDF2 file formats and more
+ will be added in future.
+ .
+ This package contains the Program files for xdffileio.
 
 Package: python3-xdg-base-dirs
 Description-md5: d6832ea53cbaee55244ec0a68d898f23
